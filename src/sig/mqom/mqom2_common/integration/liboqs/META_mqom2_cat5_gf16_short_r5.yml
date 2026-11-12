@@ -1,0 +1,70 @@
+name: mqom2_cat5_gf16_short_r5
+type: signature
+principal-submitters:
+ - Ryad Benadjila
+ - Charles Bouillaguet
+ - Thibauld Feneuil
+ - Matthieu Rivain
+crypto-assumption: Computing the solution of a Multivariate Quadratic problem.
+website: https://mqom.org/
+spec-version: Round 2
+claimed-nist-level: 5
+claimed-security: EUF-CMA
+length-public-key: 122
+length-secret-key: 180
+length-signature: 12014
+nistkat-sha256: 58a1fd38d5bb7bdbe59ba896827784239397fee0117b52d631f317d912caac06
+implementations-switch-on-runtime-cpu-features: false
+crypto-assumption: Solving a Multivariate Quadratic (MQ) instance.
+common_dep:
+  - sha3
+implementations:
+  - name: default
+    version: 2.1
+    folder_name: .
+    signature_keypair: oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_default_crypto_sign_keypair
+    signature_signature: oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_default_crypto_sign_signature
+    signature_verify: oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_default_crypto_sign_verify
+    compile_opts: -DMQOM2_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_default_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom2_cat5_gf16_short_r5_default_ -DMQOM2_PARAM_SECURITY=256 -DMQOM2_PARAM_BASE_FIELD=4 -DMQOM2_PARAM_TRADEOFF=1 -DMQOM2_PARAM_NBROUNDS=5 -DNO_EMBEDDED_SRAM_SECTION -DUSE_PRG_CACHE -DUSE_PIOP_CACHE -DPIOP_BITSLICE -DUSE_XOF_X4 -DUSE_ENC_X8
+    sources:  parameters/mqom2_parameters_cat5-gf16-short-r5.h
+    common_dep: mqom_common
+    no-secret-dependent-branching-claimed: true
+    no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+    memory_optimized: false
+    supported-platforms: all
+  - name: memopt
+    version: 2.1
+    folder_name: .
+    signature_keypair: oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_memopt_crypto_sign_keypair
+    signature_signature: oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_memopt_crypto_sign_signature
+    signature_verify: oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_memopt_crypto_sign_verify
+    compile_opts: -DMQOM2_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_memopt_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom2_cat5_gf16_short_r5_memopt_ -DMQOM2_PARAM_SECURITY=256 -DMQOM2_PARAM_BASE_FIELD=4 -DMQOM2_PARAM_TRADEOFF=1 -DMQOM2_PARAM_NBROUNDS=5 -DNO_EMBEDDED_SRAM_SECTION -DUSE_PRG_CACHE -DNO_EXPANDMQ_PRG_CACHE -DMEMORY_EFFICIENT_BLC -DPIOP_BITSLICE -DMEMORY_EFFICIENT_KEYGEN -DUSE_XOF_X4
+    sources:  parameters/mqom2_parameters_cat5-gf16-short-r5.h
+    common_dep: mqom_common
+    no-secret-dependent-branching-claimed: true
+    no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: false
+    memory_optimized: true
+    supported-platforms: all
+  - name: avx2
+    version: 2.1
+    folder_name: .
+    signature_keypair: oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_avx2_crypto_sign_keypair
+    signature_signature: oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_avx2_crypto_sign_signature
+    signature_verify: oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_avx2_crypto_sign_verify
+    compile_opts: -DMQOM2_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom2_cat5_gf16_short_r5_avx2_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom2_cat5_gf16_short_r5_avx2_ -DMQOM2_PARAM_SECURITY=256 -DMQOM2_PARAM_BASE_FIELD=4 -DMQOM2_PARAM_TRADEOFF=1 -DMQOM2_PARAM_NBROUNDS=5 -DNO_EMBEDDED_SRAM_SECTION -DUSE_PRG_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX2 -DRIJNDAEL_AES_NI
+    sources:  parameters/mqom2_parameters_cat5-gf16-short-r5.h
+    common_dep: mqom_common
+    no-secret-dependent-branching-claimed: true
+    no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+    memory_optimized: false
+    supported_platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes

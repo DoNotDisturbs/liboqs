@@ -1,177 +1,901 @@
 # SPDX-License-Identifier: MIT
+#
+# SDitH Round-2 v2, short parameter sets only.
+#
+# This integration keeps the official REF and x86 AVX2 implementations
+# separate and namespaced. It deliberately does not add_subdirectory() the
+# upstream projects because both define the same target names.
+#
+# The complete Cat1-short source tree is used for each backend because
+# sdith_signature_parameters.c contains CAT1/CAT3/CAT5 short parameter tables.
 
-set(_SDITH_OBJS "")
-set(_SDITH_LIBS "")
+enable_language(CXX)
 
-if(OQS_ENABLE_SIG_sdith_cat1_short)
-        set(SDITH_CAT1_SHORT_NAMESPACE_HEADER ${CMAKE_CURRENT_LIST_DIR}/sdith_cat1_short/namespace_sdith_cat1_short.h)
+set(SDITH_R2_REF  "${CMAKE_CURRENT_LIST_DIR}/round2_ref")
+set(SDITH_R2_AVX2 "${CMAKE_CURRENT_LIST_DIR}/round2_avx2")
 
-        set(SDITH_CAT1_SHORT_LIB_SOURCES
-                sdith_cat1_short/commons.c
-                sdith_cat1_short/gf128.c
-                sdith_cat1_short/gf192.c
-                sdith_cat1_short/gf256.c
-                sdith_cat1_short/ggm.c
-                sdith_cat1_short/matrix_transpose_f2.c
-                sdith_cat1_short/matrix_vector_products_f2.c
-                sdith_cat1_short/piop_circuit.c
-                sdith_cat1_short/rng.c
-                sdith_cat1_short/rsd.c
-                sdith_cat1_short/sdith_prng.c
-                sdith_cat1_short/sdith_signature.c
-                sdith_cat1_short/sdith_signature_parameters.c
-                sdith_cat1_short/sign.c
-                sdith_cat1_short/vole_expansion.c
-                sdith_cat1_short/vole_parameters.c
-                sdith_cat1_short/vole_to_piop.c
-                sdith_cat1_short/lib/aes/aes128_ctrle_ref.c
-                sdith_cat1_short/lib/aes/aes128_ctrle_special_ref.c
-                sdith_cat1_short/lib/aes/aes_ansi_ref.c
-                sdith_cat1_short/lib/aes/rijndael256.c
-                sdith_cat1_short/lib/aes/rijndael256_ctrle_ref.c
-                sdith_cat1_short/lib/aes/rijndael256_ctrle_special_ref.c
-                sdith_cat1_short/lib/sha3/KeccakHash.c
-                sdith_cat1_short/lib/sha3/KeccakHashtimes4.c
-                sdith_cat1_short/lib/sha3/KeccakSponge.c
-                sdith_cat1_short/lib/sha3/KeccakSpongetimes4.c
-                sdith_cat1_short/lib/sha3/opt64/KeccakP-1600-opt64.c
-                sdith_cat1_short/lib/sha3/opt64/KeccakP-1600-times4-on1.c
-        )
-
-        add_library(sdith_cat1_short_ref OBJECT ${SDITH_CAT1_SHORT_LIB_SOURCES})
-        target_include_directories(sdith_cat1_short_ref PRIVATE
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat1_short
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat1_short/lib
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat1_short/lib/aes
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat1_short/lib/sha3
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat1_short/lib/sha3/opt64)
-        target_compile_options(sdith_cat1_short_ref PRIVATE "-include" ${SDITH_CAT1_SHORT_NAMESPACE_HEADER})
-        target_compile_definitions(sdith_cat1_short_ref PRIVATE ONLY_REF_IMPLEMENTATION)
-
-        add_library(sdith_cat1_short_glue OBJECT sig_sdith_cat1_short.c)
-        target_include_directories(sdith_cat1_short_glue PRIVATE
-                ${CMAKE_CURRENT_LIST_DIR}
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat1_short)
-        target_compile_options(sdith_cat1_short_glue PRIVATE "-include" ${SDITH_CAT1_SHORT_NAMESPACE_HEADER})
-
-        set(_SDITH_OBJS ${_SDITH_OBJS}
-                $<TARGET_OBJECTS:sdith_cat1_short_ref>
-                $<TARGET_OBJECTS:sdith_cat1_short_glue>)
+if(NOT EXISTS "${SDITH_R2_REF}/src/sdith_signature.c")
+    message(FATAL_ERROR "Missing SDitH Round-2 REF source tree: ${SDITH_R2_REF}")
+endif()
+if(NOT EXISTS "${SDITH_R2_AVX2}/src/sdith_signature.c")
+    message(FATAL_ERROR "Missing SDitH Round-2 AVX2 source tree: ${SDITH_R2_AVX2}")
 endif()
 
-if(OQS_ENABLE_SIG_sdith_cat3_short)
-        set(SDITH_CAT3_SHORT_NAMESPACE_HEADER ${CMAKE_CURRENT_LIST_DIR}/sdith_cat3_short/namespace_sdith_cat3_short.h)
+set(SDITH_CORE_SRCS
+    "src/commons.c"
+    "src/sdith_prng.c"
+    "src/gf256.c"
+    "src/gf192.c"
+    "src/matrix_vector_products_f2.c"
+    "src/matrix_transpose_f2.c"
+    "src/ggm.c"
+    "src/vole_expansion.c"
+    "src/piop_circuit.c"
+    "src/gf128.c"
+    "src/rsd.c"
+    "src/sdith_signature.c"
+    "src/sdith_signature_parameters.c"
+    "src/vole_to_piop.c"
+    "src/vole_parameters.cpp"
+)
 
-        set(SDITH_CAT3_SHORT_LIB_SOURCES
-                sdith_cat3_short/commons.c
-                sdith_cat3_short/gf128.c
-                sdith_cat3_short/gf192.c
-                sdith_cat3_short/gf256.c
-                sdith_cat3_short/ggm.c
-                sdith_cat3_short/matrix_transpose_f2.c
-                sdith_cat3_short/matrix_vector_products_f2.c
-                sdith_cat3_short/piop_circuit.c
-                sdith_cat3_short/rng.c
-                sdith_cat3_short/rsd.c
-                sdith_cat3_short/sdith_prng.c
-                sdith_cat3_short/sdith_signature.c
-                sdith_cat3_short/sdith_signature_parameters.c
-                sdith_cat3_short/sign.c
-                sdith_cat3_short/vole_expansion.c
-                sdith_cat3_short/vole_parameters.c
-                sdith_cat3_short/vole_to_piop.c
-                sdith_cat3_short/lib/aes/aes128_ctrle_ref.c
-                sdith_cat3_short/lib/aes/aes128_ctrle_special_ref.c
-                sdith_cat3_short/lib/aes/aes_ansi_ref.c
-                sdith_cat3_short/lib/aes/rijndael256.c
-                sdith_cat3_short/lib/aes/rijndael256_ctrle_ref.c
-                sdith_cat3_short/lib/aes/rijndael256_ctrle_special_ref.c
-                sdith_cat3_short/lib/sha3/KeccakHash.c
-                sdith_cat3_short/lib/sha3/KeccakHashtimes4.c
-                sdith_cat3_short/lib/sha3/KeccakSponge.c
-                sdith_cat3_short/lib/sha3/KeccakSpongetimes4.c
-                sdith_cat3_short/lib/sha3/opt64/KeccakP-1600-opt64.c
-                sdith_cat3_short/lib/sha3/opt64/KeccakP-1600-times4-on1.c
-        )
+set(SDITH_AVX2_SRCS
+    "src/gf128_avx2.c"
+    "src/gf192_avx2.c"
+    "src/gf256_avx2.c"
+    "src/matrix_vector_products_f2_avx2.c"
+    "src/sdith_prng_avx2.c"
+    "src/vole_parameters_avx2.cpp"
+)
 
-        add_library(sdith_cat3_short_ref OBJECT ${SDITH_CAT3_SHORT_LIB_SOURCES})
-        target_include_directories(sdith_cat3_short_ref PRIVATE
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat3_short
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat3_short/lib
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat3_short/lib/aes
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat3_short/lib/sha3
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat3_short/lib/sha3/opt64)
-        target_compile_options(sdith_cat3_short_ref PRIVATE "-include" ${SDITH_CAT3_SHORT_NAMESPACE_HEADER})
-        target_compile_definitions(sdith_cat3_short_ref PRIVATE ONLY_REF_IMPLEMENTATION)
+set(SDITH_AES_GENERIC
+    "lib/aes/rijndael256.c"
+    "lib/aes/aes_ansi_ref.c"
+    "lib/aes/aes128_ctrle_ref.c"
+    "lib/aes/aes128_ctrle_special_ref.c"
+    "lib/aes/rijndael256_ctrle_ref.c"
+    "lib/aes/rijndael256_ctrle_special_ref.c"
+)
 
-        add_library(sdith_cat3_short_glue OBJECT sig_sdith_cat3_short.c)
-        target_include_directories(sdith_cat3_short_glue PRIVATE
-                ${CMAKE_CURRENT_LIST_DIR}
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat3_short)
-        target_compile_options(sdith_cat3_short_glue PRIVATE "-include" ${SDITH_CAT3_SHORT_NAMESPACE_HEADER})
+set(SDITH_AES_AVX2
+    "lib/aes/rijndael256_avx.c"
+    "lib/aes/aes128_ctrle_special_avx2_unix.s"
+    "lib/aes/aes128_ctrle_avx2.c"
+    "lib/aes/rijndael256_ctrle_avx2.c"
+)
 
-        set(_SDITH_OBJS ${_SDITH_OBJS}
-                $<TARGET_OBJECTS:sdith_cat3_short_ref>
-                $<TARGET_OBJECTS:sdith_cat3_short_glue>)
-endif()
+set(SDITH_SHA3_COMMON
+    "lib/sha3/KeccakHash.c"
+    "lib/sha3/KeccakSponge.c"
+    "lib/sha3/KeccakSpongetimes4.c"
+    "lib/sha3/KeccakHashtimes4.c"
+)
 
-if(OQS_ENABLE_SIG_sdith_cat5_short)
-        set(SDITH_CAT5_SHORT_NAMESPACE_HEADER ${CMAKE_CURRENT_LIST_DIR}/sdith_cat5_short/namespace_sdith_cat5_short.h)
+set(SDITH_SHA3_REF
+    "lib/sha3/opt64/KeccakP-1600-opt64.c"
+    "lib/sha3/opt64/KeccakP-1600-times4-on1.c"
+)
 
-        set(SDITH_CAT5_SHORT_LIB_SOURCES
-                sdith_cat5_short/commons.c
-                sdith_cat5_short/gf128.c
-                sdith_cat5_short/gf192.c
-                sdith_cat5_short/gf256.c
-                sdith_cat5_short/ggm.c
-                sdith_cat5_short/matrix_transpose_f2.c
-                sdith_cat5_short/matrix_vector_products_f2.c
-                sdith_cat5_short/piop_circuit.c
-                sdith_cat5_short/rng.c
-                sdith_cat5_short/rsd.c
-                sdith_cat5_short/sdith_prng.c
-                sdith_cat5_short/sdith_signature.c
-                sdith_cat5_short/sdith_signature_parameters.c
-                sdith_cat5_short/sign.c
-                sdith_cat5_short/vole_expansion.c
-                sdith_cat5_short/vole_parameters.c
-                sdith_cat5_short/vole_to_piop.c
-                sdith_cat5_short/lib/aes/aes128_ctrle_ref.c
-                sdith_cat5_short/lib/aes/aes128_ctrle_special_ref.c
-                sdith_cat5_short/lib/aes/aes_ansi_ref.c
-                sdith_cat5_short/lib/aes/rijndael256.c
-                sdith_cat5_short/lib/aes/rijndael256_ctrle_ref.c
-                sdith_cat5_short/lib/aes/rijndael256_ctrle_special_ref.c
-                sdith_cat5_short/lib/sha3/KeccakHash.c
-                sdith_cat5_short/lib/sha3/KeccakHashtimes4.c
-                sdith_cat5_short/lib/sha3/KeccakSponge.c
-                sdith_cat5_short/lib/sha3/KeccakSpongetimes4.c
-                sdith_cat5_short/lib/sha3/opt64/KeccakP-1600-opt64.c
-                sdith_cat5_short/lib/sha3/opt64/KeccakP-1600-times4-on1.c
-        )
+set(SDITH_SHA3_AVX2
+    "lib/sha3/avx2/KeccakP-1600-AVX2.s"
+    "lib/sha3/avx2/KeccakP-1600-times4-SIMD256.c"
+)
 
-        add_library(sdith_cat5_short_ref OBJECT ${SDITH_CAT5_SHORT_LIB_SOURCES})
-        target_include_directories(sdith_cat5_short_ref PRIVATE
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat5_short
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat5_short/lib
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat5_short/lib/aes
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat5_short/lib/sha3
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat5_short/lib/sha3/opt64)
-        target_compile_options(sdith_cat5_short_ref PRIVATE "-include" ${SDITH_CAT5_SHORT_NAMESPACE_HEADER})
-        target_compile_definitions(sdith_cat5_short_ref PRIVATE ONLY_REF_IMPLEMENTATION)
 
-        add_library(sdith_cat5_short_glue OBJECT sig_sdith_cat5_short.c)
-        target_include_directories(sdith_cat5_short_glue PRIVATE
-                ${CMAKE_CURRENT_LIST_DIR}
-                ${CMAKE_CURRENT_LIST_DIR}/sdith_cat5_short)
-        target_compile_options(sdith_cat5_short_glue PRIVATE "-include" ${SDITH_CAT5_SHORT_NAMESPACE_HEADER})
+function(sdith_add_absolute_sources target root)
+    foreach(src IN LISTS ARGN)
+        target_sources(${target} PRIVATE "${root}/${src}")
+    endforeach()
+endfunction()
 
-        set(_SDITH_OBJS ${_SDITH_OBJS}
-                $<TARGET_OBJECTS:sdith_cat5_short_ref>
-                $<TARGET_OBJECTS:sdith_cat5_short_glue>)
-endif()
+function(sdith_apply_namespace target prefix)
 
-list(REMOVE_DUPLICATES _SDITH_LIBS)
+    if(prefix STREQUAL "OQS_SDITH_R2_REF")
+        set(_symbols ${SDITH_REF_SYMBOLS})
+    else()
+        set(_symbols ${SDITH_AVX2_SYMBOLS})
+    endif()
+    foreach(sym IN LISTS _symbols)
+        target_compile_definitions(${target} PRIVATE "${sym}=${prefix}_${sym}")
+    endforeach()
+endfunction()
 
-set(SDITH_OBJS ${_SDITH_OBJS} PARENT_SCOPE)
-set(SDITH_LIBS ${_SDITH_LIBS} PARENT_SCOPE)
+set(SDITH_REF_SYMBOLS
+    "CAT1_FAST_PARAMETERS"
+    "CAT1_SHORT_PARAMETERS"
+    "CAT3_FAST_PARAMETERS"
+    "CAT3_SHORT_PARAMETERS"
+    "CAT5_FAST_PARAMETERS"
+    "CAT5_SHORT_PARAMETERS"
+    "FLAMBDA_2P32"
+    "GF128_ONE"
+    "GF128_ZERO"
+    "GF192_ONE"
+    "GF192_ZERO"
+    "GF256_ONE"
+    "GF256_ZERO"
+    "HASH_AUX_PREFIX"
+    "HASH_BAVC_PREFIX"
+    "HASH_LINES_PREFIX"
+    "HASH_PIOP_PREFIX"
+    "KeccakF1600_FastLoop_Absorb"
+    "KeccakP1600_12rounds_FastLoop_Absorb"
+    "KeccakP1600_AddBytes"
+    "KeccakP1600_AddBytesInLane"
+    "KeccakP1600_AddLanes"
+    "KeccakP1600_ExtractAndAddBytes"
+    "KeccakP1600_ExtractAndAddBytesInLane"
+    "KeccakP1600_ExtractAndAddLanes"
+    "KeccakP1600_ExtractBytes"
+    "KeccakP1600_ExtractBytesInLane"
+    "KeccakP1600_ExtractLanes"
+    "KeccakP1600_Initialize"
+    "KeccakP1600_OverwriteBytes"
+    "KeccakP1600_OverwriteBytesInLane"
+    "KeccakP1600_OverwriteLanes"
+    "KeccakP1600_OverwriteWithZeroes"
+    "KeccakP1600_Permute_12rounds"
+    "KeccakP1600_Permute_24rounds"
+    "KeccakP1600_Permute_Nrounds"
+    "KeccakP1600times4_AddByte"
+    "KeccakP1600times4_AddBytes"
+    "KeccakP1600times4_AddLanesAll"
+    "KeccakP1600times4_ExtractAndAddBytes"
+    "KeccakP1600times4_ExtractAndAddLanesAll"
+    "KeccakP1600times4_ExtractBytes"
+    "KeccakP1600times4_ExtractLanesAll"
+    "KeccakP1600times4_InitializeAll"
+    "KeccakP1600times4_OverwriteBytes"
+    "KeccakP1600times4_OverwriteLanesAll"
+    "KeccakP1600times4_OverwriteWithZeroes"
+    "KeccakP1600times4_PermuteAll_12rounds"
+    "KeccakP1600times4_PermuteAll_24rounds"
+    "KeccakP1600times4_PermuteAll_4rounds"
+    "KeccakP1600times4_PermuteAll_6rounds"
+    "KeccakP1600times4_StaticInitialize"
+    "KeccakWidth1600_12rounds_Sponge"
+    "KeccakWidth1600_12rounds_SpongeAbsorb"
+    "KeccakWidth1600_12rounds_SpongeAbsorbLastFewBits"
+    "KeccakWidth1600_12rounds_SpongeInitialize"
+    "KeccakWidth1600_12rounds_SpongeSqueeze"
+    "KeccakWidth1600_Sponge"
+    "KeccakWidth1600_SpongeAbsorb"
+    "KeccakWidth1600_SpongeAbsorbLastFewBits"
+    "KeccakWidth1600_SpongeInitialize"
+    "KeccakWidth1600_SpongeSqueeze"
+    "KeccakWidth1600times4_SpongeAbsorb"
+    "KeccakWidth1600times4_SpongeAbsorbLastFewBits"
+    "KeccakWidth1600times4_SpongeInitialize"
+    "KeccakWidth1600times4_SpongeSqueeze"
+    "Keccak_HashFinal"
+    "Keccak_HashFinaltimes4"
+    "Keccak_HashInitialize"
+    "Keccak_HashInitializetimes4"
+    "Keccak_HashSqueeze"
+    "Keccak_HashSqueezetimes4"
+    "Keccak_HashUpdate"
+    "Keccak_HashUpdatetimes4"
+    "PROOFOW_CTR_REVEALED_BYTES"
+    "aes128_ctrle_encrypt_nblocks_ref"
+    "aes128_ctrle_get_bytes_ref"
+    "aes128_ctrle_init_key_iv_ref"
+    "aes128_ctrle_init_key_ivzero_ref"
+    "aes128_ctrle_oneshot_encrypt_2blocks_ref"
+    "aes128_ctrle_seek_ref"
+    "aes128_ctrle_set_key_ref"
+    "aes128_encrypt_1block_ref"
+    "aes128_set_key_ref"
+    "binval_of"
+    "bit_of"
+    "bitmat_get_value"
+    "bitvec_is_zero_nonct"
+    "bitvec_xor_ref"
+    "bitvec_xor_to_ref"
+    "both_vole_consistency_check_matrix"
+    "bytes_of_full_ggm_tree"
+    "bytes_of_ggm_multi_sibling_tree"
+    "ceil_log2i"
+    "compute_extended_parameters"
+    "compute_rsd_codim"
+    "delta1_from_delta0_ref"
+    "delta2_from_delta1_ref"
+    "estimate_topen"
+    "estimate_topen_tmp_bytes"
+    "extract_kappabit_uint"
+    "flambda_is_zero_nonct"
+    "flambda_power"
+    "floor_log2i"
+    "full_ggm_tree_get_leaf_seed_commit"
+    "full_ggm_tree_get_leaf_seed_commit_naive"
+    "full_ggm_tree_get_node_seed"
+    "full_ggm_tree_get_node_seed_naive"
+    "full_ggm_tree_init"
+    "full_ggm_tree_open_sibling_path"
+    "full_ggm_tree_single_seed_rng"
+    "gf128_echelon_pow2_naive"
+    "gf128_echelon_pow2_ref"
+    "gf128_inverse_ref"
+    "gf128_product_f2_ref"
+    "gf128_product_ref"
+    "gf128_set_ref"
+    "gf128_sum_pow2_naive"
+    "gf128_sum_pow2_ref"
+    "gf128_sum_ref"
+    "gf128p_lsh"
+    "gf128p_mul"
+    "gf128p_rsh"
+    "gf128p_sum"
+    "gf128v_bitof"
+    "gf128v_equals"
+    "gf128v_lsh"
+    "gf128v_mul"
+    "gf128v_rsh"
+    "gf128v_sum"
+    "gf192_echelon_pow2_naive"
+    "gf192_echelon_pow2_ref"
+    "gf192_inverse_ref"
+    "gf192_product_f2_ref"
+    "gf192_product_ref"
+    "gf192_set_ref"
+    "gf192_sum_pow2_naive"
+    "gf192_sum_pow2_ref"
+    "gf192_sum_ref"
+    "gf192p_lsh"
+    "gf192p_rsh"
+    "gf192v_bitof"
+    "gf192v_equals"
+    "gf192v_lsh"
+    "gf192v_mul"
+    "gf192v_rsh"
+    "gf192v_sum"
+    "gf256_echelon_pow2_naive"
+    "gf256_echelon_pow2_ref"
+    "gf256_inverse_ref"
+    "gf256_product_f2_ref"
+    "gf256_product_ref"
+    "gf256_set_ref"
+    "gf256_sum_pow2_naive"
+    "gf256_sum_pow2_ref"
+    "gf256_sum_ref"
+    "gf256p_lsh"
+    "gf256p_rsh"
+    "gf256v_bitof"
+    "gf256v_equals"
+    "gf256v_lsh"
+    "gf256v_mul"
+    "gf256v_rsh"
+    "gf256v_sum"
+    "gfprod128"
+    "gfprod128_f2"
+    "ggm_commit_rng_cat1_aes128_ref"
+    "ggm_commit_rng_cat1_shake128"
+    "ggm_commit_rng_cat3_rijndael256_ref"
+    "ggm_commit_rng_cat3_shake256"
+    "ggm_commit_rng_cat5_rijndael256_ref"
+    "ggm_commit_rng_cat5_shake256"
+    "ggm_multi_sibling_tree_get_leaf_seed_commit"
+    "ggm_multi_sibling_tree_get_leaf_seed_commit_naive"
+    "ggm_multi_sibling_tree_get_node_data"
+    "ggm_multi_sibling_tree_get_node_data_naive"
+    "ggm_multi_sibling_tree_init"
+    "ggm_multi_sibling_tree_single_seed_rng"
+    "ggm_seed_rng_lr_cat1_aes128_ref"
+    "ggm_seed_rng_lr_cat1_shake128"
+    "ggm_seed_rng_lr_cat3_rijndael256_ref"
+    "ggm_seed_rng_lr_cat3_shake256"
+    "ggm_seed_rng_lr_cat5_rijndael256_ref"
+    "ggm_seed_rng_lr_cat5_shake256"
+    "grey_of"
+    "hidden_leaves_indexes"
+    "hidden_leaves_indexes2"
+    "inv_grey_of"
+    "largest_prefix_length_sib"
+    "map_public_key"
+    "map_secret_key"
+    "map_signature"
+    "matrix_f2_times_vector_flambda_ref"
+    "matrix_vector_product_f2_ref"
+    "partition"
+    "proofow_rng_cat1_shake128"
+    "proofow_rng_cat3_shake256"
+    "proofow_rng_cat5_shake256"
+    "prover_cst_check_unitary_gate_ct_ref"
+    "prover_cst_check_unitary_gate_ct_ref_tmp_bytes"
+    "prover_cst_mux_circuit_ct_ref"
+    "prover_cst_mux_circuit_ct_ref_tmp_bytes"
+    "prover_cst_vole_check_zero_gate_ct_ref"
+    "prover_cst_vole_echelon_pow2_ct_ref"
+    "prover_cst_vole_mul_gate_ct_ref"
+    "prover_cst_vole_packed_secret_input_ct_ref"
+    "prover_cst_vole_qary_mux_gate_ct_f2_ref"
+    "prover_cst_vole_qary_mux_gate_ct_ref"
+    "prover_cst_vole_qary_mux_gate_ct_ref_tmp_bytes"
+    "prover_cst_vole_xor_gate_ct_ref"
+    "prover_f2_std_to_cst_vole_ct_ref"
+    "prover_f2_to_flambda_deg1_std_vole_ct_ref"
+    "prover_flambda_deg1_to_degd_vole_ref"
+    "prover_flambda_degd_std_to_cst_vole_ct_ref"
+    "prover_generate_midsize_grey_vole_from_seeds_ct_ref"
+    "prover_midsize_to_fullsize_std_vole_ct_ref"
+    "prover_vole_consistency_check"
+    "quickSort"
+    "rijndael256_ctr_encrypt_2blocks_ref"
+    "rijndael256_ctrle_encrypt_nblocks_ref"
+    "rijndael256_ctrle_get_bytes_ref"
+    "rijndael256_ctrle_init_key_iv_ref"
+    "rijndael256_ctrle_init_key_ivzero_ref"
+    "rijndael256_ctrle_oneshot_encrypt_2blocks_ref"
+    "rijndael256_ctrle_seek_ref"
+    "rijndael256_ctrle_set_key_ref"
+    "rijndael256_ecb_encrypt_1block_ref"
+    "rijndael256_ecb_encrypt_2blocks_ref"
+    "rijndael256_ecb_encrypt_4blocks_ref"
+    "rijndael256_key_schedule_ref"
+    "rijndaelEncrypt"
+    "rijndaelKeySetupEnc"
+    "rng_init_and_seed_iv_cat1_aes128_ctrle_ref"
+    "rng_init_and_seed_iv_cat1_shake128"
+    "rng_init_and_seed_iv_cat3_rijndael256_ctrle_ref"
+    "rng_init_and_seed_iv_cat3_shake256"
+    "rng_init_and_seed_iv_cat5_rijndael256_ctrle_ref"
+    "rng_init_and_seed_iv_cat5_shake256"
+    "rng_init_and_seed_ivzero_cat1_aes128_ctrle_ref"
+    "rng_init_and_seed_ivzero_cat1_shake128"
+    "rng_init_and_seed_ivzero_cat3_rijndael256_ctrle_ref"
+    "rng_init_and_seed_ivzero_cat3_shake256"
+    "rng_init_and_seed_ivzero_cat5_rijndael256_ctrle_ref"
+    "rng_init_and_seed_ivzero_cat5_shake256"
+    "rng_output_cat1_aes128_ctrle_ref"
+    "rng_output_cat1_shake128"
+    "rng_output_cat3_rijndael256_ctrle_ref"
+    "rng_output_cat3_shake256"
+    "rng_output_cat5_rijndael256_ctrle_ref"
+    "rng_output_cat5_shake256"
+    "rsd_encode_solution_ref"
+    "rsd_expand_public_key_ref"
+    "rsd_expanded_public_key_times_challenge_ref"
+    "rsd_generate_random_instance_expanded_ref"
+    "rsd_public_key_times_challenge_ref"
+    "rsd_public_key_times_challenge_tmp_bytes"
+    "sdith_keygen"
+    "sdith_keygen_entropy_bytes"
+    "sdith_keygen_tmp_bytes"
+    "sdith_public_key_bytes"
+    "sdith_secret_key_bytes"
+    "sdith_sign"
+    "sdith_signature_bytes"
+    "sdith_signature_entropy_bytes"
+    "sdith_signature_tmp_bytes"
+    "sdith_verify"
+    "sdith_verify_tmp_bytes"
+    "swap"
+    "tmp_bytes_init"
+    "tmp_bytes_reserve_call"
+    "tmp_bytes_reserve_local_var"
+    "tmp_bytes_reserve_local_var_aligned"
+    "transpose_128_128_naive"
+    "transpose_128_128_ref"
+    "transpose_128_L_naive"
+    "transpose_128_L_ref"
+    "transpose_192_192_naive"
+    "transpose_192_192_ref"
+    "transpose_192_L_naive"
+    "transpose_192_L_ref"
+    "transpose_256_256_naive"
+    "transpose_256_256_ref"
+    "transpose_256_L_naive"
+    "transpose_256_L_ref"
+    "verifier_cst_check_unitary_gate_ref"
+    "verifier_cst_check_unitary_gate_ref_tmp_bytes"
+    "verifier_cst_mux_circuit_ref"
+    "verifier_cst_mux_circuit_ref_tmp_bytes"
+    "verifier_cst_vole_check_zero_gate_ref"
+    "verifier_cst_vole_echelon_pow2_ref"
+    "verifier_cst_vole_mul_gate_ref"
+    "verifier_cst_vole_packed_secret_input_ref"
+    "verifier_cst_vole_qary_mux_gate_ref"
+    "verifier_cst_vole_qary_mux_gate_ref_tmp_bytes"
+    "verifier_cst_vole_xor_gate_ref"
+    "verifier_f2_std_to_cst_vole_ref"
+    "verifier_f2_to_flambda_deg1_std_vole_ref"
+    "verifier_flambda_deg1_to_degd_vole_ref"
+    "verifier_flambda_degd_std_to_cst_vole_ref"
+    "verifier_midsize_to_fullsize_std_vole_ref"
+    "verifier_open_midsize_grey_vole_from_seeds_ref"
+    "verifier_vole_consistency_check"
+    "vole_consistency_check_matrix_ncols"
+    "vole_consistency_check_matrix_nrows"
+    "vole_parameters_init"
+    "vole_parameters_init_ref"
+    "vole_rng_cat1_aes128_ctrle_ref"
+    "vole_rng_cat3_rijndael256_ctrle_ref"
+    "vole_rng_cat5_rijndael256_ctrle_ref"
+    "xof_finalize_and_output_shake128"
+    "xof_finalize_and_output_shake256"
+    "xof_finalize_shake128"
+    "xof_finalize_shake256"
+    "xof_init_and_seed_shake128"
+    "xof_init_and_seed_shake256"
+    "xof_init_shake128"
+    "xof_init_shake256"
+    "xof_output_shake128"
+    "xof_output_shake256"
+    "xof_seed_shake128"
+    "xof_seed_shake256"
+    "xorto_kappabit_uint"
+)
+
+set(SDITH_AVX2_SYMBOLS
+    "CAT1_FAST_PARAMETERS"
+    "CAT1_SHORT_PARAMETERS"
+    "CAT3_FAST_PARAMETERS"
+    "CAT3_SHORT_PARAMETERS"
+    "CAT5_FAST_PARAMETERS"
+    "CAT5_SHORT_PARAMETERS"
+    "FLAMBDA_2P32"
+    "GF128_ONE"
+    "GF128_ZERO"
+    "GF192_ONE"
+    "GF192_ZERO"
+    "GF256_ONE"
+    "GF256_ZERO"
+    "HASH_AUX_PREFIX"
+    "HASH_BAVC_PREFIX"
+    "HASH_LINES_PREFIX"
+    "HASH_PIOP_PREFIX"
+    "KeccakF1600_FastLoop_Absorb"
+    "KeccakF1600times4_FastLoop_Absorb"
+    "KeccakP1600_12rounds_FastLoop_Absorb"
+    "KeccakP1600_AddByte"
+    "KeccakP1600_AddBytes"
+    "KeccakP1600_ExtractAndAddBytes"
+    "KeccakP1600_ExtractBytes"
+    "KeccakP1600_Initialize"
+    "KeccakP1600_OverwriteBytes"
+    "KeccakP1600_OverwriteWithZeroes"
+    "KeccakP1600_Permute_12rounds"
+    "KeccakP1600_Permute_24rounds"
+    "KeccakP1600_Permute_Nrounds"
+    "KeccakP1600times4_12rounds_FastLoop_Absorb"
+    "KeccakP1600times4_AddBytes"
+    "KeccakP1600times4_AddLanesAll"
+    "KeccakP1600times4_ExtractAndAddBytes"
+    "KeccakP1600times4_ExtractAndAddLanesAll"
+    "KeccakP1600times4_ExtractBytes"
+    "KeccakP1600times4_ExtractLanesAll"
+    "KeccakP1600times4_InitializeAll"
+    "KeccakP1600times4_KravatteCompress"
+    "KeccakP1600times4_KravatteExpand"
+    "KeccakP1600times4_OverwriteBytes"
+    "KeccakP1600times4_OverwriteLanesAll"
+    "KeccakP1600times4_OverwriteWithZeroes"
+    "KeccakP1600times4_PermuteAll_12rounds"
+    "KeccakP1600times4_PermuteAll_24rounds"
+    "KeccakP1600times4_PermuteAll_4rounds"
+    "KeccakP1600times4_PermuteAll_6rounds"
+    "KeccakWidth1600_12rounds_Sponge"
+    "KeccakWidth1600_12rounds_SpongeAbsorb"
+    "KeccakWidth1600_12rounds_SpongeAbsorbLastFewBits"
+    "KeccakWidth1600_12rounds_SpongeInitialize"
+    "KeccakWidth1600_12rounds_SpongeSqueeze"
+    "KeccakWidth1600_Sponge"
+    "KeccakWidth1600_SpongeAbsorb"
+    "KeccakWidth1600_SpongeAbsorbLastFewBits"
+    "KeccakWidth1600_SpongeInitialize"
+    "KeccakWidth1600_SpongeSqueeze"
+    "KeccakWidth1600times4_SpongeAbsorb"
+    "KeccakWidth1600times4_SpongeAbsorbLastFewBits"
+    "KeccakWidth1600times4_SpongeInitialize"
+    "KeccakWidth1600times4_SpongeSqueeze"
+    "Keccak_HashFinal"
+    "Keccak_HashFinaltimes4"
+    "Keccak_HashInitialize"
+    "Keccak_HashInitializetimes4"
+    "Keccak_HashSqueeze"
+    "Keccak_HashSqueezetimes4"
+    "Keccak_HashUpdate"
+    "Keccak_HashUpdatetimes4"
+    "PROOFOW_CTR_REVEALED_BYTES"
+    "aes128_ctrle_encrypt_nblocks_avx2"
+    "aes128_ctrle_encrypt_nblocks_ref"
+    "aes128_ctrle_get_bytes_avx2"
+    "aes128_ctrle_get_bytes_ref"
+    "aes128_ctrle_init_key_iv_avx2"
+    "aes128_ctrle_init_key_iv_ref"
+    "aes128_ctrle_init_key_ivzero_avx2"
+    "aes128_ctrle_init_key_ivzero_ref"
+    "aes128_ctrle_oneshot_encrypt_2blocks_avx2"
+    "aes128_ctrle_oneshot_encrypt_2blocks_ref"
+    "aes128_ctrle_seek_avx2"
+    "aes128_ctrle_seek_ref"
+    "aes128_ctrle_set_key_avx2"
+    "aes128_ctrle_set_key_ref"
+    "aes128_encrypt_1block_avx2"
+    "aes128_encrypt_1block_ref"
+    "aes128_encrypt_2blocks_avx2"
+    "aes128_encrypt_4blocks_avx2"
+    "aes128_set_key_ref"
+    "binval_of"
+    "bit_of"
+    "bitmat_get_value"
+    "bitvec_is_zero_nonct"
+    "bitvec_xor_ref"
+    "bitvec_xor_to_ref"
+    "both_vole_consistency_check_matrix"
+    "bytes_of_full_ggm_tree"
+    "bytes_of_ggm_multi_sibling_tree"
+    "ceil_log2i"
+    "compute_extended_parameters"
+    "compute_rsd_codim"
+    "delta1_from_delta0_ref"
+    "delta2_from_delta1_ref"
+    "estimate_topen"
+    "estimate_topen_tmp_bytes"
+    "extract_kappabit_uint"
+    "flambda_is_zero_nonct"
+    "flambda_power"
+    "floor_log2i"
+    "full_ggm_tree_get_leaf_seed_commit"
+    "full_ggm_tree_get_leaf_seed_commit_naive"
+    "full_ggm_tree_get_node_seed"
+    "full_ggm_tree_get_node_seed_naive"
+    "full_ggm_tree_init"
+    "full_ggm_tree_open_sibling_path"
+    "full_ggm_tree_single_seed_rng"
+    "gf128_echelon_pow2_avx"
+    "gf128_echelon_pow2_naive"
+    "gf128_echelon_pow2_ref"
+    "gf128_inverse_pclmul"
+    "gf128_inverse_ref"
+    "gf128_product_f2_ref"
+    "gf128_product_pclmul"
+    "gf128_product_pclmul_f2"
+    "gf128_product_ref"
+    "gf128_product_small_pclmul"
+    "gf128_set_ref"
+    "gf128_sum_avx2"
+    "gf128_sum_pow2_naive"
+    "gf128_sum_pow2_ref"
+    "gf128_sum_ref"
+    "gf128p_lsh"
+    "gf128p_mul"
+    "gf128p_rsh"
+    "gf128p_sum"
+    "gf128v_bitof"
+    "gf128v_equals"
+    "gf128v_lsh"
+    "gf128v_mul"
+    "gf128v_rsh"
+    "gf128v_sum"
+    "gf192_echelon_pow2_avx"
+    "gf192_echelon_pow2_naive"
+    "gf192_echelon_pow2_ref"
+    "gf192_inverse_pclmul"
+    "gf192_inverse_ref"
+    "gf192_product_f2_ref"
+    "gf192_product_pclmul"
+    "gf192_product_ref"
+    "gf192_product_small_pclmul"
+    "gf192_set_ref"
+    "gf192_sum_pow2_avx2"
+    "gf192_sum_pow2_naive"
+    "gf192_sum_pow2_ref"
+    "gf192_sum_ref"
+    "gf192p_lsh"
+    "gf192p_rsh"
+    "gf192v_bitof"
+    "gf192v_equals"
+    "gf192v_lsh"
+    "gf192v_mul"
+    "gf192v_rsh"
+    "gf192v_sum"
+    "gf256_echelon_pow2_avx"
+    "gf256_echelon_pow2_naive"
+    "gf256_echelon_pow2_ref"
+    "gf256_inverse_pclmul"
+    "gf256_inverse_ref"
+    "gf256_product_f2_ref"
+    "gf256_product_pclmul"
+    "gf256_product_pclmul_f2"
+    "gf256_product_ref"
+    "gf256_product_small_pclmul"
+    "gf256_set_ref"
+    "gf256_sum_avx2"
+    "gf256_sum_pow2_naive"
+    "gf256_sum_pow2_ref"
+    "gf256_sum_ref"
+    "gf256p_lsh"
+    "gf256p_rsh"
+    "gf256v_bitof"
+    "gf256v_equals"
+    "gf256v_lsh"
+    "gf256v_mul"
+    "gf256v_rsh"
+    "gf256v_sum"
+    "gfprod128"
+    "gfprod128_f2"
+    "ggm_commit_rng_cat1_aes128_avx2"
+    "ggm_commit_rng_cat1_aes128_ref"
+    "ggm_commit_rng_cat1_shake128"
+    "ggm_commit_rng_cat3_rijndael256_avx2"
+    "ggm_commit_rng_cat3_rijndael256_ref"
+    "ggm_commit_rng_cat3_shake256"
+    "ggm_commit_rng_cat5_rijndael256_avx2"
+    "ggm_commit_rng_cat5_rijndael256_ref"
+    "ggm_commit_rng_cat5_shake256"
+    "ggm_multi_sibling_tree_get_leaf_seed_commit"
+    "ggm_multi_sibling_tree_get_leaf_seed_commit_naive"
+    "ggm_multi_sibling_tree_get_node_data"
+    "ggm_multi_sibling_tree_get_node_data_naive"
+    "ggm_multi_sibling_tree_init"
+    "ggm_multi_sibling_tree_single_seed_rng"
+    "ggm_seed_rng_lr_cat1_aes128_avx2"
+    "ggm_seed_rng_lr_cat1_aes128_ref"
+    "ggm_seed_rng_lr_cat1_shake128"
+    "ggm_seed_rng_lr_cat3_rijndael256_avx2"
+    "ggm_seed_rng_lr_cat3_rijndael256_ref"
+    "ggm_seed_rng_lr_cat3_shake256"
+    "ggm_seed_rng_lr_cat5_rijndael256_avx2"
+    "ggm_seed_rng_lr_cat5_rijndael256_ref"
+    "ggm_seed_rng_lr_cat5_shake256"
+    "grey_of"
+    "hidden_leaves_indexes"
+    "hidden_leaves_indexes2"
+    "inv_grey_of"
+    "largest_prefix_length_sib"
+    "map_public_key"
+    "map_secret_key"
+    "map_signature"
+    "matrix_f2_times_vector_flambda_avx2"
+    "matrix_f2_times_vector_flambda_ref"
+    "matrix_vector_product_f2_avx2"
+    "matrix_vector_product_f2_ref"
+    "partition"
+    "proofow_rng_cat1_shake128"
+    "proofow_rng_cat3_shake256"
+    "proofow_rng_cat5_shake256"
+    "prover_cst_check_unitary_gate_ct_ref"
+    "prover_cst_check_unitary_gate_ct_ref_tmp_bytes"
+    "prover_cst_mux_circuit_ct_ref"
+    "prover_cst_mux_circuit_ct_ref_tmp_bytes"
+    "prover_cst_vole_check_zero_gate_ct_ref"
+    "prover_cst_vole_echelon_pow2_ct_ref"
+    "prover_cst_vole_mul_gate_ct_ref"
+    "prover_cst_vole_packed_secret_input_ct_ref"
+    "prover_cst_vole_qary_mux_gate_ct_f2_ref"
+    "prover_cst_vole_qary_mux_gate_ct_ref"
+    "prover_cst_vole_qary_mux_gate_ct_ref_tmp_bytes"
+    "prover_cst_vole_xor_gate_ct_ref"
+    "prover_f2_std_to_cst_vole_ct_ref"
+    "prover_f2_to_flambda_deg1_std_vole_ct_ref"
+    "prover_flambda_deg1_to_degd_vole_ref"
+    "prover_flambda_degd_std_to_cst_vole_ct_ref"
+    "prover_generate_midsize_grey_vole_from_seeds_ct_ref"
+    "prover_midsize_to_fullsize_std_vole_ct_ref"
+    "prover_vole_consistency_check"
+    "quickSort"
+    "rijndael256_ctr_encrypt_2blocks_avx"
+    "rijndael256_ctr_encrypt_2blocks_ref"
+    "rijndael256_ctrle_encrypt_nblocks_avx2"
+    "rijndael256_ctrle_encrypt_nblocks_ref"
+    "rijndael256_ctrle_get_bytes_avx2"
+    "rijndael256_ctrle_get_bytes_ref"
+    "rijndael256_ctrle_init_key_iv_avx2"
+    "rijndael256_ctrle_init_key_iv_ref"
+    "rijndael256_ctrle_init_key_ivzero_avx2"
+    "rijndael256_ctrle_init_key_ivzero_ref"
+    "rijndael256_ctrle_oneshot_encrypt_2blocks_avx2"
+    "rijndael256_ctrle_oneshot_encrypt_2blocks_ref"
+    "rijndael256_ctrle_seek_avx2"
+    "rijndael256_ctrle_seek_ref"
+    "rijndael256_ctrle_set_key_avx2"
+    "rijndael256_ctrle_set_key_ref"
+    "rijndael256_ecb_encrypt_1block_avx"
+    "rijndael256_ecb_encrypt_1block_ref"
+    "rijndael256_ecb_encrypt_2blocks_avx"
+    "rijndael256_ecb_encrypt_2blocks_ref"
+    "rijndael256_ecb_encrypt_4blocks_avx"
+    "rijndael256_ecb_encrypt_4blocks_ref"
+    "rijndael256_key_expansion"
+    "rijndael256_key_schedule_avx"
+    "rijndael256_key_schedule_ref"
+    "rijndaelEncrypt"
+    "rijndaelKeySetupEnc"
+    "rng_init_and_seed_iv_cat1_aes128_ctrle_avx2"
+    "rng_init_and_seed_iv_cat1_aes128_ctrle_ref"
+    "rng_init_and_seed_iv_cat1_shake128"
+    "rng_init_and_seed_iv_cat3_rijndael256_ctrle_avx2"
+    "rng_init_and_seed_iv_cat3_rijndael256_ctrle_ref"
+    "rng_init_and_seed_iv_cat3_shake256"
+    "rng_init_and_seed_iv_cat5_rijndael256_ctrle_avx2"
+    "rng_init_and_seed_iv_cat5_rijndael256_ctrle_ref"
+    "rng_init_and_seed_iv_cat5_shake256"
+    "rng_init_and_seed_ivzero_cat1_aes128_ctrle_avx2"
+    "rng_init_and_seed_ivzero_cat1_aes128_ctrle_ref"
+    "rng_init_and_seed_ivzero_cat1_shake128"
+    "rng_init_and_seed_ivzero_cat3_rijndael256_ctrle_avx2"
+    "rng_init_and_seed_ivzero_cat3_rijndael256_ctrle_ref"
+    "rng_init_and_seed_ivzero_cat3_shake256"
+    "rng_init_and_seed_ivzero_cat5_rijndael256_ctrle_avx2"
+    "rng_init_and_seed_ivzero_cat5_rijndael256_ctrle_ref"
+    "rng_init_and_seed_ivzero_cat5_shake256"
+    "rng_output_cat1_aes128_ctrle_avx2"
+    "rng_output_cat1_aes128_ctrle_ref"
+    "rng_output_cat1_shake128"
+    "rng_output_cat3_rijndael256_ctrle_avx2"
+    "rng_output_cat3_rijndael256_ctrle_ref"
+    "rng_output_cat3_shake256"
+    "rng_output_cat5_rijndael256_ctrle_avx2"
+    "rng_output_cat5_rijndael256_ctrle_ref"
+    "rng_output_cat5_shake256"
+    "rsd_encode_solution_ref"
+    "rsd_expand_public_key_ref"
+    "rsd_expanded_public_key_times_challenge_ref"
+    "rsd_generate_random_instance_expanded_ref"
+    "rsd_public_key_times_challenge_ref"
+    "rsd_public_key_times_challenge_tmp_bytes"
+    "sdith_keygen"
+    "sdith_keygen_entropy_bytes"
+    "sdith_keygen_tmp_bytes"
+    "sdith_public_key_bytes"
+    "sdith_secret_key_bytes"
+    "sdith_sign"
+    "sdith_signature_bytes"
+    "sdith_signature_entropy_bytes"
+    "sdith_signature_tmp_bytes"
+    "sdith_verify"
+    "sdith_verify_tmp_bytes"
+    "swap"
+    "tmp_bytes_init"
+    "tmp_bytes_reserve_call"
+    "tmp_bytes_reserve_local_var"
+    "tmp_bytes_reserve_local_var_aligned"
+    "transpose_128_128_naive"
+    "transpose_128_128_ref"
+    "transpose_128_L_naive"
+    "transpose_128_L_ref"
+    "transpose_192_192_naive"
+    "transpose_192_192_ref"
+    "transpose_192_L_naive"
+    "transpose_192_L_ref"
+    "transpose_256_256_naive"
+    "transpose_256_256_ref"
+    "transpose_256_L_naive"
+    "transpose_256_L_ref"
+    "verifier_cst_check_unitary_gate_ref"
+    "verifier_cst_check_unitary_gate_ref_tmp_bytes"
+    "verifier_cst_mux_circuit_ref"
+    "verifier_cst_mux_circuit_ref_tmp_bytes"
+    "verifier_cst_vole_check_zero_gate_ref"
+    "verifier_cst_vole_echelon_pow2_ref"
+    "verifier_cst_vole_mul_gate_ref"
+    "verifier_cst_vole_packed_secret_input_ref"
+    "verifier_cst_vole_qary_mux_gate_ref"
+    "verifier_cst_vole_qary_mux_gate_ref_tmp_bytes"
+    "verifier_cst_vole_xor_gate_ref"
+    "verifier_f2_std_to_cst_vole_ref"
+    "verifier_f2_to_flambda_deg1_std_vole_ref"
+    "verifier_flambda_deg1_to_degd_vole_ref"
+    "verifier_flambda_degd_std_to_cst_vole_ref"
+    "verifier_midsize_to_fullsize_std_vole_ref"
+    "verifier_open_midsize_grey_vole_from_seeds_ref"
+    "verifier_vole_consistency_check"
+    "vole_consistency_check_matrix_ncols"
+    "vole_consistency_check_matrix_nrows"
+    "vole_parameters_init"
+    "vole_parameters_init_avx"
+    "vole_parameters_init_ref"
+    "vole_rng_cat1_aes128_ctrle_avx2"
+    "vole_rng_cat1_aes128_ctrle_ref"
+    "vole_rng_cat3_rijndael256_ctrle_avx2"
+    "vole_rng_cat3_rijndael256_ctrle_ref"
+    "vole_rng_cat5_rijndael256_ctrle_avx2"
+    "vole_rng_cat5_rijndael256_ctrle_ref"
+    "xof_finalize_and_output_shake128"
+    "xof_finalize_and_output_shake256"
+    "xof_finalize_shake128"
+    "xof_finalize_shake256"
+    "xof_init_and_seed_shake128"
+    "xof_init_and_seed_shake256"
+    "xof_init_shake128"
+    "xof_init_shake256"
+    "xof_output_shake128"
+    "xof_output_shake256"
+    "xof_seed_shake128"
+    "xof_seed_shake256"
+    "xorto_kappabit_uint"
+)
+
+
+# ---------- REF backend ----------
+add_library(sdith_r2_ref_core OBJECT)
+
+sdith_add_absolute_sources(sdith_r2_ref_core "${SDITH_R2_REF}"
+    ${SDITH_CORE_SRCS}
+    ${SDITH_AES_GENERIC}
+    ${SDITH_SHA3_COMMON}
+    ${SDITH_SHA3_REF}
+)
+
+target_include_directories(sdith_r2_ref_core PRIVATE
+    "${SDITH_R2_REF}/src"
+    "${SDITH_R2_REF}/lib/aes"
+    "${SDITH_R2_REF}/lib/sha3"
+    "${SDITH_R2_REF}/lib/sha3/opt64"
+)
+
+target_compile_definitions(sdith_r2_ref_core PRIVATE ONLY_REF_IMPLEMENTATION)
+target_compile_options(sdith_r2_ref_core PRIVATE -O3 -DNDEBUG)
+sdith_apply_namespace(sdith_r2_ref_core OQS_SDITH_R2_REF)
+
+# ---------- AVX2 backend ----------
+add_library(sdith_r2_avx2_core OBJECT)
+
+sdith_add_absolute_sources(sdith_r2_avx2_core "${SDITH_R2_AVX2}"
+    ${SDITH_CORE_SRCS}
+    ${SDITH_AVX2_SRCS}
+    ${SDITH_AES_GENERIC}
+    ${SDITH_AES_AVX2}
+    ${SDITH_SHA3_COMMON}
+    ${SDITH_SHA3_AVX2}
+)
+
+target_include_directories(sdith_r2_avx2_core PRIVATE
+    "${SDITH_R2_AVX2}/src"
+    "${SDITH_R2_AVX2}/lib/aes"
+    "${SDITH_R2_AVX2}/lib/sha3"
+    "${SDITH_R2_AVX2}/lib/sha3/avx2"
+)
+
+target_compile_options(sdith_r2_avx2_core PRIVATE -O3 -DNDEBUG)
+sdith_apply_namespace(sdith_r2_avx2_core OQS_SDITH_R2_AVX2)
+
+set(_SDITH_AVX2_OPT_SRCS
+    ${SDITH_AVX2_SRCS}
+    ${SDITH_AES_AVX2}
+    ${SDITH_SHA3_AVX2}
+)
+
+foreach(src IN LISTS _SDITH_AVX2_OPT_SRCS)
+    set(_full "${SDITH_R2_AVX2}/${src}")
+    if(src MATCHES "\\.s$")
+        set_source_files_properties("${_full}" PROPERTIES
+            COMPILE_OPTIONS "-x;assembler-with-cpp;-mpclmul;-msse2;-mavx2;-maes")
+    else()
+        set_source_files_properties("${_full}" PROPERTIES
+            COMPILE_OPTIONS "-mpclmul;-msse2;-mavx2;-maes")
+    endif()
+endforeach()
+
+# ---------- liboqs wrapper layer ----------
+set(SDITH_WRAPPER_SRCS "")
+
+foreach(cat 1 3 5)
+    if(OQS_ENABLE_SIG_sdith_cat${cat}_short_ref)
+        list(APPEND SDITH_WRAPPER_SRCS
+            "sig_sdith_cat${cat}_short_ref.c")
+    endif()
+
+    if(OQS_ENABLE_SIG_sdith_cat${cat}_short_avx2)
+        list(APPEND SDITH_WRAPPER_SRCS
+            "sig_sdith_cat${cat}_short_avx2.c")
+    endif()
+endforeach()
+
+add_library(sdith_r2_wrappers OBJECT ${SDITH_WRAPPER_SRCS})
+
+target_include_directories(sdith_r2_wrappers PRIVATE
+    "${PROJECT_SOURCE_DIR}/src"
+    "${PROJECT_BINARY_DIR}/include"
+    "${SDITH_R2_REF}/src"
+)
+
+set(SDITH_OBJS
+    $<TARGET_OBJECTS:sdith_r2_ref_core>
+    $<TARGET_OBJECTS:sdith_r2_avx2_core>
+    $<TARGET_OBJECTS:sdith_r2_wrappers>
+    PARENT_SCOPE
+)
+
+# Upstream SDitH links libm.
+set(SDITH_LIBS m PARENT_SCOPE)

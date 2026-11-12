@@ -32,50 +32,50 @@ extern "C" {
 #endif
 
 ///// OQS_COPY_FROM_UPSTREAM_FRAGMENT_ALG_IDENTIFIER_START
-/** Algorithm identifier for Dilithium2 */
-#define OQS_SIG_alg_dilithium_2 "Dilithium2"
-/** Algorithm identifier for Dilithium3 */
-#define OQS_SIG_alg_dilithium_3 "Dilithium3"
-/** Algorithm identifier for Dilithium5 */
-#define OQS_SIG_alg_dilithium_5 "Dilithium5"
-/** Algorithm identifier for ML-DSA-44 */
-#define OQS_SIG_alg_ml_dsa_44 "ML-DSA-44"
-/** Algorithm identifier for ML-DSA-65 */
-#define OQS_SIG_alg_ml_dsa_65 "ML-DSA-65"
-/** Algorithm identifier for ML-DSA-87 */
-#define OQS_SIG_alg_ml_dsa_87 "ML-DSA-87"
-/** Algorithm identifier for Falcon-512 */
-#define OQS_SIG_alg_falcon_512 "Falcon-512"
-/** Algorithm identifier for Falcon-1024 */
-#define OQS_SIG_alg_falcon_1024 "Falcon-1024"
-/** Algorithm identifier for Falcon-padded-512 */
-#define OQS_SIG_alg_falcon_padded_512 "Falcon-padded-512"
-/** Algorithm identifier for Falcon-padded-1024 */
-#define OQS_SIG_alg_falcon_padded_1024 "Falcon-padded-1024"
-/** Algorithm identifier for SPHINCS+-SHA2-128f-simple */
-#define OQS_SIG_alg_sphincs_sha2_128f_simple "SPHINCS+-SHA2-128f-simple"
-/** Algorithm identifier for SPHINCS+-SHA2-128s-simple */
-#define OQS_SIG_alg_sphincs_sha2_128s_simple "SPHINCS+-SHA2-128s-simple"
-/** Algorithm identifier for SPHINCS+-SHA2-192f-simple */
-#define OQS_SIG_alg_sphincs_sha2_192f_simple "SPHINCS+-SHA2-192f-simple"
-/** Algorithm identifier for SPHINCS+-SHA2-192s-simple */
-#define OQS_SIG_alg_sphincs_sha2_192s_simple "SPHINCS+-SHA2-192s-simple"
-/** Algorithm identifier for SPHINCS+-SHA2-256f-simple */
-#define OQS_SIG_alg_sphincs_sha2_256f_simple "SPHINCS+-SHA2-256f-simple"
-/** Algorithm identifier for SPHINCS+-SHA2-256s-simple */
-#define OQS_SIG_alg_sphincs_sha2_256s_simple "SPHINCS+-SHA2-256s-simple"
-/** Algorithm identifier for SPHINCS+-SHAKE-128f-simple */
-#define OQS_SIG_alg_sphincs_shake_128f_simple "SPHINCS+-SHAKE-128f-simple"
-/** Algorithm identifier for SPHINCS+-SHAKE-128s-simple */
-#define OQS_SIG_alg_sphincs_shake_128s_simple "SPHINCS+-SHAKE-128s-simple"
-/** Algorithm identifier for SPHINCS+-SHAKE-192f-simple */
-#define OQS_SIG_alg_sphincs_shake_192f_simple "SPHINCS+-SHAKE-192f-simple"
-/** Algorithm identifier for SPHINCS+-SHAKE-192s-simple */
-#define OQS_SIG_alg_sphincs_shake_192s_simple "SPHINCS+-SHAKE-192s-simple"
-/** Algorithm identifier for SPHINCS+-SHAKE-256f-simple */
-#define OQS_SIG_alg_sphincs_shake_256f_simple "SPHINCS+-SHAKE-256f-simple"
-/** Algorithm identifier for SPHINCS+-SHAKE-256s-simple */
-#define OQS_SIG_alg_sphincs_shake_256s_simple "SPHINCS+-SHAKE-256s-simple"
+/** Algorithm identifier for https://github.com/pq-crystals/dilithium/commit/d9c885d3f2e11c05529eeeb7d70d808c972b8409 */
+#define OQS_SIG_alg_dilithium_2 "https://github.com/pq-crystals/dilithium/commit/d9c885d3f2e11c05529eeeb7d70d808c972b8409"
+/** Algorithm identifier for https://github.com/pq-crystals/dilithium/commit/d9c885d3f2e11c05529eeeb7d70d808c972b8409 */
+#define OQS_SIG_alg_dilithium_3 "https://github.com/pq-crystals/dilithium/commit/d9c885d3f2e11c05529eeeb7d70d808c972b8409"
+/** Algorithm identifier for https://github.com/pq-crystals/dilithium/commit/d9c885d3f2e11c05529eeeb7d70d808c972b8409 */
+#define OQS_SIG_alg_dilithium_5 "https://github.com/pq-crystals/dilithium/commit/d9c885d3f2e11c05529eeeb7d70d808c972b8409"
+/** Algorithm identifier for FIPS204 */
+#define OQS_SIG_alg_ml_dsa_44 "FIPS204"
+/** Algorithm identifier for FIPS204 */
+#define OQS_SIG_alg_ml_dsa_65 "FIPS204"
+/** Algorithm identifier for FIPS204 */
+#define OQS_SIG_alg_ml_dsa_87 "FIPS204"
+/** Algorithm identifier for 20211101 with PQClean patches */
+#define OQS_SIG_alg_falcon_512 "20211101 with PQClean patches"
+/** Algorithm identifier for 20211101 with PQClean patches */
+#define OQS_SIG_alg_falcon_1024 "20211101 with PQClean patches"
+/** Algorithm identifier for 20211101 with PQClean patches */
+#define OQS_SIG_alg_falcon_padded_512 "20211101 with PQClean patches"
+/** Algorithm identifier for 20211101 with PQClean patches */
+#define OQS_SIG_alg_falcon_padded_1024 "20211101 with PQClean patches"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_sha2_128f_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_sha2_128s_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_sha2_192f_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_sha2_192s_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_sha2_256f_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_sha2_256s_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_shake_128f_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_shake_128s_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_shake_192f_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_shake_192s_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_shake_256f_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
+/** Algorithm identifier for https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96 */
+#define OQS_SIG_alg_sphincs_shake_256s_simple "https://github.com/sphincs/sphincsplus/commit/f38d4fdaff9c5889a086955a027f6bd71d8a4a96"
 /** Algorithm identifier for MAYO-1 */
 #define OQS_SIG_alg_mayo_1 "MAYO-1"
 /** Algorithm identifier for MAYO-2 */
@@ -84,42 +84,42 @@ extern "C" {
 #define OQS_SIG_alg_mayo_3 "MAYO-3"
 /** Algorithm identifier for MAYO-5 */
 #define OQS_SIG_alg_mayo_5 "MAYO-5"
-/** Algorithm identifier for cross-rsdp-128-balanced */
-#define OQS_SIG_alg_cross_rsdp_128_balanced "cross-rsdp-128-balanced"
-/** Algorithm identifier for cross-rsdp-128-fast */
-#define OQS_SIG_alg_cross_rsdp_128_fast "cross-rsdp-128-fast"
-/** Algorithm identifier for cross-rsdp-128-small */
-#define OQS_SIG_alg_cross_rsdp_128_small "cross-rsdp-128-small"
-/** Algorithm identifier for cross-rsdp-192-balanced */
-#define OQS_SIG_alg_cross_rsdp_192_balanced "cross-rsdp-192-balanced"
-/** Algorithm identifier for cross-rsdp-192-fast */
-#define OQS_SIG_alg_cross_rsdp_192_fast "cross-rsdp-192-fast"
-/** Algorithm identifier for cross-rsdp-192-small */
-#define OQS_SIG_alg_cross_rsdp_192_small "cross-rsdp-192-small"
-/** Algorithm identifier for cross-rsdp-256-balanced */
-#define OQS_SIG_alg_cross_rsdp_256_balanced "cross-rsdp-256-balanced"
-/** Algorithm identifier for cross-rsdp-256-fast */
-#define OQS_SIG_alg_cross_rsdp_256_fast "cross-rsdp-256-fast"
-/** Algorithm identifier for cross-rsdp-256-small */
-#define OQS_SIG_alg_cross_rsdp_256_small "cross-rsdp-256-small"
-/** Algorithm identifier for cross-rsdpg-128-balanced */
-#define OQS_SIG_alg_cross_rsdpg_128_balanced "cross-rsdpg-128-balanced"
-/** Algorithm identifier for cross-rsdpg-128-fast */
-#define OQS_SIG_alg_cross_rsdpg_128_fast "cross-rsdpg-128-fast"
-/** Algorithm identifier for cross-rsdpg-128-small */
-#define OQS_SIG_alg_cross_rsdpg_128_small "cross-rsdpg-128-small"
-/** Algorithm identifier for cross-rsdpg-192-balanced */
-#define OQS_SIG_alg_cross_rsdpg_192_balanced "cross-rsdpg-192-balanced"
-/** Algorithm identifier for cross-rsdpg-192-fast */
-#define OQS_SIG_alg_cross_rsdpg_192_fast "cross-rsdpg-192-fast"
-/** Algorithm identifier for cross-rsdpg-192-small */
-#define OQS_SIG_alg_cross_rsdpg_192_small "cross-rsdpg-192-small"
-/** Algorithm identifier for cross-rsdpg-256-balanced */
-#define OQS_SIG_alg_cross_rsdpg_256_balanced "cross-rsdpg-256-balanced"
-/** Algorithm identifier for cross-rsdpg-256-fast */
-#define OQS_SIG_alg_cross_rsdpg_256_fast "cross-rsdpg-256-fast"
-/** Algorithm identifier for cross-rsdpg-256-small */
-#define OQS_SIG_alg_cross_rsdpg_256_small "cross-rsdpg-256-small"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdp_128_balanced "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdp_128_fast "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdp_128_small "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdp_192_balanced "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdp_192_fast "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdp_192_small "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdp_256_balanced "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdp_256_fast "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdp_256_small "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdpg_128_balanced "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdpg_128_fast "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdpg_128_small "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdpg_192_balanced "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdpg_192_fast "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdpg_192_small "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdpg_256_balanced "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdpg_256_fast "2.0 + PQClean and OQS patches"
+/** Algorithm identifier for 2.0 + PQClean and OQS patches */
+#define OQS_SIG_alg_cross_rsdpg_256_small "2.0 + PQClean and OQS patches"
 /** Algorithm identifier for OV-Is */
 #define OQS_SIG_alg_uov_ov_Is "OV-Is"
 /** Algorithm identifier for OV-Ip */
@@ -144,38 +144,6 @@ extern "C" {
 #define OQS_SIG_alg_uov_ov_III_pkc_skc "OV-III-pkc-skc"
 /** Algorithm identifier for OV-V-pkc-skc */
 #define OQS_SIG_alg_uov_ov_V_pkc_skc "OV-V-pkc-skc"
-/** Algorithm identifier for SNOVA_24_5_4 */
-#define OQS_SIG_alg_snova_SNOVA_24_5_4 "SNOVA_24_5_4"
-/** Algorithm identifier for SNOVA_24_5_4_SHAKE */
-#define OQS_SIG_alg_snova_SNOVA_24_5_4_SHAKE "SNOVA_24_5_4_SHAKE"
-/** Algorithm identifier for SNOVA_24_5_4_esk */
-#define OQS_SIG_alg_snova_SNOVA_24_5_4_esk "SNOVA_24_5_4_esk"
-/** Algorithm identifier for SNOVA_24_5_4_SHAKE_esk */
-#define OQS_SIG_alg_snova_SNOVA_24_5_4_SHAKE_esk "SNOVA_24_5_4_SHAKE_esk"
-/** Algorithm identifier for SNOVA_37_17_2 */
-#define OQS_SIG_alg_snova_SNOVA_37_17_2 "SNOVA_37_17_2"
-/** Algorithm identifier for SNOVA_25_8_3 */
-#define OQS_SIG_alg_snova_SNOVA_25_8_3 "SNOVA_25_8_3"
-/** Algorithm identifier for SNOVA_56_25_2 */
-#define OQS_SIG_alg_snova_SNOVA_56_25_2 "SNOVA_56_25_2"
-/** Algorithm identifier for SNOVA_49_11_3 */
-#define OQS_SIG_alg_snova_SNOVA_49_11_3 "SNOVA_49_11_3"
-/** Algorithm identifier for SNOVA_37_8_4 */
-#define OQS_SIG_alg_snova_SNOVA_37_8_4 "SNOVA_37_8_4"
-/** Algorithm identifier for SNOVA_24_5_5 */
-#define OQS_SIG_alg_snova_SNOVA_24_5_5 "SNOVA_24_5_5"
-/** Algorithm identifier for SNOVA_60_10_4 */
-#define OQS_SIG_alg_snova_SNOVA_60_10_4 "SNOVA_60_10_4"
-/** Algorithm identifier for SNOVA_66_15_3 */
-#define OQS_SIG_alg_snova_SNOVA_66_15_3 "SNOVA_66_15_3"
-/** Algorithm identifier for SNOVA_75_33_2 */
-#define OQS_SIG_alg_snova_SNOVA_75_33_2 "SNOVA_75_33_2"
-/** Algorithm identifier for SNOVA_29_6_5 */
-#define OQS_SIG_alg_snova_SNOVA_29_6_5 "SNOVA_29_6_5"
-/** Algorithm identifier for Hawk-512 */
-#define OQS_SIG_alg_hawk_512 "Hawk-512"
-/** Algorithm identifier for Hawk-1024 */
-#define OQS_SIG_alg_hawk_1024 "Hawk-1024"
 /** Algorithm identifier for FAEST-128s */
 #define OQS_SIG_alg_faest_128s "FAEST-128s"
 /** Algorithm identifier for FAEST-192s */
@@ -224,98 +192,270 @@ extern "C" {
 #define OQS_SIG_alg_mirath_tcith_5a_short "MIRATH-TCITH-5A-SHORT"
 /** Algorithm identifier for MIRATH-TCITH-5B-SHORT */
 #define OQS_SIG_alg_mirath_tcith_5b_short "MIRATH-TCITH-5B-SHORT"
-/** Algorithm identifier for SDitH-CAT1-SHORT */
-#define OQS_SIG_alg_sdith_cat1_short "SDitH-CAT1-SHORT"
-/** Algorithm identifier for SDitH-CAT3-SHORT */
-#define OQS_SIG_alg_sdith_cat3_short "SDitH-CAT3-SHORT"
-/** Algorithm identifier for SDitH-CAT5-SHORT */
-#define OQS_SIG_alg_sdith_cat5_short "SDitH-CAT5-SHORT"
-/** Algorithm identifier for MQOM2-CAT1-GF2-SHORT-R3 */
-#define OQS_SIG_alg_mqom2_cat1_gf2_short_r3 "MQOM2-CAT1-GF2-SHORT-R3"
-/** Algorithm identifier for MQOM2-CAT1-GF2-SHORT-R5 */
-#define OQS_SIG_alg_mqom2_cat1_gf2_short_r5 "MQOM2-CAT1-GF2-SHORT-R5"
-/** Algorithm identifier for MQOM2-CAT1-GF16-SHORT-R3 */
-#define OQS_SIG_alg_mqom2_cat1_gf16_short_r3 "MQOM2-CAT1-GF16-SHORT-R3"
-/** Algorithm identifier for MQOM2-CAT1-GF16-SHORT-R5 */
-#define OQS_SIG_alg_mqom2_cat1_gf16_short_r5 "MQOM2-CAT1-GF16-SHORT-R5"
-/** Algorithm identifier for MQOM2-CAT1-GF256-SHORT-R3 */
-#define OQS_SIG_alg_mqom2_cat1_gf256_short_r3 "MQOM2-CAT1-GF256-SHORT-R3"
-/** Algorithm identifier for MQOM2-CAT1-GF256-SHORT-R5 */
-#define OQS_SIG_alg_mqom2_cat1_gf256_short_r5 "MQOM2-CAT1-GF256-SHORT-R5"
-/** Algorithm identifier for MQOM2-CAT3-GF2-SHORT-R3 */
-#define OQS_SIG_alg_mqom2_cat3_gf2_short_r3 "MQOM2-CAT3-GF2-SHORT-R3"
-/** Algorithm identifier for MQOM2-CAT3-GF2-SHORT-R5 */
-#define OQS_SIG_alg_mqom2_cat3_gf2_short_r5 "MQOM2-CAT3-GF2-SHORT-R5"
-/** Algorithm identifier for MQOM2-CAT3-GF16-SHORT-R3 */
-#define OQS_SIG_alg_mqom2_cat3_gf16_short_r3 "MQOM2-CAT3-GF16-SHORT-R3"
-/** Algorithm identifier for MQOM2-CAT3-GF16-SHORT-R5 */
-#define OQS_SIG_alg_mqom2_cat3_gf16_short_r5 "MQOM2-CAT3-GF16-SHORT-R5"
-/** Algorithm identifier for MQOM2-CAT3-GF256-SHORT-R3 */
-#define OQS_SIG_alg_mqom2_cat3_gf256_short_r3 "MQOM2-CAT3-GF256-SHORT-R3"
-/** Algorithm identifier for MQOM2-CAT3-GF256-SHORT-R5 */
-#define OQS_SIG_alg_mqom2_cat3_gf256_short_r5 "MQOM2-CAT3-GF256-SHORT-R5"
-/** Algorithm identifier for MQOM2-CAT5-GF2-SHORT-R3 */
-#define OQS_SIG_alg_mqom2_cat5_gf2_short_r3 "MQOM2-CAT5-GF2-SHORT-R3"
-/** Algorithm identifier for MQOM2-CAT5-GF2-SHORT-R5 */
-#define OQS_SIG_alg_mqom2_cat5_gf2_short_r5 "MQOM2-CAT5-GF2-SHORT-R5"
-/** Algorithm identifier for MQOM2-CAT5-GF16-SHORT-R3 */
-#define OQS_SIG_alg_mqom2_cat5_gf16_short_r3 "MQOM2-CAT5-GF16-SHORT-R3"
-/** Algorithm identifier for MQOM2-CAT5-GF16-SHORT-R5 */
-#define OQS_SIG_alg_mqom2_cat5_gf16_short_r5 "MQOM2-CAT5-GF16-SHORT-R5"
-/** Algorithm identifier for MQOM2-CAT5-GF256-SHORT-R3 */
-#define OQS_SIG_alg_mqom2_cat5_gf256_short_r3 "MQOM2-CAT5-GF256-SHORT-R3"
-/** Algorithm identifier for MQOM2-CAT5-GF256-SHORT-R5 */
-#define OQS_SIG_alg_mqom2_cat5_gf256_short_r5 "MQOM2-CAT5-GF256-SHORT-R5"
-/** Algorithm identifier for LESS-252-192 */
-#define OQS_SIG_alg_less_252_192 "LESS-252-192"
-/** Algorithm identifier for LESS-252-68 */
-#define OQS_SIG_alg_less_252_68 "LESS-252-68"
-/** Algorithm identifier for LESS-252-45 */
-#define OQS_SIG_alg_less_252_45 "LESS-252-45"
-/** Algorithm identifier for LESS-400-220 */
-#define OQS_SIG_alg_less_400_220 "LESS-400-220"
-/** Algorithm identifier for LESS-400-102 */
-#define OQS_SIG_alg_less_400_102 "LESS-400-102"
-/** Algorithm identifier for LESS-548-345 */
-#define OQS_SIG_alg_less_548_345 "LESS-548-345"
-/** Algorithm identifier for LESS-548-137 */
-#define OQS_SIG_alg_less_548_137 "LESS-548-137"
-/** Algorithm identifier for qruov1q127L3v156m54 */
-#define OQS_SIG_alg_qruov1q127L3v156m54 "qruov1q127L3v156m54"
-/** Algorithm identifier for qruov1q7L10v740m100 */
-#define OQS_SIG_alg_qruov1q7L10v740m100 "qruov1q7L10v740m100"
-/** Algorithm identifier for qruov1q31L3v165m60 */
-#define OQS_SIG_alg_qruov1q31L3v165m60 "qruov1q31L3v165m60"
-/** Algorithm identifier for qruov1q31L10v600m70 */
-#define OQS_SIG_alg_qruov1q31L10v600m70 "qruov1q31L10v600m70"
-/** Algorithm identifier for qruov3q127L3v228m78 */
-#define OQS_SIG_alg_qruov3q127L3v228m78 "qruov3q127L3v228m78"
-/** Algorithm identifier for qruov3q7L10v1100m140 */
-#define OQS_SIG_alg_qruov3q7L10v1100m140 "qruov3q7L10v1100m140"
-/** Algorithm identifier for qruov3q31L3v246m87 */
-#define OQS_SIG_alg_qruov3q31L3v246m87 "qruov3q31L3v246m87"
-/** Algorithm identifier for qruov3q31L10v890m100 */
-#define OQS_SIG_alg_qruov3q31L10v890m100 "qruov3q31L10v890m100"
-/** Algorithm identifier for qruov5q127L3v306m105 */
-#define OQS_SIG_alg_qruov5q127L3v306m105 "qruov5q127L3v306m105"
-/** Algorithm identifier for qruov5q7L10v1490m190 */
-#define OQS_SIG_alg_qruov5q7L10v1490m190 "qruov5q7L10v1490m190"
-/** Algorithm identifier for qruov5q31L3v324m114 */
-#define OQS_SIG_alg_qruov5q31L3v324m114 "qruov5q31L3v324m114"
-/** Algorithm identifier for qruov5q31L10v1120m120 */
-#define OQS_SIG_alg_qruov5q31L10v1120m120 "qruov5q31L10v1120m120"
-/** Algorithm identifier for SQIsign-353 */
-#define OQS_SIG_alg_sqisign_353 "SQIsign-353"
-/** Algorithm identifier for SQIsign-529 */
-#define OQS_SIG_alg_sqisign_529 "SQIsign-529"
-/** Algorithm identifier for SQIsign-701 */
-#define OQS_SIG_alg_sqisign_701 "SQIsign-701"
+/** Algorithm identifier for 1.2 */
+#define OQS_SIG_alg_less_252_192 "1.2"
+/** Algorithm identifier for 1.2 */
+#define OQS_SIG_alg_less_252_68 "1.2"
+/** Algorithm identifier for 1.2 */
+#define OQS_SIG_alg_less_252_45 "1.2"
+/** Algorithm identifier for 1.2 */
+#define OQS_SIG_alg_less_400_220 "1.2"
+/** Algorithm identifier for 1.2 */
+#define OQS_SIG_alg_less_400_102 "1.2"
+/** Algorithm identifier for 1.2 */
+#define OQS_SIG_alg_less_548_345 "1.2"
+/** Algorithm identifier for 1.2 */
+#define OQS_SIG_alg_less_548_137 "1.2"
+/** Algorithm identifier for Hawk-512-ref */
+#define OQS_SIG_alg_hawk_512_ref "Hawk-512-ref"
+/** Algorithm identifier for Hawk-512-avx2 */
+#define OQS_SIG_alg_hawk_512_avx2 "Hawk-512-avx2"
+/** Algorithm identifier for Hawk-1024-ref */
+#define OQS_SIG_alg_hawk_1024_ref "Hawk-1024-ref"
+/** Algorithm identifier for Hawk-1024-avx2 */
+#define OQS_SIG_alg_hawk_1024_avx2 "Hawk-1024-avx2"
+/** Algorithm identifier for MAYO-1-ref */
+#define OQS_SIG_alg_mayo_1_ref "MAYO-1-ref"
+/** Algorithm identifier for MAYO-1-avx2 */
+#define OQS_SIG_alg_mayo_1_avx2 "MAYO-1-avx2"
+/** Algorithm identifier for MAYO-2-ref */
+#define OQS_SIG_alg_mayo_2_ref "MAYO-2-ref"
+/** Algorithm identifier for MAYO-2-avx2 */
+#define OQS_SIG_alg_mayo_2_avx2 "MAYO-2-avx2"
+/** Algorithm identifier for MAYO-3-ref */
+#define OQS_SIG_alg_mayo_3_ref "MAYO-3-ref"
+/** Algorithm identifier for MAYO-3-avx2 */
+#define OQS_SIG_alg_mayo_3_avx2 "MAYO-3-avx2"
+/** Algorithm identifier for MAYO-5-ref */
+#define OQS_SIG_alg_mayo_5_ref "MAYO-5-ref"
+/** Algorithm identifier for MAYO-5-avx2 */
+#define OQS_SIG_alg_mayo_5_avx2 "MAYO-5-avx2"
+/** Algorithm identifier for MQOM2-Cat1-GF16-Short-R3-ref */
+#define OQS_SIG_alg_mqom2_cat1_gf16_short_r3_ref "MQOM2-Cat1-GF16-Short-R3-ref"
+/** Algorithm identifier for MQOM2-Cat1-GF16-Short-R3-avx2 */
+#define OQS_SIG_alg_mqom2_cat1_gf16_short_r3_avx2 "MQOM2-Cat1-GF16-Short-R3-avx2"
+/** Algorithm identifier for MQOM2-Cat1-GF16-Short-R5-ref */
+#define OQS_SIG_alg_mqom2_cat1_gf16_short_r5_ref "MQOM2-Cat1-GF16-Short-R5-ref"
+/** Algorithm identifier for MQOM2-Cat1-GF16-Short-R5-avx2 */
+#define OQS_SIG_alg_mqom2_cat1_gf16_short_r5_avx2 "MQOM2-Cat1-GF16-Short-R5-avx2"
+/** Algorithm identifier for MQOM2-Cat3-GF16-Short-R3-ref */
+#define OQS_SIG_alg_mqom2_cat3_gf16_short_r3_ref "MQOM2-Cat3-GF16-Short-R3-ref"
+/** Algorithm identifier for MQOM2-Cat3-GF16-Short-R3-avx2 */
+#define OQS_SIG_alg_mqom2_cat3_gf16_short_r3_avx2 "MQOM2-Cat3-GF16-Short-R3-avx2"
+/** Algorithm identifier for MQOM2-Cat3-GF16-Short-R5-ref */
+#define OQS_SIG_alg_mqom2_cat3_gf16_short_r5_ref "MQOM2-Cat3-GF16-Short-R5-ref"
+/** Algorithm identifier for MQOM2-Cat3-GF16-Short-R5-avx2 */
+#define OQS_SIG_alg_mqom2_cat3_gf16_short_r5_avx2 "MQOM2-Cat3-GF16-Short-R5-avx2"
+/** Algorithm identifier for MQOM2-Cat5-GF16-Short-R3-ref */
+#define OQS_SIG_alg_mqom2_cat5_gf16_short_r3_ref "MQOM2-Cat5-GF16-Short-R3-ref"
+/** Algorithm identifier for MQOM2-Cat5-GF16-Short-R3-avx2 */
+#define OQS_SIG_alg_mqom2_cat5_gf16_short_r3_avx2 "MQOM2-Cat5-GF16-Short-R3-avx2"
+/** Algorithm identifier for MQOM2-Cat5-GF16-Short-R5-ref */
+#define OQS_SIG_alg_mqom2_cat5_gf16_short_r5_ref "MQOM2-Cat5-GF16-Short-R5-ref"
+/** Algorithm identifier for MQOM2-Cat5-GF16-Short-R5-avx2 */
+#define OQS_SIG_alg_mqom2_cat5_gf16_short_r5_avx2 "MQOM2-Cat5-GF16-Short-R5-avx2"
+/** Algorithm identifier for qruov1q31L3v165m60_refa */
+#define OQS_SIG_alg_qruov1q31L3v165m60_refa "qruov1q31L3v165m60_refa"
+/** Algorithm identifier for qruov1q31L3v165m60_avx2a */
+#define OQS_SIG_alg_qruov1q31L3v165m60_avx2a "qruov1q31L3v165m60_avx2a"
+/** Algorithm identifier for qruov3q31L3v246m87_refa */
+#define OQS_SIG_alg_qruov3q31L3v246m87_refa "qruov3q31L3v246m87_refa"
+/** Algorithm identifier for qruov3q31L3v246m87_avx2a */
+#define OQS_SIG_alg_qruov3q31L3v246m87_avx2a "qruov3q31L3v246m87_avx2a"
+/** Algorithm identifier for qruov5q31L3v324m114_refa */
+#define OQS_SIG_alg_qruov5q31L3v324m114_refa "qruov5q31L3v324m114_refa"
+/** Algorithm identifier for qruov5q31L3v324m114_avx2a */
+#define OQS_SIG_alg_qruov5q31L3v324m114_avx2a "qruov5q31L3v324m114_avx2a"
+/** Algorithm identifier for sdith_cat1_short_ref */
+#define OQS_SIG_alg_sdith_cat1_short_ref "sdith_cat1_short_ref"
+/** Algorithm identifier for sdith_cat1_short_avx2 */
+#define OQS_SIG_alg_sdith_cat1_short_avx2 "sdith_cat1_short_avx2"
+/** Algorithm identifier for sdith_cat3_short_ref */
+#define OQS_SIG_alg_sdith_cat3_short_ref "sdith_cat3_short_ref"
+/** Algorithm identifier for sdith_cat3_short_avx2 */
+#define OQS_SIG_alg_sdith_cat3_short_avx2 "sdith_cat3_short_avx2"
+/** Algorithm identifier for sdith_cat5_short_ref */
+#define OQS_SIG_alg_sdith_cat5_short_ref "sdith_cat5_short_ref"
+/** Algorithm identifier for sdith_cat5_short_avx2 */
+#define OQS_SIG_alg_sdith_cat5_short_avx2 "sdith_cat5_short_avx2"
+/** Algorithm identifier for SNOVA_24_5_16_4-ref */
+#define OQS_SIG_alg_snova_SNOVA_24_5_16_4_ref "SNOVA_24_5_16_4-ref"
+/** Algorithm identifier for SNOVA_24_5_16_4-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_24_5_16_4_avx2 "SNOVA_24_5_16_4-avx2"
+/** Algorithm identifier for SNOVA_24_5_16_4_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_24_5_16_4_AES_ref "SNOVA_24_5_16_4_AES-ref"
+/** Algorithm identifier for SNOVA_24_5_16_4_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_24_5_16_4_AES_avx2 "SNOVA_24_5_16_4_AES-avx2"
+/** Algorithm identifier for SNOVA_28_4_16_4x5-ref */
+#define OQS_SIG_alg_snova_SNOVA_28_4_16_4x5_ref "SNOVA_28_4_16_4x5-ref"
+/** Algorithm identifier for SNOVA_28_4_16_4x5-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_28_4_16_4x5_avx2 "SNOVA_28_4_16_4x5-avx2"
+/** Algorithm identifier for SNOVA_28_4_16_4x5_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_28_4_16_4x5_AES_ref "SNOVA_28_4_16_4x5_AES-ref"
+/** Algorithm identifier for SNOVA_28_4_16_4x5_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_28_4_16_4x5_AES_avx2 "SNOVA_28_4_16_4x5_AES-avx2"
+/** Algorithm identifier for SNOVA_28_4_19_4x5-ref */
+#define OQS_SIG_alg_snova_SNOVA_28_4_19_4x5_ref "SNOVA_28_4_19_4x5-ref"
+/** Algorithm identifier for SNOVA_28_4_19_4x5-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_28_4_19_4x5_avx2 "SNOVA_28_4_19_4x5-avx2"
+/** Algorithm identifier for SNOVA_28_4_19_4x5_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_28_4_19_4x5_AES_ref "SNOVA_28_4_19_4x5_AES-ref"
+/** Algorithm identifier for SNOVA_28_4_19_4x5_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_28_4_19_4x5_AES_avx2 "SNOVA_28_4_19_4x5_AES-avx2"
+/** Algorithm identifier for SNOVA_28_5_19_4-ref */
+#define OQS_SIG_alg_snova_SNOVA_28_5_19_4_ref "SNOVA_28_5_19_4-ref"
+/** Algorithm identifier for SNOVA_28_5_19_4-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_28_5_19_4_avx2 "SNOVA_28_5_19_4-avx2"
+/** Algorithm identifier for SNOVA_28_5_19_4_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_28_5_19_4_AES_ref "SNOVA_28_5_19_4_AES-ref"
+/** Algorithm identifier for SNOVA_28_5_19_4_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_28_5_19_4_AES_avx2 "SNOVA_28_5_19_4_AES-avx2"
+/** Algorithm identifier for SNOVA_48_16_19_2-ref */
+#define OQS_SIG_alg_snova_SNOVA_48_16_19_2_ref "SNOVA_48_16_19_2-ref"
+/** Algorithm identifier for SNOVA_48_16_19_2-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_48_16_19_2_avx2 "SNOVA_48_16_19_2-avx2"
+/** Algorithm identifier for SNOVA_48_16_19_2_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_48_16_19_2_AES_ref "SNOVA_48_16_19_2_AES-ref"
+/** Algorithm identifier for SNOVA_48_16_19_2_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_48_16_19_2_AES_avx2 "SNOVA_48_16_19_2_AES-avx2"
+/** Algorithm identifier for SNOVA_48_17_16_2-ref */
+#define OQS_SIG_alg_snova_SNOVA_48_17_16_2_ref "SNOVA_48_17_16_2-ref"
+/** Algorithm identifier for SNOVA_48_17_16_2-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_48_17_16_2_avx2 "SNOVA_48_17_16_2-avx2"
+/** Algorithm identifier for SNOVA_48_17_16_2_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_48_17_16_2_AES_ref "SNOVA_48_17_16_2_AES-ref"
+/** Algorithm identifier for SNOVA_48_17_16_2_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_48_17_16_2_AES_avx2 "SNOVA_48_17_16_2_AES-avx2"
+/** Algorithm identifier for SNOVA_37_8_16_4-ref */
+#define OQS_SIG_alg_snova_SNOVA_37_8_16_4_ref "SNOVA_37_8_16_4-ref"
+/** Algorithm identifier for SNOVA_37_8_16_4-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_37_8_16_4_avx2 "SNOVA_37_8_16_4-avx2"
+/** Algorithm identifier for SNOVA_37_8_16_4_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_37_8_16_4_AES_ref "SNOVA_37_8_16_4_AES-ref"
+/** Algorithm identifier for SNOVA_37_8_16_4_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_37_8_16_4_AES_avx2 "SNOVA_37_8_16_4_AES-avx2"
+/** Algorithm identifier for SNOVA_38_5_16_4x5-ref */
+#define OQS_SIG_alg_snova_SNOVA_38_5_16_4x5_ref "SNOVA_38_5_16_4x5-ref"
+/** Algorithm identifier for SNOVA_38_5_16_4x5-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_38_5_16_4x5_avx2 "SNOVA_38_5_16_4x5-avx2"
+/** Algorithm identifier for SNOVA_38_5_16_4x5_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_38_5_16_4x5_AES_ref "SNOVA_38_5_16_4x5_AES-ref"
+/** Algorithm identifier for SNOVA_38_5_16_4x5_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_38_5_16_4x5_AES_avx2 "SNOVA_38_5_16_4x5_AES-avx2"
+/** Algorithm identifier for SNOVA_38_5_19_4x5-ref */
+#define OQS_SIG_alg_snova_SNOVA_38_5_19_4x5_ref "SNOVA_38_5_19_4x5-ref"
+/** Algorithm identifier for SNOVA_38_5_19_4x5-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_38_5_19_4x5_avx2 "SNOVA_38_5_19_4x5-avx2"
+/** Algorithm identifier for SNOVA_38_5_19_4x5_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_38_5_19_4x5_AES_ref "SNOVA_38_5_19_4x5_AES-ref"
+/** Algorithm identifier for SNOVA_38_5_19_4x5_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_38_5_19_4x5_AES_avx2 "SNOVA_38_5_19_4x5_AES-avx2"
+/** Algorithm identifier for SNOVA_40_7_19_4-ref */
+#define OQS_SIG_alg_snova_SNOVA_40_7_19_4_ref "SNOVA_40_7_19_4-ref"
+/** Algorithm identifier for SNOVA_40_7_19_4-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_40_7_19_4_avx2 "SNOVA_40_7_19_4-avx2"
+/** Algorithm identifier for SNOVA_40_7_19_4_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_40_7_19_4_AES_ref "SNOVA_40_7_19_4_AES-ref"
+/** Algorithm identifier for SNOVA_40_7_19_4_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_40_7_19_4_AES_avx2 "SNOVA_40_7_19_4_AES-avx2"
+/** Algorithm identifier for SNOVA_72_25_16_2-ref */
+#define OQS_SIG_alg_snova_SNOVA_72_25_16_2_ref "SNOVA_72_25_16_2-ref"
+/** Algorithm identifier for SNOVA_72_25_16_2-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_72_25_16_2_avx2 "SNOVA_72_25_16_2-avx2"
+/** Algorithm identifier for SNOVA_72_25_16_2_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_72_25_16_2_AES_ref "SNOVA_72_25_16_2_AES-ref"
+/** Algorithm identifier for SNOVA_72_25_16_2_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_72_25_16_2_AES_avx2 "SNOVA_72_25_16_2_AES-avx2"
+/** Algorithm identifier for SNOVA_50_9_19_4-ref */
+#define OQS_SIG_alg_snova_SNOVA_50_9_19_4_ref "SNOVA_50_9_19_4-ref"
+/** Algorithm identifier for SNOVA_50_9_19_4-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_50_9_19_4_avx2 "SNOVA_50_9_19_4-avx2"
+/** Algorithm identifier for SNOVA_50_9_19_4_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_50_9_19_4_AES_ref "SNOVA_50_9_19_4_AES-ref"
+/** Algorithm identifier for SNOVA_50_9_19_4_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_50_9_19_4_AES_avx2 "SNOVA_50_9_19_4_AES-avx2"
+/** Algorithm identifier for SNOVA_60_10_16_4-ref */
+#define OQS_SIG_alg_snova_SNOVA_60_10_16_4_ref "SNOVA_60_10_16_4-ref"
+/** Algorithm identifier for SNOVA_60_10_16_4-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_60_10_16_4_avx2 "SNOVA_60_10_16_4-avx2"
+/** Algorithm identifier for SNOVA_60_10_16_4_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_60_10_16_4_AES_ref "SNOVA_60_10_16_4_AES-ref"
+/** Algorithm identifier for SNOVA_60_10_16_4_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_60_10_16_4_AES_avx2 "SNOVA_60_10_16_4_AES-avx2"
+/** Algorithm identifier for SNOVA_97_33_16_2-ref */
+#define OQS_SIG_alg_snova_SNOVA_97_33_16_2_ref "SNOVA_97_33_16_2-ref"
+/** Algorithm identifier for SNOVA_97_33_16_2-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_97_33_16_2_avx2 "SNOVA_97_33_16_2-avx2"
+/** Algorithm identifier for SNOVA_97_33_16_2_AES-ref */
+#define OQS_SIG_alg_snova_SNOVA_97_33_16_2_AES_ref "SNOVA_97_33_16_2_AES-ref"
+/** Algorithm identifier for SNOVA_97_33_16_2_AES-avx2 */
+#define OQS_SIG_alg_snova_SNOVA_97_33_16_2_AES_avx2 "SNOVA_97_33_16_2_AES-avx2"
+/** Algorithm identifier for sqisign_lvl1_ref */
+#define OQS_SIG_alg_sqisign_lvl1_ref "sqisign_lvl1_ref"
+/** Algorithm identifier for sqisign_lvl1_broadwell */
+#define OQS_SIG_alg_sqisign_lvl1_broadwell "sqisign_lvl1_broadwell"
+/** Algorithm identifier for sqisign_lvl3_ref */
+#define OQS_SIG_alg_sqisign_lvl3_ref "sqisign_lvl3_ref"
+/** Algorithm identifier for sqisign_lvl3_broadwell */
+#define OQS_SIG_alg_sqisign_lvl3_broadwell "sqisign_lvl3_broadwell"
+/** Algorithm identifier for sqisign_lvl5_ref */
+#define OQS_SIG_alg_sqisign_lvl5_ref "sqisign_lvl5_ref"
+/** Algorithm identifier for sqisign_lvl5_broadwell */
+#define OQS_SIG_alg_sqisign_lvl5_broadwell "sqisign_lvl5_broadwell"
+/** Algorithm identifier for OV-Is-ref */
+#define OQS_SIG_alg_uov_ov_Is_ref "OV-Is-ref"
+/** Algorithm identifier for OV-Is-avx2 */
+#define OQS_SIG_alg_uov_ov_Is_avx2 "OV-Is-avx2"
+/** Algorithm identifier for OV-Ip-ref */
+#define OQS_SIG_alg_uov_ov_Ip_ref "OV-Ip-ref"
+/** Algorithm identifier for OV-Ip-avx2 */
+#define OQS_SIG_alg_uov_ov_Ip_avx2 "OV-Ip-avx2"
+/** Algorithm identifier for OV-III-ref */
+#define OQS_SIG_alg_uov_ov_III_ref "OV-III-ref"
+/** Algorithm identifier for OV-III-avx2 */
+#define OQS_SIG_alg_uov_ov_III_avx2 "OV-III-avx2"
+/** Algorithm identifier for OV-V-ref */
+#define OQS_SIG_alg_uov_ov_V_ref "OV-V-ref"
+/** Algorithm identifier for OV-V-avx2 */
+#define OQS_SIG_alg_uov_ov_V_avx2 "OV-V-avx2"
+/** Algorithm identifier for OV-Is-pkc-ref */
+#define OQS_SIG_alg_uov_ov_Is_pkc_ref "OV-Is-pkc-ref"
+/** Algorithm identifier for OV-Is-pkc-avx2 */
+#define OQS_SIG_alg_uov_ov_Is_pkc_avx2 "OV-Is-pkc-avx2"
+/** Algorithm identifier for OV-Ip-pkc-ref */
+#define OQS_SIG_alg_uov_ov_Ip_pkc_ref "OV-Ip-pkc-ref"
+/** Algorithm identifier for OV-Ip-pkc-avx2 */
+#define OQS_SIG_alg_uov_ov_Ip_pkc_avx2 "OV-Ip-pkc-avx2"
+/** Algorithm identifier for OV-III-pkc-ref */
+#define OQS_SIG_alg_uov_ov_III_pkc_ref "OV-III-pkc-ref"
+/** Algorithm identifier for OV-III-pkc-avx2 */
+#define OQS_SIG_alg_uov_ov_III_pkc_avx2 "OV-III-pkc-avx2"
+/** Algorithm identifier for OV-V-pkc-ref */
+#define OQS_SIG_alg_uov_ov_V_pkc_ref "OV-V-pkc-ref"
+/** Algorithm identifier for OV-V-pkc-avx2 */
+#define OQS_SIG_alg_uov_ov_V_pkc_avx2 "OV-V-pkc-avx2"
+/** Algorithm identifier for OV-Is-pkc-skc-ref */
+#define OQS_SIG_alg_uov_ov_Is_pkc_skc_ref "OV-Is-pkc-skc-ref"
+/** Algorithm identifier for OV-Is-pkc-skc-avx2 */
+#define OQS_SIG_alg_uov_ov_Is_pkc_skc_avx2 "OV-Is-pkc-skc-avx2"
+/** Algorithm identifier for OV-Ip-pkc-skc-ref */
+#define OQS_SIG_alg_uov_ov_Ip_pkc_skc_ref "OV-Ip-pkc-skc-ref"
+/** Algorithm identifier for OV-Ip-pkc-skc-avx2 */
+#define OQS_SIG_alg_uov_ov_Ip_pkc_skc_avx2 "OV-Ip-pkc-skc-avx2"
+/** Algorithm identifier for OV-III-pkc-skc-ref */
+#define OQS_SIG_alg_uov_ov_III_pkc_skc_ref "OV-III-pkc-skc-ref"
+/** Algorithm identifier for OV-III-pkc-skc-avx2 */
+#define OQS_SIG_alg_uov_ov_III_pkc_skc_avx2 "OV-III-pkc-skc-avx2"
+/** Algorithm identifier for OV-V-pkc-skc-ref */
+#define OQS_SIG_alg_uov_ov_V_pkc_skc_ref "OV-V-pkc-skc-ref"
+/** Algorithm identifier for OV-V-pkc-skc-avx2 */
+#define OQS_SIG_alg_uov_ov_V_pkc_skc_avx2 "OV-V-pkc-skc-avx2"
 ///// OQS_COPY_FROM_UPSTREAM_FRAGMENT_ALG_IDENTIFIER_END
 // EDIT-WHEN-ADDING-SIG
 ///// OQS_COPY_FROM_UPSTREAM_FRAGMENT_ALGS_LENGTH_START
 
 /** Number of algorithm identifiers above. */
-#define OQS_SIG_algs_length 151
+#define OQS_SIG_algs_length 209
 ///// OQS_COPY_FROM_UPSTREAM_FRAGMENT_ALGS_LENGTH_END
 
 /**

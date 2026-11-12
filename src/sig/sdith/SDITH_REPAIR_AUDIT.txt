@@ -1,0 +1,42 @@
+SDitH Round-2 repair audit
+=========================
+
+Exact uploaded archive inspected: sdith.zip
+
+Definite problems found in the original integration:
+1. Six liboqs wrapper .c files were collected into SDITH_WRAPPERS but were never
+   included in SDITH_OBJS. Their constructors therefore never reached liboqs.
+2. The REF object target was initially created with invalid relative source paths
+   before trying to replace them with absolute paths.
+3. The upstream implementation contains .cpp translation units, while the liboqs
+   top-level project enables only C and ASM. The repaired subdirectory explicitly
+   enables CXX, matching the native upstream build.
+4. Each wrapper included sdith_signature.h before applying backend namespace
+   macros. The header therefore declared the un-namespaced API while the wrapper
+   called namespaced symbols.
+5. Most importantly, only 16 public symbols were namespaced even though native
+   symbol audits found:
+      REF global defined symbols:  322
+      AVX2 global defined symbols: 378
+      overlapping symbols:        312
+   The repaired CMake namespaces every globally-defined symbol in each backend.
+
+Validation performed:
+- The exact embedded native REF tree built successfully.
+- The exact embedded native AVX2 tree built successfully.
+- A direct object-build test using full backend namespace definitions completed.
+- After namespacing, the REF/AVX2 object sets had 0 overlapping global symbols.
+
+Round-2 short wrapper set preserved:
+- sdith_cat1_short_ref
+- sdith_cat1_short_avx2
+- sdith_cat3_short_ref
+- sdith_cat3_short_avx2
+- sdith_cat5_short_ref
+- sdith_cat5_short_avx2
+
+Next validation in liboqs:
+1. Fresh configure/build.
+2. nm duplicate-symbol audit against the complete liboqs object set.
+3. keygen/sign/verify test for all six methods.
+4. Only after that, commit.
