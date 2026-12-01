@@ -1,0 +1,833 @@
+diff --git a/liboqs/META/SNOVA_III_B_AES_META.yml b/liboqs/META/SNOVA_III_B_AES_META.yml
+index f18b7c4..6d43d4d 100644
+--- a/liboqs/META/SNOVA_III_B_AES_META.yml
++++ b/liboqs/META/SNOVA_III_B_AES_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_III_B_AES -DSNOVA_v=38 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=6 -DAESCTR -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_III_B_AES_ref_oqs_keypair
++    signature_signature: _SNOVA_III_B_AES_ref_oqs_sign
++    signature_verify: _SNOVA_III_B_AES_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_III_B_AES -DSNOVA_v=38 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=6 -DAESCTR
++    signature_keypair: _SNOVA_III_B_AES_gfni_oqs_keypair
++    signature_signature: _SNOVA_III_B_AES_gfni_oqs_sign
++    signature_verify: _SNOVA_III_B_AES_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_III_B_META.yml b/liboqs/META/SNOVA_III_B_META.yml
+index 87adbab..925e7b1 100644
+--- a/liboqs/META/SNOVA_III_B_META.yml
++++ b/liboqs/META/SNOVA_III_B_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_III_B -DSNOVA_v=38 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=6 -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_III_B_ref_oqs_keypair
++    signature_signature: _SNOVA_III_B_ref_oqs_sign
++    signature_verify: _SNOVA_III_B_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_III_B -DSNOVA_v=38 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=6
++    signature_keypair: _SNOVA_III_B_gfni_oqs_keypair
++    signature_signature: _SNOVA_III_B_gfni_oqs_sign
++    signature_verify: _SNOVA_III_B_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_III_K_AES_META.yml b/liboqs/META/SNOVA_III_K_AES_META.yml
+index 6714d8d..33d156f 100644
+--- a/liboqs/META/SNOVA_III_K_AES_META.yml
++++ b/liboqs/META/SNOVA_III_K_AES_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_III_K_AES -DSNOVA_v=38 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=8 -DSNOVA_m1=7 -DAESCTR -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_III_K_AES_ref_oqs_keypair
++    signature_signature: _SNOVA_III_K_AES_ref_oqs_sign
++    signature_verify: _SNOVA_III_K_AES_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_III_K_AES -DSNOVA_v=38 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=8 -DSNOVA_m1=7 -DAESCTR
++    signature_keypair: _SNOVA_III_K_AES_gfni_oqs_keypair
++    signature_signature: _SNOVA_III_K_AES_gfni_oqs_sign
++    signature_verify: _SNOVA_III_K_AES_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_III_K_META.yml b/liboqs/META/SNOVA_III_K_META.yml
+index b2a87af..ba16c4a 100644
+--- a/liboqs/META/SNOVA_III_K_META.yml
++++ b/liboqs/META/SNOVA_III_K_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_III_K -DSNOVA_v=38 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=8 -DSNOVA_m1=7 -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_III_K_ref_oqs_keypair
++    signature_signature: _SNOVA_III_K_ref_oqs_sign
++    signature_verify: _SNOVA_III_K_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_III_K -DSNOVA_v=38 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=8 -DSNOVA_m1=7
++    signature_keypair: _SNOVA_III_K_gfni_oqs_keypair
++    signature_signature: _SNOVA_III_K_gfni_oqs_sign
++    signature_verify: _SNOVA_III_K_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_III_S_AES_META.yml b/liboqs/META/SNOVA_III_S_AES_META.yml
+index b289f32..5207045 100644
+--- a/liboqs/META/SNOVA_III_S_AES_META.yml
++++ b/liboqs/META/SNOVA_III_S_AES_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_III_S_AES -DSNOVA_v=38 -DSNOVA_o=6 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=5 -DAESCTR -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_III_S_AES_ref_oqs_keypair
++    signature_signature: _SNOVA_III_S_AES_ref_oqs_sign
++    signature_verify: _SNOVA_III_S_AES_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_III_S_AES -DSNOVA_v=38 -DSNOVA_o=6 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=5 -DAESCTR
++    signature_keypair: _SNOVA_III_S_AES_gfni_oqs_keypair
++    signature_signature: _SNOVA_III_S_AES_gfni_oqs_sign
++    signature_verify: _SNOVA_III_S_AES_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_III_S_META.yml b/liboqs/META/SNOVA_III_S_META.yml
+index 18ec200..84475db 100644
+--- a/liboqs/META/SNOVA_III_S_META.yml
++++ b/liboqs/META/SNOVA_III_S_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_III_S -DSNOVA_v=38 -DSNOVA_o=6 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=5 -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_III_S_ref_oqs_keypair
++    signature_signature: _SNOVA_III_S_ref_oqs_sign
++    signature_verify: _SNOVA_III_S_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_III_S -DSNOVA_v=38 -DSNOVA_o=6 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=5
++    signature_keypair: _SNOVA_III_S_gfni_oqs_keypair
++    signature_signature: _SNOVA_III_S_gfni_oqs_sign
++    signature_verify: _SNOVA_III_S_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_I_B_AES_META.yml b/liboqs/META/SNOVA_I_B_AES_META.yml
+index ee0b163..46637d5 100644
+--- a/liboqs/META/SNOVA_I_B_AES_META.yml
++++ b/liboqs/META/SNOVA_I_B_AES_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     sources: LICENSE
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_I_B_AES -DSNOVA_v=27 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=6 -DSNOVA_m1=5 -DAESCTR -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_I_B_AES_ref_oqs_keypair
++    signature_signature: _SNOVA_I_B_AES_ref_oqs_sign
++    signature_verify: _SNOVA_I_B_AES_ref_oqs_verify
++    common_dep: snova_ref
++    sources: LICENSE
++    large-stack-usage: false
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_I_B_AES -DSNOVA_v=27 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=6 -DSNOVA_m1=5 -DAESCTR
++    signature_keypair: _SNOVA_I_B_AES_gfni_oqs_keypair
++    signature_signature: _SNOVA_I_B_AES_gfni_oqs_sign
++    signature_verify: _SNOVA_I_B_AES_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_I_B_META.yml b/liboqs/META/SNOVA_I_B_META.yml
+index a0d0306..e24e198 100644
+--- a/liboqs/META/SNOVA_I_B_META.yml
++++ b/liboqs/META/SNOVA_I_B_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_I_B -DSNOVA_v=27 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=6 -DSNOVA_m1=5 -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_I_B_ref_oqs_keypair
++    signature_signature: _SNOVA_I_B_ref_oqs_sign
++    signature_verify: _SNOVA_I_B_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: false
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_I_B -DSNOVA_v=27 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=6 -DSNOVA_m1=5
++    signature_keypair: _SNOVA_I_B_gfni_oqs_keypair
++    signature_signature: _SNOVA_I_B_gfni_oqs_sign
++    signature_verify: _SNOVA_I_B_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_I_K_AES_META.yml b/liboqs/META/SNOVA_I_K_AES_META.yml
+index 1f89013..d425fa7 100644
+--- a/liboqs/META/SNOVA_I_K_AES_META.yml
++++ b/liboqs/META/SNOVA_I_K_AES_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_I_K_AES -DSNOVA_v=29 -DSNOVA_o=3 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=8 -DSNOVA_m1=5 -DAESCTR -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_I_K_AES_ref_oqs_keypair
++    signature_signature: _SNOVA_I_K_AES_ref_oqs_sign
++    signature_verify: _SNOVA_I_K_AES_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: false
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_I_K_AES -DSNOVA_v=29 -DSNOVA_o=3 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=8 -DSNOVA_m1=5 -DAESCTR
++    signature_keypair: _SNOVA_I_K_AES_gfni_oqs_keypair
++    signature_signature: _SNOVA_I_K_AES_gfni_oqs_sign
++    signature_verify: _SNOVA_I_K_AES_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_I_K_META.yml b/liboqs/META/SNOVA_I_K_META.yml
+index 2fa2bb8..12d168c 100644
+--- a/liboqs/META/SNOVA_I_K_META.yml
++++ b/liboqs/META/SNOVA_I_K_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_I_K -DSNOVA_v=29 -DSNOVA_o=3 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=8 -DSNOVA_m1=5 -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_I_K_ref_oqs_keypair
++    signature_signature: _SNOVA_I_K_ref_oqs_sign
++    signature_verify: _SNOVA_I_K_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: false
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_I_K -DSNOVA_v=29 -DSNOVA_o=3 -DSNOVA_q=16 -DSNOVA_l=4 -DSNOVA_r=8 -DSNOVA_m1=5
++    signature_keypair: _SNOVA_I_K_gfni_oqs_keypair
++    signature_signature: _SNOVA_I_K_gfni_oqs_sign
++    signature_verify: _SNOVA_I_K_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_I_S_AES_META.yml b/liboqs/META/SNOVA_I_S_AES_META.yml
+index f841e84..8c07d51 100644
+--- a/liboqs/META/SNOVA_I_S_AES_META.yml
++++ b/liboqs/META/SNOVA_I_S_AES_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_I_S_AES -DSNOVA_v=27 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=4 -DAESCTR -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_I_S_AES_ref_oqs_keypair
++    signature_signature: _SNOVA_I_S_AES_ref_oqs_sign
++    signature_verify: _SNOVA_I_S_AES_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: false
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_I_S_AES -DSNOVA_v=27 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=4 -DAESCTR
++    signature_keypair: _SNOVA_I_S_AES_gfni_oqs_keypair
++    signature_signature: _SNOVA_I_S_AES_gfni_oqs_sign
++    signature_verify: _SNOVA_I_S_AES_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_I_S_META.yml b/liboqs/META/SNOVA_I_S_META.yml
+index 3641223..7d24e3f 100644
+--- a/liboqs/META/SNOVA_I_S_META.yml
++++ b/liboqs/META/SNOVA_I_S_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_I_S -DSNOVA_v=27 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=4 -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_I_S_ref_oqs_keypair
++    signature_signature: _SNOVA_I_S_ref_oqs_sign
++    signature_verify: _SNOVA_I_S_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: false
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_I_S -DSNOVA_v=27 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=4
++    signature_keypair: _SNOVA_I_S_gfni_oqs_keypair
++    signature_signature: _SNOVA_I_S_gfni_oqs_sign
++    signature_verify: _SNOVA_I_S_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_V_B_AES_META.yml b/liboqs/META/SNOVA_V_B_AES_META.yml
+index 144ee8a..337f10a 100644
+--- a/liboqs/META/SNOVA_V_B_AES_META.yml
++++ b/liboqs/META/SNOVA_V_B_AES_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_V_B_AES -DSNOVA_v=40 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=5 -DSNOVA_r=6 -DAESCTR -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_V_B_AES_ref_oqs_keypair
++    signature_signature: _SNOVA_V_B_AES_ref_oqs_sign
++    signature_verify: _SNOVA_V_B_AES_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_V_B_AES -DSNOVA_v=40 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=5 -DSNOVA_r=6 -DAESCTR
++    signature_keypair: _SNOVA_V_B_AES_gfni_oqs_keypair
++    signature_signature: _SNOVA_V_B_AES_gfni_oqs_sign
++    signature_verify: _SNOVA_V_B_AES_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_V_B_META.yml b/liboqs/META/SNOVA_V_B_META.yml
+index d7de57a..56ec563 100644
+--- a/liboqs/META/SNOVA_V_B_META.yml
++++ b/liboqs/META/SNOVA_V_B_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_V_B -DSNOVA_v=40 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=5 -DSNOVA_r=6 -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_V_B_ref_oqs_keypair
++    signature_signature: _SNOVA_V_B_ref_oqs_sign
++    signature_verify: _SNOVA_V_B_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_V_B -DSNOVA_v=40 -DSNOVA_o=5 -DSNOVA_q=16 -DSNOVA_l=5 -DSNOVA_r=6
++    signature_keypair: _SNOVA_V_B_gfni_oqs_keypair
++    signature_signature: _SNOVA_V_B_gfni_oqs_sign
++    signature_verify: _SNOVA_V_B_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_V_K_AES_META.yml b/liboqs/META/SNOVA_V_K_AES_META.yml
+index 5b751c8..3f547b5 100644
+--- a/liboqs/META/SNOVA_V_K_AES_META.yml
++++ b/liboqs/META/SNOVA_V_K_AES_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_V_K_AES -DSNOVA_v=40 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=5 -DSNOVA_r=8 -DAESCTR -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_V_K_AES_ref_oqs_keypair
++    signature_signature: _SNOVA_V_K_AES_ref_oqs_sign
++    signature_verify: _SNOVA_V_K_AES_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_V_K_AES -DSNOVA_v=40 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=5 -DSNOVA_r=8 -DAESCTR
++    signature_keypair: _SNOVA_V_K_AES_gfni_oqs_keypair
++    signature_signature: _SNOVA_V_K_AES_gfni_oqs_sign
++    signature_verify: _SNOVA_V_K_AES_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_V_K_META.yml b/liboqs/META/SNOVA_V_K_META.yml
+index 42ecd3e..aedd549 100644
+--- a/liboqs/META/SNOVA_V_K_META.yml
++++ b/liboqs/META/SNOVA_V_K_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_V_K -DSNOVA_v=40 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=5 -DSNOVA_r=8 -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_V_K_ref_oqs_keypair
++    signature_signature: _SNOVA_V_K_ref_oqs_sign
++    signature_verify: _SNOVA_V_K_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_V_K -DSNOVA_v=40 -DSNOVA_o=4 -DSNOVA_q=16 -DSNOVA_l=5 -DSNOVA_r=8
++    signature_keypair: _SNOVA_V_K_gfni_oqs_keypair
++    signature_signature: _SNOVA_V_K_gfni_oqs_sign
++    signature_verify: _SNOVA_V_K_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_V_S_AES_META.yml b/liboqs/META/SNOVA_V_S_AES_META.yml
+index b68aaad..959d46b 100644
+--- a/liboqs/META/SNOVA_V_S_AES_META.yml
++++ b/liboqs/META/SNOVA_V_S_AES_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_V_S_AES -DSNOVA_v=40 -DSNOVA_o=6 -DSNOVA_q=16 -DSNOVA_l=5 -DAESCTR -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_V_S_AES_ref_oqs_keypair
++    signature_signature: _SNOVA_V_S_AES_ref_oqs_sign
++    signature_verify: _SNOVA_V_S_AES_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_V_S_AES -DSNOVA_v=40 -DSNOVA_o=6 -DSNOVA_q=16 -DSNOVA_l=5 -DAESCTR
++    signature_keypair: _SNOVA_V_S_AES_gfni_oqs_keypair
++    signature_signature: _SNOVA_V_S_AES_gfni_oqs_sign
++    signature_verify: _SNOVA_V_S_AES_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/SNOVA_V_S_META.yml b/liboqs/META/SNOVA_V_S_META.yml
+index e0aff06..facd6d1 100644
+--- a/liboqs/META/SNOVA_V_S_META.yml
++++ b/liboqs/META/SNOVA_V_S_META.yml
+@@ -29,6 +29,34 @@ implementations:
+     common_dep: snova_opt_16
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=0 -DSNOVA_NAME=SNOVA_V_S -DSNOVA_v=40 -DSNOVA_o=6 -DSNOVA_q=16 -DSNOVA_l=5 -include snova_ref_namespace.h
++    signature_keypair: _SNOVA_V_S_ref_oqs_keypair
++    signature_signature: _SNOVA_V_S_ref_oqs_sign
++    signature_verify: _SNOVA_V_S_ref_oqs_verify
++    sources: LICENSE
++    common_dep: snova_ref
++    large-stack-usage: true
++    reference_implementation: true
++  - name: gfni
++    version: 3.0
++    folder_name: .
++    compile_opts: -DSNOVA_OPT=20 -DSNOVA_OPT_NAME=gfni -DSNOVA_NAME=SNOVA_V_S -DSNOVA_v=40 -DSNOVA_o=6 -DSNOVA_q=16 -DSNOVA_l=5
++    signature_keypair: _SNOVA_V_S_gfni_oqs_keypair
++    signature_signature: _SNOVA_V_S_gfni_oqs_sign
++    signature_verify: _SNOVA_V_S_gfni_oqs_verify
++    common_dep: snova_avx2_16
++    sources: LICENSE
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - gfni
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/liboqs/META/snova_common_META.yml b/liboqs/META/snova_common_META.yml
+index 7275f49..a89c97a 100644
+--- a/liboqs/META/snova_common_META.yml
++++ b/liboqs/META/snova_common_META.yml
+@@ -15,3 +15,7 @@ commons:
+     folder_name: .
+     sources: LICENSE src/snova.h liboqs/symmetric.h src/snova_memopt_16.c liboqs/snova_oqs.c
+     include_only: true
++  - name: snova_ref
++    folder_name: .
++    sources: LICENSE src/snova.h liboqs/symmetric.h src/snova_ref.c liboqs/snova_oqs.c liboqs/snova_ref_namespace.h
++    include_only: true
+diff --git a/liboqs/snova_ref_namespace.h b/liboqs/snova_ref_namespace.h
+new file mode 100644
+index 0000000..0c8833d
+--- /dev/null
++++ b/liboqs/snova_ref_namespace.h
+@@ -0,0 +1,19 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs integration: namespacing for the SNOVA reference implementation
++// (src/snova_ref.c), whose file-scope globals are not wrapped in SNOVA_NAMESPACE.
++// Force-included (-include snova_ref_namespace.h) when building the "ref"
++// implementation, so that the reference code of all parameter sets can be linked
++// into one library. SNOVA_NAMESPACE is defined in snova.h.
++
++#ifndef SNOVA_REF_NAMESPACE_H
++#define SNOVA_REF_NAMESPACE_H
++
++#define fixed_abq SNOVA_NAMESPACE(fixed_abq)
++#define gf_S SNOVA_NAMESPACE(gf_S)
++#define gf_addtab SNOVA_NAMESPACE(gf_addtab)
++#define gf_invtab SNOVA_NAMESPACE(gf_invtab)
++#define gf_multtab SNOVA_NAMESPACE(gf_multtab)
++#define expand_public SNOVA_NAMESPACE(expand_public)
++
++#endif
+diff --git a/liboqs/symmetric.h b/liboqs/symmetric.h
+index 500bf89..5d75f94 100644
+--- a/liboqs/symmetric.h
++++ b/liboqs/symmetric.h
+@@ -36,10 +36,24 @@ static inline void shake_finalize(shake_t *instance) {
+ 	OQS_SHA3_shake256_inc_finalize(oqs_instance);
+ }
+ 
++#define SNOVA_SHAKE_NEEDS_RELEASE 1
++static inline void shake_release(shake_t *instance) {
++	OQS_SHA3_shake256_inc_ctx *oqs_instance = (OQS_SHA3_shake256_inc_ctx *)instance;
++	OQS_SHA3_shake256_inc_ctx_release(oqs_instance);
++}
++
++/*
++ * The optimised implementations squeeze every SHAKE instance exactly once, so the
++ * context is released right after the squeeze. The reference implementation
++ * (SNOVA_OPT == 0) squeezes the same instance several times (rejection sampling in
++ * expand_T12 and sign) and calls shake_release() itself after the last squeeze.
++ */
+ static inline void shake_squeeze(uint8_t *out, size_t outlen, shake_t *instance) {
+ 	OQS_SHA3_shake256_inc_ctx *oqs_instance = (OQS_SHA3_shake256_inc_ctx *)instance;
+ 	OQS_SHA3_shake256_inc_squeeze(out, outlen, oqs_instance);
++#if SNOVA_OPT != 0
+ 	OQS_SHA3_shake256_inc_ctx_release(oqs_instance);
++#endif
+ }
+ 
+ static inline void shake256(uint8_t *out, size_t outlen, const uint8_t *in, size_t inlen) {
+@@ -48,6 +62,9 @@ static inline void shake256(uint8_t *out, size_t outlen, const uint8_t *in, size
+ 	shake_absorb(&instance, in, inlen);
+ 	shake_finalize(&instance);
+ 	shake_squeeze(out, outlen, &instance);
++#if SNOVA_OPT == 0
++	shake_release(&instance);
++#endif
+ }
+ 
+ /**
+diff --git a/src/snova.h b/src/snova.h
+index d3c1ca3..72be1e3 100644
+--- a/src/snova.h
++++ b/src/snova.h
+@@ -30,6 +30,8 @@
+ #define SNOVA_alpha (SNOVA_l * SNOVA_r + 2 * SNOVA_r)
+ #endif
+ 
++// liboqs: allow the implementation namespace to be overridden (e.g. for an AVX2+GFNI build)
++#ifndef SNOVA_OPT_NAME
+ #if defined(SNOVA_OPT) && SNOVA_OPT == 0
+ #define SNOVA_OPT_NAME ref
+ #elif SNOVA_OPT == 5
+@@ -43,6 +45,7 @@
+ #else
+ #error "Unsupported SNOVA_OPT"
+ #endif
++#endif // SNOVA_OPT_NAME
+ 
+ /**
+  * Round 3 changes
+diff --git a/src/snova_ref.c b/src/snova_ref.c
+index e63515b..f1ed732 100644
+--- a/src/snova_ref.c
++++ b/src/snova_ref.c
+@@ -535,6 +535,9 @@ static void hash_combined(uint8_t *hash_out, const uint8_t *digest, const size_t
+ 	shake_absorb(&state, salt, BYTES_SALT);
+ 	shake_finalize(&state);
+ 	shake_squeeze(hash_out, BYTES_HASH, &state);
++#ifdef SNOVA_SHAKE_NEEDS_RELEASE
++	shake_release(&state);
++#endif
+ }
+ 
+ /**
+@@ -610,6 +613,9 @@ static void expand_T12(gf_t* T12, const uint8_t *seed) {
+ 
+ 		idx++;
+ 	}
++#ifdef SNOVA_SHAKE_NEEDS_RELEASE
++	shake_release(&state);
++#endif
+ 
+ 	for (size_t i1 = 0; i1 < SNOVA_o * SNOVA_v; i1++) {
+ 		gen_a_FqS_sec(&T12[i1 * SNOVA_l2], &T12coef[i1 * SNOVA_l]);
+@@ -940,6 +946,9 @@ int SNOVA_NAMESPACE(sign)(const expanded_SK* skx, uint8_t *sig, const uint8_t *d
+ #endif
+ 			b_idx++;
+ 		}
++#ifdef SNOVA_SHAKE_NEEDS_RELEASE
++		shake_release(&v_instance);
++#endif
+ 
+ 		// Calculate Fvv
+ 		gf_t Fvv_in_GF16Matrix[SNOVA_o * SNOVA_lr] = {0};

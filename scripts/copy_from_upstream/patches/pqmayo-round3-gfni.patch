@@ -1,0 +1,188 @@
+diff --git a/integration/liboqs/MAYO-1_META.yml b/integration/liboqs/MAYO-1_META.yml
+index 77c14f3..f352daa 100644
+--- a/integration/liboqs/MAYO-1_META.yml
++++ b/integration/liboqs/MAYO-1_META.yml
+@@ -13,15 +13,31 @@ principal-submitters:
+   - Matthias J. Kannwischer
+ implementations:
+   - name: opt
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_1 -DMAYO_BUILD_TYPE_OPT -DHAVE_RANDOMBYTES_NORETVAL -DHAVE_STACKEFFICIENT -DAES_128_CTR=pqmayo_MAYO_1_opt_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_1_opt_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_1_opt_crypto_sign_keypair
+     signature_signature: pqmayo_MAYO_1_opt_crypto_sign_signature
+     signature_verify: pqmayo_MAYO_1_opt_crypto_sign_verify
+     sources: LICENSE NOTICE ./src/arithmetic.c ./src/arithmetic.h ./src/mayo.c ./src/params.c ./src/simple_arithmetic.h ./src/generic/arithmetic_dynamic.h ./src/generic/arithmetic_fixed.h ./src/generic/echelon_form.h ./src/generic/ef_inner_loop.h ./src/generic/generic_arithmetic.h ./include/mayo.h ./include/mayo_constants.h ./include/mem.h ./src/common/aes_ctr.h ./integration/liboqs/aes_glue.c ./src/mayo_1/api.h ./src/mayo_1/api.c
++  - name: gfni
++    version: round3
++    folder_name: .
++    compile_opts: -DMAYO_VARIANT=MAYO_1 -DMAYO_BUILD_TYPE_GFNI -DMAYO_AVX -DMAYO_GFNI -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_1_gfni_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_1_gfni_AES_128_ECB_C
++    signature_keypair: pqmayo_MAYO_1_gfni_crypto_sign_keypair
++    signature_signature: pqmayo_MAYO_1_gfni_crypto_sign_signature
++    signature_verify: pqmayo_MAYO_1_gfni_crypto_sign_verify
++    sources: LICENSE NOTICE ./src/arithmetic.c ./src/arithmetic.h ./src/mayo.c ./src/params.c ./src/simple_arithmetic.h ./src/generic/arithmetic_fixed.h ./src/AVX2/arithmetic_common.h ./src/AVX2/echelon_form.h ./src/AVX2/echelon_form_loop.h ./src/AVX2/shuffle_arithmetic.h ./src/AVX2/gfni_arithmetic.h ./include/mayo.h ./include/mayo_constants.h ./include/mem.h ./src/common/aes_ctr.h ./integration/liboqs/aes_glue.c ./src/mayo_1/api.h ./src/mayo_1/api.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - avx512
++          - gfni
+   - name: avx2
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_1 -DMAYO_BUILD_TYPE_AVX2 -DMAYO_AVX -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_1_avx2_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_1_avx2_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_1_avx2_crypto_sign_keypair
+@@ -36,7 +52,7 @@ implementations:
+         required_flags:
+           - avx2
+   - name: neon
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_1 -DMAYO_BUILD_TYPE_NEON -DMAYO_NEON -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_1_neon_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_1_neon_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_1_neon_crypto_sign_keypair
+diff --git a/integration/liboqs/MAYO-2_META.yml b/integration/liboqs/MAYO-2_META.yml
+index a9f5479..c3a0de8 100644
+--- a/integration/liboqs/MAYO-2_META.yml
++++ b/integration/liboqs/MAYO-2_META.yml
+@@ -13,15 +13,31 @@ principal-submitters:
+   - Matthias J. Kannwischer
+ implementations:
+   - name: opt
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_2 -DMAYO_BUILD_TYPE_OPT -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_2_opt_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_2_opt_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_2_opt_crypto_sign_keypair
+     signature_signature: pqmayo_MAYO_2_opt_crypto_sign_signature
+     signature_verify: pqmayo_MAYO_2_opt_crypto_sign_verify
+     sources: LICENSE NOTICE ./src/arithmetic.c ./src/arithmetic.h ./src/mayo.c ./src/params.c ./src/simple_arithmetic.h ./src/generic/arithmetic_dynamic.h ./src/generic/arithmetic_fixed.h ./src/generic/echelon_form.h ./src/generic/ef_inner_loop.h ./src/generic/generic_arithmetic.h ./include/mayo.h ./include/mayo_constants.h ./include/mem.h ./src/common/aes_ctr.h ./integration/liboqs/aes_glue.c ./src/mayo_2/api.h ./src/mayo_2/api.c
++  - name: gfni
++    version: round3
++    folder_name: .
++    compile_opts: -DMAYO_VARIANT=MAYO_2 -DMAYO_BUILD_TYPE_GFNI -DMAYO_AVX -DMAYO_GFNI -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_2_gfni_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_2_gfni_AES_128_ECB_C
++    signature_keypair: pqmayo_MAYO_2_gfni_crypto_sign_keypair
++    signature_signature: pqmayo_MAYO_2_gfni_crypto_sign_signature
++    signature_verify: pqmayo_MAYO_2_gfni_crypto_sign_verify
++    sources: LICENSE NOTICE ./src/arithmetic.c ./src/arithmetic.h ./src/mayo.c ./src/params.c ./src/simple_arithmetic.h ./src/generic/arithmetic_fixed.h ./src/AVX2/arithmetic_common.h ./src/AVX2/echelon_form.h ./src/AVX2/echelon_form_loop.h ./src/AVX2/shuffle_arithmetic.h ./src/AVX2/gfni_arithmetic.h ./include/mayo.h ./include/mayo_constants.h ./include/mem.h ./src/common/aes_ctr.h ./integration/liboqs/aes_glue.c ./src/mayo_2/api.h ./src/mayo_2/api.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - avx512
++          - gfni
+   - name: avx2
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_2 -DMAYO_BUILD_TYPE_AVX2 -DMAYO_AVX -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_2_avx2_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_2_avx2_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_2_avx2_crypto_sign_keypair
+@@ -36,7 +52,7 @@ implementations:
+         required_flags:
+           - avx2
+   - name: neon
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_2 -DMAYO_BUILD_TYPE_NEON -DMAYO_NEON -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_2_neon_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_2_neon_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_2_neon_crypto_sign_keypair
+diff --git a/integration/liboqs/MAYO-3_META.yml b/integration/liboqs/MAYO-3_META.yml
+index 6a33d64..bbf4279 100644
+--- a/integration/liboqs/MAYO-3_META.yml
++++ b/integration/liboqs/MAYO-3_META.yml
+@@ -13,15 +13,31 @@ principal-submitters:
+   - Matthias J. Kannwischer
+ implementations:
+   - name: opt
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_3 -DMAYO_BUILD_TYPE_OPT -DHAVE_RANDOMBYTES_NORETVAL -DHAVE_STACKEFFICIENT -DAES_128_CTR=pqmayo_MAYO_3_opt_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_3_opt_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_3_opt_crypto_sign_keypair
+     signature_signature: pqmayo_MAYO_3_opt_crypto_sign_signature
+     signature_verify: pqmayo_MAYO_3_opt_crypto_sign_verify
+     sources: LICENSE NOTICE ./src/arithmetic.c ./src/arithmetic.h ./src/mayo.c ./src/params.c ./src/simple_arithmetic.h ./src/generic/arithmetic_dynamic.h ./src/generic/arithmetic_fixed.h ./src/generic/echelon_form.h ./src/generic/ef_inner_loop.h ./src/generic/generic_arithmetic.h ./include/mayo.h ./include/mayo_constants.h ./include/mem.h ./src/common/aes_ctr.h ./integration/liboqs/aes_glue.c ./src/mayo_3/api.h ./src/mayo_3/api.c
++  - name: gfni
++    version: round3
++    folder_name: .
++    compile_opts: -DMAYO_VARIANT=MAYO_3 -DMAYO_BUILD_TYPE_GFNI -DMAYO_AVX -DMAYO_GFNI -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_3_gfni_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_3_gfni_AES_128_ECB_C
++    signature_keypair: pqmayo_MAYO_3_gfni_crypto_sign_keypair
++    signature_signature: pqmayo_MAYO_3_gfni_crypto_sign_signature
++    signature_verify: pqmayo_MAYO_3_gfni_crypto_sign_verify
++    sources: LICENSE NOTICE ./src/arithmetic.c ./src/arithmetic.h ./src/mayo.c ./src/params.c ./src/simple_arithmetic.h ./src/generic/arithmetic_fixed.h ./src/AVX2/arithmetic_common.h ./src/AVX2/echelon_form.h ./src/AVX2/echelon_form_loop.h ./src/AVX2/shuffle_arithmetic.h ./src/AVX2/gfni_arithmetic.h ./include/mayo.h ./include/mayo_constants.h ./include/mem.h ./src/common/aes_ctr.h ./integration/liboqs/aes_glue.c ./src/mayo_3/api.h ./src/mayo_3/api.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - avx512
++          - gfni
+   - name: avx2
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_3 -DMAYO_BUILD_TYPE_AVX2 -DMAYO_AVX -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_3_avx2_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_3_avx2_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_3_avx2_crypto_sign_keypair
+@@ -36,7 +52,7 @@ implementations:
+         required_flags:
+           - avx2
+   - name: neon
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_3 -DMAYO_BUILD_TYPE_NEON -DMAYO_NEON -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_3_neon_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_3_neon_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_3_neon_crypto_sign_keypair
+diff --git a/integration/liboqs/MAYO-5_META.yml b/integration/liboqs/MAYO-5_META.yml
+index 7080d98..2f408d7 100644
+--- a/integration/liboqs/MAYO-5_META.yml
++++ b/integration/liboqs/MAYO-5_META.yml
+@@ -13,15 +13,31 @@ principal-submitters:
+   - Matthias J. Kannwischer
+ implementations:
+   - name: opt
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_5 -DMAYO_BUILD_TYPE_OPT -DHAVE_RANDOMBYTES_NORETVAL -DHAVE_STACKEFFICIENT -DAES_128_CTR=pqmayo_MAYO_5_opt_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_5_opt_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_5_opt_crypto_sign_keypair
+     signature_signature: pqmayo_MAYO_5_opt_crypto_sign_signature
+     signature_verify: pqmayo_MAYO_5_opt_crypto_sign_verify
+     sources: LICENSE NOTICE ./src/arithmetic.c ./src/arithmetic.h ./src/mayo.c ./src/params.c ./src/simple_arithmetic.h ./src/generic/arithmetic_dynamic.h ./src/generic/arithmetic_fixed.h ./src/generic/echelon_form.h ./src/generic/ef_inner_loop.h ./src/generic/generic_arithmetic.h ./include/mayo.h ./include/mayo_constants.h ./include/mem.h ./src/common/aes_ctr.h ./integration/liboqs/aes_glue.c ./src/mayo_5/api.h ./src/mayo_5/api.c
++  - name: gfni
++    version: round3
++    folder_name: .
++    compile_opts: -DMAYO_VARIANT=MAYO_5 -DMAYO_BUILD_TYPE_GFNI -DMAYO_AVX -DMAYO_GFNI -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_5_gfni_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_5_gfni_AES_128_ECB_C
++    signature_keypair: pqmayo_MAYO_5_gfni_crypto_sign_keypair
++    signature_signature: pqmayo_MAYO_5_gfni_crypto_sign_signature
++    signature_verify: pqmayo_MAYO_5_gfni_crypto_sign_verify
++    sources: LICENSE NOTICE ./src/arithmetic.c ./src/arithmetic.h ./src/mayo.c ./src/params.c ./src/simple_arithmetic.h ./src/generic/arithmetic_fixed.h ./src/AVX2/arithmetic_common.h ./src/AVX2/echelon_form.h ./src/AVX2/echelon_form_loop.h ./src/AVX2/shuffle_arithmetic.h ./src/AVX2/gfni_arithmetic.h ./include/mayo.h ./include/mayo_constants.h ./include/mem.h ./src/common/aes_ctr.h ./integration/liboqs/aes_glue.c ./src/mayo_5/api.h ./src/mayo_5/api.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - avx512
++          - gfni
+   - name: avx2
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_5 -DMAYO_BUILD_TYPE_AVX2 -DMAYO_AVX -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_5_avx2_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_5_avx2_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_5_avx2_crypto_sign_keypair
+@@ -36,7 +52,7 @@ implementations:
+         required_flags:
+           - avx2
+   - name: neon
+-    version: round2
++    version: round3
+     folder_name: .
+     compile_opts: -DMAYO_VARIANT=MAYO_5 -DMAYO_BUILD_TYPE_NEON -DMAYO_NEON -DHAVE_RANDOMBYTES_NORETVAL -DAES_128_CTR=pqmayo_MAYO_5_neon_AES_128_CTR -DAES_128_ECB_C=pqmayo_MAYO_5_neon_AES_128_ECB_C
+     signature_keypair: pqmayo_MAYO_5_neon_crypto_sign_keypair

@@ -1,10 +1,12 @@
 {% for family in instructions['kems'] %}
     {%- for scheme in family['schemes'] %}
-        {%- for impl in scheme['metadata']['implementations'] if impl['name'] != family['default_implementation'] and (impl['supported_platforms'] or impl.get('memory_optimized', false)) -%}
-            {%- if impl.get("memory_optimized", false) %}
+        {%- for impl in scheme['metadata']['implementations'] if impl['name'] != family['default_implementation'] and (impl['supported_platforms'] or impl.get('memory_optimized', false) or impl.get('reference_implementation', false)) -%}
+            {%- if impl.get("reference_implementation", false) %}
+if(OQS_REFERENCE_BUILD)
+            {%- elif impl.get("memory_optimized", false) %}
 if(OQS_MEMOPT_BUILD)
             {%- endif -%}
-            {%- if impl.get('memory_optimized', false) and not impl['supported_platforms'] %}
+            {%- if (impl.get('memory_optimized', false) or impl.get('reference_implementation', false)) and not impl['supported_platforms'] %}
     cmake_dependent_option(OQS_ENABLE_KEM_{{ family['name'] }}_{{ scheme['scheme'] }}_{{ impl['name']  }} "" ON "OQS_ENABLE_KEM_{{ family['name'] }}_{{ scheme['scheme'] }}" OFF)
 {%- if 'alias_scheme' in scheme %}
     cmake_dependent_option(OQS_ENABLE_KEM_{{ family['name'] }}_{{ scheme['alias_scheme'] }}_{{ impl['name']  }} "" ON "OQS_ENABLE_KEM_{{ family['name'] }}_{{ scheme['alias_scheme'] }}" OFF)
@@ -64,7 +66,9 @@ endif()
 {% if platform['operating_systems'] %}endif()
 {% endif -%}
             {%- endfor -%}
-            {%- if impl.get("memory_optimized", false) %}
+            {%- if impl.get("reference_implementation", false) %}
+endif() # OQS_REFERENCE_BUILD
+            {%- elif impl.get("memory_optimized", false) %}
 endif() # OQS_MEMOPT_BUILD
             {%- endif -%}
         {%- endfor -%}
@@ -73,11 +77,13 @@ endif() # OQS_MEMOPT_BUILD
 
 {% for family in instructions['sigs'] %}
     {%- for scheme in family['schemes'] %}
-        {%- for impl in scheme['metadata']['implementations'] if impl['name'] != family['default_implementation'] and (impl['supported_platforms'] or impl.get('memory_optimized', false)) -%}
-            {%- if impl.get("memory_optimized", false) %}
+        {%- for impl in scheme['metadata']['implementations'] if impl['name'] != family['default_implementation'] and (impl['supported_platforms'] or impl.get('memory_optimized', false) or impl.get('reference_implementation', false)) -%}
+            {%- if impl.get("reference_implementation", false) %}
+if(OQS_REFERENCE_BUILD)
+            {%- elif impl.get("memory_optimized", false) %}
 if(OQS_MEMOPT_BUILD)
             {%- endif -%}
-            {%- if impl.get('memory_optimized', false) and not impl['supported_platforms'] %}
+            {%- if (impl.get('memory_optimized', false) or impl.get('reference_implementation', false)) and not impl['supported_platforms'] %}
     cmake_dependent_option(OQS_ENABLE_SIG_{{ family['name'] }}_{{ scheme['scheme'] }}_{{ impl['name']  }} "" ON "OQS_ENABLE_SIG_{{ family['name'] }}_{{ scheme['scheme'] }}" OFF)
 {%- if 'alias_scheme' in scheme %}
     cmake_dependent_option(OQS_ENABLE_SIG_{{ family['name'] }}_{{ scheme['alias_scheme'] }}_{{ impl['name']  }} "" ON "OQS_ENABLE_SIG_{{ family['name'] }}_{{ scheme['alias_scheme'] }}" OFF)
@@ -86,7 +92,7 @@ if(OQS_MEMOPT_BUILD)
             {%- for platform in impl['supported_platforms'] if platform['architecture'] == 'x86_64' %}
 {% if platform['operating_systems'] %}if(CMAKE_SYSTEM_NAME MATCHES "{{ platform['operating_systems']|join('|') }}")
 {% endif -%}
-if(OQS_DIST_X86_64_BUILD OR ({% for flag in platform['required_flags'] -%} OQS_USE_{{ flag|upper }}_INSTRUCTIONS {%- if not loop.last %} AND {% endif -%}{%- endfor -%}))
+if({% if impl.get('exclude_from_reference_build', false) %}NOT OQS_REFERENCE_BUILD AND ({% endif %}OQS_DIST_X86_64_BUILD OR ({% for flag in platform['required_flags'] -%} OQS_USE_{{ flag|upper }}_INSTRUCTIONS {%- if not loop.last %} AND {% endif -%}{%- endfor -%}){% if impl.get('exclude_from_reference_build', false) %}){% endif %})
     cmake_dependent_option(OQS_ENABLE_SIG_{{ family['name'] }}_{{ scheme['scheme'] }}_{{ impl['name']  }} "" ON "OQS_ENABLE_SIG_{{ family['name'] }}_{{ scheme['scheme'] }}" OFF)
 {%- if 'alias_scheme' in scheme %}
     cmake_dependent_option(OQS_ENABLE_SIG_{{ family['name'] }}_{{ scheme['alias_scheme'] }}_{{ impl['name']  }} "" ON "OQS_ENABLE_SIG_{{ family['name'] }}_{{ scheme['alias_scheme'] }}" OFF)
@@ -107,7 +113,9 @@ endif()
 {% if platform['operating_systems'] %}endif()
 {% endif -%}
             {%- endfor -%}
-            {%- if impl.get("memory_optimized", false) %}
+            {%- if impl.get("reference_implementation", false) %}
+endif() # OQS_REFERENCE_BUILD
+            {%- elif impl.get("memory_optimized", false) %}
 endif() # OQS_MEMOPT_BUILD
             {%- endif -%}
         {%- endfor -%}

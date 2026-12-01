@@ -30,6 +30,8 @@
 #define SNOVA_alpha (SNOVA_l * SNOVA_r + 2 * SNOVA_r)
 #endif
 
+// liboqs: allow the implementation namespace to be overridden (e.g. for an AVX2+GFNI build)
+#ifndef SNOVA_OPT_NAME
 #if defined(SNOVA_OPT) && SNOVA_OPT == 0
 #define SNOVA_OPT_NAME ref
 #elif SNOVA_OPT == 5
@@ -43,6 +45,7 @@
 #else
 #error "Unsupported SNOVA_OPT"
 #endif
+#endif // SNOVA_OPT_NAME
 
 /**
  * Round 3 changes

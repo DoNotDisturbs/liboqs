@@ -1,0 +1,648 @@
+diff --git a/integration/liboqs/META_mqom3_cat1_gf16_fast_ct.yml b/integration/liboqs/META_mqom3_cat1_gf16_fast_ct.yml
+index a659db4..0b76b63 100644
+--- a/integration/liboqs/META_mqom3_cat1_gf16_fast_ct.yml
++++ b/integration/liboqs/META_mqom3_cat1_gf16_fast_ct.yml
+@@ -48,6 +48,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat1_gf16_fast_ct_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat1_gf16_fast_ct_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat1_gf16_fast_ct_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat1_gf16_fast_ct_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat1_gf16_fast_ct_avx512_ -DMQOM3_PARAM_SECURITY=128 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=0 -DMQOM3_PARAM_OT_VARIANT=0 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat1_gf16_fast_ct.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat1_gf16_fast_ot.yml b/integration/liboqs/META_mqom3_cat1_gf16_fast_ot.yml
+index 6297c86..c97fd22 100644
+--- a/integration/liboqs/META_mqom3_cat1_gf16_fast_ot.yml
++++ b/integration/liboqs/META_mqom3_cat1_gf16_fast_ot.yml
+@@ -48,6 +48,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat1_gf16_fast_ot_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat1_gf16_fast_ot_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat1_gf16_fast_ot_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat1_gf16_fast_ot_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat1_gf16_fast_ot_avx512_ -DMQOM3_PARAM_SECURITY=128 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=0 -DMQOM3_PARAM_OT_VARIANT=1 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat1_gf16_fast_ot.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat1_gf16_short_ct.yml b/integration/liboqs/META_mqom3_cat1_gf16_short_ct.yml
+index ff0c1f2..b568524 100644
+--- a/integration/liboqs/META_mqom3_cat1_gf16_short_ct.yml
++++ b/integration/liboqs/META_mqom3_cat1_gf16_short_ct.yml
+@@ -48,6 +48,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat1_gf16_short_ct_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat1_gf16_short_ct_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat1_gf16_short_ct_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat1_gf16_short_ct_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat1_gf16_short_ct_avx512_ -DMQOM3_PARAM_SECURITY=128 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=1 -DMQOM3_PARAM_OT_VARIANT=0 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat1_gf16_short_ct.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat1_gf16_short_ot.yml b/integration/liboqs/META_mqom3_cat1_gf16_short_ot.yml
+index ed03ccb..5a7815c 100644
+--- a/integration/liboqs/META_mqom3_cat1_gf16_short_ot.yml
++++ b/integration/liboqs/META_mqom3_cat1_gf16_short_ot.yml
+@@ -48,6 +48,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat1_gf16_short_ot_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat1_gf16_short_ot_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat1_gf16_short_ot_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat1_gf16_short_ot_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat1_gf16_short_ot_avx512_ -DMQOM3_PARAM_SECURITY=128 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=1 -DMQOM3_PARAM_OT_VARIANT=1 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat1_gf16_short_ot.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat1_gf2_shorter_ct.yml b/integration/liboqs/META_mqom3_cat1_gf2_shorter_ct.yml
+index 35b6f0c..28b409f 100644
+--- a/integration/liboqs/META_mqom3_cat1_gf2_shorter_ct.yml
++++ b/integration/liboqs/META_mqom3_cat1_gf2_shorter_ct.yml
+@@ -48,6 +48,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat1_gf2_shorter_ct_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat1_gf2_shorter_ct_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat1_gf2_shorter_ct_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat1_gf2_shorter_ct_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat1_gf2_shorter_ct_avx512_ -DMQOM3_PARAM_SECURITY=128 -DMQOM3_PARAM_BASE_FIELD=1 -DMQOM3_PARAM_TRADEOFF=2 -DMQOM3_PARAM_OT_VARIANT=0 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat1_gf2_shorter_ct.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat1_gf2_shorter_ot.yml b/integration/liboqs/META_mqom3_cat1_gf2_shorter_ot.yml
+index a6ddd28..7cb85f0 100644
+--- a/integration/liboqs/META_mqom3_cat1_gf2_shorter_ot.yml
++++ b/integration/liboqs/META_mqom3_cat1_gf2_shorter_ot.yml
+@@ -48,6 +48,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat1_gf2_shorter_ot_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat1_gf2_shorter_ot_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat1_gf2_shorter_ot_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat1_gf2_shorter_ot_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat1_gf2_shorter_ot_avx512_ -DMQOM3_PARAM_SECURITY=128 -DMQOM3_PARAM_BASE_FIELD=1 -DMQOM3_PARAM_TRADEOFF=2 -DMQOM3_PARAM_OT_VARIANT=1 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat1_gf2_shorter_ot.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat3_gf16_fast_ct.yml b/integration/liboqs/META_mqom3_cat3_gf16_fast_ct.yml
+index 2b36372..2935c1b 100644
+--- a/integration/liboqs/META_mqom3_cat3_gf16_fast_ct.yml
++++ b/integration/liboqs/META_mqom3_cat3_gf16_fast_ct.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat3_gf16_fast_ct_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat3_gf16_fast_ct_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat3_gf16_fast_ct_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat3_gf16_fast_ct_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat3_gf16_fast_ct_avx512_ -DMQOM3_PARAM_SECURITY=192 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=0 -DMQOM3_PARAM_OT_VARIANT=0 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat3_gf16_fast_ct.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat3_gf16_fast_ot.yml b/integration/liboqs/META_mqom3_cat3_gf16_fast_ot.yml
+index e5f14ae..21bd670 100644
+--- a/integration/liboqs/META_mqom3_cat3_gf16_fast_ot.yml
++++ b/integration/liboqs/META_mqom3_cat3_gf16_fast_ot.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat3_gf16_fast_ot_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat3_gf16_fast_ot_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat3_gf16_fast_ot_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat3_gf16_fast_ot_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat3_gf16_fast_ot_avx512_ -DMQOM3_PARAM_SECURITY=192 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=0 -DMQOM3_PARAM_OT_VARIANT=1 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat3_gf16_fast_ot.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat3_gf16_short_ct.yml b/integration/liboqs/META_mqom3_cat3_gf16_short_ct.yml
+index d202f37..013ab85 100644
+--- a/integration/liboqs/META_mqom3_cat3_gf16_short_ct.yml
++++ b/integration/liboqs/META_mqom3_cat3_gf16_short_ct.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat3_gf16_short_ct_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat3_gf16_short_ct_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat3_gf16_short_ct_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat3_gf16_short_ct_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat3_gf16_short_ct_avx512_ -DMQOM3_PARAM_SECURITY=192 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=1 -DMQOM3_PARAM_OT_VARIANT=0 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat3_gf16_short_ct.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat3_gf16_short_ot.yml b/integration/liboqs/META_mqom3_cat3_gf16_short_ot.yml
+index e44d80f..69ff9c4 100644
+--- a/integration/liboqs/META_mqom3_cat3_gf16_short_ot.yml
++++ b/integration/liboqs/META_mqom3_cat3_gf16_short_ot.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat3_gf16_short_ot_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat3_gf16_short_ot_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat3_gf16_short_ot_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat3_gf16_short_ot_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat3_gf16_short_ot_avx512_ -DMQOM3_PARAM_SECURITY=192 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=1 -DMQOM3_PARAM_OT_VARIANT=1 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat3_gf16_short_ot.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat3_gf2_shorter_ct.yml b/integration/liboqs/META_mqom3_cat3_gf2_shorter_ct.yml
+index 2bde80f..851bb7b 100644
+--- a/integration/liboqs/META_mqom3_cat3_gf2_shorter_ct.yml
++++ b/integration/liboqs/META_mqom3_cat3_gf2_shorter_ct.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat3_gf2_shorter_ct_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat3_gf2_shorter_ct_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat3_gf2_shorter_ct_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat3_gf2_shorter_ct_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat3_gf2_shorter_ct_avx512_ -DMQOM3_PARAM_SECURITY=192 -DMQOM3_PARAM_BASE_FIELD=1 -DMQOM3_PARAM_TRADEOFF=2 -DMQOM3_PARAM_OT_VARIANT=0 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat3_gf2_shorter_ct.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat3_gf2_shorter_ot.yml b/integration/liboqs/META_mqom3_cat3_gf2_shorter_ot.yml
+index b518b14..cbd6ab9 100644
+--- a/integration/liboqs/META_mqom3_cat3_gf2_shorter_ot.yml
++++ b/integration/liboqs/META_mqom3_cat3_gf2_shorter_ot.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat3_gf2_shorter_ot_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat3_gf2_shorter_ot_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat3_gf2_shorter_ot_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat3_gf2_shorter_ot_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat3_gf2_shorter_ot_avx512_ -DMQOM3_PARAM_SECURITY=192 -DMQOM3_PARAM_BASE_FIELD=1 -DMQOM3_PARAM_TRADEOFF=2 -DMQOM3_PARAM_OT_VARIANT=1 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat3_gf2_shorter_ot.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat5_gf16_fast_ct.yml b/integration/liboqs/META_mqom3_cat5_gf16_fast_ct.yml
+index eb4feb0..b7be6a9 100644
+--- a/integration/liboqs/META_mqom3_cat5_gf16_fast_ct.yml
++++ b/integration/liboqs/META_mqom3_cat5_gf16_fast_ct.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat5_gf16_fast_ct_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat5_gf16_fast_ct_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat5_gf16_fast_ct_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat5_gf16_fast_ct_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat5_gf16_fast_ct_avx512_ -DMQOM3_PARAM_SECURITY=256 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=0 -DMQOM3_PARAM_OT_VARIANT=0 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat5_gf16_fast_ct.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat5_gf16_fast_ot.yml b/integration/liboqs/META_mqom3_cat5_gf16_fast_ot.yml
+index 05d28ee..509a5f6 100644
+--- a/integration/liboqs/META_mqom3_cat5_gf16_fast_ot.yml
++++ b/integration/liboqs/META_mqom3_cat5_gf16_fast_ot.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat5_gf16_fast_ot_avx512_ -DMQOM3_PARAM_SECURITY=256 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=0 -DMQOM3_PARAM_OT_VARIANT=1 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat5_gf16_fast_ot.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat5_gf16_short_ct.yml b/integration/liboqs/META_mqom3_cat5_gf16_short_ct.yml
+index 8182aa8..1626d75 100644
+--- a/integration/liboqs/META_mqom3_cat5_gf16_short_ct.yml
++++ b/integration/liboqs/META_mqom3_cat5_gf16_short_ct.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat5_gf16_short_ct_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat5_gf16_short_ct_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat5_gf16_short_ct_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat5_gf16_short_ct_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat5_gf16_short_ct_avx512_ -DMQOM3_PARAM_SECURITY=256 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=1 -DMQOM3_PARAM_OT_VARIANT=0 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat5_gf16_short_ct.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat5_gf16_short_ot.yml b/integration/liboqs/META_mqom3_cat5_gf16_short_ot.yml
+index fba9267..72e1bf4 100644
+--- a/integration/liboqs/META_mqom3_cat5_gf16_short_ot.yml
++++ b/integration/liboqs/META_mqom3_cat5_gf16_short_ot.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat5_gf16_short_ot_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat5_gf16_short_ot_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat5_gf16_short_ot_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat5_gf16_short_ot_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat5_gf16_short_ot_avx512_ -DMQOM3_PARAM_SECURITY=256 -DMQOM3_PARAM_BASE_FIELD=4 -DMQOM3_PARAM_TRADEOFF=1 -DMQOM3_PARAM_OT_VARIANT=1 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat5_gf16_short_ot.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat5_gf2_shorter_ct.yml b/integration/liboqs/META_mqom3_cat5_gf2_shorter_ct.yml
+index 352a1b3..4186e1a 100644
+--- a/integration/liboqs/META_mqom3_cat5_gf2_shorter_ct.yml
++++ b/integration/liboqs/META_mqom3_cat5_gf2_shorter_ct.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat5_gf2_shorter_ct_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat5_gf2_shorter_ct_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat5_gf2_shorter_ct_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat5_gf2_shorter_ct_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat5_gf2_shorter_ct_avx512_ -DMQOM3_PARAM_SECURITY=256 -DMQOM3_PARAM_BASE_FIELD=1 -DMQOM3_PARAM_TRADEOFF=2 -DMQOM3_PARAM_OT_VARIANT=0 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat5_gf2_shorter_ct.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .
+diff --git a/integration/liboqs/META_mqom3_cat5_gf2_shorter_ot.yml b/integration/liboqs/META_mqom3_cat5_gf2_shorter_ot.yml
+index 11543cf..0e1de42 100644
+--- a/integration/liboqs/META_mqom3_cat5_gf2_shorter_ot.yml
++++ b/integration/liboqs/META_mqom3_cat5_gf2_shorter_ot.yml
+@@ -47,6 +47,31 @@ implementations:
+     large-stack-usage: false
+     memory_optimized: true
+     supported-platforms: all
++  - name: avx512
++    version: 3.0
++    folder_name: .
++    signature_keypair: oqs_sig_pubapi_mqom3_cat5_gf2_shorter_ot_avx512_crypto_sign_keypair
++    signature_signature: oqs_sig_pubapi_mqom3_cat5_gf2_shorter_ot_avx512_crypto_sign_signature
++    signature_verify: oqs_sig_pubapi_mqom3_cat5_gf2_shorter_ot_avx512_crypto_sign_verify
++    compile_opts: -DMQOM3_FOR_LIBOQS -DAPPLY_PUBLIC_API_NAMESPACE=oqs_sig_pubapi_mqom3_cat5_gf2_shorter_ot_avx512_ -DAPPLY_NAMESPACE=oqs_sig_private_mqom3_cat5_gf2_shorter_ot_avx512_ -DMQOM3_PARAM_SECURITY=256 -DMQOM3_PARAM_BASE_FIELD=1 -DMQOM3_PARAM_TRADEOFF=2 -DMQOM3_PARAM_OT_VARIANT=1 -DNO_EMBEDDED_SRAM_SECTION -DAES_GRINDING_X4 -DBLC_SEEDEXPAND_CACHE -DUSE_PIOP_CACHE -DUSE_XOF_X4 -DUSE_ENC_X8 -DFIELDS_AVX512 -DRIJNDAEL_AES_NI -DLARGE_TREE_BFS
++    sources:  parameters/mqom3_parameters_cat5_gf2_shorter_ot.h
++    common_dep: mqom_common
++    no-secret-dependent-branching-claimed: true
++    no-secret-dependent-branching-checked-by-valgrind: true
++    large-stack-usage: true
++    memory_optimized: false
++    supported_platforms:
++    - architecture: x86_64
++      operating_systems:
++      - Linux
++      - Darwin
++      required_flags:
++      - avx512
++      - avx512vl
++      - avx512vbmi
++      - avx512vpopcntdq
++      - gfni
++      - aes
+   - name: avx2
+     version: 3.0
+     folder_name: .

@@ -1,149 +1,366 @@
 name: SDitH
 type: signature
+principal-submitters:
+- SDitH team (no author list is included in the NIST Round 3 package)
+crypto-assumption: Hardness of the syndrome decoding problem (VOLE-in-the-head variant)
+website: https://sdith.org/
 nist-round: 3
 spec-version: NIST Additional Digital Signatures Round 3
+standardization-status: Under [NIST](https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures)
+  consideration (additional signatures, Round 3)
+oqs-support-tier: 3
+upstream-maintenance: Best effort
+upstream-statement-url: null
+primary-upstream:
+  source: https://round3bin.local/sdith/commit/413dbdf3694bd98c86690f92f69fe1bec1db01ce
+    with copy_from_upstream patches
+  spdx-license-identifier: Unknown (no license file in the NIST Round 3 package)
 parameter-sets:
-- name: sdith_cat1_fast_cipherpow_avx2
+- name: SDitH-CAT1-SHORT
+  oqs_alg: OQS_SIG_alg_sdith_cat1_short
   claimed-nist-level: 1
   claimed-security: EUF-CMA
   length-public-key: 70
   length-secret-key: 147
-  length-signature: 4643
-- name: sdith_cat1_fast_cipherpow_ref
-  claimed-nist-level: 1
-  claimed-security: EUF-CMA
-  length-public-key: 70
-  length-secret-key: 147
-  length-signature: 4643
-- name: sdith_cat1_fast_avx2
+  length-signature: 3721
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT1-FAST
+  oqs_alg: OQS_SIG_alg_sdith_cat1_fast
   claimed-nist-level: 1
   claimed-security: EUF-CMA
   length-public-key: 70
   length-secret-key: 147
   length-signature: 4914
-- name: sdith_cat1_fast_ref
-  claimed-nist-level: 1
-  claimed-security: EUF-CMA
-  length-public-key: 70
-  length-secret-key: 147
-  length-signature: 4914
-- name: sdith_cat1_short_cipherpow_avx2
-  claimed-nist-level: 1
-  claimed-security: EUF-CMA
-  length-public-key: 70
-  length-secret-key: 147
-  length-signature: 3721
-- name: sdith_cat1_short_cipherpow_ref
-  claimed-nist-level: 1
-  claimed-security: EUF-CMA
-  length-public-key: 70
-  length-secret-key: 147
-  length-signature: 3721
-- name: sdith_cat1_short_avx2
-  claimed-nist-level: 1
-  claimed-security: EUF-CMA
-  length-public-key: 70
-  length-secret-key: 147
-  length-signature: 3721
-- name: sdith_cat1_short_ref
-  claimed-nist-level: 1
-  claimed-security: EUF-CMA
-  length-public-key: 70
-  length-secret-key: 147
-  length-signature: 3721
-- name: sdith_cat3_fast_cipherpow_avx2
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT3-SHORT
+  oqs_alg: OQS_SIG_alg_sdith_cat3_short
   claimed-nist-level: 3
   claimed-security: EUF-CMA
   length-public-key: 98
   length-secret-key: 208
-  length-signature: 10452
-- name: sdith_cat3_fast_cipherpow_ref
-  claimed-nist-level: 3
-  claimed-security: EUF-CMA
-  length-public-key: 98
-  length-secret-key: 208
-  length-signature: 10452
-- name: sdith_cat3_fast_avx2
+  length-signature: 8484
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT3-FAST
+  oqs_alg: OQS_SIG_alg_sdith_cat3_fast
   claimed-nist-level: 3
   claimed-security: EUF-CMA
   length-public-key: 98
   length-secret-key: 208
   length-signature: 10852
-- name: sdith_cat3_fast_ref
-  claimed-nist-level: 3
-  claimed-security: EUF-CMA
-  length-public-key: 98
-  length-secret-key: 208
-  length-signature: 10852
-- name: sdith_cat3_short_cipherpow_avx2
-  claimed-nist-level: 3
-  claimed-security: EUF-CMA
-  length-public-key: 98
-  length-secret-key: 208
-  length-signature: 8484
-- name: sdith_cat3_short_cipherpow_ref
-  claimed-nist-level: 3
-  claimed-security: EUF-CMA
-  length-public-key: 98
-  length-secret-key: 208
-  length-signature: 8484
-- name: sdith_cat3_short_avx2
-  claimed-nist-level: 3
-  claimed-security: EUF-CMA
-  length-public-key: 98
-  length-secret-key: 208
-  length-signature: 8484
-- name: sdith_cat3_short_ref
-  claimed-nist-level: 3
-  claimed-security: EUF-CMA
-  length-public-key: 98
-  length-secret-key: 208
-  length-signature: 8484
-- name: sdith_cat5_fast_cipherpow_avx2
-  claimed-nist-level: 5
-  claimed-security: EUF-CMA
-  length-public-key: 132
-  length-secret-key: 275
-  length-signature: 19144
-- name: sdith_cat5_fast_cipherpow_ref
-  claimed-nist-level: 5
-  claimed-security: EUF-CMA
-  length-public-key: 132
-  length-secret-key: 275
-  length-signature: 19144
-- name: sdith_cat5_fast_avx2
-  claimed-nist-level: 5
-  claimed-security: EUF-CMA
-  length-public-key: 132
-  length-secret-key: 275
-  length-signature: 19144
-- name: sdith_cat5_fast_ref
-  claimed-nist-level: 5
-  claimed-security: EUF-CMA
-  length-public-key: 132
-  length-secret-key: 275
-  length-signature: 19144
-- name: sdith_cat5_short_cipherpow_avx2
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT5-SHORT
+  oqs_alg: OQS_SIG_alg_sdith_cat5_short
   claimed-nist-level: 5
   claimed-security: EUF-CMA
   length-public-key: 132
   length-secret-key: 275
   length-signature: 15147
-- name: sdith_cat5_short_cipherpow_ref
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT5-FAST
+  oqs_alg: OQS_SIG_alg_sdith_cat5_fast
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 132
+  length-secret-key: 275
+  length-signature: 19144
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT1-SHORT-CIPHERPOW
+  oqs_alg: OQS_SIG_alg_sdith_cat1_short_cipherpow
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 70
+  length-secret-key: 147
+  length-signature: 3721
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT1-FAST-CIPHERPOW
+  oqs_alg: OQS_SIG_alg_sdith_cat1_fast_cipherpow
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 70
+  length-secret-key: 147
+  length-signature: 4643
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT3-SHORT-CIPHERPOW
+  oqs_alg: OQS_SIG_alg_sdith_cat3_short_cipherpow
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 98
+  length-secret-key: 208
+  length-signature: 8484
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT3-FAST-CIPHERPOW
+  oqs_alg: OQS_SIG_alg_sdith_cat3_fast_cipherpow
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 98
+  length-secret-key: 208
+  length-signature: 10452
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT5-SHORT-CIPHERPOW
+  oqs_alg: OQS_SIG_alg_sdith_cat5_short_cipherpow
   claimed-nist-level: 5
   claimed-security: EUF-CMA
   length-public-key: 132
   length-secret-key: 275
   length-signature: 15147
-- name: sdith_cat5_short_avx2
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT5-FAST-CIPHERPOW
+  oqs_alg: OQS_SIG_alg_sdith_cat5_fast_cipherpow
   claimed-nist-level: 5
   claimed-security: EUF-CMA
   length-public-key: 132
   length-secret-key: 275
-  length-signature: 15147
-- name: sdith_cat5_short_ref
-  claimed-nist-level: 5
-  claimed-security: EUF-CMA
-  length-public-key: 132
-  length-secret-key: 275
-  length-signature: 15147
+  length-signature: 19144
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false

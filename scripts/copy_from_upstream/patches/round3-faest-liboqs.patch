@@ -1,0 +1,1802 @@
+diff --git a/Reference_Implementation/faest_128f/bavc.c b/Reference_Implementation/faest_128f/bavc.c
+index c58ee6d..cb68731 100644
+--- a/Reference_Implementation/faest_128f/bavc.c
++++ b/Reference_Implementation/faest_128f/bavc.c
+@@ -32,7 +32,7 @@ static void expand_seeds(uint8_t* nodes, const uint8_t* iv, const faest_paramset
+ static uint8_t* generate_seeds(const uint8_t* root_seed, const uint8_t* iv,
+                                const faest_paramset_t* params) {
+   unsigned int lambda_bytes = params->lambda / 8;
+-  uint8_t* nodes            = calloc(2 * params->L - 1, lambda_bytes);
++  uint8_t* nodes            = OQS_MEM_calloc(2 * params->L - 1, lambda_bytes);
+   assert(nodes);
+ 
+   memcpy(NODE(nodes, 0, lambda_bytes), root_seed, lambda_bytes);
+@@ -227,9 +227,9 @@ static void bavc_commit_faest(bavc_t* bavc, const uint8_t* root_key, const uint8
+   uint8_t* nodes = generate_seeds(root_key, iv, params);
+ 
+   // Initialzing stuff
+-  bavc->h   = malloc(lambda_bytes * 2);
+-  bavc->com = malloc(L * com_size);
+-  bavc->sd  = malloc(L * lambda_bytes);
++  bavc->h   = OQS_MEM_malloc(lambda_bytes * 2);
++  bavc->com = OQS_MEM_malloc(L * com_size);
++  bavc->sd  = OQS_MEM_malloc(L * lambda_bytes);
+   assert(bavc->h && bavc->com && bavc->sd);
+ 
+   // Step: 1..3
+@@ -276,9 +276,9 @@ static void bavc_commit_faest_em(bavc_t* bavc, const uint8_t* rootKey, const uin
+   uint8_t* nodes = generate_seeds(rootKey, iv, params);
+ 
+   // Initialzing stuff
+-  bavc->h   = malloc(lambda_bytes * 2);
+-  bavc->com = malloc(L * com_size);
+-  bavc->sd  = malloc(L * lambda_bytes);
++  bavc->h   = OQS_MEM_malloc(lambda_bytes * 2);
++  bavc->com = OQS_MEM_malloc(L * com_size);
++  bavc->sd  = OQS_MEM_malloc(L * lambda_bytes);
+   assert(bavc->h && bavc->com && bavc->sd);
+ 
+   // Step: 1..3
+@@ -336,7 +336,7 @@ bool bavc_open(uint8_t* decom_i, const bavc_t* vc, const uint16_t* i_delta,
+   uint8_t* decom_i_end = decom_i + com_size * tau + params->T_open * lambda_bytes;
+ 
+   // Step 5
+-  uint8_t* s = calloc((2 * L - 1 + 7) / 8, 1);
++  uint8_t* s = OQS_MEM_calloc((2 * L - 1 + 7) / 8, 1);
+   assert(s);
+   // Step 6
+   unsigned int nh = 0;
+@@ -356,7 +356,7 @@ bool bavc_open(uint8_t* decom_i, const bavc_t* vc, const uint16_t* i_delta,
+ 
+   // Step 16..17
+   if (nh - 2 * tau + 1 > params->T_open) {
+-    free(s);
++    OQS_MEM_insecure_free(s);
+     return false;
+   }
+ 
+@@ -378,7 +378,7 @@ bool bavc_open(uint8_t* decom_i, const bavc_t* vc, const uint16_t* i_delta,
+ 
+   memset(decom_i, 0, decom_i_end - decom_i);
+ 
+-  free(s);
++  OQS_MEM_insecure_free(s);
+   return true;
+ }
+ 
+@@ -551,14 +551,14 @@ static bool bavc_reconstruct_faest(bavc_rec_t* bavc_rec, const uint8_t* decom_i,
+   const unsigned int lambda_bytes = lambda / 8;
+ 
+   // Step 6
+-  uint8_t* s = calloc((2 * L - 1 + 7) / 8, 1);
++  uint8_t* s = OQS_MEM_calloc((2 * L - 1 + 7) / 8, 1);
+   assert(s);
+-  uint8_t* keys = calloc(2 * params->L - 1, lambda_bytes);
++  uint8_t* keys = OQS_MEM_calloc(2 * params->L - 1, lambda_bytes);
+   assert(keys);
+ 
+   if (!reconstruct_keys(s, keys, decom_i, i_delta, iv, params)) {
+-    free(keys);
+-    free(s);
++    OQS_MEM_insecure_free(keys);
++    OQS_MEM_insecure_free(s);
+     return false;
+   }
+ 
+@@ -582,8 +582,8 @@ static bool bavc_reconstruct_faest(bavc_rec_t* bavc_rec, const uint8_t* decom_i,
+ 
+   H1_final(&h1_com_ctx, bavc_rec->h, lambda_bytes * 2);
+ 
+-  free(keys);
+-  free(s);
++  OQS_MEM_insecure_free(keys);
++  OQS_MEM_insecure_free(s);
+   return true;
+ }
+ 
+@@ -600,15 +600,15 @@ static bool bavc_reconstruct_faest_em(bavc_rec_t* bavc_rec, const uint8_t* decom
+   const unsigned int com_size     = lambda_bytes * 2; // size of com_ij
+ 
+   // Step 6
+-  uint8_t* s = calloc((2 * L - 1 + 7) / 8, 1);
++  uint8_t* s = OQS_MEM_calloc((2 * L - 1 + 7) / 8, 1);
+   assert(s);
+-  uint8_t* keys = calloc(2 * params->L - 1, lambda_bytes);
++  uint8_t* keys = OQS_MEM_calloc(2 * params->L - 1, lambda_bytes);
+   assert(keys);
+ 
+   // Step 7..10
+   if (!reconstruct_keys(s, keys, decom_i, i_delta, iv, params)) {
+-    free(keys);
+-    free(s);
++    OQS_MEM_insecure_free(keys);
++    OQS_MEM_insecure_free(s);
+     return false;
+   }
+ 
+@@ -640,8 +640,8 @@ static bool bavc_reconstruct_faest_em(bavc_rec_t* bavc_rec, const uint8_t* decom
+ 
+   H1_final(&h1_com_ctx, bavc_rec->h, lambda_bytes * 2);
+ 
+-  free(keys);
+-  free(s);
++  OQS_MEM_insecure_free(keys);
++  OQS_MEM_insecure_free(s);
+   return true;
+ }
+ 
+@@ -652,8 +652,8 @@ bool bavc_reconstruct(bavc_rec_t* bavc_rec, const uint8_t* decom_i, const uint16
+ }
+ 
+ void bavc_clear(bavc_t* com) {
+-  free(com->sd);
+-  free(com->com);
+-  free(com->h);
+-  free(com->k);
++  OQS_MEM_insecure_free(com->sd);
++  OQS_MEM_insecure_free(com->com);
++  OQS_MEM_insecure_free(com->h);
++  OQS_MEM_insecure_free(com->k);
+ }
+diff --git a/Reference_Implementation/faest_128f/compat.h b/Reference_Implementation/faest_128f/compat.h
+index a63f3c9..d71597d 100644
+--- a/Reference_Implementation/faest_128f/compat.h
++++ b/Reference_Implementation/faest_128f/compat.h
+@@ -67,7 +67,7 @@
+ #include <stdlib.h>
+ 
+ #define faest_aligned_alloc(alignment, size) aligned_alloc((alignment), (size))
+-#define faest_aligned_free(ptr) free((ptr))
++#define faest_aligned_free(ptr) free((ptr)) // IGNORE memory-check
+ #else
+ FAEST_BEGIN_C_DECL
+ 
+diff --git a/Reference_Implementation/faest_128f/faest_aes_128.c b/Reference_Implementation/faest_128f/faest_aes_128.c
+index 3cce441..16eef35 100644
+--- a/Reference_Implementation/faest_128f/faest_aes_128.c
++++ b/Reference_Implementation/faest_128f/faest_aes_128.c
+@@ -643,7 +643,7 @@ static void aes_SSS_inverse_sbox_eval_prover(bfSSS_t** b_deg, const uint8_t* s_d
+                                              const bfSSS_t* s_dash_dash_tag, unsigned int Nst) {
+   const unsigned int Nstbytes = Nst * 4;
+ 
+-  uint8_t* s     = malloc(Nstbytes);
++  uint8_t* s     = OQS_MEM_malloc(Nstbytes);
+   bfSSS_t* s_tag = BFSSS_ALLOC(Nstbytes * 8 * 3);
+   aes_SSS_inverse_affine_prover(s, s_tag, s_dash_dash, s_dash_dash_tag, Nst);
+ 
+@@ -651,7 +651,7 @@ static void aes_SSS_inverse_sbox_eval_prover(bfSSS_t** b_deg, const uint8_t* s_d
+   bfSSS_t* state_conj_tag = state_conj + Nstbytes * 8;
+ 
+   aes_SSS_f256_f2_conjugates_1(state_conj, s, Nst);
+-  free(s);
++  OQS_MEM_insecure_free(s);
+   aes_SSS_f256_f2_conjugates_SSS(state_conj_tag, s_tag, Nst);
+ 
+   for (unsigned int j = 0; j < Nstbytes; j++) {
+@@ -870,7 +870,7 @@ static void aes_SSS_expkey_constraints_prover(zk_hash_SSS_7_ctx* hasher, uint8_t
+   // line 1
+   aes_SSS_keyexp_forward_prover(k, k_tag, w, w_tag);
+   // line 2
+-  uint8_t* w_flat     = malloc(Ske);
++  uint8_t* w_flat     = OQS_MEM_malloc(Ske);
+   bfSSS_t* w_flat_tag = BFSSS_ALLOC(8 * Ske);
+   assert(w_flat);
+   assert(w_flat_tag);
+@@ -936,7 +936,7 @@ static void aes_SSS_expkey_constraints_prover(zk_hash_SSS_7_ctx* hasher, uint8_t
+     }
+   }
+   faest_aligned_free(w_flat_tag);
+-  free(w_flat);
++  OQS_MEM_insecure_free(w_flat);
+ }
+ 
+ static void aes_SSS_expkey_constraints_verifier(zk_hash_SSS_ctx* hasher, bfSSS_t* k_key,
+@@ -1010,7 +1010,7 @@ static void aes_SSS_enc_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint
+   const unsigned int Nstbytes = Nstbits / 8;
+ 
+   /// line 1
+-  uint8_t* state_bits = malloc(4 * Nstbytes);
++  uint8_t* state_bits = OQS_MEM_malloc(4 * Nstbytes);
+   bfSSS_t* state_bits_tag =
+       BFSSS_ALLOC(Nstbits + 5 * 8 * Nstbytes + 3 * Nstbits + 8 * Nstbytes + 18 * Nstbytes);
+   assert(state_bits);
+@@ -1103,7 +1103,7 @@ static void aes_SSS_enc_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint
+   }
+ 
+   faest_aligned_free(state_bits_tag);
+-  free(state_bits);
++  OQS_MEM_insecure_free(state_bits);
+ }
+ 
+ static void aes_SSS_enc_constraints_verifier(zk_hash_SSS_ctx* hasher, const bfSSS_t* owf_in_key,
+@@ -1200,7 +1200,7 @@ static void aes_SSS_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint8_t*
+   zk_hash_SSS_7_raise_and_update(hasher, &tmp, &v1);
+ 
+   // line 7
+-  uint8_t* in        = malloc((beta + FAEST_SSS_R + 2) * blocksize / 8);
++  uint8_t* in        = OQS_MEM_malloc((beta + FAEST_SSS_R + 2) * blocksize / 8);
+   uint8_t* out       = &in[blocksize / 8];
+   uint8_t* rkeys     = &in[(beta + 1) * blocksize / 8];
+   bfSSS_t* in_tag    = BFSSS_ALLOC(blocksize * (beta + FAEST_SSS_R + 2));
+@@ -1254,7 +1254,7 @@ static void aes_SSS_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint8_t*
+   }
+ 
+   faest_aligned_free(in_tag);
+-  free(in);
++  OQS_MEM_insecure_free(in);
+ }
+ 
+ // OWF CONSTRAINTS VERIFIER
+diff --git a/Reference_Implementation/faest_128f/faest_aes_192.c b/Reference_Implementation/faest_128f/faest_aes_192.c
+index a73eac1..3454cac 100644
+--- a/Reference_Implementation/faest_128f/faest_aes_192.c
++++ b/Reference_Implementation/faest_128f/faest_aes_192.c
+@@ -643,7 +643,7 @@ static void aes_SSS_inverse_sbox_eval_prover(bfSSS_t** b_deg, const uint8_t* s_d
+                                              const bfSSS_t* s_dash_dash_tag, unsigned int Nst) {
+   const unsigned int Nstbytes = Nst * 4;
+ 
+-  uint8_t* s     = malloc(Nstbytes);
++  uint8_t* s     = OQS_MEM_malloc(Nstbytes);
+   bfSSS_t* s_tag = BFSSS_ALLOC(Nstbytes * 8 * 3);
+   aes_SSS_inverse_affine_prover(s, s_tag, s_dash_dash, s_dash_dash_tag, Nst);
+ 
+@@ -651,7 +651,7 @@ static void aes_SSS_inverse_sbox_eval_prover(bfSSS_t** b_deg, const uint8_t* s_d
+   bfSSS_t* state_conj_tag = state_conj + Nstbytes * 8;
+ 
+   aes_SSS_f256_f2_conjugates_1(state_conj, s, Nst);
+-  free(s);
++  OQS_MEM_insecure_free(s);
+   aes_SSS_f256_f2_conjugates_SSS(state_conj_tag, s_tag, Nst);
+ 
+   for (unsigned int j = 0; j < Nstbytes; j++) {
+@@ -870,7 +870,7 @@ static void aes_SSS_expkey_constraints_prover(zk_hash_SSS_7_ctx* hasher, uint8_t
+   // line 1
+   aes_SSS_keyexp_forward_prover(k, k_tag, w, w_tag);
+   // line 2
+-  uint8_t* w_flat     = malloc(Ske);
++  uint8_t* w_flat     = OQS_MEM_malloc(Ske);
+   bfSSS_t* w_flat_tag = BFSSS_ALLOC(8 * Ske);
+   assert(w_flat);
+   assert(w_flat_tag);
+@@ -936,7 +936,7 @@ static void aes_SSS_expkey_constraints_prover(zk_hash_SSS_7_ctx* hasher, uint8_t
+     }
+   }
+   faest_aligned_free(w_flat_tag);
+-  free(w_flat);
++  OQS_MEM_insecure_free(w_flat);
+ }
+ 
+ static void aes_SSS_expkey_constraints_verifier(zk_hash_SSS_ctx* hasher, bfSSS_t* k_key,
+@@ -1010,7 +1010,7 @@ static void aes_SSS_enc_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint
+   const unsigned int Nstbytes = Nstbits / 8;
+ 
+   /// line 1
+-  uint8_t* state_bits = malloc(4 * Nstbytes);
++  uint8_t* state_bits = OQS_MEM_malloc(4 * Nstbytes);
+   bfSSS_t* state_bits_tag =
+       BFSSS_ALLOC(Nstbits + 5 * 8 * Nstbytes + 3 * Nstbits + 8 * Nstbytes + 18 * Nstbytes);
+   assert(state_bits);
+@@ -1103,7 +1103,7 @@ static void aes_SSS_enc_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint
+   }
+ 
+   faest_aligned_free(state_bits_tag);
+-  free(state_bits);
++  OQS_MEM_insecure_free(state_bits);
+ }
+ 
+ static void aes_SSS_enc_constraints_verifier(zk_hash_SSS_ctx* hasher, const bfSSS_t* owf_in_key,
+@@ -1200,7 +1200,7 @@ static void aes_SSS_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint8_t*
+   zk_hash_SSS_7_raise_and_update(hasher, &tmp, &v1);
+ 
+   // line 7
+-  uint8_t* in        = malloc((beta + FAEST_SSS_R + 2) * blocksize / 8);
++  uint8_t* in        = OQS_MEM_malloc((beta + FAEST_SSS_R + 2) * blocksize / 8);
+   uint8_t* out       = &in[blocksize / 8];
+   uint8_t* rkeys     = &in[(beta + 1) * blocksize / 8];
+   bfSSS_t* in_tag    = BFSSS_ALLOC(blocksize * (beta + FAEST_SSS_R + 2));
+@@ -1254,7 +1254,7 @@ static void aes_SSS_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint8_t*
+   }
+ 
+   faest_aligned_free(in_tag);
+-  free(in);
++  OQS_MEM_insecure_free(in);
+ }
+ 
+ // OWF CONSTRAINTS VERIFIER
+diff --git a/Reference_Implementation/faest_128f/faest_aes_256.c b/Reference_Implementation/faest_128f/faest_aes_256.c
+index 5e8f697..9e2008e 100644
+--- a/Reference_Implementation/faest_128f/faest_aes_256.c
++++ b/Reference_Implementation/faest_128f/faest_aes_256.c
+@@ -643,7 +643,7 @@ static void aes_SSS_inverse_sbox_eval_prover(bfSSS_t** b_deg, const uint8_t* s_d
+                                              const bfSSS_t* s_dash_dash_tag, unsigned int Nst) {
+   const unsigned int Nstbytes = Nst * 4;
+ 
+-  uint8_t* s     = malloc(Nstbytes);
++  uint8_t* s     = OQS_MEM_malloc(Nstbytes);
+   bfSSS_t* s_tag = BFSSS_ALLOC(Nstbytes * 8 * 3);
+   aes_SSS_inverse_affine_prover(s, s_tag, s_dash_dash, s_dash_dash_tag, Nst);
+ 
+@@ -651,7 +651,7 @@ static void aes_SSS_inverse_sbox_eval_prover(bfSSS_t** b_deg, const uint8_t* s_d
+   bfSSS_t* state_conj_tag = state_conj + Nstbytes * 8;
+ 
+   aes_SSS_f256_f2_conjugates_1(state_conj, s, Nst);
+-  free(s);
++  OQS_MEM_insecure_free(s);
+   aes_SSS_f256_f2_conjugates_SSS(state_conj_tag, s_tag, Nst);
+ 
+   for (unsigned int j = 0; j < Nstbytes; j++) {
+@@ -870,7 +870,7 @@ static void aes_SSS_expkey_constraints_prover(zk_hash_SSS_7_ctx* hasher, uint8_t
+   // line 1
+   aes_SSS_keyexp_forward_prover(k, k_tag, w, w_tag);
+   // line 2
+-  uint8_t* w_flat     = malloc(Ske);
++  uint8_t* w_flat     = OQS_MEM_malloc(Ske);
+   bfSSS_t* w_flat_tag = BFSSS_ALLOC(8 * Ske);
+   assert(w_flat);
+   assert(w_flat_tag);
+@@ -936,7 +936,7 @@ static void aes_SSS_expkey_constraints_prover(zk_hash_SSS_7_ctx* hasher, uint8_t
+     }
+   }
+   faest_aligned_free(w_flat_tag);
+-  free(w_flat);
++  OQS_MEM_insecure_free(w_flat);
+ }
+ 
+ static void aes_SSS_expkey_constraints_verifier(zk_hash_SSS_ctx* hasher, bfSSS_t* k_key,
+@@ -1010,7 +1010,7 @@ static void aes_SSS_enc_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint
+   const unsigned int Nstbytes = Nstbits / 8;
+ 
+   /// line 1
+-  uint8_t* state_bits = malloc(4 * Nstbytes);
++  uint8_t* state_bits = OQS_MEM_malloc(4 * Nstbytes);
+   bfSSS_t* state_bits_tag =
+       BFSSS_ALLOC(Nstbits + 5 * 8 * Nstbytes + 3 * Nstbits + 8 * Nstbytes + 18 * Nstbytes);
+   assert(state_bits);
+@@ -1103,7 +1103,7 @@ static void aes_SSS_enc_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint
+   }
+ 
+   faest_aligned_free(state_bits_tag);
+-  free(state_bits);
++  OQS_MEM_insecure_free(state_bits);
+ }
+ 
+ static void aes_SSS_enc_constraints_verifier(zk_hash_SSS_ctx* hasher, const bfSSS_t* owf_in_key,
+@@ -1200,7 +1200,7 @@ static void aes_SSS_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint8_t*
+   zk_hash_SSS_7_raise_and_update(hasher, &tmp, &v1);
+ 
+   // line 7
+-  uint8_t* in        = malloc((beta + FAEST_SSS_R + 2) * blocksize / 8);
++  uint8_t* in        = OQS_MEM_malloc((beta + FAEST_SSS_R + 2) * blocksize / 8);
+   uint8_t* out       = &in[blocksize / 8];
+   uint8_t* rkeys     = &in[(beta + 1) * blocksize / 8];
+   bfSSS_t* in_tag    = BFSSS_ALLOC(blocksize * (beta + FAEST_SSS_R + 2));
+@@ -1254,7 +1254,7 @@ static void aes_SSS_constraints_prover(zk_hash_SSS_7_ctx* hasher, const uint8_t*
+   }
+ 
+   faest_aligned_free(in_tag);
+-  free(in);
++  OQS_MEM_insecure_free(in);
+ }
+ 
+ // OWF CONSTRAINTS VERIFIER
+diff --git a/Reference_Implementation/faest_128f/faest_impl.c b/Reference_Implementation/faest_128f/faest_impl.c
+index 2a04a08..def06a8 100644
+--- a/Reference_Implementation/faest_128f/faest_impl.c
++++ b/Reference_Implementation/faest_128f/faest_impl.c
+@@ -378,7 +378,7 @@ void faest_sign(uint8_t* sig, const uint8_t* msg, size_t msg_len, const uint8_t*
+ 
+   // line 6
+   bavc_t bavc;
+-  uint8_t* u = malloc(ell_bytes);
++  uint8_t* u = OQS_MEM_malloc(ell_bytes);
+   assert(u);
+ 
+   // Store u_bar and v_bar in V_row so that they can be hashed togeter. Also saves additional memory
+@@ -410,7 +410,7 @@ void faest_sign(uint8_t* sig, const uint8_t* msg, size_t msg_len, const uint8_t*
+     // for scan-build
+     assert(uh_0_bytes + lambda_bytes * 4 > 0);
+ 
+-    uint8_t* uh   = malloc(uh_0_bytes + lambda_bytes * 4);
++    uint8_t* uh   = OQS_MEM_malloc(uh_0_bytes + lambda_bytes * 4);
+     uint8_t* uh_0 = uh;
+ 
+     memset(uh_0, 0, uh_0_bytes);
+@@ -422,7 +422,7 @@ void faest_sign(uint8_t* sig, const uint8_t* msg, size_t msg_len, const uint8_t*
+ 
+     // line 8, line 11, line 12, line 13
+     vole_hash(signature_u_tilde(sig, params), chall_1, uh, ell, D_ZK, lambda);
+-    free(uh);
++    OQS_MEM_insecure_free(uh);
+ 
+     // To save memory consumption, the chall_2 is computed in an
+     // Init-Update-Finalize style as V_tilde is only fed into to the hash and not
+@@ -453,7 +453,7 @@ void faest_sign(uint8_t* sig, const uint8_t* msg, size_t msg_len, const uint8_t*
+               owf_output, chall_2, params);
+ 
+     free_pointer_array(&V_row);
+-    free(u);
++    OQS_MEM_insecure_free(u);
+     u = NULL;
+ 
+     // line 26
+diff --git a/Reference_Implementation/faest_128f/hash_shake.h b/Reference_Implementation/faest_128f/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_128f/hash_shake.h
++++ b/Reference_Implementation/faest_128f/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_128f/macros.h b/Reference_Implementation/faest_128f/macros.h
+index adfd82a..29fddc1 100644
+--- a/Reference_Implementation/faest_128f/macros.h
++++ b/Reference_Implementation/faest_128f/macros.h
+@@ -217,7 +217,7 @@
+ 
+ /* malloc attribute */
+ #if GNUC_CHECK(11, 0)
+-#define ATTR_MALLOC(arg) __attribute__((malloc, malloc(arg)))
++#define ATTR_MALLOC(arg) __attribute__((malloc, malloc(arg))) // IGNORE memory-check
+ #elif GNUC_CHECK(2, 96) || __has_attribute(malloc)
+ #define ATTR_MALLOC(arg) __attribute__((malloc))
+ #else
+diff --git a/Reference_Implementation/faest_128f/utils.c b/Reference_Implementation/faest_128f/utils.c
+index f18f594..1bf6668 100644
+--- a/Reference_Implementation/faest_128f/utils.c
++++ b/Reference_Implementation/faest_128f/utils.c
+@@ -507,9 +507,9 @@ void transpose_matrix(uint8_t** v, uint8_t** v_row_maj, unsigned int v_row_bits_
+ }
+ 
+ uint8_t** alloc_pointer_array(size_t rows, size_t columns) {
+-  uint8_t** array = malloc(rows * sizeof(uint8_t*));
++  uint8_t** array = OQS_MEM_malloc(rows * sizeof(uint8_t*));
+   assert(array);
+-  array[0] = calloc(rows, columns);
++  array[0] = OQS_MEM_calloc(rows, columns);
+   assert(array[0]);
+   for (unsigned int i = 1; i < rows; ++i) {
+     array[i] = array[0] + i * columns;
+@@ -519,7 +519,7 @@ uint8_t** alloc_pointer_array(size_t rows, size_t columns) {
+ }
+ 
+ void free_pointer_array(uint8_t*** ptr) {
+-  free((*ptr)[0]);
+-  free(*ptr);
++  OQS_MEM_insecure_free((*ptr)[0]);
++  OQS_MEM_insecure_free(*ptr);
+   *ptr = NULL;
+ }
+\ No newline at end of file
+diff --git a/Reference_Implementation/faest_128f/vole.c b/Reference_Implementation/faest_128f/vole.c
+index 16393c1..76f57d1 100644
+--- a/Reference_Implementation/faest_128f/vole.c
++++ b/Reference_Implementation/faest_128f/vole.c
+@@ -46,13 +46,13 @@ static void transpose_bit_matrix(uint8_t** dst, const uint8_t* src, unsigned int
+                                  unsigned int cols) {
+   const unsigned int src_row_bytes = (cols + 7) / 8;
+ 
+-  uint8_t** src_rows = malloc(rows * sizeof(*src_rows));
++  uint8_t** src_rows = OQS_MEM_malloc(rows * sizeof(*src_rows));
+   for (unsigned int row = 0; row < rows; ++row) {
+     src_rows[row] = (uint8_t*)src + row * src_row_bytes;
+   }
+ 
+   transpose_matrix(src_rows, dst, rows, cols);
+-  free(src_rows);
++  OQS_MEM_insecure_free(src_rows);
+ }
+ 
+ #if !defined(FAEST_TESTS)
+@@ -69,7 +69,7 @@ static
+   const unsigned int depth         = bavc_max_node_depth(i, tau_1, k);
+ 
+   // (depth + 1) x num_instances array of outlen; but we only need two rows at a time
+-  uint8_t* r = calloc(2 * num_instances, outlen);
++  uint8_t* r = OQS_MEM_calloc(2 * num_instances, outlen);
+ 
+ #define R(row, column) (r + (((row) % 2) * num_instances + (column)) * outlen)
+ #define V(idx) (v + (idx) * outlen)
+@@ -99,7 +99,7 @@ static
+   if (!sd0_bot && u != NULL) {
+     memcpy(u, R(depth, 0), outlen);
+   }
+-  free(r);
++  OQS_MEM_insecure_free(r);
+   return depth;
+ }
+ 
+@@ -127,7 +127,7 @@ void vole_commit(const uint8_t* rootKey, const uint8_t* iv, unsigned int ellhat,
+   // line 1
+   bavc_commit(bavc, rootKey, iv, params);
+ 
+-  uint8_t* ui = malloc(tau * ell_hat_bytes);
++  uint8_t* ui = OQS_MEM_malloc(tau * ell_hat_bytes);
+   assert(ui);
+ 
+   uint8_t** V = alloc_pointer_array(lambda, ell_hat_bytes);
+@@ -153,8 +153,8 @@ void vole_commit(const uint8_t* rootKey, const uint8_t* iv, unsigned int ellhat,
+   }
+ 
+   // line 10
+-  uint8_t* u_hi_all = malloc((N_MASK * w_grind + 7) / 8);
+-  uint8_t* u_hi     = calloc(N_MASK, w_grind_bytes);
++  uint8_t* u_hi_all = OQS_MEM_malloc((N_MASK * w_grind + 7) / 8);
++  uint8_t* u_hi     = OQS_MEM_calloc(N_MASK, w_grind_bytes);
+   prg(rootKey, iv, TWEAK_OFFSET - 1, u_hi_all, lambda, (N_MASK * w_grind + 7) / 8);
+ 
+   for (unsigned int n_mask_idx = 0; n_mask_idx < N_MASK; ++n_mask_idx) {
+@@ -163,8 +163,8 @@ void vole_commit(const uint8_t* rootKey, const uint8_t* iv, unsigned int ellhat,
+   }
+ 
+   // line 11
+-  uint8_t* u_low   = calloc(N_MASK, lambda_bytes);
+-  uint8_t* r_tilde = calloc(N_MASK, lambda_minus_w_grind_bytes);
++  uint8_t* u_low   = OQS_MEM_calloc(N_MASK, lambda_bytes);
++  uint8_t* r_tilde = OQS_MEM_calloc(N_MASK, lambda_minus_w_grind_bytes);
+   for (unsigned m = 0; m < N_MASK; ++m) {
+     unsigned int ell_m   = ell + m * bavc_max_node_depth(0, tau_1, k);
+     unsigned int bit_idx = 0;
+@@ -288,11 +288,11 @@ void vole_commit(const uint8_t* rootKey, const uint8_t* iv, unsigned int ellhat,
+   transpose_matrix(V_columns, V_dest, ell, lambda_minus_w_grind);
+   free_pointer_array(&V_columns);
+ 
+-  free(ui);
+-  free(u_hi_all);
+-  free(u_hi);
+-  free(u_low);
+-  free(r_tilde);
++  OQS_MEM_insecure_free(ui);
++  OQS_MEM_insecure_free(u_hi_all);
++  OQS_MEM_insecure_free(u_hi);
++  OQS_MEM_insecure_free(u_low);
++  OQS_MEM_insecure_free(r_tilde);
+ }
+ 
+ bool vole_reconstruct(uint8_t* com, uint8_t** Q_dest, const uint8_t* iv, const uint8_t* chall_3,
+@@ -327,16 +327,16 @@ bool vole_reconstruct(uint8_t* com, uint8_t** Q_dest, const uint8_t* iv, const u
+                      params->w_crt_words);
+   bavc_rec_t bavc_rec;
+   bavc_rec.h = com;
+-  bavc_rec.s = malloc((L - tau) * lambda_bytes);
++  bavc_rec.s = OQS_MEM_malloc((L - tau) * lambda_bytes);
+ 
+   // line 3
+   if (!bavc_rec.s || !bavc_reconstruct(&bavc_rec, decom_i, i_delta, iv, params)) {
+-    free(bavc_rec.s);
++    OQS_MEM_insecure_free(bavc_rec.s);
+     return false;
+   }
+ 
+-  uint8_t* sd   = malloc((1 << k) * lambda_bytes);
+-  uint8_t* qtmp = malloc(MAX_DEPTH * ellhat_bytes);
++  uint8_t* sd   = OQS_MEM_malloc((1 << k) * lambda_bytes);
++  uint8_t* qtmp = OQS_MEM_malloc(MAX_DEPTH * ellhat_bytes);
+   assert(sd);
+   assert(qtmp);
+ 
+@@ -371,11 +371,11 @@ bool vole_reconstruct(uint8_t* com, uint8_t** Q_dest, const uint8_t* iv, const u
+     }
+     sd_i += lambda_bytes * (Ni - 1);
+   }
+-  free(sd);
++  OQS_MEM_insecure_free(sd);
+   sd = NULL;
+-  free(bavc_rec.s);
++  OQS_MEM_insecure_free(bavc_rec.s);
+   bavc_rec.s = sd_i = NULL;
+-  free(qtmp);
++  OQS_MEM_insecure_free(qtmp);
+   qtmp = NULL;
+ 
+   uint8_t** Q_columns = alloc_pointer_array(ellhat, lambda_minus_w_grind_bytes);
+@@ -385,7 +385,7 @@ bool vole_reconstruct(uint8_t* com, uint8_t** Q_dest, const uint8_t* iv, const u
+   // delta_prime can be directly read from chall_3
+ 
+   // line 19
+-  uint8_t* r_tilde_prime = calloc(N_MASK, lambda_minus_w_grind_bytes);
++  uint8_t* r_tilde_prime = OQS_MEM_calloc(N_MASK, lambda_minus_w_grind_bytes);
+   // for scan-build
+   assert(lambda_minus_w_grind_bytes > 0);
+   for (unsigned int m = 0; m < N_MASK; m++) {
+@@ -468,7 +468,7 @@ bool vole_reconstruct(uint8_t* com, uint8_t** Q_dest, const uint8_t* iv, const u
+     xor_u8_array(q_bar + m * lambda_bytes, first_prod, second_prod, lambda_bytes);
+   }
+   free_pointer_array(&gate_inputs);
+-  free(r_tilde_prime);
++  OQS_MEM_insecure_free(r_tilde_prime);
+   r_tilde_prime = NULL;
+ 
+   // line 31
+diff --git a/Reference_Implementation/faest_128s/hash_shake.h b/Reference_Implementation/faest_128s/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_128s/hash_shake.h
++++ b/Reference_Implementation/faest_128s/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_192f/hash_shake.h b/Reference_Implementation/faest_192f/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_192f/hash_shake.h
++++ b/Reference_Implementation/faest_192f/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_192s/hash_shake.h b/Reference_Implementation/faest_192s/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_192s/hash_shake.h
++++ b/Reference_Implementation/faest_192s/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_256f/hash_shake.h b/Reference_Implementation/faest_256f/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_256f/hash_shake.h
++++ b/Reference_Implementation/faest_256f/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_256s/hash_shake.h b/Reference_Implementation/faest_256s/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_256s/hash_shake.h
++++ b/Reference_Implementation/faest_256s/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_em_128f/hash_shake.h b/Reference_Implementation/faest_em_128f/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_em_128f/hash_shake.h
++++ b/Reference_Implementation/faest_em_128f/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_em_128s/hash_shake.h b/Reference_Implementation/faest_em_128s/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_em_128s/hash_shake.h
++++ b/Reference_Implementation/faest_em_128s/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_em_192f/hash_shake.h b/Reference_Implementation/faest_em_192f/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_em_192f/hash_shake.h
++++ b/Reference_Implementation/faest_em_192f/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_em_192s/hash_shake.h b/Reference_Implementation/faest_em_192s/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_em_192s/hash_shake.h
++++ b/Reference_Implementation/faest_em_192s/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_em_256f/hash_shake.h b/Reference_Implementation/faest_em_256f/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_em_256f/hash_shake.h
++++ b/Reference_Implementation/faest_em_256f/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/Reference_Implementation/faest_em_256s/hash_shake.h b/Reference_Implementation/faest_em_256s/hash_shake.h
+index cda9754..37bd983 100644
+--- a/Reference_Implementation/faest_em_256s/hash_shake.h
++++ b/Reference_Implementation/faest_em_256s/hash_shake.h
+@@ -90,11 +90,11 @@ static inline void hash_init(hash_context* ctx, unsigned int security_param) {
+ static inline void hash_copy(hash_context* dst, const hash_context* src) {
+   if (!src->shake256) {
+     OQS_SHA3_shake128_inc_init(&dst->shake128_ctx);
+-    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, src->shake128_ctx);
++    OQS_SHA3_shake128_inc_ctx_clone(&dst->shake128_ctx, &src->shake128_ctx);
+     dst->shake256 = 0;
+   } else {
+     OQS_SHA3_shake256_inc_init(&dst->shake256_ctx);
+-    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, src->shake256_ctx);
++    OQS_SHA3_shake256_inc_ctx_clone(&dst->shake256_ctx, &src->shake256_ctx);
+     dst->shake256 = 1;
+   }
+ }
+diff --git a/integration/liboqs/FAEST-128f_META.yml b/integration/liboqs/FAEST-128f_META.yml
+new file mode 100644
+index 0000000..be75e2d
+--- /dev/null
++++ b/integration/liboqs/FAEST-128f_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-128f
++type: signature
++claimed-nist-level: 1
++length-public-key: 32
++length-secret-key: 32
++length-signature: 5170
++nistkat-sha256: a8dc23f6d66282f529c1cf52288566cc0af8650910aa0b00a3c7acc9be380bc9
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_128f
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_128f_oqs_keypair
++    signature_signature: faest_128f_oqs_signature
++    signature_verify: faest_128f_oqs_verify
++    sources: faest_128f.c faest_128f.h ../../integration/liboqs/faest_128f_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-128s_META.yml b/integration/liboqs/FAEST-128s_META.yml
+new file mode 100644
+index 0000000..0e1c097
+--- /dev/null
++++ b/integration/liboqs/FAEST-128s_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-128s
++type: signature
++claimed-nist-level: 1
++length-public-key: 32
++length-secret-key: 32
++length-signature: 4066
++nistkat-sha256: ac36ff496db5b30a8c4df1768100c0e804c4b627c8df85be27ebd3a14001ca13
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_128s
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_128s_oqs_keypair
++    signature_signature: faest_128s_oqs_signature
++    signature_verify: faest_128s_oqs_verify
++    sources: faest_128s.c faest_128s.h ../../integration/liboqs/faest_128s_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-192f_META.yml b/integration/liboqs/FAEST-192f_META.yml
+new file mode 100644
+index 0000000..6860946
+--- /dev/null
++++ b/integration/liboqs/FAEST-192f_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-192f
++type: signature
++claimed-nist-level: 3
++length-public-key: 48
++length-secret-key: 40
++length-signature: 11738
++nistkat-sha256: 0d8d585f17687dfad35159b02ebf9d7ed96983bcf4630fe1062f5a0690a3f632
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_192f
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_192f_oqs_keypair
++    signature_signature: faest_192f_oqs_signature
++    signature_verify: faest_192f_oqs_verify
++    sources: faest_192f.c faest_192f.h ../../integration/liboqs/faest_192f_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-192s_META.yml b/integration/liboqs/FAEST-192s_META.yml
+new file mode 100644
+index 0000000..14aef5b
+--- /dev/null
++++ b/integration/liboqs/FAEST-192s_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-192s
++type: signature
++claimed-nist-level: 3
++length-public-key: 48
++length-secret-key: 40
++length-signature: 9410
++nistkat-sha256: cdff1a6fc7d81eb03522b968a9af6e0db6295e00410c95ea6330c2bf1fa97148
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_192s
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_192s_oqs_keypair
++    signature_signature: faest_192s_oqs_signature
++    signature_verify: faest_192s_oqs_verify
++    sources: faest_192s.c faest_192s.h ../../integration/liboqs/faest_192s_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-256f_META.yml b/integration/liboqs/FAEST-256f_META.yml
+new file mode 100644
+index 0000000..ebc3caa
+--- /dev/null
++++ b/integration/liboqs/FAEST-256f_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-256f
++type: signature
++claimed-nist-level: 5
++length-public-key: 48
++length-secret-key: 48
++length-signature: 20856
++nistkat-sha256: 77db00b2d70791ed8f710bb226722357c5e155dc0ce596e9356aaf8d80f46f90
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_256f
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_256f_oqs_keypair
++    signature_signature: faest_256f_oqs_signature
++    signature_verify: faest_256f_oqs_verify
++    sources: faest_256f.c faest_256f.h ../../integration/liboqs/faest_256f_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-256s_META.yml b/integration/liboqs/FAEST-256s_META.yml
+new file mode 100644
+index 0000000..7bb794c
+--- /dev/null
++++ b/integration/liboqs/FAEST-256s_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-256s
++type: signature
++claimed-nist-level: 5
++length-public-key: 48
++length-secret-key: 48
++length-signature: 16626
++nistkat-sha256: 5573247ebd897e38930942910772d58b7fbfe969793a8326180f173131492295
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_256s
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_256s_oqs_keypair
++    signature_signature: faest_256s_oqs_signature
++    signature_verify: faest_256s_oqs_verify
++    sources: faest_256s.c faest_256s.h ../../integration/liboqs/faest_256s_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-EM-128f_META.yml b/integration/liboqs/FAEST-EM-128f_META.yml
+new file mode 100644
+index 0000000..caed7e4
+--- /dev/null
++++ b/integration/liboqs/FAEST-EM-128f_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-EM-128f
++type: signature
++claimed-nist-level: 1
++length-public-key: 32
++length-secret-key: 32
++length-signature: 4170
++nistkat-sha256: 585e5adc1a1edb610eeec10148e246db86758d0f77fc27137def3a2ab7238a2f
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_em_128f
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_em_128f_oqs_keypair
++    signature_signature: faest_em_128f_oqs_signature
++    signature_verify: faest_em_128f_oqs_verify
++    sources: faest_em_128f.c faest_em_128f.h ../../integration/liboqs/faest_em_128f_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-EM-128s_META.yml b/integration/liboqs/FAEST-EM-128s_META.yml
+new file mode 100644
+index 0000000..2617f8d
+--- /dev/null
++++ b/integration/liboqs/FAEST-EM-128s_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-EM-128s
++type: signature
++claimed-nist-level: 1
++length-public-key: 32
++length-secret-key: 32
++length-signature: 3466
++nistkat-sha256: ee087b31592cbd1eabc34882fbe22d3c5d270b92ada1e4aab5be5588dc9cbd2e
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_em_128s
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_em_128s_oqs_keypair
++    signature_signature: faest_em_128s_oqs_signature
++    signature_verify: faest_em_128s_oqs_verify
++    sources: faest_em_128s.c faest_em_128s.h ../../integration/liboqs/faest_em_128s_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-EM-192f_META.yml b/integration/liboqs/FAEST-EM-192f_META.yml
+new file mode 100644
+index 0000000..eeb0369
+--- /dev/null
++++ b/integration/liboqs/FAEST-EM-192f_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-EM-192f
++type: signature
++claimed-nist-level: 3
++length-public-key: 48
++length-secret-key: 48
++length-signature: 9818
++nistkat-sha256: 19d56fcb425264ee609c1da98622baa26bd349ab2ac6635a9c1a5338b691480f
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_em_192f
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_em_192f_oqs_keypair
++    signature_signature: faest_em_192f_oqs_signature
++    signature_verify: faest_em_192f_oqs_verify
++    sources: faest_em_192f.c faest_em_192f.h ../../integration/liboqs/faest_em_192f_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-EM-192s_META.yml b/integration/liboqs/FAEST-EM-192s_META.yml
+new file mode 100644
+index 0000000..648268b
+--- /dev/null
++++ b/integration/liboqs/FAEST-EM-192s_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-EM-192s
++type: signature
++claimed-nist-level: 3
++length-public-key: 48
++length-secret-key: 48
++length-signature: 7874
++nistkat-sha256: 7855c8018fb3a60994722be77b44b0c14902303c649f2b80afa5c21911d0f676
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_em_192s
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_em_192s_oqs_keypair
++    signature_signature: faest_em_192s_oqs_signature
++    signature_verify: faest_em_192s_oqs_verify
++    sources: faest_em_192s.c faest_em_192s.h ../../integration/liboqs/faest_em_192s_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-EM-256f_META.yml b/integration/liboqs/FAEST-EM-256f_META.yml
+new file mode 100644
+index 0000000..30bdc5e
+--- /dev/null
++++ b/integration/liboqs/FAEST-EM-256f_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-EM-256f
++type: signature
++claimed-nist-level: 5
++length-public-key: 64
++length-secret-key: 64
++length-signature: 18084
++nistkat-sha256: c27139ced48f1bfecc0ced01e3ee03377623f562c86e98fcc3b47dafa7872799
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_em_256f
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_em_256f_oqs_keypair
++    signature_signature: faest_em_256f_oqs_signature
++    signature_verify: faest_em_256f_oqs_verify
++    sources: faest_em_256f.c faest_em_256f.h ../../integration/liboqs/faest_em_256f_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/FAEST-EM-256s_META.yml b/integration/liboqs/FAEST-EM-256s_META.yml
+new file mode 100644
+index 0000000..762e5b1
+--- /dev/null
++++ b/integration/liboqs/FAEST-EM-256s_META.yml
+@@ -0,0 +1,30 @@
++name: FAEST-EM-256s
++type: signature
++claimed-nist-level: 5
++length-public-key: 64
++length-secret-key: 64
++length-signature: 14554
++nistkat-sha256: 3aaf2e891cade204aef3e92e3fc39dd2ee8e6eeaf4cf37ed8ec1888ae6903150
++principal-submitters:
++  - Carsten Baum
++  - Ward Beullens
++  - Lennart Braun
++  - Cyprien Delpech de Saint Guilhem
++  - Michael Klooß
++  - Christian Majenz
++  - Shibam Mukherjee
++  - Emmanuela Orsini
++  - Sebastian Ramacher
++  - Christian Rechberger
++  - Lawrence Roy
++  - Peter Scholl
++implementations:
++  - name: ref
++    version: round3
++    folder_name: Reference_Implementation/faest_em_256s
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_common
++    signature_keypair: faest_em_256s_oqs_keypair
++    signature_signature: faest_em_256s_oqs_signature
++    signature_verify: faest_em_256s_oqs_verify
++    sources: faest_em_256s.c faest_em_256s.h ../../integration/liboqs/faest_em_256s_oqs.c ../../integration/liboqs/faest_oqs_config.h
++    common_dep: faest_common
+diff --git a/integration/liboqs/META_Common.yml b/integration/liboqs/META_Common.yml
+new file mode 100644
+index 0000000..daf4279
+--- /dev/null
++++ b/integration/liboqs/META_Common.yml
+@@ -0,0 +1,6 @@
++commons:
++  - name: faest_common
++    folder_name: Reference_Implementation/faest_128f
++    preserve_folder_structure: true
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h
++    sources: aes.c bavc.c faest_aes_128.c faest_aes_192.c faest_aes_256.c faest_impl.c fields.c instances.c owf.c random_oracle.c randomness.c universal_hashing.c utils.c vole.c aes.h aesni.h bavc.h compat.h cpu.h endian_compat.h faest.h faest_aes.h faest_defines.h faest_impl.h fields.h hash_shake.h instances.h macros.h owf.h parameters.h random_oracle.h randomness.h universal_hashing.h utils.h vole.h tables/tables_128f.h tables/tables_128s.h tables/tables_192f.h tables/tables_192s.h tables/tables_256f.h tables/tables_256s.h tables/tables_em_192f.h tables/tables_em_192s.h ../../integration/liboqs/faest_oqs_config.h
+diff --git a/integration/liboqs/faest_128f_oqs.c b/integration/liboqs/faest_128f_oqs.c
+new file mode 100644
+index 0000000..ac4724b
+--- /dev/null
++++ b/integration/liboqs/faest_128f_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-128f: maps the FAEST API (faest_128f.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_128f.h"
++
++int faest_128f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_128f_keygen(pk, sk);
++}
++
++int faest_128f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_128F_SIGNATURE_SIZE;
++	return faest_128f_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_128f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_128F_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_128f_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_128s_oqs.c b/integration/liboqs/faest_128s_oqs.c
+new file mode 100644
+index 0000000..ebbb28c
+--- /dev/null
++++ b/integration/liboqs/faest_128s_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-128s: maps the FAEST API (faest_128s.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_128s.h"
++
++int faest_128s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_128s_keygen(pk, sk);
++}
++
++int faest_128s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_128S_SIGNATURE_SIZE;
++	return faest_128s_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_128s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_128S_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_128s_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_192f_oqs.c b/integration/liboqs/faest_192f_oqs.c
+new file mode 100644
+index 0000000..f02995e
+--- /dev/null
++++ b/integration/liboqs/faest_192f_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-192f: maps the FAEST API (faest_192f.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_192f.h"
++
++int faest_192f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_192f_keygen(pk, sk);
++}
++
++int faest_192f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_192F_SIGNATURE_SIZE;
++	return faest_192f_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_192f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_192F_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_192f_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_192s_oqs.c b/integration/liboqs/faest_192s_oqs.c
+new file mode 100644
+index 0000000..40a09e5
+--- /dev/null
++++ b/integration/liboqs/faest_192s_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-192s: maps the FAEST API (faest_192s.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_192s.h"
++
++int faest_192s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_192s_keygen(pk, sk);
++}
++
++int faest_192s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_192S_SIGNATURE_SIZE;
++	return faest_192s_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_192s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_192S_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_192s_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_256f_oqs.c b/integration/liboqs/faest_256f_oqs.c
+new file mode 100644
+index 0000000..78100c2
+--- /dev/null
++++ b/integration/liboqs/faest_256f_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-256f: maps the FAEST API (faest_256f.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_256f.h"
++
++int faest_256f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_256f_keygen(pk, sk);
++}
++
++int faest_256f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_256F_SIGNATURE_SIZE;
++	return faest_256f_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_256f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_256F_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_256f_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_256s_oqs.c b/integration/liboqs/faest_256s_oqs.c
+new file mode 100644
+index 0000000..7084c78
+--- /dev/null
++++ b/integration/liboqs/faest_256s_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-256s: maps the FAEST API (faest_256s.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_256s.h"
++
++int faest_256s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_256s_keygen(pk, sk);
++}
++
++int faest_256s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_256S_SIGNATURE_SIZE;
++	return faest_256s_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_256s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_256S_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_256s_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_em_128f_oqs.c b/integration/liboqs/faest_em_128f_oqs.c
+new file mode 100644
+index 0000000..f17fd80
+--- /dev/null
++++ b/integration/liboqs/faest_em_128f_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-EM-128f: maps the FAEST API (faest_em_128f.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_em_128f.h"
++
++int faest_em_128f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_em_128f_keygen(pk, sk);
++}
++
++int faest_em_128f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_EM_128F_SIGNATURE_SIZE;
++	return faest_em_128f_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_em_128f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_EM_128F_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_em_128f_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_em_128s_oqs.c b/integration/liboqs/faest_em_128s_oqs.c
+new file mode 100644
+index 0000000..2a4ac6a
+--- /dev/null
++++ b/integration/liboqs/faest_em_128s_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-EM-128s: maps the FAEST API (faest_em_128s.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_em_128s.h"
++
++int faest_em_128s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_em_128s_keygen(pk, sk);
++}
++
++int faest_em_128s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_EM_128S_SIGNATURE_SIZE;
++	return faest_em_128s_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_em_128s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_EM_128S_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_em_128s_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_em_192f_oqs.c b/integration/liboqs/faest_em_192f_oqs.c
+new file mode 100644
+index 0000000..3fe5ce2
+--- /dev/null
++++ b/integration/liboqs/faest_em_192f_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-EM-192f: maps the FAEST API (faest_em_192f.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_em_192f.h"
++
++int faest_em_192f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_em_192f_keygen(pk, sk);
++}
++
++int faest_em_192f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_EM_192F_SIGNATURE_SIZE;
++	return faest_em_192f_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_em_192f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_EM_192F_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_em_192f_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_em_192s_oqs.c b/integration/liboqs/faest_em_192s_oqs.c
+new file mode 100644
+index 0000000..df8ae8d
+--- /dev/null
++++ b/integration/liboqs/faest_em_192s_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-EM-192s: maps the FAEST API (faest_em_192s.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_em_192s.h"
++
++int faest_em_192s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_em_192s_keygen(pk, sk);
++}
++
++int faest_em_192s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_EM_192S_SIGNATURE_SIZE;
++	return faest_em_192s_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_em_192s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_EM_192S_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_em_192s_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_em_256f_oqs.c b/integration/liboqs/faest_em_256f_oqs.c
+new file mode 100644
+index 0000000..e3ae5a0
+--- /dev/null
++++ b/integration/liboqs/faest_em_256f_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-EM-256f: maps the FAEST API (faest_em_256f.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_em_256f.h"
++
++int faest_em_256f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_em_256f_keygen(pk, sk);
++}
++
++int faest_em_256f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_EM_256F_SIGNATURE_SIZE;
++	return faest_em_256f_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_em_256f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_EM_256F_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_em_256f_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_em_256s_oqs.c b/integration/liboqs/faest_em_256s_oqs.c
+new file mode 100644
+index 0000000..424954e
+--- /dev/null
++++ b/integration/liboqs/faest_em_256s_oqs.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for FAEST-EM-256s: maps the FAEST API (faest_em_256s.h) to the
++// detached NIST-style signature API expected by liboqs.
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include "faest_em_256s.h"
++
++int faest_em_256s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return faest_em_256s_keygen(pk, sk);
++}
++
++int faest_em_256s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	*siglen = FAEST_EM_256S_SIGNATURE_SIZE;
++	return faest_em_256s_sign(sk, m, mlen, sig, siglen);
++}
++
++int faest_em_256s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != FAEST_EM_256S_SIGNATURE_SIZE) {
++		return -1;
++	}
++	return faest_em_256s_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_oqs_config.h b/integration/liboqs/faest_oqs_config.h
+new file mode 100644
+index 0000000..a9a1f7d
+--- /dev/null
++++ b/integration/liboqs/faest_oqs_config.h
+@@ -0,0 +1,163 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs integration of the FAEST Round-3 reference implementation.
++// This header is force-included (-include faest_oqs_config.h) into every FAEST
++// translation unit built inside liboqs. It
++//  1. re-enables the x86 SIMD code paths (AES-NI / SSE2 / AVX2, selected at run time
++//     through OQS_CPU_has_extension) that compat.h only auto-detects when *not*
++//     building with -DOQS, so liboqs uses exactly the code paths of the NIST package;
++//  2. prefixes every global FAEST symbol that does not already start with "faest_"
++//     so that the library only exports namespaced symbols.
++
++#ifndef FAEST_OQS_CONFIG_H
++#define FAEST_OQS_CONFIG_H
++
++/* OQS_MEM_* (the package's malloc/calloc/free calls are mapped to them by the integration patch) */
++#include <oqs/common.h>
++
++#if defined(__x86_64__) || defined(__i386__) || defined(_M_IX86) || defined(_M_AMD64)
++#if __has_include(<wmmintrin.h>)
++#define HAVE_AESNI
++#endif
++#if __has_include(<emmintrin.h>)
++#define HAVE_SSE2
++#endif
++#if __has_include(<immintrin.h>)
++#define HAVE_AVX2
++#endif
++#if (defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 9) || (defined(__clang__) && __clang_major__ >= 8)
++#define HAVE_MM_LOADU_SI64
++#endif
++#endif
++
++/* namespacing (generated from the global symbols of the FAEST objects) */
++#define H0_final faest_oqs_H0_final
++#define H0_init faest_oqs_H0_init
++#define H0_update faest_oqs_H0_update
++#define H1_final faest_oqs_H1_final
++#define H1_init faest_oqs_H1_init
++#define H1_update faest_oqs_H1_update
++#define H2_0_final faest_oqs_H2_0_final
++#define H2_1_final faest_oqs_H2_1_final
++#define H2_2_final faest_oqs_H2_2_final
++#define H2_3_final faest_oqs_H2_3_final
++#define H2_copy faest_oqs_H2_copy
++#define H2_init faest_oqs_H2_init
++#define H2_update faest_oqs_H2_update
++#define H2_update_u32_le faest_oqs_H2_update_u32_le
++#define H3_final faest_oqs_H3_final
++#define H3_init faest_oqs_H3_init
++#define H3_update faest_oqs_H3_update
++#define H4 faest_oqs_H4
++#define H5 faest_oqs_H5
++#define aes128_init_round_keys faest_oqs_aes128_init_round_keys
++#define aes192_init_round_keys faest_oqs_aes192_init_round_keys
++#define aes256_init_round_keys faest_oqs_aes256_init_round_keys
++#define aes_128_prover faest_oqs_aes_128_prover
++#define aes_128_verifier faest_oqs_aes_128_verifier
++#define aes_192_prover faest_oqs_aes_192_prover
++#define aes_192_verifier faest_oqs_aes_192_verifier
++#define aes_256_prover faest_oqs_aes_256_prover
++#define aes_256_verifier faest_oqs_aes_256_verifier
++#define aes_extend_witness_7 faest_oqs_aes_extend_witness_7
++#define alloc_pointer_array faest_oqs_alloc_pointer_array
++#define bavc_clear faest_oqs_bavc_clear
++#define bavc_commit faest_oqs_bavc_commit
++#define bavc_open faest_oqs_bavc_open
++#define bavc_reconstruct faest_oqs_bavc_reconstruct
++#define bf128_byte_combine faest_oqs_bf128_byte_combine
++#define bf128_byte_combine_bits faest_oqs_bf128_byte_combine_bits
++#define bf128_byte_combine_sq faest_oqs_bf128_byte_combine_sq
++#define bf128_mul faest_oqs_bf128_mul
++#define bf128_mul_64_inplace faest_oqs_bf128_mul_64_inplace
++#define bf128_mul_inplace faest_oqs_bf128_mul_inplace
++#define bf128_sq_bit faest_oqs_bf128_sq_bit
++#define bf128_sq_bit_inplace faest_oqs_bf128_sq_bit_inplace
++#define bf128_square faest_oqs_bf128_square
++#define bf128_sum_poly_bits faest_oqs_bf128_sum_poly_bits
++#define bf192_byte_combine faest_oqs_bf192_byte_combine
++#define bf192_byte_combine_bits faest_oqs_bf192_byte_combine_bits
++#define bf192_byte_combine_sq faest_oqs_bf192_byte_combine_sq
++#define bf192_mul faest_oqs_bf192_mul
++#define bf192_mul_64_inplace faest_oqs_bf192_mul_64_inplace
++#define bf192_mul_inplace faest_oqs_bf192_mul_inplace
++#define bf192_sq_bit faest_oqs_bf192_sq_bit
++#define bf192_sq_bit_inplace faest_oqs_bf192_sq_bit_inplace
++#define bf192_square faest_oqs_bf192_square
++#define bf192_sum_poly_bits faest_oqs_bf192_sum_poly_bits
++#define bf256_byte_combine faest_oqs_bf256_byte_combine
++#define bf256_byte_combine_bits faest_oqs_bf256_byte_combine_bits
++#define bf256_byte_combine_sq faest_oqs_bf256_byte_combine_sq
++#define bf256_mul faest_oqs_bf256_mul
++#define bf256_mul_64_inplace faest_oqs_bf256_mul_64_inplace
++#define bf256_mul_inplace faest_oqs_bf256_mul_inplace
++#define bf256_sq_bit faest_oqs_bf256_sq_bit
++#define bf256_sq_bit_inplace faest_oqs_bf256_sq_bit_inplace
++#define bf256_square faest_oqs_bf256_square
++#define bf256_sum_poly_bits faest_oqs_bf256_sum_poly_bits
++#define bf2_matrix_mul_tbl faest_oqs_bf2_matrix_mul_tbl
++#define bf2_poly_mul faest_oqs_bf2_poly_mul
++#define bf2_poly_reduce faest_oqs_bf2_poly_reduce
++#define bf384_mul_128_inplace faest_oqs_bf384_mul_128_inplace
++#define bf576_mul_192_inplace faest_oqs_bf576_mul_192_inplace
++#define bf768_mul_256_inplace faest_oqs_bf768_mul_256_inplace
++#define bf8_inv faest_oqs_bf8_inv
++#define bf8_mul faest_oqs_bf8_mul
++#define bf8_square faest_oqs_bf8_square
++#define decode_all_chall_3 faest_oqs_decode_all_chall_3
++#define expand_key faest_oqs_expand_key
++#define extract_bit_slice faest_oqs_extract_bit_slice
++#define free_pointer_array faest_oqs_free_pointer_array
++#define generic_aes_ecb_encrypt faest_oqs_generic_aes_ecb_encrypt
++#define generic_aes_ecb_free faest_oqs_generic_aes_ecb_free
++#define generic_aes_ecb_new faest_oqs_generic_aes_ecb_new
++#define leaf_hash_128 faest_oqs_leaf_hash_128
++#define leaf_hash_192 faest_oqs_leaf_hash_192
++#define leaf_hash_256 faest_oqs_leaf_hash_256
++#define masked_xor_u8_array faest_oqs_masked_xor_u8_array
++#define owf_128 faest_oqs_owf_128
++#define owf_192 faest_oqs_owf_192
++#define owf_256 faest_oqs_owf_256
++#define owf_em_128 faest_oqs_owf_em_128
++#define owf_em_192 faest_oqs_owf_em_192
++#define owf_em_256 faest_oqs_owf_em_256
++#define prg faest_oqs_prg
++#define prg_2_lambda faest_oqs_prg_2_lambda
++#define prg_4_lambda faest_oqs_prg_4_lambda
++#define rand_bytes faest_oqs_rand_bytes
++#define rijndael192_encrypt_block faest_oqs_rijndael192_encrypt_block
++#define rijndael192_init_round_keys faest_oqs_rijndael192_init_round_keys
++#define rijndael256_encrypt_block faest_oqs_rijndael256_encrypt_block
++#define rijndael256_init_round_keys faest_oqs_rijndael256_init_round_keys
++#define transpose_matrix faest_oqs_transpose_matrix
++#define vole_commit faest_oqs_vole_commit
++#define vole_hash faest_oqs_vole_hash
++#define vole_hash_128 faest_oqs_vole_hash_128
++#define vole_hash_192 faest_oqs_vole_hash_192
++#define vole_hash_256 faest_oqs_vole_hash_256
++#define vole_reconstruct faest_oqs_vole_reconstruct
++#define xor_u8_array faest_oqs_xor_u8_array
++#define xor_u8_array_inplace faest_oqs_xor_u8_array_inplace
++#define zk_hash_128_7_finalize faest_oqs_zk_hash_128_7_finalize
++#define zk_hash_128_7_init faest_oqs_zk_hash_128_7_init
++#define zk_hash_128_7_raise_and_update faest_oqs_zk_hash_128_7_raise_and_update
++#define zk_hash_128_7_update faest_oqs_zk_hash_128_7_update
++#define zk_hash_128_finalize faest_oqs_zk_hash_128_finalize
++#define zk_hash_128_init faest_oqs_zk_hash_128_init
++#define zk_hash_128_update faest_oqs_zk_hash_128_update
++#define zk_hash_192_7_finalize faest_oqs_zk_hash_192_7_finalize
++#define zk_hash_192_7_init faest_oqs_zk_hash_192_7_init
++#define zk_hash_192_7_raise_and_update faest_oqs_zk_hash_192_7_raise_and_update
++#define zk_hash_192_7_update faest_oqs_zk_hash_192_7_update
++#define zk_hash_192_finalize faest_oqs_zk_hash_192_finalize
++#define zk_hash_192_init faest_oqs_zk_hash_192_init
++#define zk_hash_192_update faest_oqs_zk_hash_192_update
++#define zk_hash_256_7_finalize faest_oqs_zk_hash_256_7_finalize
++#define zk_hash_256_7_init faest_oqs_zk_hash_256_7_init
++#define zk_hash_256_7_raise_and_update faest_oqs_zk_hash_256_7_raise_and_update
++#define zk_hash_256_7_update faest_oqs_zk_hash_256_7_update
++#define zk_hash_256_finalize faest_oqs_zk_hash_256_finalize
++#define zk_hash_256_init faest_oqs_zk_hash_256_init
++#define zk_hash_256_update faest_oqs_zk_hash_256_update
++
++#endif

@@ -36,10 +36,22 @@ extern int _SNOVA_I_K_opt_oqs_keypair(uint8_t *pk, uint8_t *sk);
 extern int _SNOVA_I_K_opt_oqs_sign(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
 extern int _SNOVA_I_K_opt_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
 
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_ref)
+extern int _SNOVA_I_K_ref_oqs_keypair(uint8_t *pk, uint8_t *sk);
+extern int _SNOVA_I_K_ref_oqs_sign(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
+extern int _SNOVA_I_K_ref_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
+#endif
+
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_memopt)
 extern int _SNOVA_I_K_memopt_oqs_keypair(uint8_t *pk, uint8_t *sk);
 extern int _SNOVA_I_K_memopt_oqs_sign(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
 extern int _SNOVA_I_K_memopt_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_gfni)
+extern int _SNOVA_I_K_gfni_oqs_keypair(uint8_t *pk, uint8_t *sk);
+extern int _SNOVA_I_K_gfni_oqs_sign(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
+extern int _SNOVA_I_K_gfni_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
 #endif
 
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_avx2)
@@ -55,8 +67,45 @@ extern int _SNOVA_I_K_neon_oqs_verify(const uint8_t *sig, size_t siglen, const u
 #endif
 
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_I_K_keypair(uint8_t *public_key, uint8_t *secret_key) {
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_ref)
+	return (OQS_STATUS) _SNOVA_I_K_ref_oqs_keypair(public_key, secret_key);
+#endif
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_memopt)
 	return (OQS_STATUS) _SNOVA_I_K_memopt_oqs_keypair(public_key, secret_key);
+#endif
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_gfni)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+		return (OQS_STATUS) _SNOVA_I_K_gfni_oqs_keypair(public_key, secret_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_avx2)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
+		return (OQS_STATUS) _SNOVA_I_K_avx2_oqs_keypair(public_key, secret_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_neon)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON)) {
+		return (OQS_STATUS) _SNOVA_I_K_neon_oqs_keypair(public_key, secret_key);
+	}
+#endif
+	return (OQS_STATUS) _SNOVA_I_K_opt_oqs_keypair(public_key, secret_key);
+#else /* !OQS_DIST_BUILD */
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_ref)
+	return (OQS_STATUS) _SNOVA_I_K_ref_oqs_keypair(public_key, secret_key);
+#elif defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_memopt)
+	return (OQS_STATUS) _SNOVA_I_K_memopt_oqs_keypair(public_key, secret_key);
+#elif defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_gfni)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) _SNOVA_I_K_gfni_oqs_keypair(public_key, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) _SNOVA_I_K_opt_oqs_keypair(public_key, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
 #elif defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_avx2)
 #if defined(OQS_DIST_BUILD)
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
@@ -80,11 +129,49 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_I_K_keypair(uint8_t *public_key, uint8_t 
 #else
 	return (OQS_STATUS) _SNOVA_I_K_opt_oqs_keypair(public_key, secret_key);
 #endif
+#endif /* OQS_DIST_BUILD */
 }
 
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_I_K_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key) {
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_ref)
+	return (OQS_STATUS) _SNOVA_I_K_ref_oqs_sign(signature, signature_len, message, message_len, secret_key);
+#endif
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_memopt)
 	return (OQS_STATUS) _SNOVA_I_K_memopt_oqs_sign(signature, signature_len, message, message_len, secret_key);
+#endif
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_gfni)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+		return (OQS_STATUS) _SNOVA_I_K_gfni_oqs_sign(signature, signature_len, message, message_len, secret_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_avx2)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
+		return (OQS_STATUS) _SNOVA_I_K_avx2_oqs_sign(signature, signature_len, message, message_len, secret_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_neon)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON)) {
+		return (OQS_STATUS) _SNOVA_I_K_neon_oqs_sign(signature, signature_len, message, message_len, secret_key);
+	}
+#endif
+	return (OQS_STATUS) _SNOVA_I_K_opt_oqs_sign(signature, signature_len, message, message_len, secret_key);
+#else /* !OQS_DIST_BUILD */
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_ref)
+	return (OQS_STATUS) _SNOVA_I_K_ref_oqs_sign(signature, signature_len, message, message_len, secret_key);
+#elif defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_memopt)
+	return (OQS_STATUS) _SNOVA_I_K_memopt_oqs_sign(signature, signature_len, message, message_len, secret_key);
+#elif defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_gfni)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) _SNOVA_I_K_gfni_oqs_sign(signature, signature_len, message, message_len, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) _SNOVA_I_K_opt_oqs_sign(signature, signature_len, message, message_len, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
 #elif defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_avx2)
 #if defined(OQS_DIST_BUILD)
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
@@ -108,11 +195,49 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_I_K_sign(uint8_t *signature, size_t *sign
 #else
 	return (OQS_STATUS) _SNOVA_I_K_opt_oqs_sign(signature, signature_len, message, message_len, secret_key);
 #endif
+#endif /* OQS_DIST_BUILD */
 }
 
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_I_K_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key) {
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_ref)
+	return (OQS_STATUS) _SNOVA_I_K_ref_oqs_verify(signature, signature_len, message, message_len, public_key);
+#endif
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_memopt)
 	return (OQS_STATUS) _SNOVA_I_K_memopt_oqs_verify(signature, signature_len, message, message_len, public_key);
+#endif
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_gfni)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+		return (OQS_STATUS) _SNOVA_I_K_gfni_oqs_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_avx2)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
+		return (OQS_STATUS) _SNOVA_I_K_avx2_oqs_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_neon)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON)) {
+		return (OQS_STATUS) _SNOVA_I_K_neon_oqs_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif
+	return (OQS_STATUS) _SNOVA_I_K_opt_oqs_verify(signature, signature_len, message, message_len, public_key);
+#else /* !OQS_DIST_BUILD */
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_ref)
+	return (OQS_STATUS) _SNOVA_I_K_ref_oqs_verify(signature, signature_len, message, message_len, public_key);
+#elif defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_memopt)
+	return (OQS_STATUS) _SNOVA_I_K_memopt_oqs_verify(signature, signature_len, message, message_len, public_key);
+#elif defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_gfni)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) _SNOVA_I_K_gfni_oqs_verify(signature, signature_len, message, message_len, public_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) _SNOVA_I_K_opt_oqs_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif /* OQS_DIST_BUILD */
 #elif defined(OQS_ENABLE_SIG_snova_SNOVA_I_K_avx2)
 #if defined(OQS_DIST_BUILD)
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
@@ -136,6 +261,7 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_I_K_verify(const uint8_t *message, size_t
 #else
 	return (OQS_STATUS) _SNOVA_I_K_opt_oqs_verify(signature, signature_len, message, message_len, public_key);
 #endif
+#endif /* OQS_DIST_BUILD */
 }
 
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_I_K_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx_str, size_t ctx_str_len, const uint8_t *secret_key) {

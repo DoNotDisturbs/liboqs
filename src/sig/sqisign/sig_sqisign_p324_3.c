@@ -1,151 +1,144 @@
 // SPDX-License-Identifier: MIT
-/**
- * \file sig_sqisign_p324_3.c
- * \brief liboqs wrappers for SQIsign-p324-3 v3 REF/Broadwell.
- */
+
+#include <stdlib.h>
 
 #include <oqs/sig_sqisign.h>
-#include <oqs/common.h>
 
-#include <stddef.h>
-#include <stdint.h>
+#if defined(OQS_ENABLE_SIG_sqisign_p324_3)
+OQS_SIG *OQS_SIG_sqisign_p324_3_new(void) {
 
-#if defined(OQS_SQISIGN_P324_3_REF)
-#define SQI_METHOD_NAME OQS_SIG_alg_sqisign_p324_3_ref
-#define SQI_LENGTH_PUBLIC_KEY OQS_SIG_sqisign_p324_3_ref_length_public_key
-#define SQI_LENGTH_SECRET_KEY OQS_SIG_sqisign_p324_3_ref_length_secret_key
-#define SQI_LENGTH_SIGNATURE OQS_SIG_sqisign_p324_3_ref_length_signature
-#define SQI_NEW OQS_SIG_sqisign_p324_3_ref_new
-#define SQI_KEYPAIR OQS_SIG_sqisign_p324_3_ref_keypair
-#define SQI_SIGN OQS_SIG_sqisign_p324_3_ref_sign
-#define SQI_VERIFY OQS_SIG_sqisign_p324_3_ref_verify
-#define SQI_SIGN_CTX OQS_SIG_sqisign_p324_3_ref_sign_with_ctx_str
-#define SQI_VERIFY_CTX OQS_SIG_sqisign_p324_3_ref_verify_with_ctx_str
-#define SQI_BACKEND_KEYPAIR sqisign_p324_3_ref_crypto_sign_keypair
-#define SQI_BACKEND_SIGN sqisign_p324_3_ref_crypto_sign_signature
-#define SQI_BACKEND_VERIFY sqisign_p324_3_ref_crypto_sign_verify
-#define SQI_ALG_VERSION "round3-ref"
+	OQS_SIG *sig = OQS_MEM_calloc(1, sizeof(OQS_SIG));
+	if (sig == NULL) {
+		return NULL;
+	}
+	sig->method_name = OQS_SIG_alg_sqisign_p324_3;
+	sig->alg_version = "round3";
 
-#elif defined(OQS_SQISIGN_P324_3_BROADWELL)
-#define SQI_METHOD_NAME OQS_SIG_alg_sqisign_p324_3_broadwell
-#define SQI_LENGTH_PUBLIC_KEY OQS_SIG_sqisign_p324_3_broadwell_length_public_key
-#define SQI_LENGTH_SECRET_KEY OQS_SIG_sqisign_p324_3_broadwell_length_secret_key
-#define SQI_LENGTH_SIGNATURE OQS_SIG_sqisign_p324_3_broadwell_length_signature
-#define SQI_NEW OQS_SIG_sqisign_p324_3_broadwell_new
-#define SQI_KEYPAIR OQS_SIG_sqisign_p324_3_broadwell_keypair
-#define SQI_SIGN OQS_SIG_sqisign_p324_3_broadwell_sign
-#define SQI_VERIFY OQS_SIG_sqisign_p324_3_broadwell_verify
-#define SQI_SIGN_CTX OQS_SIG_sqisign_p324_3_broadwell_sign_with_ctx_str
-#define SQI_VERIFY_CTX OQS_SIG_sqisign_p324_3_broadwell_verify_with_ctx_str
-#define SQI_BACKEND_KEYPAIR sqisign_p324_3_broadwell_crypto_sign_keypair
-#define SQI_BACKEND_SIGN sqisign_p324_3_broadwell_crypto_sign_signature
-#define SQI_BACKEND_VERIFY sqisign_p324_3_broadwell_crypto_sign_verify
-#define SQI_ALG_VERSION "round3-broadwell-avx2-bmi2-adx"
+	sig->claimed_nist_level = 1;
+	sig->euf_cma = true;
+	sig->suf_cma = false;
+	sig->sig_with_ctx_support = false;
 
-#else
-#error "No SQIsign backend selector was provided"
+	sig->length_public_key = OQS_SIG_sqisign_p324_3_length_public_key;
+	sig->length_secret_key = OQS_SIG_sqisign_p324_3_length_secret_key;
+	sig->length_signature = OQS_SIG_sqisign_p324_3_length_signature;
+
+	sig->keypair = OQS_SIG_sqisign_p324_3_keypair;
+	sig->sign = OQS_SIG_sqisign_p324_3_sign;
+	sig->verify = OQS_SIG_sqisign_p324_3_verify;
+	sig->sign_with_ctx_str = OQS_SIG_sqisign_p324_3_sign_with_ctx_str;
+	sig->verify_with_ctx_str = OQS_SIG_sqisign_p324_3_verify_with_ctx_str;
+
+	return sig;
+}
+
+extern int sqisign_p324_3_ref_crypto_sign_keypair(uint8_t *pk, uint8_t *sk);
+extern int sqisign_p324_3_ref_crypto_sign_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
+extern int sqisign_p324_3_ref_crypto_sign_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
+
+#if defined(OQS_ENABLE_SIG_sqisign_p324_3_broadwell)
+extern int sqisign_p324_3_broadwell_crypto_sign_keypair(uint8_t *pk, uint8_t *sk);
+extern int sqisign_p324_3_broadwell_crypto_sign_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
+extern int sqisign_p324_3_broadwell_crypto_sign_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
 #endif
 
+#if defined(OQS_ENABLE_SIG_sqisign_p324_3_arm64)
+extern int sqisign_p324_3_arm64_crypto_sign_keypair(uint8_t *pk, uint8_t *sk);
+extern int sqisign_p324_3_arm64_crypto_sign_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
+extern int sqisign_p324_3_arm64_crypto_sign_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
+#endif
 
-extern int SQI_BACKEND_KEYPAIR(unsigned char *pk, unsigned char *sk);
-extern int SQI_BACKEND_SIGN(unsigned char *sig,
-                            unsigned long long *siglen,
-                            const unsigned char *m,
-                            unsigned long long mlen,
-                            const unsigned char *sk);
-extern int SQI_BACKEND_VERIFY(const unsigned char *sig,
-                              unsigned long long siglen,
-                              const unsigned char *m,
-                              unsigned long long mlen,
-                              const unsigned char *pk);
-
-OQS_SIG *SQI_NEW(void) {
-    OQS_SIG *sig = OQS_MEM_calloc(1, sizeof(OQS_SIG));
-    if (sig == NULL) {
-        return NULL;
-    }
-
-    sig->method_name = SQI_METHOD_NAME;
-    sig->alg_version = SQI_ALG_VERSION;
-    sig->claimed_nist_level = 1;
-    sig->euf_cma = true;
-    sig->suf_cma = false;
-    sig->sig_with_ctx_support = false;
-
-    sig->length_public_key = SQI_LENGTH_PUBLIC_KEY;
-    sig->length_secret_key = SQI_LENGTH_SECRET_KEY;
-    sig->length_signature = SQI_LENGTH_SIGNATURE;
-
-    sig->keypair = SQI_KEYPAIR;
-    sig->sign = SQI_SIGN;
-    sig->verify = SQI_VERIFY;
-    sig->sign_with_ctx_str = SQI_SIGN_CTX;
-    sig->verify_with_ctx_str = SQI_VERIFY_CTX;
-
-    return sig;
+OQS_API OQS_STATUS OQS_SIG_sqisign_p324_3_keypair(uint8_t *public_key, uint8_t *secret_key) {
+#if defined(OQS_ENABLE_SIG_sqisign_p324_3_broadwell)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_BMI2) && OQS_CPU_has_extension(OQS_CPU_EXT_ADX)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) sqisign_p324_3_broadwell_crypto_sign_keypair(public_key, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) sqisign_p324_3_ref_crypto_sign_keypair(public_key, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#elif defined(OQS_ENABLE_SIG_sqisign_p324_3_arm64)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) sqisign_p324_3_arm64_crypto_sign_keypair(public_key, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) sqisign_p324_3_ref_crypto_sign_keypair(public_key, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#else
+	return (OQS_STATUS) sqisign_p324_3_ref_crypto_sign_keypair(public_key, secret_key);
+#endif
 }
 
-OQS_API OQS_STATUS SQI_KEYPAIR(uint8_t *public_key, uint8_t *secret_key) {
-    if (public_key == NULL || secret_key == NULL) {
-        return OQS_ERROR;
-    }
-    return SQI_BACKEND_KEYPAIR(public_key, secret_key) == 0 ? OQS_SUCCESS : OQS_ERROR;
+OQS_API OQS_STATUS OQS_SIG_sqisign_p324_3_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key) {
+#if defined(OQS_ENABLE_SIG_sqisign_p324_3_broadwell)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_BMI2) && OQS_CPU_has_extension(OQS_CPU_EXT_ADX)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) sqisign_p324_3_broadwell_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) sqisign_p324_3_ref_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#elif defined(OQS_ENABLE_SIG_sqisign_p324_3_arm64)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) sqisign_p324_3_arm64_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) sqisign_p324_3_ref_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#else
+	return (OQS_STATUS) sqisign_p324_3_ref_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+#endif
 }
 
-OQS_API OQS_STATUS SQI_SIGN(uint8_t *signature, size_t *signature_len,
-                            const uint8_t *message, size_t message_len,
-                            const uint8_t *secret_key) {
-    if (signature == NULL || signature_len == NULL || secret_key == NULL ||
-        (message == NULL && message_len != 0)) {
-        return OQS_ERROR;
-    }
-
-    unsigned long long backend_siglen = 0;
-    const int rc = SQI_BACKEND_SIGN(signature,
-                                    &backend_siglen,
-                                    message,
-                                    (unsigned long long)message_len,
-                                    secret_key);
-    if (rc != 0 || backend_siglen > (unsigned long long)SQI_LENGTH_SIGNATURE) {
-        *signature_len = 0;
-        return OQS_ERROR;
-    }
-
-    *signature_len = (size_t)backend_siglen;
-    return OQS_SUCCESS;
+OQS_API OQS_STATUS OQS_SIG_sqisign_p324_3_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key) {
+#if defined(OQS_ENABLE_SIG_sqisign_p324_3_broadwell)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_BMI2) && OQS_CPU_has_extension(OQS_CPU_EXT_ADX)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) sqisign_p324_3_broadwell_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) sqisign_p324_3_ref_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#elif defined(OQS_ENABLE_SIG_sqisign_p324_3_arm64)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) sqisign_p324_3_arm64_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) sqisign_p324_3_ref_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#else
+	return (OQS_STATUS) sqisign_p324_3_ref_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+#endif
 }
 
-OQS_API OQS_STATUS SQI_VERIFY(const uint8_t *message, size_t message_len,
-                              const uint8_t *signature, size_t signature_len,
-                              const uint8_t *public_key) {
-    if (signature == NULL || public_key == NULL ||
-        (message == NULL && message_len != 0)) {
-        return OQS_ERROR;
-    }
-
-    return SQI_BACKEND_VERIFY(signature,
-                              (unsigned long long)signature_len,
-                              message,
-                              (unsigned long long)message_len,
-                              public_key) == 0 ? OQS_SUCCESS : OQS_ERROR;
+OQS_API OQS_STATUS OQS_SIG_sqisign_p324_3_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx_str, size_t ctx_str_len, const uint8_t *secret_key) {
+	if (ctx_str == NULL && ctx_str_len == 0) {
+		return OQS_SIG_sqisign_p324_3_sign(signature, signature_len, message, message_len, secret_key);
+	} else {
+		return OQS_ERROR;
+	}
 }
 
-OQS_API OQS_STATUS SQI_SIGN_CTX(uint8_t *signature, size_t *signature_len,
-                                const uint8_t *message, size_t message_len,
-                                const uint8_t *ctx_str, size_t ctx_str_len,
-                                const uint8_t *secret_key) {
-    if (ctx_str == NULL && ctx_str_len == 0) {
-        return SQI_SIGN(signature, signature_len, message, message_len, secret_key);
-    }
-    return OQS_ERROR;
+OQS_API OQS_STATUS OQS_SIG_sqisign_p324_3_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx_str, size_t ctx_str_len, const uint8_t *public_key) {
+	if (ctx_str == NULL && ctx_str_len == 0) {
+		return OQS_SIG_sqisign_p324_3_verify(message, message_len, signature, signature_len, public_key);
+	} else {
+		return OQS_ERROR;
+	}
 }
-
-OQS_API OQS_STATUS SQI_VERIFY_CTX(const uint8_t *message, size_t message_len,
-                                  const uint8_t *signature, size_t signature_len,
-                                  const uint8_t *ctx_str, size_t ctx_str_len,
-                                  const uint8_t *public_key) {
-    if (ctx_str == NULL && ctx_str_len == 0) {
-        return SQI_VERIFY(message, message_len, signature, signature_len, public_key);
-    }
-    return OQS_ERROR;
-}
+#endif

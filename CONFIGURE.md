@@ -23,6 +23,7 @@ The following options can be passed to CMake before the build file generation pr
 - [OQS_STRICT_WARNINGS](#OQS_STRICT_WARNINGS)
 - [OQS_EMBEDDED_BUILD](#OQS_EMBEDDED_BUILD)
 - [OQS_MEMOPT_BUILD](#OQS_MEMOPT_BUILD)
+- [OQS_REFERENCE_BUILD](#OQS_REFERENCE_BUILD)
 - [OQS_LIBJADE_BUILD](#OQS_LIBJADE_BUILD)
 - [OQS_ENABLE_LIBJADE_KEM_ALG/OQS_ENABLE_LIBJADE_SIG_ALG](#OQS_ENABLE_LIBJADE_KEM_ALG/OQS_ENABLE_LIBJADE_SIG_ALG)
 - [OQS_BUILD_FUZZ_TESTS](#OQS_BUILD_FUZZ_TESTS)
@@ -269,6 +270,16 @@ At the moment, this is **only** considered for random number generation, as both
 Can be `ON` or `OFF`. When `ON`, selects memory-optimized implementations of algorithms where available. Memory-optimized implementations reduce memory usage at a potential cost to performance. If no memory-optimized implementation exists for a given algorithm or platform, the standard implementation is used as a fallback.
 
 Upstream projects can provide memory-optimized implementations by adding a separate implementation entry in their META.yml file with `memory_optimized: true`.
+
+**Default**: `OFF`.
+
+## OQS_REFERENCE_BUILD
+
+Can be `ON` or `OFF`. When `ON`, selects the submitters' *reference* implementations of algorithms where the submission package provides one that differs from the portable implementation liboqs uses by default (for example the `ref` builds of MAYO, SNOVA and QR-UOV, whose liboqs default is the portable optimized `opt` code). Reference implementations take precedence over every other implementation of the same algorithm, including memory-optimized and CPU-specific ones. For algorithms whose default implementation already is the reference implementation, this option has no effect.
+
+To obtain a build that only contains portable reference code, combine it with `-DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic`.
+
+Upstream projects can provide reference implementations by adding a separate implementation entry in their META.yml file with `reference_implementation: true`.
 
 **Default**: `OFF`.
 

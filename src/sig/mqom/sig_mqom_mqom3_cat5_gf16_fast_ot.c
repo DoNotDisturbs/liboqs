@@ -42,6 +42,12 @@ extern int oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_memopt_crypto_sign_signature(u
 extern int oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_memopt_crypto_sign_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
 #endif
 
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx512)
+extern int oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_keypair(uint8_t *pk, uint8_t *sk);
+extern int oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
+extern int oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
+#endif
+
 #if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx2)
 extern int oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx2_crypto_sign_keypair(uint8_t *pk, uint8_t *sk);
 extern int oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx2_crypto_sign_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
@@ -55,8 +61,40 @@ extern int oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_neon_crypto_sign_verify(const 
 #endif
 
 OQS_API OQS_STATUS OQS_SIG_mqom_mqom3_cat5_gf16_fast_ot_keypair(uint8_t *public_key, uint8_t *secret_key) {
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
 #if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_memopt)
 	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_memopt_crypto_sign_keypair(public_key, secret_key);
+#endif
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx512)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VL) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VBMI) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VPOPCNTDQ) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_keypair(public_key, secret_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx2)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx2_crypto_sign_keypair(public_key, secret_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_neon)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON) && OQS_CPU_has_extension(OQS_CPU_EXT_ARM_SHA3)) {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_neon_crypto_sign_keypair(public_key, secret_key);
+	}
+#endif
+	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_default_crypto_sign_keypair(public_key, secret_key);
+#else /* !OQS_DIST_BUILD */
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_memopt)
+	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_memopt_crypto_sign_keypair(public_key, secret_key);
+#elif defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx512)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VL) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VBMI) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VPOPCNTDQ) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_keypair(public_key, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_default_crypto_sign_keypair(public_key, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
 #elif defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx2)
 #if defined(OQS_DIST_BUILD)
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
@@ -80,11 +118,44 @@ OQS_API OQS_STATUS OQS_SIG_mqom_mqom3_cat5_gf16_fast_ot_keypair(uint8_t *public_
 #else
 	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_default_crypto_sign_keypair(public_key, secret_key);
 #endif
+#endif /* OQS_DIST_BUILD */
 }
 
 OQS_API OQS_STATUS OQS_SIG_mqom_mqom3_cat5_gf16_fast_ot_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key) {
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
 #if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_memopt)
 	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_memopt_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+#endif
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx512)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VL) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VBMI) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VPOPCNTDQ) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx2)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx2_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_neon)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON) && OQS_CPU_has_extension(OQS_CPU_EXT_ARM_SHA3)) {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_neon_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif
+	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_default_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+#else /* !OQS_DIST_BUILD */
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_memopt)
+	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_memopt_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+#elif defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx512)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VL) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VBMI) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VPOPCNTDQ) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_default_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
 #elif defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx2)
 #if defined(OQS_DIST_BUILD)
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
@@ -108,11 +179,44 @@ OQS_API OQS_STATUS OQS_SIG_mqom_mqom3_cat5_gf16_fast_ot_sign(uint8_t *signature,
 #else
 	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_default_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
 #endif
+#endif /* OQS_DIST_BUILD */
 }
 
 OQS_API OQS_STATUS OQS_SIG_mqom_mqom3_cat5_gf16_fast_ot_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key) {
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
 #if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_memopt)
 	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_memopt_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+#endif
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx512)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VL) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VBMI) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VPOPCNTDQ) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx2)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx2_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_neon)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON) && OQS_CPU_has_extension(OQS_CPU_EXT_ARM_SHA3)) {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_neon_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif
+	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_default_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+#else /* !OQS_DIST_BUILD */
+#if defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_memopt)
+	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_memopt_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+#elif defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx512)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VL) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VBMI) && OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VPOPCNTDQ) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_avx512_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_default_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif /* OQS_DIST_BUILD */
 #elif defined(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_fast_ot_avx2)
 #if defined(OQS_DIST_BUILD)
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_AES)) {
@@ -136,6 +240,7 @@ OQS_API OQS_STATUS OQS_SIG_mqom_mqom3_cat5_gf16_fast_ot_verify(const uint8_t *me
 #else
 	return (OQS_STATUS) oqs_sig_pubapi_mqom3_cat5_gf16_fast_ot_default_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
 #endif
+#endif /* OQS_DIST_BUILD */
 }
 
 OQS_API OQS_STATUS OQS_SIG_mqom_mqom3_cat5_gf16_fast_ot_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx_str, size_t ctx_str_len, const uint8_t *secret_key) {

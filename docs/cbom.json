@@ -2,23 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:f2006179-6bc4-458a-ad7d-6baebcab6e60",
+  "serialNumber": "urn:uuid:51812f7b-14c7-4067-bb22-f8ba29db611e",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-09-16T07:12:12.278055+00:00",
+    "timestamp": "2026-12-01T12:58:16.471626+00:00",
     "component": {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@5e97276fc3c1baeb7bff3c6569c9dfd49428b9f1",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@e1cbda7243c2cca769d956d1ee5641ee7e16b713",
       "name": "liboqs",
-      "version": "5e97276fc3c1baeb7bff3c6569c9dfd49428b9f1"
+      "version": "e1cbda7243c2cca769d956d1ee5641ee7e16b713"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@5e97276fc3c1baeb7bff3c6569c9dfd49428b9f1",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@e1cbda7243c2cca769d956d1ee5641ee7e16b713",
       "name": "liboqs",
-      "version": "5e97276fc3c1baeb7bff3c6569c9dfd49428b9f1"
+      "version": "e1cbda7243c2cca769d956d1ee5641ee7e16b713"
     },
     {
       "type": "cryptographic-asset",
@@ -2402,6 +2402,246 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-128s:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-128s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-128f:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-128f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-192s:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-192s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-192f:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-192f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-256s:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-256s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-256f:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-256f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-128s:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-128s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-128f:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-128f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-192s:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-192s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-192f:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-192f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-256s:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-256s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-256f:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-256f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:Falcon-512:clean:generic",
       "name": "Falcon",
       "cryptoProperties": {
@@ -2702,6 +2942,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:MAYO-1:gfni:x86_64",
+      "name": "MAYO",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "MAYO-1",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:MAYO-2:opt:generic",
       "name": "MAYO",
       "cryptoProperties": {
@@ -2757,6 +3017,26 @@
           ],
           "nistQuantumSecurityLevel": 1,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:MAYO-2:gfni:x86_64",
+      "name": "MAYO",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "MAYO-2",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -2822,6 +3102,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:MAYO-3:gfni:x86_64",
+      "name": "MAYO",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "MAYO-3",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:MAYO-5:opt:generic",
       "name": "MAYO",
       "cryptoProperties": {
@@ -2877,6 +3177,26 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:MAYO-5:gfni:x86_64",
+      "name": "MAYO",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "MAYO-5",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -3142,6 +3462,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat1_gf16_fast_ct:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat1_gf16_fast_ct",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:mqom3_cat1_gf16_fast_ot:default:generic",
       "name": "MQOM",
       "cryptoProperties": {
@@ -3217,6 +3557,26 @@
           ],
           "nistQuantumSecurityLevel": 1,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat1_gf16_fast_ot:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat1_gf16_fast_ot",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -3302,6 +3662,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat1_gf16_short_ct:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat1_gf16_short_ct",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:mqom3_cat1_gf16_short_ot:default:generic",
       "name": "MQOM",
       "cryptoProperties": {
@@ -3377,6 +3757,26 @@
           ],
           "nistQuantumSecurityLevel": 1,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat1_gf16_short_ot:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat1_gf16_short_ot",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -3462,6 +3862,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat1_gf2_shorter_ct:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat1_gf2_shorter_ct",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:mqom3_cat1_gf2_shorter_ot:default:generic",
       "name": "MQOM",
       "cryptoProperties": {
@@ -3537,6 +3957,26 @@
           ],
           "nistQuantumSecurityLevel": 1,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat1_gf2_shorter_ot:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat1_gf2_shorter_ot",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -3622,6 +4062,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat3_gf16_fast_ct:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat3_gf16_fast_ct",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:mqom3_cat3_gf16_fast_ot:default:generic",
       "name": "MQOM",
       "cryptoProperties": {
@@ -3697,6 +4157,26 @@
           ],
           "nistQuantumSecurityLevel": 3,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat3_gf16_fast_ot:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat3_gf16_fast_ot",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -3782,6 +4262,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat3_gf16_short_ct:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat3_gf16_short_ct",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:mqom3_cat3_gf16_short_ot:default:generic",
       "name": "MQOM",
       "cryptoProperties": {
@@ -3857,6 +4357,26 @@
           ],
           "nistQuantumSecurityLevel": 3,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat3_gf16_short_ot:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat3_gf16_short_ot",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -3942,6 +4462,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat3_gf2_shorter_ct:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat3_gf2_shorter_ct",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:mqom3_cat3_gf2_shorter_ot:default:generic",
       "name": "MQOM",
       "cryptoProperties": {
@@ -4017,6 +4557,26 @@
           ],
           "nistQuantumSecurityLevel": 3,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat3_gf2_shorter_ot:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat3_gf2_shorter_ot",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -4102,6 +4662,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat5_gf16_fast_ct:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat5_gf16_fast_ct",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:mqom3_cat5_gf16_fast_ot:default:generic",
       "name": "MQOM",
       "cryptoProperties": {
@@ -4177,6 +4757,26 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat5_gf16_fast_ot:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat5_gf16_fast_ot",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -4262,6 +4862,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat5_gf16_short_ct:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat5_gf16_short_ct",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:mqom3_cat5_gf16_short_ot:default:generic",
       "name": "MQOM",
       "cryptoProperties": {
@@ -4337,6 +4957,26 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat5_gf16_short_ot:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat5_gf16_short_ot",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -4422,6 +5062,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat5_gf2_shorter_ct:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat5_gf2_shorter_ct",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:mqom3_cat5_gf2_shorter_ot:default:generic",
       "name": "MQOM",
       "cryptoProperties": {
@@ -4497,6 +5157,2306 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:mqom3_cat5_gf2_shorter_ot:avx512:x86_64",
+      "name": "MQOM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "mqom3_cat5_gf2_shorter_ot",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l3v156m54aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l3v156m54aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l3v156m54aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l3v156m54aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l3v156m54aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l3v156m54aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l3v156m54shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l3v156m54shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l3v156m54shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l3v156m54shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l3v156m54shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l3v156m54shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l10v540m60aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l10v540m60aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l10v540m60aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l10v540m60aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l10v540m60aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l10v540m60aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l10v540m60shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l10v540m60shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l10v540m60shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l10v540m60shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q127l10v540m60shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q127l10v540m60shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l3v165m60aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l3v165m60aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l3v165m60aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l3v165m60aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l3v165m60aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l3v165m60aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l3v165m60shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l3v165m60shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l3v165m60shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l3v165m60shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l3v165m60shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l3v165m60shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l10v600m70aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l10v600m70aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l10v600m70aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l10v600m70aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l10v600m70aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l10v600m70aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l10v600m70shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l10v600m70shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l10v600m70shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l10v600m70shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q31l10v600m70shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q31l10v600m70shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q7l10v740m100aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q7l10v740m100aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q7l10v740m100aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q7l10v740m100aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q7l10v740m100aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q7l10v740m100aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q7l10v740m100shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q7l10v740m100shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q7l10v740m100shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q7l10v740m100shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov1q7l10v740m100shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov1q7l10v740m100shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l3v228m78aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l3v228m78aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l3v228m78aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l3v228m78aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l3v228m78aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l3v228m78aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l3v228m78shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l3v228m78shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l3v228m78shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l3v228m78shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l3v228m78shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l3v228m78shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l10v820m90aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l10v820m90aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l10v820m90aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l10v820m90aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l10v820m90aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l10v820m90aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l10v820m90shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l10v820m90shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l10v820m90shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l10v820m90shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q127l10v820m90shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q127l10v820m90shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l3v246m87aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l3v246m87aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l3v246m87aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l3v246m87aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l3v246m87aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l3v246m87aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l3v246m87shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l3v246m87shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l3v246m87shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l3v246m87shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l3v246m87shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l3v246m87shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l10v890m100aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l10v890m100aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l10v890m100aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l10v890m100aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l10v890m100aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l10v890m100aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l10v890m100shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l10v890m100shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l10v890m100shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l10v890m100shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q31l10v890m100shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q31l10v890m100shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q7l10v1100m140aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q7l10v1100m140aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q7l10v1100m140aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q7l10v1100m140aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q7l10v1100m140aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q7l10v1100m140aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q7l10v1100m140shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q7l10v1100m140shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q7l10v1100m140shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q7l10v1100m140shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov3q7l10v1100m140shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov3q7l10v1100m140shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l3v306m105aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l3v306m105aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l3v306m105aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l3v306m105aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l3v306m105aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l3v306m105aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l3v306m105shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l3v306m105shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l3v306m105shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l3v306m105shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l3v306m105shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l3v306m105shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l10v1040m110aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l10v1040m110aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l10v1040m110aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l10v1040m110aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l10v1040m110aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l10v1040m110aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l10v1040m110shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l10v1040m110shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l10v1040m110shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l10v1040m110shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q127l10v1040m110shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q127l10v1040m110shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l3v324m114aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l3v324m114aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l3v324m114aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l3v324m114aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l3v324m114aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l3v324m114aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l3v324m114shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l3v324m114shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l3v324m114shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l3v324m114shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l3v324m114shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l3v324m114shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l10v1120m120aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l10v1120m120aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l10v1120m120aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l10v1120m120aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l10v1120m120aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l10v1120m120aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l10v1120m120shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l10v1120m120shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l10v1120m120shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l10v1120m120shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q31l10v1120m120shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q31l10v1120m120shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q7l10v1490m190aes:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q7l10v1490m190aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q7l10v1490m190aes:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q7l10v1490m190aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q7l10v1490m190aes:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q7l10v1490m190aes",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q7l10v1490m190shake:opt:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q7l10v1490m190shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q7l10v1490m190shake:ref:generic",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q7l10v1490m190shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:qruov5q7l10v1490m190shake:avx2:x86_64",
+      "name": "QR-UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "qruov5q7l10v1490m190shake",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT1-SHORT:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT1-SHORT",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT1-SHORT:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT1-SHORT",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT1-FAST:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT1-FAST",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT1-FAST:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT1-FAST",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT3-SHORT:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT3-SHORT",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT3-SHORT:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT3-SHORT",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT3-FAST:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT3-FAST",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT3-FAST:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT3-FAST",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT5-SHORT:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT5-SHORT",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT5-SHORT:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT5-SHORT",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT5-FAST:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT5-FAST",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT5-FAST:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT5-FAST",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT1-SHORT-CIPHERPOW:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT1-SHORT-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT1-SHORT-CIPHERPOW:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT1-SHORT-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT1-FAST-CIPHERPOW:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT1-FAST-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT1-FAST-CIPHERPOW:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT1-FAST-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT3-SHORT-CIPHERPOW:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT3-SHORT-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT3-SHORT-CIPHERPOW:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT3-SHORT-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT3-FAST-CIPHERPOW:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT3-FAST-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT3-FAST-CIPHERPOW:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT3-FAST-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT5-SHORT-CIPHERPOW:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT5-SHORT-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT5-SHORT-CIPHERPOW:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT5-SHORT-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT5-FAST-CIPHERPOW:ref:generic",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT5-FAST-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SDitH-CAT5-FAST-CIPHERPOW:avx2:x86_64",
+      "name": "SDitH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SDitH-CAT5-FAST-CIPHERPOW",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -7702,6 +10662,46 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_K:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_K",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_K:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_K",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:SNOVA_I_K_AES:opt:generic",
       "name": "SNOVA",
       "cryptoProperties": {
@@ -7777,6 +10777,46 @@
           ],
           "nistQuantumSecurityLevel": 1,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_K_AES:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_K_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_K_AES:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_K_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -7862,6 +10902,46 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_B:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_B",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_B:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_B",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:SNOVA_I_B_AES:opt:generic",
       "name": "SNOVA",
       "cryptoProperties": {
@@ -7937,6 +11017,46 @@
           ],
           "nistQuantumSecurityLevel": 1,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_B_AES:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_B_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_B_AES:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_B_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -8022,6 +11142,46 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_S:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_S:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:SNOVA_I_S_AES:opt:generic",
       "name": "SNOVA",
       "cryptoProperties": {
@@ -8097,6 +11257,46 @@
           ],
           "nistQuantumSecurityLevel": 1,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_S_AES:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_S_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_I_S_AES:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_I_S_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -8182,6 +11382,46 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_K:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_K",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_K:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_K",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:SNOVA_III_K_AES:opt:generic",
       "name": "SNOVA",
       "cryptoProperties": {
@@ -8257,6 +11497,46 @@
           ],
           "nistQuantumSecurityLevel": 3,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_K_AES:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_K_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_K_AES:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_K_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -8342,6 +11622,46 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_B:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_B",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_B:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_B",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:SNOVA_III_B_AES:opt:generic",
       "name": "SNOVA",
       "cryptoProperties": {
@@ -8417,6 +11737,46 @@
           ],
           "nistQuantumSecurityLevel": 3,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_B_AES:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_B_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_B_AES:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_B_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -8502,6 +11862,46 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_S:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_S:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:SNOVA_III_S_AES:opt:generic",
       "name": "SNOVA",
       "cryptoProperties": {
@@ -8577,6 +11977,46 @@
           ],
           "nistQuantumSecurityLevel": 3,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_S_AES:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_S_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_III_S_AES:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_III_S_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -8662,6 +12102,46 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_K:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_K",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_K:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_K",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:SNOVA_V_K_AES:opt:generic",
       "name": "SNOVA",
       "cryptoProperties": {
@@ -8737,6 +12217,46 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_K_AES:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_K_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_K_AES:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_K_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -8822,6 +12342,46 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_B:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_B",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_B:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_B",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:SNOVA_V_B_AES:opt:generic",
       "name": "SNOVA",
       "cryptoProperties": {
@@ -8897,6 +12457,46 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_B_AES:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_B_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_B_AES:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_B_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -8982,6 +12582,46 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_S:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_S:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:SNOVA_V_S_AES:opt:generic",
       "name": "SNOVA",
       "cryptoProperties": {
@@ -9062,6 +12702,226 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_S_AES:ref:generic",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_S_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SNOVA_V_S_AES:gfni:x86_64",
+      "name": "SNOVA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SNOVA_V_S_AES",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p324-3:ref:generic",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p324-3",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p324-3:broadwell:x86_64",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p324-3",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p324-3:arm64:armv8-a",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p324-3",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p500-27:ref:generic",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p500-27",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p500-27:broadwell:x86_64",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p500-27",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p500-27:arm64:armv8-a",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p500-27",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p664-17:ref:generic",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p664-17",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p664-17:broadwell:x86_64",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p664-17",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p664-17:arm64:armv8-a",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p664-17",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:OV-Is:ref:generic",
       "name": "UOV",
       "cryptoProperties": {
@@ -9103,6 +12963,66 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "alg:OV-Is:avx2:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Is",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Is:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Is",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Is:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Is",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Is:amd64:x86_64",
       "name": "UOV",
       "cryptoProperties": {
         "assetType": "algorithm",
@@ -9182,6 +13102,66 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Ip:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Ip",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Ip:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Ip",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Ip:amd64:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Ip",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:OV-III:ref:generic",
       "name": "UOV",
       "cryptoProperties": {
@@ -9223,6 +13203,66 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "alg:OV-III:avx2:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-III",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-III:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-III",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-III:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-III",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-III:amd64:x86_64",
       "name": "UOV",
       "cryptoProperties": {
         "assetType": "algorithm",
@@ -9302,6 +13342,66 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-V:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-V",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-V:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-V",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-V:amd64:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-V",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:OV-Is-pkc:ref:generic",
       "name": "UOV",
       "cryptoProperties": {
@@ -9343,6 +13443,66 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "alg:OV-Is-pkc:avx2:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Is-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Is-pkc:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Is-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Is-pkc:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Is-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Is-pkc:amd64:x86_64",
       "name": "UOV",
       "cryptoProperties": {
         "assetType": "algorithm",
@@ -9422,6 +13582,66 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Ip-pkc:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Ip-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Ip-pkc:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Ip-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Ip-pkc:amd64:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Ip-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:OV-III-pkc:ref:generic",
       "name": "UOV",
       "cryptoProperties": {
@@ -9463,6 +13683,66 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "alg:OV-III-pkc:avx2:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-III-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-III-pkc:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-III-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-III-pkc:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-III-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-III-pkc:amd64:x86_64",
       "name": "UOV",
       "cryptoProperties": {
         "assetType": "algorithm",
@@ -9542,6 +13822,66 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-V-pkc:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-V-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-V-pkc:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-V-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-V-pkc:amd64:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-V-pkc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:OV-Is-pkc-skc:ref:generic",
       "name": "UOV",
       "cryptoProperties": {
@@ -9583,6 +13923,66 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "alg:OV-Is-pkc-skc:avx2:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Is-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Is-pkc-skc:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Is-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Is-pkc-skc:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Is-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Is-pkc-skc:amd64:x86_64",
       "name": "UOV",
       "cryptoProperties": {
         "assetType": "algorithm",
@@ -9662,6 +14062,66 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Ip-pkc-skc:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Ip-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Ip-pkc-skc:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Ip-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-Ip-pkc-skc:amd64:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-Ip-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:OV-III-pkc-skc:ref:generic",
       "name": "UOV",
       "cryptoProperties": {
@@ -9703,6 +14163,66 @@
     {
       "type": "cryptographic-asset",
       "bom-ref": "alg:OV-III-pkc-skc:avx2:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-III-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-III-pkc-skc:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-III-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-III-pkc-skc:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-III-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-III-pkc-skc:amd64:x86_64",
       "name": "UOV",
       "cryptoProperties": {
         "assetType": "algorithm",
@@ -9782,6 +14302,66 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-V-pkc-skc:gfni:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-V-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-V-pkc-skc:ssse3:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-V-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:OV-V-pkc-skc:amd64:x86_64",
+      "name": "UOV",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "OV-V-pkc-skc",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:aes",
       "name": "aes",
       "cryptoProperties": {
@@ -9807,7 +14387,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/open-quantum-safe/liboqs@5e97276fc3c1baeb7bff3c6569c9dfd49428b9f1",
+      "ref": "pkg:github/open-quantum-safe/liboqs@e1cbda7243c2cca769d956d1ee5641ee7e16b713",
       "provides": [
         "alg:BIKE-L1:master:x86_64",
         "alg:BIKE-L3:master:x86_64",
@@ -9928,6 +14508,18 @@
         "alg:cross-rsdpg-256-fast:avx2:x86_64",
         "alg:cross-rsdpg-256-small:clean:generic",
         "alg:cross-rsdpg-256-small:avx2:x86_64",
+        "alg:FAEST-128s:ref:generic",
+        "alg:FAEST-128f:ref:generic",
+        "alg:FAEST-192s:ref:generic",
+        "alg:FAEST-192f:ref:generic",
+        "alg:FAEST-256s:ref:generic",
+        "alg:FAEST-256f:ref:generic",
+        "alg:FAEST-EM-128s:ref:generic",
+        "alg:FAEST-EM-128f:ref:generic",
+        "alg:FAEST-EM-192s:ref:generic",
+        "alg:FAEST-EM-192f:ref:generic",
+        "alg:FAEST-EM-256s:ref:generic",
+        "alg:FAEST-EM-256f:ref:generic",
         "alg:Falcon-512:clean:generic",
         "alg:Falcon-512:avx2:x86_64",
         "alg:Falcon-512:aarch64:armv8-a",
@@ -9943,15 +14535,19 @@
         "alg:MAYO-1:opt:generic",
         "alg:MAYO-1:avx2:x86_64",
         "alg:MAYO-1:neon:armv8-a",
+        "alg:MAYO-1:gfni:x86_64",
         "alg:MAYO-2:opt:generic",
         "alg:MAYO-2:avx2:x86_64",
         "alg:MAYO-2:neon:armv8-a",
+        "alg:MAYO-2:gfni:x86_64",
         "alg:MAYO-3:opt:generic",
         "alg:MAYO-3:avx2:x86_64",
         "alg:MAYO-3:neon:armv8-a",
+        "alg:MAYO-3:gfni:x86_64",
         "alg:MAYO-5:opt:generic",
         "alg:MAYO-5:avx2:x86_64",
         "alg:MAYO-5:neon:armv8-a",
+        "alg:MAYO-5:gfni:x86_64",
         "alg:ML-DSA-44:ref:generic",
         "alg:ML-DSA-44:x86_64:x86_64",
         "alg:ML-DSA-44:aarch64:armv8-a",
@@ -9965,74 +14561,206 @@
         "alg:mqom3_cat1_gf16_fast_ct:memopt:generic",
         "alg:mqom3_cat1_gf16_fast_ct:avx2:x86_64",
         "alg:mqom3_cat1_gf16_fast_ct:neon:armv8-a",
+        "alg:mqom3_cat1_gf16_fast_ct:avx512:x86_64",
         "alg:mqom3_cat1_gf16_fast_ot:default:generic",
         "alg:mqom3_cat1_gf16_fast_ot:memopt:generic",
         "alg:mqom3_cat1_gf16_fast_ot:avx2:x86_64",
         "alg:mqom3_cat1_gf16_fast_ot:neon:armv8-a",
+        "alg:mqom3_cat1_gf16_fast_ot:avx512:x86_64",
         "alg:mqom3_cat1_gf16_short_ct:default:generic",
         "alg:mqom3_cat1_gf16_short_ct:memopt:generic",
         "alg:mqom3_cat1_gf16_short_ct:avx2:x86_64",
         "alg:mqom3_cat1_gf16_short_ct:neon:armv8-a",
+        "alg:mqom3_cat1_gf16_short_ct:avx512:x86_64",
         "alg:mqom3_cat1_gf16_short_ot:default:generic",
         "alg:mqom3_cat1_gf16_short_ot:memopt:generic",
         "alg:mqom3_cat1_gf16_short_ot:avx2:x86_64",
         "alg:mqom3_cat1_gf16_short_ot:neon:armv8-a",
+        "alg:mqom3_cat1_gf16_short_ot:avx512:x86_64",
         "alg:mqom3_cat1_gf2_shorter_ct:default:generic",
         "alg:mqom3_cat1_gf2_shorter_ct:memopt:generic",
         "alg:mqom3_cat1_gf2_shorter_ct:avx2:x86_64",
         "alg:mqom3_cat1_gf2_shorter_ct:neon:armv8-a",
+        "alg:mqom3_cat1_gf2_shorter_ct:avx512:x86_64",
         "alg:mqom3_cat1_gf2_shorter_ot:default:generic",
         "alg:mqom3_cat1_gf2_shorter_ot:memopt:generic",
         "alg:mqom3_cat1_gf2_shorter_ot:avx2:x86_64",
         "alg:mqom3_cat1_gf2_shorter_ot:neon:armv8-a",
+        "alg:mqom3_cat1_gf2_shorter_ot:avx512:x86_64",
         "alg:mqom3_cat3_gf16_fast_ct:default:generic",
         "alg:mqom3_cat3_gf16_fast_ct:memopt:generic",
         "alg:mqom3_cat3_gf16_fast_ct:avx2:x86_64",
         "alg:mqom3_cat3_gf16_fast_ct:neon:armv8-a",
+        "alg:mqom3_cat3_gf16_fast_ct:avx512:x86_64",
         "alg:mqom3_cat3_gf16_fast_ot:default:generic",
         "alg:mqom3_cat3_gf16_fast_ot:memopt:generic",
         "alg:mqom3_cat3_gf16_fast_ot:avx2:x86_64",
         "alg:mqom3_cat3_gf16_fast_ot:neon:armv8-a",
+        "alg:mqom3_cat3_gf16_fast_ot:avx512:x86_64",
         "alg:mqom3_cat3_gf16_short_ct:default:generic",
         "alg:mqom3_cat3_gf16_short_ct:memopt:generic",
         "alg:mqom3_cat3_gf16_short_ct:avx2:x86_64",
         "alg:mqom3_cat3_gf16_short_ct:neon:armv8-a",
+        "alg:mqom3_cat3_gf16_short_ct:avx512:x86_64",
         "alg:mqom3_cat3_gf16_short_ot:default:generic",
         "alg:mqom3_cat3_gf16_short_ot:memopt:generic",
         "alg:mqom3_cat3_gf16_short_ot:avx2:x86_64",
         "alg:mqom3_cat3_gf16_short_ot:neon:armv8-a",
+        "alg:mqom3_cat3_gf16_short_ot:avx512:x86_64",
         "alg:mqom3_cat3_gf2_shorter_ct:default:generic",
         "alg:mqom3_cat3_gf2_shorter_ct:memopt:generic",
         "alg:mqom3_cat3_gf2_shorter_ct:avx2:x86_64",
         "alg:mqom3_cat3_gf2_shorter_ct:neon:armv8-a",
+        "alg:mqom3_cat3_gf2_shorter_ct:avx512:x86_64",
         "alg:mqom3_cat3_gf2_shorter_ot:default:generic",
         "alg:mqom3_cat3_gf2_shorter_ot:memopt:generic",
         "alg:mqom3_cat3_gf2_shorter_ot:avx2:x86_64",
         "alg:mqom3_cat3_gf2_shorter_ot:neon:armv8-a",
+        "alg:mqom3_cat3_gf2_shorter_ot:avx512:x86_64",
         "alg:mqom3_cat5_gf16_fast_ct:default:generic",
         "alg:mqom3_cat5_gf16_fast_ct:memopt:generic",
         "alg:mqom3_cat5_gf16_fast_ct:avx2:x86_64",
         "alg:mqom3_cat5_gf16_fast_ct:neon:armv8-a",
+        "alg:mqom3_cat5_gf16_fast_ct:avx512:x86_64",
         "alg:mqom3_cat5_gf16_fast_ot:default:generic",
         "alg:mqom3_cat5_gf16_fast_ot:memopt:generic",
         "alg:mqom3_cat5_gf16_fast_ot:avx2:x86_64",
         "alg:mqom3_cat5_gf16_fast_ot:neon:armv8-a",
+        "alg:mqom3_cat5_gf16_fast_ot:avx512:x86_64",
         "alg:mqom3_cat5_gf16_short_ct:default:generic",
         "alg:mqom3_cat5_gf16_short_ct:memopt:generic",
         "alg:mqom3_cat5_gf16_short_ct:avx2:x86_64",
         "alg:mqom3_cat5_gf16_short_ct:neon:armv8-a",
+        "alg:mqom3_cat5_gf16_short_ct:avx512:x86_64",
         "alg:mqom3_cat5_gf16_short_ot:default:generic",
         "alg:mqom3_cat5_gf16_short_ot:memopt:generic",
         "alg:mqom3_cat5_gf16_short_ot:avx2:x86_64",
         "alg:mqom3_cat5_gf16_short_ot:neon:armv8-a",
+        "alg:mqom3_cat5_gf16_short_ot:avx512:x86_64",
         "alg:mqom3_cat5_gf2_shorter_ct:default:generic",
         "alg:mqom3_cat5_gf2_shorter_ct:memopt:generic",
         "alg:mqom3_cat5_gf2_shorter_ct:avx2:x86_64",
         "alg:mqom3_cat5_gf2_shorter_ct:neon:armv8-a",
+        "alg:mqom3_cat5_gf2_shorter_ct:avx512:x86_64",
         "alg:mqom3_cat5_gf2_shorter_ot:default:generic",
         "alg:mqom3_cat5_gf2_shorter_ot:memopt:generic",
         "alg:mqom3_cat5_gf2_shorter_ot:avx2:x86_64",
         "alg:mqom3_cat5_gf2_shorter_ot:neon:armv8-a",
+        "alg:mqom3_cat5_gf2_shorter_ot:avx512:x86_64",
+        "alg:qruov1q127l3v156m54aes:opt:generic",
+        "alg:qruov1q127l3v156m54aes:ref:generic",
+        "alg:qruov1q127l3v156m54aes:avx2:x86_64",
+        "alg:qruov1q127l3v156m54shake:opt:generic",
+        "alg:qruov1q127l3v156m54shake:ref:generic",
+        "alg:qruov1q127l3v156m54shake:avx2:x86_64",
+        "alg:qruov1q127l10v540m60aes:opt:generic",
+        "alg:qruov1q127l10v540m60aes:ref:generic",
+        "alg:qruov1q127l10v540m60aes:avx2:x86_64",
+        "alg:qruov1q127l10v540m60shake:opt:generic",
+        "alg:qruov1q127l10v540m60shake:ref:generic",
+        "alg:qruov1q127l10v540m60shake:avx2:x86_64",
+        "alg:qruov1q31l3v165m60aes:opt:generic",
+        "alg:qruov1q31l3v165m60aes:ref:generic",
+        "alg:qruov1q31l3v165m60aes:avx2:x86_64",
+        "alg:qruov1q31l3v165m60shake:opt:generic",
+        "alg:qruov1q31l3v165m60shake:ref:generic",
+        "alg:qruov1q31l3v165m60shake:avx2:x86_64",
+        "alg:qruov1q31l10v600m70aes:opt:generic",
+        "alg:qruov1q31l10v600m70aes:ref:generic",
+        "alg:qruov1q31l10v600m70aes:avx2:x86_64",
+        "alg:qruov1q31l10v600m70shake:opt:generic",
+        "alg:qruov1q31l10v600m70shake:ref:generic",
+        "alg:qruov1q31l10v600m70shake:avx2:x86_64",
+        "alg:qruov1q7l10v740m100aes:opt:generic",
+        "alg:qruov1q7l10v740m100aes:ref:generic",
+        "alg:qruov1q7l10v740m100aes:avx2:x86_64",
+        "alg:qruov1q7l10v740m100shake:opt:generic",
+        "alg:qruov1q7l10v740m100shake:ref:generic",
+        "alg:qruov1q7l10v740m100shake:avx2:x86_64",
+        "alg:qruov3q127l3v228m78aes:opt:generic",
+        "alg:qruov3q127l3v228m78aes:ref:generic",
+        "alg:qruov3q127l3v228m78aes:avx2:x86_64",
+        "alg:qruov3q127l3v228m78shake:opt:generic",
+        "alg:qruov3q127l3v228m78shake:ref:generic",
+        "alg:qruov3q127l3v228m78shake:avx2:x86_64",
+        "alg:qruov3q127l10v820m90aes:opt:generic",
+        "alg:qruov3q127l10v820m90aes:ref:generic",
+        "alg:qruov3q127l10v820m90aes:avx2:x86_64",
+        "alg:qruov3q127l10v820m90shake:opt:generic",
+        "alg:qruov3q127l10v820m90shake:ref:generic",
+        "alg:qruov3q127l10v820m90shake:avx2:x86_64",
+        "alg:qruov3q31l3v246m87aes:opt:generic",
+        "alg:qruov3q31l3v246m87aes:ref:generic",
+        "alg:qruov3q31l3v246m87aes:avx2:x86_64",
+        "alg:qruov3q31l3v246m87shake:opt:generic",
+        "alg:qruov3q31l3v246m87shake:ref:generic",
+        "alg:qruov3q31l3v246m87shake:avx2:x86_64",
+        "alg:qruov3q31l10v890m100aes:opt:generic",
+        "alg:qruov3q31l10v890m100aes:ref:generic",
+        "alg:qruov3q31l10v890m100aes:avx2:x86_64",
+        "alg:qruov3q31l10v890m100shake:opt:generic",
+        "alg:qruov3q31l10v890m100shake:ref:generic",
+        "alg:qruov3q31l10v890m100shake:avx2:x86_64",
+        "alg:qruov3q7l10v1100m140aes:opt:generic",
+        "alg:qruov3q7l10v1100m140aes:ref:generic",
+        "alg:qruov3q7l10v1100m140aes:avx2:x86_64",
+        "alg:qruov3q7l10v1100m140shake:opt:generic",
+        "alg:qruov3q7l10v1100m140shake:ref:generic",
+        "alg:qruov3q7l10v1100m140shake:avx2:x86_64",
+        "alg:qruov5q127l3v306m105aes:opt:generic",
+        "alg:qruov5q127l3v306m105aes:ref:generic",
+        "alg:qruov5q127l3v306m105aes:avx2:x86_64",
+        "alg:qruov5q127l3v306m105shake:opt:generic",
+        "alg:qruov5q127l3v306m105shake:ref:generic",
+        "alg:qruov5q127l3v306m105shake:avx2:x86_64",
+        "alg:qruov5q127l10v1040m110aes:opt:generic",
+        "alg:qruov5q127l10v1040m110aes:ref:generic",
+        "alg:qruov5q127l10v1040m110aes:avx2:x86_64",
+        "alg:qruov5q127l10v1040m110shake:opt:generic",
+        "alg:qruov5q127l10v1040m110shake:ref:generic",
+        "alg:qruov5q127l10v1040m110shake:avx2:x86_64",
+        "alg:qruov5q31l3v324m114aes:opt:generic",
+        "alg:qruov5q31l3v324m114aes:ref:generic",
+        "alg:qruov5q31l3v324m114aes:avx2:x86_64",
+        "alg:qruov5q31l3v324m114shake:opt:generic",
+        "alg:qruov5q31l3v324m114shake:ref:generic",
+        "alg:qruov5q31l3v324m114shake:avx2:x86_64",
+        "alg:qruov5q31l10v1120m120aes:opt:generic",
+        "alg:qruov5q31l10v1120m120aes:ref:generic",
+        "alg:qruov5q31l10v1120m120aes:avx2:x86_64",
+        "alg:qruov5q31l10v1120m120shake:opt:generic",
+        "alg:qruov5q31l10v1120m120shake:ref:generic",
+        "alg:qruov5q31l10v1120m120shake:avx2:x86_64",
+        "alg:qruov5q7l10v1490m190aes:opt:generic",
+        "alg:qruov5q7l10v1490m190aes:ref:generic",
+        "alg:qruov5q7l10v1490m190aes:avx2:x86_64",
+        "alg:qruov5q7l10v1490m190shake:opt:generic",
+        "alg:qruov5q7l10v1490m190shake:ref:generic",
+        "alg:qruov5q7l10v1490m190shake:avx2:x86_64",
+        "alg:SDitH-CAT1-SHORT:ref:generic",
+        "alg:SDitH-CAT1-SHORT:avx2:x86_64",
+        "alg:SDitH-CAT1-FAST:ref:generic",
+        "alg:SDitH-CAT1-FAST:avx2:x86_64",
+        "alg:SDitH-CAT3-SHORT:ref:generic",
+        "alg:SDitH-CAT3-SHORT:avx2:x86_64",
+        "alg:SDitH-CAT3-FAST:ref:generic",
+        "alg:SDitH-CAT3-FAST:avx2:x86_64",
+        "alg:SDitH-CAT5-SHORT:ref:generic",
+        "alg:SDitH-CAT5-SHORT:avx2:x86_64",
+        "alg:SDitH-CAT5-FAST:ref:generic",
+        "alg:SDitH-CAT5-FAST:avx2:x86_64",
+        "alg:SDitH-CAT1-SHORT-CIPHERPOW:ref:generic",
+        "alg:SDitH-CAT1-SHORT-CIPHERPOW:avx2:x86_64",
+        "alg:SDitH-CAT1-FAST-CIPHERPOW:ref:generic",
+        "alg:SDitH-CAT1-FAST-CIPHERPOW:avx2:x86_64",
+        "alg:SDitH-CAT3-SHORT-CIPHERPOW:ref:generic",
+        "alg:SDitH-CAT3-SHORT-CIPHERPOW:avx2:x86_64",
+        "alg:SDitH-CAT3-FAST-CIPHERPOW:ref:generic",
+        "alg:SDitH-CAT3-FAST-CIPHERPOW:avx2:x86_64",
+        "alg:SDitH-CAT5-SHORT-CIPHERPOW:ref:generic",
+        "alg:SDitH-CAT5-SHORT-CIPHERPOW:avx2:x86_64",
+        "alg:SDitH-CAT5-FAST-CIPHERPOW:ref:generic",
+        "alg:SDitH-CAT5-FAST-CIPHERPOW:avx2:x86_64",
         "alg:SLH_DSA_PURE_SHA2_128S:slhdsa-c:generic",
         "alg:SLH_DSA_PURE_SHA2_128F:slhdsa-c:generic",
         "alg:SLH_DSA_PURE_SHA2_192S:slhdsa-c:generic",
@@ -10193,110 +14921,191 @@
         "alg:SNOVA_I_K:avx2:x86_64",
         "alg:SNOVA_I_K:neon:armv8-a",
         "alg:SNOVA_I_K:memopt:generic",
+        "alg:SNOVA_I_K:ref:generic",
+        "alg:SNOVA_I_K:gfni:x86_64",
         "alg:SNOVA_I_K_AES:opt:generic",
         "alg:SNOVA_I_K_AES:avx2:x86_64",
         "alg:SNOVA_I_K_AES:neon:armv8-a",
         "alg:SNOVA_I_K_AES:memopt:generic",
+        "alg:SNOVA_I_K_AES:ref:generic",
+        "alg:SNOVA_I_K_AES:gfni:x86_64",
         "alg:SNOVA_I_B:opt:generic",
         "alg:SNOVA_I_B:avx2:x86_64",
         "alg:SNOVA_I_B:neon:armv8-a",
         "alg:SNOVA_I_B:memopt:generic",
+        "alg:SNOVA_I_B:ref:generic",
+        "alg:SNOVA_I_B:gfni:x86_64",
         "alg:SNOVA_I_B_AES:opt:generic",
         "alg:SNOVA_I_B_AES:avx2:x86_64",
         "alg:SNOVA_I_B_AES:neon:armv8-a",
         "alg:SNOVA_I_B_AES:memopt:generic",
+        "alg:SNOVA_I_B_AES:ref:generic",
+        "alg:SNOVA_I_B_AES:gfni:x86_64",
         "alg:SNOVA_I_S:opt:generic",
         "alg:SNOVA_I_S:avx2:x86_64",
         "alg:SNOVA_I_S:neon:armv8-a",
         "alg:SNOVA_I_S:memopt:generic",
+        "alg:SNOVA_I_S:ref:generic",
+        "alg:SNOVA_I_S:gfni:x86_64",
         "alg:SNOVA_I_S_AES:opt:generic",
         "alg:SNOVA_I_S_AES:avx2:x86_64",
         "alg:SNOVA_I_S_AES:neon:armv8-a",
         "alg:SNOVA_I_S_AES:memopt:generic",
+        "alg:SNOVA_I_S_AES:ref:generic",
+        "alg:SNOVA_I_S_AES:gfni:x86_64",
         "alg:SNOVA_III_K:opt:generic",
         "alg:SNOVA_III_K:avx2:x86_64",
         "alg:SNOVA_III_K:neon:armv8-a",
         "alg:SNOVA_III_K:memopt:generic",
+        "alg:SNOVA_III_K:ref:generic",
+        "alg:SNOVA_III_K:gfni:x86_64",
         "alg:SNOVA_III_K_AES:opt:generic",
         "alg:SNOVA_III_K_AES:avx2:x86_64",
         "alg:SNOVA_III_K_AES:neon:armv8-a",
         "alg:SNOVA_III_K_AES:memopt:generic",
+        "alg:SNOVA_III_K_AES:ref:generic",
+        "alg:SNOVA_III_K_AES:gfni:x86_64",
         "alg:SNOVA_III_B:opt:generic",
         "alg:SNOVA_III_B:avx2:x86_64",
         "alg:SNOVA_III_B:neon:armv8-a",
         "alg:SNOVA_III_B:memopt:generic",
+        "alg:SNOVA_III_B:ref:generic",
+        "alg:SNOVA_III_B:gfni:x86_64",
         "alg:SNOVA_III_B_AES:opt:generic",
         "alg:SNOVA_III_B_AES:avx2:x86_64",
         "alg:SNOVA_III_B_AES:neon:armv8-a",
         "alg:SNOVA_III_B_AES:memopt:generic",
+        "alg:SNOVA_III_B_AES:ref:generic",
+        "alg:SNOVA_III_B_AES:gfni:x86_64",
         "alg:SNOVA_III_S:opt:generic",
         "alg:SNOVA_III_S:avx2:x86_64",
         "alg:SNOVA_III_S:neon:armv8-a",
         "alg:SNOVA_III_S:memopt:generic",
+        "alg:SNOVA_III_S:ref:generic",
+        "alg:SNOVA_III_S:gfni:x86_64",
         "alg:SNOVA_III_S_AES:opt:generic",
         "alg:SNOVA_III_S_AES:avx2:x86_64",
         "alg:SNOVA_III_S_AES:neon:armv8-a",
         "alg:SNOVA_III_S_AES:memopt:generic",
+        "alg:SNOVA_III_S_AES:ref:generic",
+        "alg:SNOVA_III_S_AES:gfni:x86_64",
         "alg:SNOVA_V_K:opt:generic",
         "alg:SNOVA_V_K:avx2:x86_64",
         "alg:SNOVA_V_K:neon:armv8-a",
         "alg:SNOVA_V_K:memopt:generic",
+        "alg:SNOVA_V_K:ref:generic",
+        "alg:SNOVA_V_K:gfni:x86_64",
         "alg:SNOVA_V_K_AES:opt:generic",
         "alg:SNOVA_V_K_AES:avx2:x86_64",
         "alg:SNOVA_V_K_AES:neon:armv8-a",
         "alg:SNOVA_V_K_AES:memopt:generic",
+        "alg:SNOVA_V_K_AES:ref:generic",
+        "alg:SNOVA_V_K_AES:gfni:x86_64",
         "alg:SNOVA_V_B:opt:generic",
         "alg:SNOVA_V_B:avx2:x86_64",
         "alg:SNOVA_V_B:neon:armv8-a",
         "alg:SNOVA_V_B:memopt:generic",
+        "alg:SNOVA_V_B:ref:generic",
+        "alg:SNOVA_V_B:gfni:x86_64",
         "alg:SNOVA_V_B_AES:opt:generic",
         "alg:SNOVA_V_B_AES:avx2:x86_64",
         "alg:SNOVA_V_B_AES:neon:armv8-a",
         "alg:SNOVA_V_B_AES:memopt:generic",
+        "alg:SNOVA_V_B_AES:ref:generic",
+        "alg:SNOVA_V_B_AES:gfni:x86_64",
         "alg:SNOVA_V_S:opt:generic",
         "alg:SNOVA_V_S:avx2:x86_64",
         "alg:SNOVA_V_S:neon:armv8-a",
         "alg:SNOVA_V_S:memopt:generic",
+        "alg:SNOVA_V_S:ref:generic",
+        "alg:SNOVA_V_S:gfni:x86_64",
         "alg:SNOVA_V_S_AES:opt:generic",
         "alg:SNOVA_V_S_AES:avx2:x86_64",
         "alg:SNOVA_V_S_AES:neon:armv8-a",
         "alg:SNOVA_V_S_AES:memopt:generic",
+        "alg:SNOVA_V_S_AES:ref:generic",
+        "alg:SNOVA_V_S_AES:gfni:x86_64",
+        "alg:SQIsign-p324-3:ref:generic",
+        "alg:SQIsign-p324-3:broadwell:x86_64",
+        "alg:SQIsign-p324-3:arm64:armv8-a",
+        "alg:SQIsign-p500-27:ref:generic",
+        "alg:SQIsign-p500-27:broadwell:x86_64",
+        "alg:SQIsign-p500-27:arm64:armv8-a",
+        "alg:SQIsign-p664-17:ref:generic",
+        "alg:SQIsign-p664-17:broadwell:x86_64",
+        "alg:SQIsign-p664-17:arm64:armv8-a",
         "alg:OV-Is:ref:generic",
         "alg:OV-Is:neon:armv8-a",
         "alg:OV-Is:avx2:x86_64",
+        "alg:OV-Is:gfni:x86_64",
+        "alg:OV-Is:ssse3:x86_64",
+        "alg:OV-Is:amd64:x86_64",
         "alg:OV-Ip:ref:generic",
         "alg:OV-Ip:neon:armv8-a",
         "alg:OV-Ip:avx2:x86_64",
+        "alg:OV-Ip:gfni:x86_64",
+        "alg:OV-Ip:ssse3:x86_64",
+        "alg:OV-Ip:amd64:x86_64",
         "alg:OV-III:ref:generic",
         "alg:OV-III:neon:armv8-a",
         "alg:OV-III:avx2:x86_64",
+        "alg:OV-III:gfni:x86_64",
+        "alg:OV-III:ssse3:x86_64",
+        "alg:OV-III:amd64:x86_64",
         "alg:OV-V:ref:generic",
         "alg:OV-V:neon:armv8-a",
         "alg:OV-V:avx2:x86_64",
+        "alg:OV-V:gfni:x86_64",
+        "alg:OV-V:ssse3:x86_64",
+        "alg:OV-V:amd64:x86_64",
         "alg:OV-Is-pkc:ref:generic",
         "alg:OV-Is-pkc:neon:armv8-a",
         "alg:OV-Is-pkc:avx2:x86_64",
+        "alg:OV-Is-pkc:gfni:x86_64",
+        "alg:OV-Is-pkc:ssse3:x86_64",
+        "alg:OV-Is-pkc:amd64:x86_64",
         "alg:OV-Ip-pkc:ref:generic",
         "alg:OV-Ip-pkc:neon:armv8-a",
         "alg:OV-Ip-pkc:avx2:x86_64",
+        "alg:OV-Ip-pkc:gfni:x86_64",
+        "alg:OV-Ip-pkc:ssse3:x86_64",
+        "alg:OV-Ip-pkc:amd64:x86_64",
         "alg:OV-III-pkc:ref:generic",
         "alg:OV-III-pkc:neon:armv8-a",
         "alg:OV-III-pkc:avx2:x86_64",
+        "alg:OV-III-pkc:gfni:x86_64",
+        "alg:OV-III-pkc:ssse3:x86_64",
+        "alg:OV-III-pkc:amd64:x86_64",
         "alg:OV-V-pkc:ref:generic",
         "alg:OV-V-pkc:neon:armv8-a",
         "alg:OV-V-pkc:avx2:x86_64",
+        "alg:OV-V-pkc:gfni:x86_64",
+        "alg:OV-V-pkc:ssse3:x86_64",
+        "alg:OV-V-pkc:amd64:x86_64",
         "alg:OV-Is-pkc-skc:ref:generic",
         "alg:OV-Is-pkc-skc:neon:armv8-a",
         "alg:OV-Is-pkc-skc:avx2:x86_64",
+        "alg:OV-Is-pkc-skc:gfni:x86_64",
+        "alg:OV-Is-pkc-skc:ssse3:x86_64",
+        "alg:OV-Is-pkc-skc:amd64:x86_64",
         "alg:OV-Ip-pkc-skc:ref:generic",
         "alg:OV-Ip-pkc-skc:neon:armv8-a",
         "alg:OV-Ip-pkc-skc:avx2:x86_64",
+        "alg:OV-Ip-pkc-skc:gfni:x86_64",
+        "alg:OV-Ip-pkc-skc:ssse3:x86_64",
+        "alg:OV-Ip-pkc-skc:amd64:x86_64",
         "alg:OV-III-pkc-skc:ref:generic",
         "alg:OV-III-pkc-skc:neon:armv8-a",
         "alg:OV-III-pkc-skc:avx2:x86_64",
+        "alg:OV-III-pkc-skc:gfni:x86_64",
+        "alg:OV-III-pkc-skc:ssse3:x86_64",
+        "alg:OV-III-pkc-skc:amd64:x86_64",
         "alg:OV-V-pkc-skc:ref:generic",
         "alg:OV-V-pkc-skc:neon:armv8-a",
-        "alg:OV-V-pkc-skc:avx2:x86_64"
+        "alg:OV-V-pkc-skc:avx2:x86_64",
+        "alg:OV-V-pkc-skc:gfni:x86_64",
+        "alg:OV-V-pkc-skc:ssse3:x86_64",
+        "alg:OV-V-pkc-skc:amd64:x86_64"
       ]
     },
     {
@@ -12196,6 +17005,27 @@
     },
     {
       "ref": "alg:SNOVA_V_S_AES:memopt:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:SQIsign-p324-3:broadwell:x86_64",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:SQIsign-p500-27:broadwell:x86_64",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:SQIsign-p664-17:broadwell:x86_64",
       "dependsOn": [
         "alg:sha3",
         "alg:aes"
