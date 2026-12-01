@@ -1,0 +1,2040 @@
+diff --git a/integration/liboqs/prim.h b/integration/liboqs/prim.h
+new file mode 100644
+index 0000000..13eed4a
+--- /dev/null
++++ b/integration/liboqs/prim.h
+@@ -0,0 +1,55 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs replacement for src/prim.h of the QR-UOV Round-3 package.
++// Same API as the package's OpenSSL-based primitive layer, implemented on top of
++// liboqs' SHA-3/SHAKE and AES (see prim_oqs.c). The x86 AES-NI backend of the
++// avx2 implementation (PRIM_AES_BACKEND_X86AESNI) is kept as in the package.
++
++#ifndef PRIM_H
++#define PRIM_H
++
++#include <stddef.h>
++#include <stdint.h>
++
++#include <oqs/sha3.h>
++
++typedef struct shake256 {
++    OQS_SHA3_shake256_inc_ctx ctx;
++    int squeezing;
++} shake256;
++
++typedef struct shake128 {
++    OQS_SHA3_shake128_inc_ctx ctx;
++} shake128;
++
++typedef struct aes128 {
++#if defined(PRIM_AES_BACKEND_X86AESNI)
++    // AES-128 round keys (11 x 16 bytes), 16-byte aligned for AES-NI loads.
++    uint8_t round_keys[11 * 16] __attribute__((aligned(16)));
++#else
++    void *schedule;
++#endif // PRIM_AES_BACKEND_X86AESNI
++} aes128;
++
++// Requires:
++//   - message := update* -> digestfinal | update* -> squeeze*
++//   - call order: init -> message -> (reset -> message)* -> free
++void shake256_init(shake256 *ctx);
++void shake256_reset(shake256 *ctx);
++void shake256_update(shake256 *ctx, const uint8_t *data, size_t size);
++void shake256_digestfinal(shake256 *ctx, uint8_t *dst, size_t size);
++void shake256_squeeze(shake256 *ctx, uint8_t *dst, size_t size);
++void shake256_free(shake256 *ctx);
++
++// Requires: call order is init -> update* -> digestfinal -> free
++void shake128_init(shake128 *ctx);
++void shake128_update(shake128 *ctx, const uint8_t *data, size_t size);
++void shake128_digestfinal(shake128 *ctx, uint8_t *dst, size_t size);
++void shake128_free(shake128 *ctx);
++
++// Requires: call order is init -> stream* -> free
++void aes128ctr_init(aes128 *ctx, const uint8_t key[16]);
++void aes128ctr_stream(aes128 *ctx, const uint8_t iv[8], uint8_t *dst, size_t size);
++void aes128ctr_free(aes128 *ctx);
++
++#endif // PRIM_H
+diff --git a/integration/liboqs/prim_oqs.c b/integration/liboqs/prim_oqs.c
+new file mode 100644
+index 0000000..bc35d27
+--- /dev/null
++++ b/integration/liboqs/prim_oqs.c
+@@ -0,0 +1,132 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs replacement for src/prim.c of the QR-UOV Round-3 package: SHAKE128/256 via
++// liboqs' OQS_SHA3 incremental API, AES-128-CTR via liboqs' OQS_AES128 (or, for the
++// avx2 implementation, via the package's own AES-NI code in x86aesni.c, exactly as in
++// the package). Semantics match the package's OpenSSL implementation: the AES-CTR
++// counter block is iv(8 bytes) || 0^8 and is incremented as a big-endian integer.
++
++#include <limits.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include <oqs/aes.h>
++#include <oqs/common.h>
++#include <oqs/sha3.h>
++
++#include "prim.h"
++#if defined(PRIM_AES_BACKEND_X86AESNI)
++#include "x86aesni.h"
++#endif // PRIM_AES_BACKEND_X86AESNI
++
++void shake256_init(shake256 *ctx)
++{
++    OQS_SHA3_shake256_inc_init(&ctx->ctx);
++    ctx->squeezing = 0;
++}
++
++void shake256_reset(shake256 *ctx)
++{
++    OQS_SHA3_shake256_inc_ctx_reset(&ctx->ctx);
++    ctx->squeezing = 0;
++}
++
++void shake256_update(shake256 *ctx, const uint8_t *data, size_t size)
++{
++    OQS_SHA3_shake256_inc_absorb(&ctx->ctx, data, size);
++}
++
++void shake256_digestfinal(shake256 *ctx, uint8_t *dst, size_t size)
++{
++    OQS_SHA3_shake256_inc_finalize(&ctx->ctx);
++    OQS_SHA3_shake256_inc_squeeze(dst, size, &ctx->ctx);
++    ctx->squeezing = 1;
++}
++
++void shake256_squeeze(shake256 *ctx, uint8_t *dst, size_t size)
++{
++    if (!ctx->squeezing) {
++        OQS_SHA3_shake256_inc_finalize(&ctx->ctx);
++        ctx->squeezing = 1;
++    }
++    OQS_SHA3_shake256_inc_squeeze(dst, size, &ctx->ctx);
++}
++
++void shake256_free(shake256 *ctx)
++{
++    OQS_SHA3_shake256_inc_ctx_release(&ctx->ctx);
++}
++
++void shake128_init(shake128 *ctx)
++{
++    OQS_SHA3_shake128_inc_init(&ctx->ctx);
++}
++
++void shake128_update(shake128 *ctx, const uint8_t *data, size_t size)
++{
++    OQS_SHA3_shake128_inc_absorb(&ctx->ctx, data, size);
++}
++
++void shake128_digestfinal(shake128 *ctx, uint8_t *dst, size_t size)
++{
++    OQS_SHA3_shake128_inc_finalize(&ctx->ctx);
++    OQS_SHA3_shake128_inc_squeeze(dst, size, &ctx->ctx);
++}
++
++void shake128_free(shake128 *ctx)
++{
++    OQS_SHA3_shake128_inc_ctx_release(&ctx->ctx);
++}
++
++#if defined(PRIM_AES_BACKEND_X86AESNI)
++void aes128ctr_init(aes128 *ctx, const uint8_t key[16])
++{
++    AES128_Key_Expansion(ctx->round_keys, key);
++}
++
++void aes128ctr_stream(aes128 *ctx, const uint8_t iv[8], uint8_t *dst, size_t size)
++{
++    const size_t blocks = size / 16u;
++    const size_t tail = size % 16u;
++    uint8_t nonce[16] = {0};
++    memcpy(nonce, iv, 8);
++
++    if (blocks != 0) {
++        if (blocks > ULONG_MAX) abort();
++        AES128_CTR_Stream(dst, (unsigned long)blocks, ctx->round_keys, nonce, 0);
++    }
++    if (tail != 0) {
++        uint8_t tail_block[16];
++        if (blocks > UINT32_MAX) abort();
++        AES128_CTR_Stream(tail_block, 1, ctx->round_keys, nonce, (uint32_t)blocks);
++        memcpy(dst + (blocks * 16u), tail_block, tail);
++    }
++}
++
++void aes128ctr_free(aes128 *ctx)
++{
++    OQS_MEM_cleanse(ctx->round_keys, sizeof(ctx->round_keys));
++}
++#else
++void aes128ctr_init(aes128 *ctx, const uint8_t key[16])
++{
++    OQS_AES128_CTR_inc_init(key, &ctx->schedule);
++}
++
++void aes128ctr_stream(aes128 *ctx, const uint8_t iv[8], uint8_t *dst, size_t size)
++{
++    uint8_t ctr_iv[16] = {0};
++    if (size == 0) return;
++    // liboqs increments the low 32 bits of the counter block; QR-UOV never streams
++    // 2^32 or more blocks under one IV, so this equals OpenSSL's 128-bit CTR.
++    if (size / 16u >= ((size_t)1 << 32)) abort();
++    memcpy(ctr_iv, iv, 8);
++    OQS_AES128_CTR_inc_stream_iv(ctr_iv, sizeof(ctr_iv), ctx->schedule, dst, size);
++}
++
++void aes128ctr_free(aes128 *ctx)
++{
++    OQS_AES128_free_schedule(ctx->schedule);
++    ctx->schedule = NULL;
++}
++#endif // PRIM_AES_BACKEND_X86AESNI
+diff --git a/integration/liboqs/qruov1q127l10v540m60aes_META.yml b/integration/liboqs/qruov1q127l10v540m60aes_META.yml
+new file mode 100644
+index 0000000..50d08d9
+--- /dev/null
++++ b/integration/liboqs/qruov1q127l10v540m60aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov1q127l10v540m60aes
++type: signature
++claimed-nist-level: 1
++length-public-key: 11041
++length-secret-key: 32
++length-signature: 541
++nistkat-sha256: 5c52fd986f4707d79962955558823e7814dc155f4d770db35f008a321389d13f
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_1q127l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_1q127l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_1q127l10_aes_keypair
++    signature_signature: qruov_oqs_opt_1q127l10_aes_signature
++    signature_verify: qruov_oqs_opt_1q127l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_1q127l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_1q127l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_1q127l10_aes_keypair
++    signature_signature: qruov_oqs_ref_1q127l10_aes_signature
++    signature_verify: qruov_oqs_ref_1q127l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_1q127l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_1q127l10_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_1q127l10_aes_keypair
++    signature_signature: qruov_oqs_avx2_1q127l10_aes_signature
++    signature_verify: qruov_oqs_avx2_1q127l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov1q127l10v540m60shake_META.yml b/integration/liboqs/qruov1q127l10v540m60shake_META.yml
+new file mode 100644
+index 0000000..de8cc35
+--- /dev/null
++++ b/integration/liboqs/qruov1q127l10v540m60shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov1q127l10v540m60shake
++type: signature
++claimed-nist-level: 1
++length-public-key: 11041
++length-secret-key: 32
++length-signature: 541
++nistkat-sha256: d3cbec7d9dbf2dcbbe6d596fb8d6d4e5a40a23eb59fc9e298fca9c5a551fcbf7
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_1q127l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_1q127l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_1q127l10_shake_keypair
++    signature_signature: qruov_oqs_opt_1q127l10_shake_signature
++    signature_verify: qruov_oqs_opt_1q127l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_1q127l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_1q127l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_1q127l10_shake_keypair
++    signature_signature: qruov_oqs_ref_1q127l10_shake_signature
++    signature_verify: qruov_oqs_ref_1q127l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_1q127l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_1q127l10_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_1q127l10_shake_keypair
++    signature_signature: qruov_oqs_avx2_1q127l10_shake_signature
++    signature_verify: qruov_oqs_avx2_1q127l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov1q127l3v156m54aes_META.yml b/integration/liboqs/qruov1q127l3v156m54aes_META.yml
+new file mode 100644
+index 0000000..ea8f4d9
+--- /dev/null
++++ b/integration/liboqs/qruov1q127l3v156m54aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov1q127l3v156m54aes
++type: signature
++claimed-nist-level: 1
++length-public-key: 24256
++length-secret-key: 32
++length-signature: 200
++nistkat-sha256: d4ca715e0176de76d477e069559c873b964e2b08b505eca652d60342b2f6ec23
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_1q127l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_1q127l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_1q127l3_aes_keypair
++    signature_signature: qruov_oqs_opt_1q127l3_aes_signature
++    signature_verify: qruov_oqs_opt_1q127l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_1q127l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_1q127l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_1q127l3_aes_keypair
++    signature_signature: qruov_oqs_ref_1q127l3_aes_signature
++    signature_verify: qruov_oqs_ref_1q127l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_1q127l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_1q127l3_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_1q127l3_aes_keypair
++    signature_signature: qruov_oqs_avx2_1q127l3_aes_signature
++    signature_verify: qruov_oqs_avx2_1q127l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov1q127l3v156m54shake_META.yml b/integration/liboqs/qruov1q127l3v156m54shake_META.yml
+new file mode 100644
+index 0000000..e396e82
+--- /dev/null
++++ b/integration/liboqs/qruov1q127l3v156m54shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov1q127l3v156m54shake
++type: signature
++claimed-nist-level: 1
++length-public-key: 24256
++length-secret-key: 32
++length-signature: 200
++nistkat-sha256: 568404eb31f7e61aea6930c402ec8258127df835dbb291d941ed5aa0fb485963
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_1q127l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_1q127l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_1q127l3_shake_keypair
++    signature_signature: qruov_oqs_opt_1q127l3_shake_signature
++    signature_verify: qruov_oqs_opt_1q127l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_1q127l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_1q127l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_1q127l3_shake_keypair
++    signature_signature: qruov_oqs_ref_1q127l3_shake_signature
++    signature_verify: qruov_oqs_ref_1q127l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q127L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_1q127l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_1q127l3_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_1q127l3_shake_keypair
++    signature_signature: qruov_oqs_avx2_1q127l3_shake_signature
++    signature_verify: qruov_oqs_avx2_1q127l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov1q31l10v600m70aes_META.yml b/integration/liboqs/qruov1q31l10v600m70aes_META.yml
+new file mode 100644
+index 0000000..9339422
+--- /dev/null
++++ b/integration/liboqs/qruov1q31l10v600m70aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov1q31l10v600m70aes
++type: signature
++claimed-nist-level: 1
++length-public-key: 12266
++length-secret-key: 32
++length-signature: 435
++nistkat-sha256: 74c24984bd9d8120ded9c671c1b28b39fc73306b2f1825e171ea0c018bd93a1d
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_1q31l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_1q31l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_1q31l10_aes_keypair
++    signature_signature: qruov_oqs_opt_1q31l10_aes_signature
++    signature_verify: qruov_oqs_opt_1q31l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_1q31l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_1q31l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_1q31l10_aes_keypair
++    signature_signature: qruov_oqs_ref_1q31l10_aes_signature
++    signature_verify: qruov_oqs_ref_1q31l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_1q31l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_1q31l10_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_1q31l10_aes_keypair
++    signature_signature: qruov_oqs_avx2_1q31l10_aes_signature
++    signature_verify: qruov_oqs_avx2_1q31l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov1q31l10v600m70shake_META.yml b/integration/liboqs/qruov1q31l10v600m70shake_META.yml
+new file mode 100644
+index 0000000..7a0e8be
+--- /dev/null
++++ b/integration/liboqs/qruov1q31l10v600m70shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov1q31l10v600m70shake
++type: signature
++claimed-nist-level: 1
++length-public-key: 12266
++length-secret-key: 32
++length-signature: 435
++nistkat-sha256: a8624aaf02565ef7a51bc5488d71d395ee6aad1fce9e634a051cc3a9fb700a2c
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_1q31l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_1q31l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_1q31l10_shake_keypair
++    signature_signature: qruov_oqs_opt_1q31l10_shake_signature
++    signature_verify: qruov_oqs_opt_1q31l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_1q31l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_1q31l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_1q31l10_shake_keypair
++    signature_signature: qruov_oqs_ref_1q31l10_shake_signature
++    signature_verify: qruov_oqs_ref_1q31l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_1q31l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_1q31l10_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_1q31l10_shake_keypair
++    signature_signature: qruov_oqs_avx2_1q31l10_shake_signature
++    signature_verify: qruov_oqs_avx2_1q31l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov1q31l3v165m60aes_META.yml b/integration/liboqs/qruov1q31l3v165m60aes_META.yml
+new file mode 100644
+index 0000000..784f196
+--- /dev/null
++++ b/integration/liboqs/qruov1q31l3v165m60aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov1q31l3v165m60aes
++type: signature
++claimed-nist-level: 1
++length-public-key: 23641
++length-secret-key: 32
++length-signature: 157
++nistkat-sha256: e84219beba200af1fb0b63e2217e891a62abf6f27d6d3a0262b532b6d31058c1
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_1q31l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_1q31l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_1q31l3_aes_keypair
++    signature_signature: qruov_oqs_opt_1q31l3_aes_signature
++    signature_verify: qruov_oqs_opt_1q31l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_1q31l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_1q31l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_1q31l3_aes_keypair
++    signature_signature: qruov_oqs_ref_1q31l3_aes_signature
++    signature_verify: qruov_oqs_ref_1q31l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_1q31l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_1q31l3_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_1q31l3_aes_keypair
++    signature_signature: qruov_oqs_avx2_1q31l3_aes_signature
++    signature_verify: qruov_oqs_avx2_1q31l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov1q31l3v165m60shake_META.yml b/integration/liboqs/qruov1q31l3v165m60shake_META.yml
+new file mode 100644
+index 0000000..f548d5a
+--- /dev/null
++++ b/integration/liboqs/qruov1q31l3v165m60shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov1q31l3v165m60shake
++type: signature
++claimed-nist-level: 1
++length-public-key: 23641
++length-secret-key: 32
++length-signature: 157
++nistkat-sha256: 6fbaae9a77a09a709b5e9931f46f3a6aa10c1006d3dd3c96b26949d28f9f26a5
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_1q31l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_1q31l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_1q31l3_shake_keypair
++    signature_signature: qruov_oqs_opt_1q31l3_shake_signature
++    signature_verify: qruov_oqs_opt_1q31l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_1q31l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_1q31l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_1q31l3_shake_keypair
++    signature_signature: qruov_oqs_ref_1q31l3_shake_signature
++    signature_verify: qruov_oqs_ref_1q31l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q31L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_1q31l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_1q31l3_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_1q31l3_shake_keypair
++    signature_signature: qruov_oqs_avx2_1q31l3_shake_signature
++    signature_verify: qruov_oqs_avx2_1q31l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov1q7l10v740m100aes_META.yml b/integration/liboqs/qruov1q7l10v740m100aes_META.yml
+new file mode 100644
+index 0000000..bb59887
+--- /dev/null
++++ b/integration/liboqs/qruov1q7l10v740m100aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov1q7l10v740m100aes
++type: signature
++claimed-nist-level: 1
++length-public-key: 20641
++length-secret-key: 32
++length-signature: 331
++nistkat-sha256: e1d8d09223f527c8e26f65e81f7226c3d6798149fb14b6c84cde22756f1d51e7
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q7L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_1q7l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_1q7l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_1q7l10_aes_keypair
++    signature_signature: qruov_oqs_opt_1q7l10_aes_signature
++    signature_verify: qruov_oqs_opt_1q7l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q7L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_1q7l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_1q7l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_1q7l10_aes_keypair
++    signature_signature: qruov_oqs_ref_1q7l10_aes_signature
++    signature_verify: qruov_oqs_ref_1q7l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q7L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_1q7l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_1q7l10_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_1q7l10_aes_keypair
++    signature_signature: qruov_oqs_avx2_1q7l10_aes_signature
++    signature_verify: qruov_oqs_avx2_1q7l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov1q7l10v740m100shake_META.yml b/integration/liboqs/qruov1q7l10v740m100shake_META.yml
+new file mode 100644
+index 0000000..8308a84
+--- /dev/null
++++ b/integration/liboqs/qruov1q7l10v740m100shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov1q7l10v740m100shake
++type: signature
++claimed-nist-level: 1
++length-public-key: 20641
++length-secret-key: 32
++length-signature: 331
++nistkat-sha256: e92d582bb4940745e8f828c8ae52325f25978d4fcc77ea59d4ffde7756999902
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q7L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_1q7l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_1q7l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_1q7l10_shake_keypair
++    signature_signature: qruov_oqs_opt_1q7l10_shake_signature
++    signature_verify: qruov_oqs_opt_1q7l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q7L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_1q7l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_1q7l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_1q7l10_shake_keypair
++    signature_signature: qruov_oqs_ref_1q7l10_shake_signature
++    signature_verify: qruov_oqs_ref_1q7l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_1q7L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_1q7l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_1q7l10_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_1q7l10_shake_keypair
++    signature_signature: qruov_oqs_avx2_1q7l10_shake_signature
++    signature_verify: qruov_oqs_avx2_1q7l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov3q127l10v820m90aes_META.yml b/integration/liboqs/qruov3q127l10v820m90aes_META.yml
+new file mode 100644
+index 0000000..946a89e
+--- /dev/null
++++ b/integration/liboqs/qruov3q127l10v820m90aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov3q127l10v820m90aes
++type: signature
++claimed-nist-level: 3
++length-public-key: 35454
++length-secret-key: 32
++length-signature: 821
++nistkat-sha256: baf668a5a8312960cdb9720af9e73c822cd0dc8aa5f45491d06919149bcf2ca7
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_3q127l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_3q127l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_3q127l10_aes_keypair
++    signature_signature: qruov_oqs_opt_3q127l10_aes_signature
++    signature_verify: qruov_oqs_opt_3q127l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_3q127l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_3q127l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_3q127l10_aes_keypair
++    signature_signature: qruov_oqs_ref_3q127l10_aes_signature
++    signature_verify: qruov_oqs_ref_3q127l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_3q127l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_3q127l10_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_3q127l10_aes_keypair
++    signature_signature: qruov_oqs_avx2_3q127l10_aes_signature
++    signature_verify: qruov_oqs_avx2_3q127l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov3q127l10v820m90shake_META.yml b/integration/liboqs/qruov3q127l10v820m90shake_META.yml
+new file mode 100644
+index 0000000..5d8d4ab
+--- /dev/null
++++ b/integration/liboqs/qruov3q127l10v820m90shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov3q127l10v820m90shake
++type: signature
++claimed-nist-level: 3
++length-public-key: 35454
++length-secret-key: 32
++length-signature: 821
++nistkat-sha256: 597c96418f16c23af7d4ff4ec131f911308e83444b43747f2aa6e69ef7e70274
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_3q127l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_3q127l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_3q127l10_shake_keypair
++    signature_signature: qruov_oqs_opt_3q127l10_shake_signature
++    signature_verify: qruov_oqs_opt_3q127l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_3q127l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_3q127l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_3q127l10_shake_keypair
++    signature_signature: qruov_oqs_ref_3q127l10_shake_signature
++    signature_verify: qruov_oqs_ref_3q127l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_3q127l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_3q127l10_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_3q127l10_shake_keypair
++    signature_signature: qruov_oqs_avx2_3q127l10_shake_signature
++    signature_verify: qruov_oqs_avx2_3q127l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov3q127l3v228m78aes_META.yml b/integration/liboqs/qruov3q127l3v228m78aes_META.yml
+new file mode 100644
+index 0000000..0b40b57
+--- /dev/null
++++ b/integration/liboqs/qruov3q127l3v228m78aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov3q127l3v228m78aes
++type: signature
++claimed-nist-level: 3
++length-public-key: 71884
++length-secret-key: 32
++length-signature: 292
++nistkat-sha256: 0fb1d48025001ce9f0cd3265c193f9878220bcf914ad99d9fe65dc31135c104f
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_3q127l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_3q127l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_3q127l3_aes_keypair
++    signature_signature: qruov_oqs_opt_3q127l3_aes_signature
++    signature_verify: qruov_oqs_opt_3q127l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_3q127l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_3q127l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_3q127l3_aes_keypair
++    signature_signature: qruov_oqs_ref_3q127l3_aes_signature
++    signature_verify: qruov_oqs_ref_3q127l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_3q127l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_3q127l3_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_3q127l3_aes_keypair
++    signature_signature: qruov_oqs_avx2_3q127l3_aes_signature
++    signature_verify: qruov_oqs_avx2_3q127l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov3q127l3v228m78shake_META.yml b/integration/liboqs/qruov3q127l3v228m78shake_META.yml
+new file mode 100644
+index 0000000..6c01b0c
+--- /dev/null
++++ b/integration/liboqs/qruov3q127l3v228m78shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov3q127l3v228m78shake
++type: signature
++claimed-nist-level: 3
++length-public-key: 71884
++length-secret-key: 32
++length-signature: 292
++nistkat-sha256: a216627d7c48f1143f03b84d4a8e716e5bbd7dcc29f3c56932c091e8cebe9fb9
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_3q127l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_3q127l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_3q127l3_shake_keypair
++    signature_signature: qruov_oqs_opt_3q127l3_shake_signature
++    signature_verify: qruov_oqs_opt_3q127l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_3q127l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_3q127l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_3q127l3_shake_keypair
++    signature_signature: qruov_oqs_ref_3q127l3_shake_signature
++    signature_verify: qruov_oqs_ref_3q127l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q127L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_3q127l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_3q127l3_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_3q127l3_shake_keypair
++    signature_signature: qruov_oqs_avx2_3q127l3_shake_signature
++    signature_verify: qruov_oqs_avx2_3q127l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov3q31l10v890m100aes_META.yml b/integration/liboqs/qruov3q31l10v890m100aes_META.yml
+new file mode 100644
+index 0000000..bd12121
+--- /dev/null
++++ b/integration/liboqs/qruov3q31l10v890m100aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov3q31l10v890m100aes
++type: signature
++claimed-nist-level: 3
++length-public-key: 34391
++length-secret-key: 32
++length-signature: 643
++nistkat-sha256: a9eff2041a9b0ab920673bc4ab7810ed4b8902cbf157dacf75590d7f15dcbdfd
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_3q31l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_3q31l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_3q31l10_aes_keypair
++    signature_signature: qruov_oqs_opt_3q31l10_aes_signature
++    signature_verify: qruov_oqs_opt_3q31l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_3q31l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_3q31l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_3q31l10_aes_keypair
++    signature_signature: qruov_oqs_ref_3q31l10_aes_signature
++    signature_verify: qruov_oqs_ref_3q31l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_3q31l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_3q31l10_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_3q31l10_aes_keypair
++    signature_signature: qruov_oqs_avx2_3q31l10_aes_signature
++    signature_verify: qruov_oqs_avx2_3q31l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov3q31l10v890m100shake_META.yml b/integration/liboqs/qruov3q31l10v890m100shake_META.yml
+new file mode 100644
+index 0000000..8882c19
+--- /dev/null
++++ b/integration/liboqs/qruov3q31l10v890m100shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov3q31l10v890m100shake
++type: signature
++claimed-nist-level: 3
++length-public-key: 34391
++length-secret-key: 32
++length-signature: 643
++nistkat-sha256: ca3d64136457b5ec8e3c2a9167a929c2c97bce0ce7468dac6eac7f78dcb472d6
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_3q31l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_3q31l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_3q31l10_shake_keypair
++    signature_signature: qruov_oqs_opt_3q31l10_shake_signature
++    signature_verify: qruov_oqs_opt_3q31l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_3q31l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_3q31l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_3q31l10_shake_keypair
++    signature_signature: qruov_oqs_ref_3q31l10_shake_signature
++    signature_verify: qruov_oqs_ref_3q31l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_3q31l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_3q31l10_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_3q31l10_shake_keypair
++    signature_signature: qruov_oqs_avx2_3q31l10_shake_signature
++    signature_verify: qruov_oqs_avx2_3q31l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov3q31l3v246m87aes_META.yml b/integration/liboqs/qruov3q31l3v246m87aes_META.yml
+new file mode 100644
+index 0000000..046d29c
+--- /dev/null
++++ b/integration/liboqs/qruov3q31l3v246m87aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov3q31l3v246m87aes
++type: signature
++claimed-nist-level: 3
++length-public-key: 70976
++length-secret-key: 32
++length-signature: 233
++nistkat-sha256: 78ab615e2565acfebc476e3974525fe423c9d64f3ab0da7495f4042a81a4ebe8
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_3q31l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_3q31l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_3q31l3_aes_keypair
++    signature_signature: qruov_oqs_opt_3q31l3_aes_signature
++    signature_verify: qruov_oqs_opt_3q31l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_3q31l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_3q31l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_3q31l3_aes_keypair
++    signature_signature: qruov_oqs_ref_3q31l3_aes_signature
++    signature_verify: qruov_oqs_ref_3q31l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_3q31l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_3q31l3_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_3q31l3_aes_keypair
++    signature_signature: qruov_oqs_avx2_3q31l3_aes_signature
++    signature_verify: qruov_oqs_avx2_3q31l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov3q31l3v246m87shake_META.yml b/integration/liboqs/qruov3q31l3v246m87shake_META.yml
+new file mode 100644
+index 0000000..a5ab343
+--- /dev/null
++++ b/integration/liboqs/qruov3q31l3v246m87shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov3q31l3v246m87shake
++type: signature
++claimed-nist-level: 3
++length-public-key: 70976
++length-secret-key: 32
++length-signature: 233
++nistkat-sha256: fdc0bbb786585c998c0f02eb5c997a0b8917e6e6431efdc5d1ee8d7e1c7f4291
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_3q31l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_3q31l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_3q31l3_shake_keypair
++    signature_signature: qruov_oqs_opt_3q31l3_shake_signature
++    signature_verify: qruov_oqs_opt_3q31l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_3q31l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_3q31l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_3q31l3_shake_keypair
++    signature_signature: qruov_oqs_ref_3q31l3_shake_signature
++    signature_verify: qruov_oqs_ref_3q31l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q31L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_3q31l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_3q31l3_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_3q31l3_shake_keypair
++    signature_signature: qruov_oqs_avx2_3q31l3_shake_signature
++    signature_verify: qruov_oqs_avx2_3q31l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov3q7l10v1100m140aes_META.yml b/integration/liboqs/qruov3q7l10v1100m140aes_META.yml
+new file mode 100644
+index 0000000..5762e26
+--- /dev/null
++++ b/integration/liboqs/qruov3q7l10v1100m140aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov3q7l10v1100m140aes
++type: signature
++claimed-nist-level: 3
++length-public-key: 55141
++length-secret-key: 32
++length-signature: 489
++nistkat-sha256: 5f7e69168531400dd4dc7481f80f072bca72ab73e468d6fe11ff73f1e65e658c
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q7L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_3q7l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_3q7l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_3q7l10_aes_keypair
++    signature_signature: qruov_oqs_opt_3q7l10_aes_signature
++    signature_verify: qruov_oqs_opt_3q7l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q7L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_3q7l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_3q7l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_3q7l10_aes_keypair
++    signature_signature: qruov_oqs_ref_3q7l10_aes_signature
++    signature_verify: qruov_oqs_ref_3q7l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q7L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_3q7l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_3q7l10_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_3q7l10_aes_keypair
++    signature_signature: qruov_oqs_avx2_3q7l10_aes_signature
++    signature_verify: qruov_oqs_avx2_3q7l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov3q7l10v1100m140shake_META.yml b/integration/liboqs/qruov3q7l10v1100m140shake_META.yml
+new file mode 100644
+index 0000000..a2b6c51
+--- /dev/null
++++ b/integration/liboqs/qruov3q7l10v1100m140shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov3q7l10v1100m140shake
++type: signature
++claimed-nist-level: 3
++length-public-key: 55141
++length-secret-key: 32
++length-signature: 489
++nistkat-sha256: c980003a6565216fc145aaaf6ae12b3f4e0d7867fc7475bbebc1c3bdbc1268f2
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q7L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_3q7l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_3q7l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_3q7l10_shake_keypair
++    signature_signature: qruov_oqs_opt_3q7l10_shake_signature
++    signature_verify: qruov_oqs_opt_3q7l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q7L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_3q7l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_3q7l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_3q7l10_shake_keypair
++    signature_signature: qruov_oqs_ref_3q7l10_shake_signature
++    signature_verify: qruov_oqs_ref_3q7l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_3q7L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_3q7l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_3q7l10_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_3q7l10_shake_keypair
++    signature_signature: qruov_oqs_avx2_3q7l10_shake_signature
++    signature_verify: qruov_oqs_avx2_3q7l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov5q127l10v1040m110aes_META.yml b/integration/liboqs/qruov5q127l10v1040m110aes_META.yml
+new file mode 100644
+index 0000000..0abf8e3
+--- /dev/null
++++ b/integration/liboqs/qruov5q127l10v1040m110aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov5q127l10v1040m110aes
++type: signature
++claimed-nist-level: 5
++length-public-key: 63541
++length-secret-key: 32
++length-signature: 1039
++nistkat-sha256: eaa0d8c32a8d625f8fff87038c76d0fbcffefd2815cf330244375eb8a0f58550
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_5q127l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_5q127l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_5q127l10_aes_keypair
++    signature_signature: qruov_oqs_opt_5q127l10_aes_signature
++    signature_verify: qruov_oqs_opt_5q127l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_5q127l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_5q127l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_5q127l10_aes_keypair
++    signature_signature: qruov_oqs_ref_5q127l10_aes_signature
++    signature_verify: qruov_oqs_ref_5q127l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_5q127l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_5q127l10_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_5q127l10_aes_keypair
++    signature_signature: qruov_oqs_avx2_5q127l10_aes_signature
++    signature_verify: qruov_oqs_avx2_5q127l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov5q127l10v1040m110shake_META.yml b/integration/liboqs/qruov5q127l10v1040m110shake_META.yml
+new file mode 100644
+index 0000000..9ea3f7a
+--- /dev/null
++++ b/integration/liboqs/qruov5q127l10v1040m110shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov5q127l10v1040m110shake
++type: signature
++claimed-nist-level: 5
++length-public-key: 63541
++length-secret-key: 32
++length-signature: 1039
++nistkat-sha256: 76b68325d1d104612becedb94b9c88629640d2d9ff466f3378513d0b838dcb53
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_5q127l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_5q127l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_5q127l10_shake_keypair
++    signature_signature: qruov_oqs_opt_5q127l10_shake_signature
++    signature_verify: qruov_oqs_opt_5q127l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_5q127l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_5q127l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_5q127l10_shake_keypair
++    signature_signature: qruov_oqs_ref_5q127l10_shake_signature
++    signature_verify: qruov_oqs_ref_5q127l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_5q127l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_5q127l10_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_5q127l10_shake_keypair
++    signature_signature: qruov_oqs_avx2_5q127l10_shake_signature
++    signature_verify: qruov_oqs_avx2_5q127l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov5q127l3v306m105aes_META.yml b/integration/liboqs/qruov5q127l3v306m105aes_META.yml
+new file mode 100644
+index 0000000..28d3506
+--- /dev/null
++++ b/integration/liboqs/qruov5q127l3v306m105aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov5q127l3v306m105aes
++type: signature
++claimed-nist-level: 5
++length-public-key: 173660
++length-secret-key: 32
++length-signature: 392
++nistkat-sha256: d2d160bbb6f0f9402ccf284b4a020c03bdc552d1d476e6dd442eb5dd971a7482
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_5q127l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_5q127l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_5q127l3_aes_keypair
++    signature_signature: qruov_oqs_opt_5q127l3_aes_signature
++    signature_verify: qruov_oqs_opt_5q127l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_5q127l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_5q127l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_5q127l3_aes_keypair
++    signature_signature: qruov_oqs_ref_5q127l3_aes_signature
++    signature_verify: qruov_oqs_ref_5q127l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_5q127l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_5q127l3_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_5q127l3_aes_keypair
++    signature_signature: qruov_oqs_avx2_5q127l3_aes_signature
++    signature_verify: qruov_oqs_avx2_5q127l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov5q127l3v306m105shake_META.yml b/integration/liboqs/qruov5q127l3v306m105shake_META.yml
+new file mode 100644
+index 0000000..f4948da
+--- /dev/null
++++ b/integration/liboqs/qruov5q127l3v306m105shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov5q127l3v306m105shake
++type: signature
++claimed-nist-level: 5
++length-public-key: 173660
++length-secret-key: 32
++length-signature: 392
++nistkat-sha256: 250bfcf69ece8b45ea78db78226288ed2aeba85a7fd9b7a72c3865f744045060
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_5q127l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_5q127l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_5q127l3_shake_keypair
++    signature_signature: qruov_oqs_opt_5q127l3_shake_signature
++    signature_verify: qruov_oqs_opt_5q127l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_5q127l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_5q127l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_5q127l3_shake_keypair
++    signature_signature: qruov_oqs_ref_5q127l3_shake_signature
++    signature_verify: qruov_oqs_ref_5q127l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q127L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_5q127l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_5q127l3_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_5q127l3_shake_keypair
++    signature_signature: qruov_oqs_avx2_5q127l3_shake_signature
++    signature_verify: qruov_oqs_avx2_5q127l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov5q31l10v1120m120aes_META.yml b/integration/liboqs/qruov5q31l10v1120m120aes_META.yml
+new file mode 100644
+index 0000000..1f1bf4a
+--- /dev/null
++++ b/integration/liboqs/qruov5q31l10v1120m120aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov5q31l10v1120m120aes
++type: signature
++claimed-nist-level: 5
++length-public-key: 58516
++length-secret-key: 32
++length-signature: 807
++nistkat-sha256: 12927998b2455092877955800c448e6c364ba993b8c99813543f261a466c7167
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_5q31l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_5q31l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_5q31l10_aes_keypair
++    signature_signature: qruov_oqs_opt_5q31l10_aes_signature
++    signature_verify: qruov_oqs_opt_5q31l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_5q31l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_5q31l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_5q31l10_aes_keypair
++    signature_signature: qruov_oqs_ref_5q31l10_aes_signature
++    signature_verify: qruov_oqs_ref_5q31l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_5q31l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_5q31l10_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_5q31l10_aes_keypair
++    signature_signature: qruov_oqs_avx2_5q31l10_aes_signature
++    signature_verify: qruov_oqs_avx2_5q31l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov5q31l10v1120m120shake_META.yml b/integration/liboqs/qruov5q31l10v1120m120shake_META.yml
+new file mode 100644
+index 0000000..e9453fe
+--- /dev/null
++++ b/integration/liboqs/qruov5q31l10v1120m120shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov5q31l10v1120m120shake
++type: signature
++claimed-nist-level: 5
++length-public-key: 58516
++length-secret-key: 32
++length-signature: 807
++nistkat-sha256: c956526b7672cb7efc8c6038b9b6085c2de187aaa9269167ca60bf75bf0ee07f
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_5q31l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_5q31l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_5q31l10_shake_keypair
++    signature_signature: qruov_oqs_opt_5q31l10_shake_signature
++    signature_verify: qruov_oqs_opt_5q31l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_5q31l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_5q31l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_5q31l10_shake_keypair
++    signature_signature: qruov_oqs_ref_5q31l10_shake_signature
++    signature_verify: qruov_oqs_ref_5q31l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_5q31l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_5q31l10_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_5q31l10_shake_keypair
++    signature_signature: qruov_oqs_avx2_5q31l10_shake_signature
++    signature_verify: qruov_oqs_avx2_5q31l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov5q31l3v324m114aes_META.yml b/integration/liboqs/qruov5q31l3v324m114aes_META.yml
+new file mode 100644
+index 0000000..1e8e826
+--- /dev/null
++++ b/integration/liboqs/qruov5q31l3v324m114aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov5q31l3v324m114aes
++type: signature
++claimed-nist-level: 5
++length-public-key: 158405
++length-secret-key: 32
++length-signature: 306
++nistkat-sha256: 390662fd5fa14ac7951491a45ff2c226c9e5299112d7b3d6ce7640616e61f6bd
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_5q31l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_5q31l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_5q31l3_aes_keypair
++    signature_signature: qruov_oqs_opt_5q31l3_aes_signature
++    signature_verify: qruov_oqs_opt_5q31l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_5q31l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_5q31l3_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_5q31l3_aes_keypair
++    signature_signature: qruov_oqs_ref_5q31l3_aes_signature
++    signature_verify: qruov_oqs_ref_5q31l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L3 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_5q31l3_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_5q31l3_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_5q31l3_aes_keypair
++    signature_signature: qruov_oqs_avx2_5q31l3_aes_signature
++    signature_verify: qruov_oqs_avx2_5q31l3_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov5q31l3v324m114shake_META.yml b/integration/liboqs/qruov5q31l3v324m114shake_META.yml
+new file mode 100644
+index 0000000..041c829
+--- /dev/null
++++ b/integration/liboqs/qruov5q31l3v324m114shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov5q31l3v324m114shake
++type: signature
++claimed-nist-level: 5
++length-public-key: 158405
++length-secret-key: 32
++length-signature: 306
++nistkat-sha256: 7be273ec6555a551f28b472868fcd821bd85b2325659c26fb66355b33626f31a
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_5q31l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_5q31l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_5q31l3_shake_keypair
++    signature_signature: qruov_oqs_opt_5q31l3_shake_signature
++    signature_verify: qruov_oqs_opt_5q31l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_5q31l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_5q31l3_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_5q31l3_shake_keypair
++    signature_signature: qruov_oqs_ref_5q31l3_shake_signature
++    signature_verify: qruov_oqs_ref_5q31l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q31L3 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_5q31l3_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_5q31l3_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_5q31l3_shake_keypair
++    signature_signature: qruov_oqs_avx2_5q31l3_shake_signature
++    signature_verify: qruov_oqs_avx2_5q31l3_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov5q7l10v1490m190aes_META.yml b/integration/liboqs/qruov5q7l10v1490m190aes_META.yml
+new file mode 100644
+index 0000000..6332779
+--- /dev/null
++++ b/integration/liboqs/qruov5q7l10v1490m190aes_META.yml
+@@ -0,0 +1,44 @@
++name: qruov5q7l10v1490m190aes
++type: signature
++claimed-nist-level: 5
++length-public-key: 135391
++length-secret-key: 32
++length-signature: 662
++nistkat-sha256: ac5c6d0f26d4a9320ef2c2806c8ea763623ea3a6f66dbf334d2b1512ff686982
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q7L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_5q7l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_5q7l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_5q7l10_aes_keypair
++    signature_signature: qruov_oqs_opt_5q7l10_aes_signature
++    signature_verify: qruov_oqs_opt_5q7l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q7L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_5q7l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_5q7l10_aes_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_5q7l10_aes_keypair
++    signature_signature: qruov_oqs_ref_5q7l10_aes_signature
++    signature_verify: qruov_oqs_ref_5q7l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q7L10 -DPRG_IS_AES=1 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_5q7l10_aes_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_5q7l10_aes_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_5q7l10_aes_keypair
++    signature_signature: qruov_oqs_avx2_5q7l10_aes_signature
++    signature_verify: qruov_oqs_avx2_5q7l10_aes_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov5q7l10v1490m190shake_META.yml b/integration/liboqs/qruov5q7l10v1490m190shake_META.yml
+new file mode 100644
+index 0000000..812ea92
+--- /dev/null
++++ b/integration/liboqs/qruov5q7l10v1490m190shake_META.yml
+@@ -0,0 +1,44 @@
++name: qruov5q7l10v1490m190shake
++type: signature
++claimed-nist-level: 5
++length-public-key: 135391
++length-secret-key: 32
++length-signature: 662
++nistkat-sha256: 4d23b0b9cb780a2ccbd7c6558b3fc51c3b7ccb9df4c867e36d455524399dc0e7
++principal-submitters:
++  - QR-UOV team (no author list is included in the NIST Round 3 package)
++implementations:
++  - name: opt
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q7L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_OPT -DQRUOV_OQS_NS_PREFIX=qruov_opt_5q7l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_opt_5q7l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_opt_5q7l10_shake_keypair
++    signature_signature: qruov_oqs_opt_5q7l10_shake_signature
++    signature_verify: qruov_oqs_opt_5q7l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/opt/qruov.c src/opt/emi_transform.c src/opt/emi_transform_gen.c src/opt/emi_transform.h src/opt/fastop.h
++  - name: ref
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q7L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_REF -DQRUOV_OQS_NS_PREFIX=qruov_ref_5q7l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_ref_5q7l10_shake_ -include qruov_oqs_config.h
++    signature_keypair: qruov_oqs_ref_5q7l10_shake_keypair
++    signature_signature: qruov_oqs_ref_5q7l10_shake_signature
++    signature_verify: qruov_oqs_ref_5q7l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/ref/qruov.c src/ref/fastop.h
++    reference_implementation: true
++  - name: avx2
++    version: round3
++    folder_name: .
++    compile_opts: -DQRUOV_PARAM_5q7L10 -DPRG_IS_AES=0 -DQRUOV_OQS_IMPL_AVX2 -DQRUOV_OQS_NS_PREFIX=qruov_avx2_5q7l10_shake_ -DQRUOV_OQS_API_PREFIX=qruov_oqs_avx2_5q7l10_shake_ -include qruov_oqs_config.h -DPRIM_AES_BACKEND_X86AESNI=1
++    signature_keypair: qruov_oqs_avx2_5q7l10_shake_keypair
++    signature_signature: qruov_oqs_avx2_5q7l10_shake_signature
++    signature_verify: qruov_oqs_avx2_5q7l10_shake_verify
++    sources: LICENSE src/qruov_common.c src/qruov_common.h src/qrop.c src/qrop.h src/prg.c src/prg.h src/linsys.c src/linsys.h src/qruov.h src/qruov_param.h src/qruov_tau.h src/fql.h src/gf.h src/util.h integration/liboqs/prim.h integration/liboqs/prim_oqs.c integration/liboqs/qruov_oqs.c integration/liboqs/qruov_oqs_config.h src/avx2/qruov.c src/avx2/emi_transform.c src/avx2/emi_matrix.c src/avx2/emi_transform_gen.c src/avx2/helpers.c src/avx2/kernel.c src/avx2/x86aesni.c src/avx2/emi_transform.h src/avx2/fastop.h src/avx2/helpers.h src/avx2/kernel.h src/avx2/qruov_simd.h src/avx2/simd.h src/avx2/x86aesni.h
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - bmi2
++          - aes
+diff --git a/integration/liboqs/qruov_oqs.c b/integration/liboqs/qruov_oqs.c
+new file mode 100644
+index 0000000..2dc7d70
+--- /dev/null
++++ b/integration/liboqs/qruov_oqs.c
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for QR-UOV: detached NIST-style signature API for the parameter set
++// selected at compile time (QRUOV_PARAM_*, PRG_IS_AES). Mirrors src/sign.c of the
++// NIST package (same randomness consumption, hence identical KATs); the signature is
++// salt || s, i.e. the first QRUOV_SIG_LEN bytes of the package's signed message.
++
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/rand.h>
++
++#include "qruov.h"
++#include "qrop.h"
++#include "util.h"
++
++#define QRUOV_OQS_PASTE2(a, b) a##b
++#define QRUOV_OQS_XPASTE2(a, b) QRUOV_OQS_PASTE2(a, b)
++#define QRUOV_OQS_API(fn) QRUOV_OQS_XPASTE2(QRUOV_OQS_API_PREFIX, fn)
++
++int QRUOV_OQS_API(keypair)(uint8_t *pk, uint8_t *sk);
++int QRUOV_OQS_API(signature)(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int QRUOV_OQS_API(verify)(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int QRUOV_OQS_API(keypair)(uint8_t *pk, uint8_t *sk)
++{
++    SEED_PK seed_pk;
++    SEED_SK seed_sk;
++    OQS_randombytes(seed_sk, SEED_SK_LEN);
++    prepare_seed_pk_from_seed(seed_pk, seed_sk);
++    qruov_init();
++    memcpy(pk, seed_pk, SEED_PK_LEN);
++    qruov_keygen(seed_pk, seed_sk, pk + SEED_PK_LEN);
++    memcpy(sk, seed_sk, SEED_SK_LEN);
++    secure_zero(seed_sk, sizeof(seed_sk));
++    return 0;
++}
++
++int QRUOV_OQS_API(signature)(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk)
++{
++    int ret = -1;
++    SEED_PK seed_pk;
++    SEED_SK seed_sk, seed_y, seed_r, seed_sol;
++    SALT sig_r;
++    SIG_S sig_s;
++    *siglen = 0;
++    memcpy(seed_sk, sk, SEED_SK_LEN);
++    prepare_seed_pk_from_seed(seed_pk, seed_sk);
++    OQS_randombytes(seed_y, SEED_SK_LEN);
++    OQS_randombytes(seed_r, SEED_SK_LEN);
++    OQS_randombytes(seed_sol, SEED_SK_LEN);
++    qruov_init();
++    if (qruov_sign(seed_pk, seed_sk, seed_y, seed_r, seed_sol, m, mlen, sig_r, sig_s) != 0) goto cleanup;
++    memcpy(sig, sig_r, SALT_LEN);
++    store_fq(sig + SALT_LEN, sig_s, SIG_S_COEFF_LEN);
++    *siglen = QRUOV_SIG_LEN;
++    ret = 0;
++cleanup:
++    secure_zero(seed_sk, sizeof(seed_sk));
++    secure_zero(seed_y, sizeof(seed_y));
++    secure_zero(seed_r, sizeof(seed_r));
++    secure_zero(seed_sol, sizeof(seed_sol));
++    return ret;
++}
++
++int QRUOV_OQS_API(verify)(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk)
++{
++    SEED_PK seed_pk;
++    SALT sig_r;
++    SIG_S sig_s;
++    if (siglen != QRUOV_SIG_LEN) {
++        return -1;
++    }
++    memcpy(seed_pk, pk, SEED_PK_LEN);
++    memcpy(sig_r, sig, SALT_LEN);
++    if (!load_fq_checked(sig_s, sig + SALT_LEN, SIG_S_COEFF_LEN)) {
++        return -1;
++    }
++    qruov_init();
++    if (!qruov_verify(seed_pk, pk + SEED_PK_LEN, m, mlen, sig_r, sig_s)) {
++        return -1;
++    }
++    return 0;
++}
+diff --git a/integration/liboqs/qruov_oqs_config.h b/integration/liboqs/qruov_oqs_config.h
+new file mode 100644
+index 0000000..0bd09ff
+--- /dev/null
++++ b/integration/liboqs/qruov_oqs_config.h
+@@ -0,0 +1,245 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs integration of the QR-UOV Round-3 implementations.
++// Force-included (-include qruov_oqs_config.h) into every QR-UOV translation unit
++// built inside liboqs. QR-UOV fixes its parameter set at compile time, so liboqs
++// compiles the package once per (implementation, parameter set, PRG); every global
++// symbol is prefixed with QRUOV_OQS_NS_PREFIX (qruov_<impl>_<set>_<prg>_) to keep
++// those copies apart. The symbol lists are those of the respective implementation.
++
++#ifndef QRUOV_OQS_CONFIG_H
++#define QRUOV_OQS_CONFIG_H
++
++#if !defined(QRUOV_OQS_NS_PREFIX)
++#error "QRUOV_OQS_NS_PREFIX must be defined"
++#endif
++#define QRUOV_OQS_NS_PASTE(a, b) a##b
++#define QRUOV_OQS_NS_XPASTE(a, b) QRUOV_OQS_NS_PASTE(a, b)
++#define QRUOV_OQS_NS(s) QRUOV_OQS_NS_XPASTE(QRUOV_OQS_NS_PREFIX, s)
++
++#if defined(QRUOV_OQS_IMPL_REF)
++#define aes128ctr_free QRUOV_OQS_NS(aes128ctr_free)
++#define aes128ctr_init QRUOV_OQS_NS(aes128ctr_init)
++#define aes128ctr_stream QRUOV_OQS_NS(aes128ctr_stream)
++#define compute_hash QRUOV_OQS_NS(compute_hash)
++#define compute_mu QRUOV_OQS_NS(compute_mu)
++#define compute_mu_and_hash QRUOV_OQS_NS(compute_mu_and_hash)
++#define linsys_check_consistency QRUOV_OQS_NS(linsys_check_consistency)
++#define linsys_check_prepared_consistency QRUOV_OQS_NS(linsys_check_prepared_consistency)
++#define linsys_lu_decompose QRUOV_OQS_NS(linsys_lu_decompose)
++#define linsys_prepare_consistency QRUOV_OQS_NS(linsys_prepare_consistency)
++#define linsys_sample_solution QRUOV_OQS_NS(linsys_sample_solution)
++#define load_fq_checked QRUOV_OQS_NS(load_fq_checked)
++#define p3_store_upper_MxM QRUOV_OQS_NS(p3_store_upper_MxM)
++#define prepare_pi1_coeffs_from_prg QRUOV_OQS_NS(prepare_pi1_coeffs_from_prg)
++#define prepare_pi1_from_prg QRUOV_OQS_NS(prepare_pi1_from_prg)
++#define prepare_pi1_raw_from_prg QRUOV_OQS_NS(prepare_pi1_raw_from_prg)
++#define prepare_pi2_coeffs_from_prg QRUOV_OQS_NS(prepare_pi2_coeffs_from_prg)
++#define prepare_pi2_raw_from_prg QRUOV_OQS_NS(prepare_pi2_raw_from_prg)
++#define prepare_pi2t_from_prg QRUOV_OQS_NS(prepare_pi2t_from_prg)
++#define prepare_sd_from_seed QRUOV_OQS_NS(prepare_sd_from_seed)
++#define prepare_sdt_from_sd QRUOV_OQS_NS(prepare_sdt_from_sd)
++#define prepare_sdt_from_seed QRUOV_OQS_NS(prepare_sdt_from_seed)
++#define prepare_seed_pk_from_seed QRUOV_OQS_NS(prepare_seed_pk_from_seed)
++#define prepare_sol_from_seed QRUOV_OQS_NS(prepare_sol_from_seed)
++#define prepare_y_from_seed QRUOV_OQS_NS(prepare_y_from_seed)
++#define prg_free QRUOV_OQS_NS(prg_free)
++#define prg_init QRUOV_OQS_NS(prg_init)
++#define prg_yield QRUOV_OQS_NS(prg_yield)
++#define qruov_common_canonicalize_s QRUOV_OQS_NS(qruov_common_canonicalize_s)
++#define qruov_common_is_canonical_s QRUOV_OQS_NS(qruov_common_is_canonical_s)
++#define qruov_common_sig_s QRUOV_OQS_NS(qruov_common_sig_s)
++#define qruov_common_sign_scalar QRUOV_OQS_NS(qruov_common_sign_scalar)
++#define qruov_common_sign_solve_oil QRUOV_OQS_NS(qruov_common_sign_solve_oil)
++#define qruov_init QRUOV_OQS_NS(qruov_init)
++#define qruov_keygen QRUOV_OQS_NS(qruov_keygen)
++#define qruov_sign QRUOV_OQS_NS(qruov_sign)
++#define qruov_verify QRUOV_OQS_NS(qruov_verify)
++#define rejection_sample QRUOV_OQS_NS(rejection_sample)
++#define shake128_digestfinal QRUOV_OQS_NS(shake128_digestfinal)
++#define shake128_free QRUOV_OQS_NS(shake128_free)
++#define shake128_init QRUOV_OQS_NS(shake128_init)
++#define shake128_update QRUOV_OQS_NS(shake128_update)
++#define shake256_digestfinal QRUOV_OQS_NS(shake256_digestfinal)
++#define shake256_free QRUOV_OQS_NS(shake256_free)
++#define shake256_init QRUOV_OQS_NS(shake256_init)
++#define shake256_reset QRUOV_OQS_NS(shake256_reset)
++#define shake256_squeeze QRUOV_OQS_NS(shake256_squeeze)
++#define shake256_update QRUOV_OQS_NS(shake256_update)
++#define unpack_upper_to_symm_MxM QRUOV_OQS_NS(unpack_upper_to_symm_MxM)
++#define unpack_upper_to_symm_VxV QRUOV_OQS_NS(unpack_upper_to_symm_VxV)
++#elif defined(QRUOV_OQS_IMPL_OPT)
++#define aes128ctr_free QRUOV_OQS_NS(aes128ctr_free)
++#define aes128ctr_init QRUOV_OQS_NS(aes128ctr_init)
++#define aes128ctr_stream QRUOV_OQS_NS(aes128ctr_stream)
++#define compute_hash QRUOV_OQS_NS(compute_hash)
++#define compute_mu QRUOV_OQS_NS(compute_mu)
++#define compute_mu_and_hash QRUOV_OQS_NS(compute_mu_and_hash)
++#define evaluate QRUOV_OQS_NS(evaluate)
++#define evaluate_scalar_q7L10 QRUOV_OQS_NS(evaluate_scalar_q7L10)
++#define interpolate QRUOV_OQS_NS(interpolate)
++#define interpolate_scalar_q127L10 QRUOV_OQS_NS(interpolate_scalar_q127L10)
++#define interpolate_scalar_q7L10 QRUOV_OQS_NS(interpolate_scalar_q7L10)
++#define linsys_check_consistency QRUOV_OQS_NS(linsys_check_consistency)
++#define linsys_check_prepared_consistency QRUOV_OQS_NS(linsys_check_prepared_consistency)
++#define linsys_lu_decompose QRUOV_OQS_NS(linsys_lu_decompose)
++#define linsys_prepare_consistency QRUOV_OQS_NS(linsys_prepare_consistency)
++#define linsys_sample_solution QRUOV_OQS_NS(linsys_sample_solution)
++#define load_fq_checked QRUOV_OQS_NS(load_fq_checked)
++#define p3_store_upper_MxM QRUOV_OQS_NS(p3_store_upper_MxM)
++#define prepare_pi1_coeffs_from_prg QRUOV_OQS_NS(prepare_pi1_coeffs_from_prg)
++#define prepare_pi1_from_prg QRUOV_OQS_NS(prepare_pi1_from_prg)
++#define prepare_pi1_raw_from_prg QRUOV_OQS_NS(prepare_pi1_raw_from_prg)
++#define prepare_pi2_coeffs_from_prg QRUOV_OQS_NS(prepare_pi2_coeffs_from_prg)
++#define prepare_pi2_raw_from_prg QRUOV_OQS_NS(prepare_pi2_raw_from_prg)
++#define prepare_pi2t_from_prg QRUOV_OQS_NS(prepare_pi2t_from_prg)
++#define prepare_sd_from_seed QRUOV_OQS_NS(prepare_sd_from_seed)
++#define prepare_sdt_from_sd QRUOV_OQS_NS(prepare_sdt_from_sd)
++#define prepare_sdt_from_seed QRUOV_OQS_NS(prepare_sdt_from_seed)
++#define prepare_seed_pk_from_seed QRUOV_OQS_NS(prepare_seed_pk_from_seed)
++#define prepare_sol_from_seed QRUOV_OQS_NS(prepare_sol_from_seed)
++#define prepare_y_from_seed QRUOV_OQS_NS(prepare_y_from_seed)
++#define prg_free QRUOV_OQS_NS(prg_free)
++#define prg_init QRUOV_OQS_NS(prg_init)
++#define prg_yield QRUOV_OQS_NS(prg_yield)
++#define qruov_common_canonicalize_s QRUOV_OQS_NS(qruov_common_canonicalize_s)
++#define qruov_common_is_canonical_s QRUOV_OQS_NS(qruov_common_is_canonical_s)
++#define qruov_common_sig_s QRUOV_OQS_NS(qruov_common_sig_s)
++#define qruov_common_sign_scalar QRUOV_OQS_NS(qruov_common_sign_scalar)
++#define qruov_common_sign_solve_oil QRUOV_OQS_NS(qruov_common_sign_solve_oil)
++#define qruov_init QRUOV_OQS_NS(qruov_init)
++#define qruov_keygen QRUOV_OQS_NS(qruov_keygen)
++#define qruov_sign QRUOV_OQS_NS(qruov_sign)
++#define qruov_verify QRUOV_OQS_NS(qruov_verify)
++#define reevaluate QRUOV_OQS_NS(reevaluate)
++#define reevaluate_scalar_q127L10 QRUOV_OQS_NS(reevaluate_scalar_q127L10)
++#define reevaluate_scalar_q7L10 QRUOV_OQS_NS(reevaluate_scalar_q7L10)
++#define rejection_sample QRUOV_OQS_NS(rejection_sample)
++#define shake128_digestfinal QRUOV_OQS_NS(shake128_digestfinal)
++#define shake128_free QRUOV_OQS_NS(shake128_free)
++#define shake128_init QRUOV_OQS_NS(shake128_init)
++#define shake128_update QRUOV_OQS_NS(shake128_update)
++#define shake256_digestfinal QRUOV_OQS_NS(shake256_digestfinal)
++#define shake256_free QRUOV_OQS_NS(shake256_free)
++#define shake256_init QRUOV_OQS_NS(shake256_init)
++#define shake256_reset QRUOV_OQS_NS(shake256_reset)
++#define shake256_squeeze QRUOV_OQS_NS(shake256_squeeze)
++#define shake256_update QRUOV_OQS_NS(shake256_update)
++#define unpack_upper_to_symm_MxM QRUOV_OQS_NS(unpack_upper_to_symm_MxM)
++#define unpack_upper_to_symm_VxV QRUOV_OQS_NS(unpack_upper_to_symm_VxV)
++#elif defined(QRUOV_OQS_IMPL_AVX2)
++#define AES128_CTR_Stream QRUOV_OQS_NS(AES128_CTR_Stream)
++#define AES128_Key_Expansion QRUOV_OQS_NS(AES128_Key_Expansion)
++#define MAT_EVAL QRUOV_OQS_NS(MAT_EVAL)
++#define MAT_INTERP QRUOV_OQS_NS(MAT_INTERP)
++#define MAT_REEVAL QRUOV_OQS_NS(MAT_REEVAL)
++#define aes128ctr_free QRUOV_OQS_NS(aes128ctr_free)
++#define aes128ctr_init QRUOV_OQS_NS(aes128ctr_init)
++#define aes128ctr_stream QRUOV_OQS_NS(aes128ctr_stream)
++#define compute_hash QRUOV_OQS_NS(compute_hash)
++#define compute_mu QRUOV_OQS_NS(compute_mu)
++#define compute_mu_and_hash QRUOV_OQS_NS(compute_mu_and_hash)
++#define evaluate QRUOV_OQS_NS(evaluate)
++#define evaluate_q7_q7L10 QRUOV_OQS_NS(evaluate_q7_q7L10)
++#define fq_eval_transpose_planes QRUOV_OQS_NS(fq_eval_transpose_planes)
++#define fql_aos_to_eval_transposed_soa QRUOV_OQS_NS(fql_aos_to_eval_transposed_soa)
++#define fql_aos_to_eval_vnni QRUOV_OQS_NS(fql_aos_to_eval_vnni)
++#define fql_aos_to_soa QRUOV_OQS_NS(fql_aos_to_soa)
++#define fql_aos_to_vnni QRUOV_OQS_NS(fql_aos_to_vnni)
++#define fql_compact_sym_aos_to_eval_vnni QRUOV_OQS_NS(fql_compact_sym_aos_to_eval_vnni)
++#define fql_compact_sym_aos_to_vnni QRUOV_OQS_NS(fql_compact_sym_aos_to_vnni)
++#define fql_matmul_eval_vnni_fast QRUOV_OQS_NS(fql_matmul_eval_vnni_fast)
++#define fql_matmul_vnni_fast QRUOV_OQS_NS(fql_matmul_vnni_fast)
++#define fql_soa_to_aos_permute QRUOV_OQS_NS(fql_soa_to_aos_permute)
++#define fql_soa_to_aos_permute_double QRUOV_OQS_NS(fql_soa_to_aos_permute_double)
++#define interpolate QRUOV_OQS_NS(interpolate)
++#define interpolate_avx2_q127L10 QRUOV_OQS_NS(interpolate_avx2_q127L10)
++#define interpolate_q7_q7L10 QRUOV_OQS_NS(interpolate_q7_q7L10)
++#define linsys_check_consistency QRUOV_OQS_NS(linsys_check_consistency)
++#define linsys_check_prepared_consistency QRUOV_OQS_NS(linsys_check_prepared_consistency)
++#define linsys_lu_decompose QRUOV_OQS_NS(linsys_lu_decompose)
++#define linsys_prepare_consistency QRUOV_OQS_NS(linsys_prepare_consistency)
++#define linsys_sample_solution QRUOV_OQS_NS(linsys_sample_solution)
++#define load_fq_checked QRUOV_OQS_NS(load_fq_checked)
++#define matmulfq_vnni_4x16 QRUOV_OQS_NS(matmulfq_vnni_4x16)
++#define matmulfq_vnni_4x4 QRUOV_OQS_NS(matmulfq_vnni_4x4)
++#define matmulfq_vnni_4x6 QRUOV_OQS_NS(matmulfq_vnni_4x6)
++#define matmulfq_vnni_4x7 QRUOV_OQS_NS(matmulfq_vnni_4x7)
++#define matmulfq_vnni_4x8 QRUOV_OQS_NS(matmulfq_vnni_4x8)
++#define matmulfql_symmetric_upper QRUOV_OQS_NS(matmulfql_symmetric_upper)
++#define matmulfql_vnni_1x4 QRUOV_OQS_NS(matmulfql_vnni_1x4)
++#define matmulfql_vnni_1x6 QRUOV_OQS_NS(matmulfql_vnni_1x6)
++#define matmulfql_vnni_1x7 QRUOV_OQS_NS(matmulfql_vnni_1x7)
++#define matmulfql_vnni_1x8 QRUOV_OQS_NS(matmulfql_vnni_1x8)
++#define p3_store_upper_MxM QRUOV_OQS_NS(p3_store_upper_MxM)
++#define prepare_pi1_coeffs_from_prg QRUOV_OQS_NS(prepare_pi1_coeffs_from_prg)
++#define prepare_pi1_from_prg QRUOV_OQS_NS(prepare_pi1_from_prg)
++#define prepare_pi1_raw_from_prg QRUOV_OQS_NS(prepare_pi1_raw_from_prg)
++#define prepare_pi2_coeffs_from_prg QRUOV_OQS_NS(prepare_pi2_coeffs_from_prg)
++#define prepare_pi2_raw_from_prg QRUOV_OQS_NS(prepare_pi2_raw_from_prg)
++#define prepare_pi2t_from_prg QRUOV_OQS_NS(prepare_pi2t_from_prg)
++#define prepare_sd_from_seed QRUOV_OQS_NS(prepare_sd_from_seed)
++#define prepare_sdt_from_sd QRUOV_OQS_NS(prepare_sdt_from_sd)
++#define prepare_sdt_from_seed QRUOV_OQS_NS(prepare_sdt_from_seed)
++#define prepare_seed_pk_from_seed QRUOV_OQS_NS(prepare_seed_pk_from_seed)
++#define prepare_sol_from_seed QRUOV_OQS_NS(prepare_sol_from_seed)
++#define prepare_y_from_seed QRUOV_OQS_NS(prepare_y_from_seed)
++#define prg_free QRUOV_OQS_NS(prg_free)
++#define prg_init QRUOV_OQS_NS(prg_init)
++#define prg_yield QRUOV_OQS_NS(prg_yield)
++#define qruov_avx2_bdepmask QRUOV_OQS_NS(qruov_avx2_bdepmask)
++#define qruov_avx2_bextmask QRUOV_OQS_NS(qruov_avx2_bextmask)
++#define qruov_common_canonicalize_s QRUOV_OQS_NS(qruov_common_canonicalize_s)
++#define qruov_common_is_canonical_s QRUOV_OQS_NS(qruov_common_is_canonical_s)
++#define qruov_common_sig_s QRUOV_OQS_NS(qruov_common_sig_s)
++#define qruov_common_sign_scalar QRUOV_OQS_NS(qruov_common_sign_scalar)
++#define qruov_common_sign_solve_oil QRUOV_OQS_NS(qruov_common_sign_solve_oil)
++#define qruov_init QRUOV_OQS_NS(qruov_init)
++#define qruov_keygen QRUOV_OQS_NS(qruov_keygen)
++#define qruov_sign QRUOV_OQS_NS(qruov_sign)
++#define qruov_verify QRUOV_OQS_NS(qruov_verify)
++#define reevaluate QRUOV_OQS_NS(reevaluate)
++#define reevaluate_avx2_q127L10 QRUOV_OQS_NS(reevaluate_avx2_q127L10)
++#define reevaluate_q7_q7L10 QRUOV_OQS_NS(reevaluate_q7_q7L10)
++#define rejection_sample QRUOV_OQS_NS(rejection_sample)
++#define shake128_digestfinal QRUOV_OQS_NS(shake128_digestfinal)
++#define shake128_free QRUOV_OQS_NS(shake128_free)
++#define shake128_init QRUOV_OQS_NS(shake128_init)
++#define shake128_update QRUOV_OQS_NS(shake128_update)
++#define shake256_digestfinal QRUOV_OQS_NS(shake256_digestfinal)
++#define shake256_free QRUOV_OQS_NS(shake256_free)
++#define shake256_init QRUOV_OQS_NS(shake256_init)
++#define shake256_reset QRUOV_OQS_NS(shake256_reset)
++#define shake256_squeeze QRUOV_OQS_NS(shake256_squeeze)
++#define shake256_update QRUOV_OQS_NS(shake256_update)
++#define unpack_upper_to_symm_MxM QRUOV_OQS_NS(unpack_upper_to_symm_MxM)
++#define unpack_upper_to_symm_VxV QRUOV_OQS_NS(unpack_upper_to_symm_VxV)
++#else
++#error "one of QRUOV_OQS_IMPL_REF, QRUOV_OQS_IMPL_OPT, QRUOV_OQS_IMPL_AVX2 must be defined"
++#endif
++
++
++/* emi_transform_gen.c: one function per (q, L), for every q and L of the
++   Round 3 parameter sets (identical redefinitions of the entries above are harmless) */
++#define interpolate_avx2_q127L10 QRUOV_OQS_NS(interpolate_avx2_q127L10)
++#define interpolate_avx2_q127L3 QRUOV_OQS_NS(interpolate_avx2_q127L3)
++#define interpolate_q31_q31L10 QRUOV_OQS_NS(interpolate_q31_q31L10)
++#define interpolate_q31_q31L3 QRUOV_OQS_NS(interpolate_q31_q31L3)
++#define interpolate_q7_q7L10 QRUOV_OQS_NS(interpolate_q7_q7L10)
++#define interpolate_scalar_q127L10 QRUOV_OQS_NS(interpolate_scalar_q127L10)
++#define interpolate_scalar_q127L3 QRUOV_OQS_NS(interpolate_scalar_q127L3)
++#define interpolate_scalar_q31L10 QRUOV_OQS_NS(interpolate_scalar_q31L10)
++#define interpolate_scalar_q31L3 QRUOV_OQS_NS(interpolate_scalar_q31L3)
++#define interpolate_scalar_q7L10 QRUOV_OQS_NS(interpolate_scalar_q7L10)
++#define reevaluate_avx2_q127L10 QRUOV_OQS_NS(reevaluate_avx2_q127L10)
++#define reevaluate_avx2_q127L3 QRUOV_OQS_NS(reevaluate_avx2_q127L3)
++#define reevaluate_q31_q31L10 QRUOV_OQS_NS(reevaluate_q31_q31L10)
++#define reevaluate_q31_q31L3 QRUOV_OQS_NS(reevaluate_q31_q31L3)
++#define reevaluate_q7_q7L10 QRUOV_OQS_NS(reevaluate_q7_q7L10)
++#define reevaluate_scalar_q127L10 QRUOV_OQS_NS(reevaluate_scalar_q127L10)
++#define reevaluate_scalar_q127L3 QRUOV_OQS_NS(reevaluate_scalar_q127L3)
++#define reevaluate_scalar_q31L10 QRUOV_OQS_NS(reevaluate_scalar_q31L10)
++#define reevaluate_scalar_q31L3 QRUOV_OQS_NS(reevaluate_scalar_q31L3)
++#define reevaluate_scalar_q7L10 QRUOV_OQS_NS(reevaluate_scalar_q7L10)
++
++#endif

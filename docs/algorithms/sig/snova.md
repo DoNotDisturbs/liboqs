@@ -6,14 +6,20 @@
 - **Authors' website**: https://snova.pqclab.org/
 - **Specification version**: 3.0.
 - **Primary Source**<a name="primary-source"></a>:
-  - **Source**: https://github.com/PQCLAB-SNOVA/S/commit/9b29c1e332cbd85757c8d6362a57b9a8c8298a38
+  - **Source**: https://round3bin.local/snova/commit/3c59cd4e7ac5cd4c3bd4d287547881c9ad85af09 with copy_from_upstream patches
   - **Implementation license (SPDX-Identifier)**: MIT
 - **Optimized Implementation sources**:
   - **avx2**:<a name="avx2"></a>
-      - **Source**: https://github.com/PQCLAB-SNOVA/S/commit/9b29c1e332cbd85757c8d6362a57b9a8c8298a38
+      - **Source**: https://round3bin.local/snova/commit/3c59cd4e7ac5cd4c3bd4d287547881c9ad85af09 with copy_from_upstream patches
       - **Implementation license (SPDX-Identifier)**: MIT
   - **neon**:<a name="neon"></a>
-      - **Source**: https://github.com/PQCLAB-SNOVA/S/commit/9b29c1e332cbd85757c8d6362a57b9a8c8298a38
+      - **Source**: https://round3bin.local/snova/commit/3c59cd4e7ac5cd4c3bd4d287547881c9ad85af09 with copy_from_upstream patches
+      - **Implementation license (SPDX-Identifier)**: MIT
+  - **ref**:<a name="ref"></a>
+      - **Source**: https://round3bin.local/snova/commit/3c59cd4e7ac5cd4c3bd4d287547881c9ad85af09 with copy_from_upstream patches
+      - **Implementation license (SPDX-Identifier)**: MIT
+  - **gfni**:<a name="gfni"></a>
+      - **Source**: https://round3bin.local/snova/commit/3c59cd4e7ac5cd4c3bd4d287547881c9ad85af09 with copy_from_upstream patches
       - **Implementation license (SPDX-Identifier)**: MIT
 
 
@@ -53,6 +59,8 @@
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | False                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | False                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                 |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | False                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | False                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -66,6 +74,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -77,6 +87,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -88,6 +100,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -99,6 +113,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -110,6 +126,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -121,6 +139,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -132,6 +152,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -143,6 +165,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -154,6 +178,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -165,6 +191,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -176,6 +204,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -187,6 +217,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -198,6 +230,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -209,6 +243,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -220,6 +256,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -231,6 +269,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -242,6 +282,8 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux                           | AVX2                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Darwin,Linux                    | None                    | True                               | True                                           | True                 |
 | [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | False                              | False                                          | True                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux                           | AVX2,GFNI               | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 

@@ -147,6 +147,24 @@ extern int PQCLEAN_{{ scheme['pqclean_scheme_c']|upper }}_{{ impl['name']|upper 
     {%- endfor %}
 
 OQS_API OQS_STATUS OQS_SIG_{{ family }}_{{ scheme['scheme'] }}_keypair(uint8_t *public_key, uint8_t *secret_key) {
+    {%- set default_impl = scheme['metadata']['implementations'] | selectattr("name", "equalto", scheme['default_implementation']) | first %}
+{%- if cascade_dispatch is defined and cascade_dispatch and not scheme.is_extmu and not ('api-with-context-string' in default_impl and default_impl['api-with-context-string']) %}
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
+    {%- for impl in scheme['metadata']['implementations'] if impl['name'] != scheme['default_implementation'] %}
+#if defined(OQS_ENABLE_SIG_{{ family }}_{{ scheme['scheme'] }}_{{ impl['name'] }})
+        {%- if impl.get('required_flags', false) %}
+	if ({%- for flag in impl['required_flags'] -%}OQS_CPU_has_extension(OQS_CPU_EXT_{{ flag|upper }}){%- if not loop.last %} && {% endif -%}{%- endfor -%}) {
+		return (OQS_STATUS) {{ impl['signature_keypair'] }}(public_key, secret_key);
+	}
+        {%- else %}
+	return (OQS_STATUS) {{ impl['signature_keypair'] }}(public_key, secret_key);
+        {%- endif %}
+#endif
+    {%- endfor %}
+	return (OQS_STATUS) {{ scheme['metadata']['default_keypair_signature'] }}(public_key, secret_key);
+#else /* !OQS_DIST_BUILD */
+{%- endif %}
     {%- for impl in scheme['metadata']['implementations'] if impl['name'] != scheme['default_implementation'] %}
     {%- if loop.first %}
 #if defined(OQS_ENABLE_SIG_{{ family }}_{{ scheme['scheme'] }}_{{ impl['name'] }}) {%- if 'alias_scheme' in scheme %} || defined(OQS_ENABLE_SIG_{{ family }}_{{ scheme['alias_scheme'] }}_{{ impl['name'] }}){%- endif %}
@@ -178,6 +196,9 @@ OQS_API OQS_STATUS OQS_SIG_{{ family }}_{{ scheme['scheme'] }}_keypair(uint8_t *
     {%- if scheme['metadata']['implementations']|rejectattr('name', 'equalto', scheme['default_implementation'])|list %}
 #endif
     {%- endif %}
+{%- if cascade_dispatch is defined and cascade_dispatch and not scheme.is_extmu and not ('api-with-context-string' in default_impl and default_impl['api-with-context-string']) %}
+#endif /* OQS_DIST_BUILD */
+{%- endif %}
 }
 
 OQS_API OQS_STATUS OQS_SIG_{{ family }}_{{ scheme['scheme'] }}_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key) {
@@ -185,6 +206,24 @@ OQS_API OQS_STATUS OQS_SIG_{{ family }}_{{ scheme['scheme'] }}_sign(uint8_t *sig
 	if (message_len != OQS_SIG_{{ family }}_{{ scheme['scheme'] }}_length_mu) {
 		return OQS_ERROR;
 	}
+{%- endif %}
+    {%- set default_impl = scheme['metadata']['implementations'] | selectattr("name", "equalto", scheme['default_implementation']) | first %}
+{%- if cascade_dispatch is defined and cascade_dispatch and not scheme.is_extmu and not ('api-with-context-string' in default_impl and default_impl['api-with-context-string']) %}
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
+    {%- for impl in scheme['metadata']['implementations'] if impl['name'] != scheme['default_implementation'] %}
+#if defined(OQS_ENABLE_SIG_{{ family }}_{{ scheme['scheme'] }}_{{ impl['name'] }})
+        {%- if impl.get('required_flags', false) %}
+	if ({%- for flag in impl['required_flags'] -%}OQS_CPU_has_extension(OQS_CPU_EXT_{{ flag|upper }}){%- if not loop.last %} && {% endif -%}{%- endfor -%}) {
+		return (OQS_STATUS) {{ impl['signature_signature'] }}(signature, signature_len, message, message_len, secret_key);
+	}
+        {%- else %}
+	return (OQS_STATUS) {{ impl['signature_signature'] }}(signature, signature_len, message, message_len, secret_key);
+        {%- endif %}
+#endif
+    {%- endfor %}
+	return (OQS_STATUS) {{ scheme['metadata']['default_signature_signature'] }}(signature, signature_len, message, message_len, secret_key);
+#else /* !OQS_DIST_BUILD */
 {%- endif %}
     {%- for impl in scheme['metadata']['implementations'] if impl['name'] != scheme['default_implementation'] %}
     {%- if loop.first %}
@@ -230,6 +269,9 @@ OQS_API OQS_STATUS OQS_SIG_{{ family }}_{{ scheme['scheme'] }}_sign(uint8_t *sig
     {%- if scheme['metadata']['implementations']|rejectattr('name', 'equalto', scheme['default_implementation'])|list %}
 #endif
     {%- endif %}
+{%- if cascade_dispatch is defined and cascade_dispatch and not scheme.is_extmu and not ('api-with-context-string' in default_impl and default_impl['api-with-context-string']) %}
+#endif /* OQS_DIST_BUILD */
+{%- endif %}
 }
 
 OQS_API OQS_STATUS OQS_SIG_{{ family }}_{{ scheme['scheme'] }}_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key) {
@@ -237,6 +279,24 @@ OQS_API OQS_STATUS OQS_SIG_{{ family }}_{{ scheme['scheme'] }}_verify(const uint
 	if (message_len != OQS_SIG_{{ family }}_{{ scheme['scheme'] }}_length_mu) {
 		return OQS_ERROR;
 	}
+{%- endif %}
+    {%- set default_impl = scheme['metadata']['implementations'] | selectattr("name", "equalto", scheme['default_implementation']) | first %}
+{%- if cascade_dispatch is defined and cascade_dispatch and not scheme.is_extmu and not ('api-with-context-string' in default_impl and default_impl['api-with-context-string']) %}
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
+    {%- for impl in scheme['metadata']['implementations'] if impl['name'] != scheme['default_implementation'] %}
+#if defined(OQS_ENABLE_SIG_{{ family }}_{{ scheme['scheme'] }}_{{ impl['name'] }})
+        {%- if impl.get('required_flags', false) %}
+	if ({%- for flag in impl['required_flags'] -%}OQS_CPU_has_extension(OQS_CPU_EXT_{{ flag|upper }}){%- if not loop.last %} && {% endif -%}{%- endfor -%}) {
+		return (OQS_STATUS) {{ impl['signature_verify'] }}(signature, signature_len, message, message_len, public_key);
+	}
+        {%- else %}
+	return (OQS_STATUS) {{ impl['signature_verify'] }}(signature, signature_len, message, message_len, public_key);
+        {%- endif %}
+#endif
+    {%- endfor %}
+	return (OQS_STATUS) {{ scheme['metadata']['default_verify_signature'] }}(signature, signature_len, message, message_len, public_key);
+#else /* !OQS_DIST_BUILD */
 {%- endif %}
     {%- for impl in scheme['metadata']['implementations'] if impl['name'] != scheme['default_implementation'] %}
     {%- if loop.first %}
@@ -282,6 +342,9 @@ OQS_API OQS_STATUS OQS_SIG_{{ family }}_{{ scheme['scheme'] }}_verify(const uint
     {%- if scheme['metadata']['implementations']|rejectattr('name', 'equalto', scheme['default_implementation'])|list %}
 #endif
     {%- endif %}
+{%- if cascade_dispatch is defined and cascade_dispatch and not scheme.is_extmu and not ('api-with-context-string' in default_impl and default_impl['api-with-context-string']) %}
+#endif /* OQS_DIST_BUILD */
+{%- endif %}
 }
 
 {%- set default_impl = scheme['metadata']['implementations'] | selectattr("name", "equalto", scheme['default_implementation']) | first %}

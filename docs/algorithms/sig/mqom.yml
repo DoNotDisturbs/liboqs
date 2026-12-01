@@ -12,6 +12,7 @@ standardization-status: Under [NIST](https://csrc.nist.gov/projects/pqc-dig-sig)
 spec-version: NIST Round 3
 primary-upstream:
   source: https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769
+    with copy_from_upstream patches
   spdx-license-identifier: MIT
 parameter-sets:
 - name: mqom3_cat1_gf16_fast_ct
@@ -73,6 +74,23 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
 - name: mqom3_cat1_gf16_fast_ot
   oqs_alg: OQS_SIG_mqom3_cat1_gf16_fast_ot
   claimed-nist-level: 1
@@ -131,6 +149,23 @@ parameter-sets:
     - AES: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom3_cat1_gf16_short_ct
   oqs_alg: OQS_SIG_mqom3_cat1_gf16_short_ct
@@ -191,6 +226,23 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
 - name: mqom3_cat1_gf16_short_ot
   oqs_alg: OQS_SIG_mqom3_cat1_gf16_short_ot
   claimed-nist-level: 1
@@ -249,6 +301,23 @@ parameter-sets:
     - AES: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom3_cat1_gf2_shorter_ct
   oqs_alg: OQS_SIG_mqom3_cat1_gf2_shorter_ct
@@ -309,6 +378,23 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
 - name: mqom3_cat1_gf2_shorter_ot
   oqs_alg: OQS_SIG_mqom3_cat1_gf2_shorter_ot
   claimed-nist-level: 1
@@ -368,6 +454,23 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
 - name: mqom3_cat3_gf16_fast_ct
   oqs_alg: OQS_SIG_mqom3_cat3_gf16_fast_ct
   claimed-nist-level: 3
@@ -422,6 +525,23 @@ parameter-sets:
     - SHA3: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom3_cat3_gf16_fast_ot
   oqs_alg: OQS_SIG_mqom3_cat3_gf16_fast_ot
@@ -478,6 +598,23 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
 - name: mqom3_cat3_gf16_short_ct
   oqs_alg: OQS_SIG_mqom3_cat3_gf16_short_ct
   claimed-nist-level: 3
@@ -532,6 +669,23 @@ parameter-sets:
     - SHA3: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom3_cat3_gf16_short_ot
   oqs_alg: OQS_SIG_mqom3_cat3_gf16_short_ot
@@ -588,6 +742,23 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
 - name: mqom3_cat3_gf2_shorter_ct
   oqs_alg: OQS_SIG_mqom3_cat3_gf2_shorter_ct
   claimed-nist-level: 3
@@ -642,6 +813,23 @@ parameter-sets:
     - SHA3: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom3_cat3_gf2_shorter_ot
   oqs_alg: OQS_SIG_mqom3_cat3_gf2_shorter_ot
@@ -698,6 +886,23 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
 - name: mqom3_cat5_gf16_fast_ct
   oqs_alg: OQS_SIG_mqom3_cat5_gf16_fast_ct
   claimed-nist-level: 5
@@ -752,6 +957,23 @@ parameter-sets:
     - SHA3: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom3_cat5_gf16_fast_ot
   oqs_alg: OQS_SIG_mqom3_cat5_gf16_fast_ot
@@ -808,6 +1030,23 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
 - name: mqom3_cat5_gf16_short_ct
   oqs_alg: OQS_SIG_mqom3_cat5_gf16_short_ct
   claimed-nist-level: 5
@@ -862,6 +1101,23 @@ parameter-sets:
     - SHA3: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom3_cat5_gf16_short_ot
   oqs_alg: OQS_SIG_mqom3_cat5_gf16_short_ot
@@ -918,6 +1174,23 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
 - name: mqom3_cat5_gf2_shorter_ct
   oqs_alg: OQS_SIG_mqom3_cat5_gf2_shorter_ct
   claimed-nist-level: 5
@@ -973,6 +1246,23 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
 - name: mqom3_cat5_gf2_shorter_ot
   oqs_alg: OQS_SIG_mqom3_cat5_gf2_shorter_ot
   claimed-nist-level: 5
@@ -1027,6 +1317,23 @@ parameter-sets:
     - SHA3: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - gfni
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 upstream-maintenance: Actively maintained
 upstream-statement-url: https://github.com/mqom/mqom-v3/blob/main/integration/liboqs/SUPPORT.md

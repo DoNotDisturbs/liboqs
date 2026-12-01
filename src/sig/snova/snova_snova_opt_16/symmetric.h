@@ -36,10 +36,24 @@ static inline void shake_finalize(shake_t *instance) {
 	OQS_SHA3_shake256_inc_finalize(oqs_instance);
 }
 
+#define SNOVA_SHAKE_NEEDS_RELEASE 1
+static inline void shake_release(shake_t *instance) {
+	OQS_SHA3_shake256_inc_ctx *oqs_instance = (OQS_SHA3_shake256_inc_ctx *)instance;
+	OQS_SHA3_shake256_inc_ctx_release(oqs_instance);
+}
+
+/*
+ * The optimised implementations squeeze every SHAKE instance exactly once, so the
+ * context is released right after the squeeze. The reference implementation
+ * (SNOVA_OPT == 0) squeezes the same instance several times (rejection sampling in
+ * expand_T12 and sign) and calls shake_release() itself after the last squeeze.
+ */
 static inline void shake_squeeze(uint8_t *out, size_t outlen, shake_t *instance) {
 	OQS_SHA3_shake256_inc_ctx *oqs_instance = (OQS_SHA3_shake256_inc_ctx *)instance;
 	OQS_SHA3_shake256_inc_squeeze(out, outlen, oqs_instance);
+#if SNOVA_OPT != 0
 	OQS_SHA3_shake256_inc_ctx_release(oqs_instance);
+#endif
 }
 
 static inline void shake256(uint8_t *out, size_t outlen, const uint8_t *in, size_t inlen) {
@@ -48,6 +62,9 @@ static inline void shake256(uint8_t *out, size_t outlen, const uint8_t *in, size
 	shake_absorb(&instance, in, inlen);
 	shake_finalize(&instance);
 	shake_squeeze(out, outlen, &instance);
+#if SNOVA_OPT == 0
+	shake_release(&instance);
+#endif
 }
 
 /**
@@ -265,7 +282,7 @@ static void snova_pk_expand(uint8_t *data, size_t num_bytes, const uint8_t *in, 
 #else
 
 typedef struct {
-	uint64_t states[50];
+	uint64_t states[42];
 	uint8_t seed[SEED_LENGTH_PUBLIC];
 	uint32_t index;
 	uint32_t last_idx;

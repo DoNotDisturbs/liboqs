@@ -6,17 +6,20 @@
 - **Authors' website**: https://mqom.org/
 - **Specification version**: NIST Round 3.
 - **Primary Source**<a name="primary-source"></a>:
-  - **Source**: https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769
+  - **Source**: https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769 with copy_from_upstream patches
   - **Implementation license (SPDX-Identifier)**: MIT
 - **Optimized Implementation sources**:
   - **memopt**:<a name="memopt"></a>
-      - **Source**: https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769
+      - **Source**: https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769 with copy_from_upstream patches
       - **Implementation license (SPDX-Identifier)**: MIT
   - **avx2**:<a name="avx2"></a>
-      - **Source**: https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769
+      - **Source**: https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769 with copy_from_upstream patches
       - **Implementation license (SPDX-Identifier)**: MIT
   - **neon**:<a name="neon"></a>
-      - **Source**: https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769
+      - **Source**: https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769 with copy_from_upstream patches
+      - **Implementation license (SPDX-Identifier)**: MIT
+  - **avx512**:<a name="avx512"></a>
+      - **Source**: https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769 with copy_from_upstream patches
       - **Implementation license (SPDX-Identifier)**: MIT
 
 
@@ -50,12 +53,13 @@
 
 ## mqom3\_cat1\_gf16\_fast\_ct implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?‡   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:----------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                  |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                 |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                  |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                  |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?‡   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:----------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                  |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                 |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                  |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                  |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                  |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
@@ -63,188 +67,205 @@ Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat1\_gf16\_fast\_ot implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat1\_gf16\_short\_ct implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat1\_gf16\_short\_ot implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat1\_gf2\_shorter\_ct implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat1\_gf2\_shorter\_ot implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat3\_gf16\_fast\_ct implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat3\_gf16\_fast\_ot implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat3\_gf16\_short\_ct implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat3\_gf16\_short\_ot implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat3\_gf2\_shorter\_ct implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat3\_gf2\_shorter\_ot implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat5\_gf16\_fast\_ct implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat5\_gf16\_fast\_ot implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat5\_gf16\_short\_ct implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat5\_gf16\_short\_ot implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat5\_gf2\_shorter\_ct implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 
 ## mqom3\_cat5\_gf2\_shorter\_ot implementation characteristics
 
-|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used   | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
-|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
-| [Primary Source](#primary-source) | default                  | All                         | All                             | None                    | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                    | True                               | True                                           | False                |
-| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                | True                               | True                                           | True                 |
-| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                    | True                               | True                                           | True                 |
+|       Implementation source       | Identifier in upstream   | Supported architecture(s)   | Supported operating system(s)   | CPU extension(s) used                               | No branching-on-secrets claimed?   | No branching-on-secrets checked by valgrind?   | Large stack usage?   |
+|:---------------------------------:|:-------------------------|:----------------------------|:--------------------------------|:----------------------------------------------------|:-----------------------------------|:-----------------------------------------------|:---------------------|
+| [Primary Source](#primary-source) | default                  | All                         | All                             | None                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | memopt                   | All                         | All                             | None                                                | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2,AES                                            | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | SHA3                                                | True                               | True                                           | True                 |
+| [Primary Source](#primary-source) | avx512                   | x86\_64                     | Linux,Darwin                    | AVX512,AVX512VL,AVX512VBMI,AVX512VPOPCNTDQ,GFNI,AES | False                              | False                                          | True                 |
 
 Are implementations chosen based on runtime CPU feature detection? **No**.
 

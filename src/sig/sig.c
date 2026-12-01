@@ -95,121 +95,63 @@ OQS_API const char *OQS_SIG_alg_identifier(size_t i) {
 		OQS_SIG_alg_mqom_mqom3_cat5_gf16_short_ot,
 		OQS_SIG_alg_mqom_mqom3_cat5_gf2_shorter_ct,
 		OQS_SIG_alg_mqom_mqom3_cat5_gf2_shorter_ot,
-		OQS_SIG_alg_sdith_cat1_fast_cipherpow_opt,
-		OQS_SIG_alg_sdith_cat1_fast_cipherpow_ref,
-		OQS_SIG_alg_sdith_cat1_fast_opt,
-		OQS_SIG_alg_sdith_cat1_fast_ref,
-		OQS_SIG_alg_sdith_cat1_short_cipherpow_opt,
-		OQS_SIG_alg_sdith_cat1_short_cipherpow_ref,
-		OQS_SIG_alg_sdith_cat1_short_opt,
-		OQS_SIG_alg_sdith_cat1_short_ref,
-		OQS_SIG_alg_sdith_cat3_fast_cipherpow_opt,
-		OQS_SIG_alg_sdith_cat3_fast_cipherpow_ref,
-		OQS_SIG_alg_sdith_cat3_fast_opt,
-		OQS_SIG_alg_sdith_cat3_fast_ref,
-		OQS_SIG_alg_sdith_cat3_short_cipherpow_opt,
-		OQS_SIG_alg_sdith_cat3_short_cipherpow_ref,
-		OQS_SIG_alg_sdith_cat3_short_opt,
-		OQS_SIG_alg_sdith_cat3_short_ref,
-		OQS_SIG_alg_sdith_cat5_fast_cipherpow_opt,
-		OQS_SIG_alg_sdith_cat5_fast_cipherpow_ref,
-		OQS_SIG_alg_sdith_cat5_fast_opt,
-		OQS_SIG_alg_sdith_cat5_fast_ref,
-		OQS_SIG_alg_sdith_cat5_short_cipherpow_opt,
-		OQS_SIG_alg_sdith_cat5_short_cipherpow_ref,
-		OQS_SIG_alg_sdith_cat5_short_opt,
-		OQS_SIG_alg_sdith_cat5_short_ref,
-		OQS_SIG_alg_sqisign_p324_3_ref,
-		OQS_SIG_alg_sqisign_p324_3_broadwell,
-		OQS_SIG_alg_sqisign_p500_27_ref,
-		OQS_SIG_alg_sqisign_p500_27_broadwell,
-		OQS_SIG_alg_sqisign_p664_17_ref,
-		OQS_SIG_alg_sqisign_p664_17_broadwell,
-		OQS_SIG_alg_faest_128s_ref,
-		OQS_SIG_alg_faest_128s_avx2,
-		OQS_SIG_alg_faest_128f_ref,
-		OQS_SIG_alg_faest_128f_avx2,
-		OQS_SIG_alg_faest_192s_ref,
-		OQS_SIG_alg_faest_192s_avx2,
-		OQS_SIG_alg_faest_192f_ref,
-		OQS_SIG_alg_faest_192f_avx2,
-		OQS_SIG_alg_faest_256s_ref,
-		OQS_SIG_alg_faest_256s_avx2,
-		OQS_SIG_alg_faest_256f_ref,
-		OQS_SIG_alg_faest_256f_avx2,
-		OQS_SIG_alg_faest_em_128s_ref,
-		OQS_SIG_alg_faest_em_128s_avx2,
-		OQS_SIG_alg_faest_em_128f_ref,
-		OQS_SIG_alg_faest_em_128f_avx2,
-		OQS_SIG_alg_faest_em_192s_ref,
-		OQS_SIG_alg_faest_em_192s_avx2,
-		OQS_SIG_alg_faest_em_192f_ref,
-		OQS_SIG_alg_faest_em_192f_avx2,
-		OQS_SIG_alg_faest_em_256s_ref,
-		OQS_SIG_alg_faest_em_256s_avx2,
-		OQS_SIG_alg_faest_em_256f_ref,
-		OQS_SIG_alg_faest_em_256f_avx2,
-		OQS_SIG_alg_qruov_1q7l10_aes_ref,
-		OQS_SIG_alg_qruov_1q7l10_aes_avx2,
-		OQS_SIG_alg_qruov_1q7l10_shake_ref,
-		OQS_SIG_alg_qruov_1q7l10_shake_avx2,
-		OQS_SIG_alg_qruov_3q7l10_aes_ref,
-		OQS_SIG_alg_qruov_3q7l10_aes_avx2,
-		OQS_SIG_alg_qruov_3q7l10_shake_ref,
-		OQS_SIG_alg_qruov_3q7l10_shake_avx2,
-		OQS_SIG_alg_qruov_5q7l10_aes_ref,
-		OQS_SIG_alg_qruov_5q7l10_aes_avx2,
-		OQS_SIG_alg_qruov_5q7l10_shake_ref,
-		OQS_SIG_alg_qruov_5q7l10_shake_avx2,
-		OQS_SIG_alg_qruov_1q31l3_aes_ref,
-		OQS_SIG_alg_qruov_1q31l3_aes_avx2,
-		OQS_SIG_alg_qruov_1q31l3_shake_ref,
-		OQS_SIG_alg_qruov_1q31l3_shake_avx2,
-		OQS_SIG_alg_qruov_3q31l3_aes_ref,
-		OQS_SIG_alg_qruov_3q31l3_aes_avx2,
-		OQS_SIG_alg_qruov_3q31l3_shake_ref,
-		OQS_SIG_alg_qruov_3q31l3_shake_avx2,
-		OQS_SIG_alg_qruov_5q31l3_aes_ref,
-		OQS_SIG_alg_qruov_5q31l3_aes_avx2,
-		OQS_SIG_alg_qruov_5q31l3_shake_ref,
-		OQS_SIG_alg_qruov_5q31l3_shake_avx2,
-		OQS_SIG_alg_qruov_1q31l10_aes_ref,
-		OQS_SIG_alg_qruov_1q31l10_aes_avx2,
-		OQS_SIG_alg_qruov_1q31l10_shake_ref,
-		OQS_SIG_alg_qruov_1q31l10_shake_avx2,
-		OQS_SIG_alg_qruov_3q31l10_aes_ref,
-		OQS_SIG_alg_qruov_3q31l10_aes_avx2,
-		OQS_SIG_alg_qruov_3q31l10_shake_ref,
-		OQS_SIG_alg_qruov_3q31l10_shake_avx2,
-		OQS_SIG_alg_qruov_5q31l10_aes_ref,
-		OQS_SIG_alg_qruov_5q31l10_aes_avx2,
-		OQS_SIG_alg_qruov_5q31l10_shake_ref,
-		OQS_SIG_alg_qruov_5q31l10_shake_avx2,
-		OQS_SIG_alg_qruov_1q127l3_aes_ref,
-		OQS_SIG_alg_qruov_1q127l3_aes_avx2,
-		OQS_SIG_alg_qruov_1q127l3_shake_ref,
-		OQS_SIG_alg_qruov_1q127l3_shake_avx2,
-		OQS_SIG_alg_qruov_3q127l3_aes_ref,
-		OQS_SIG_alg_qruov_3q127l3_aes_avx2,
-		OQS_SIG_alg_qruov_3q127l3_shake_ref,
-		OQS_SIG_alg_qruov_3q127l3_shake_avx2,
-		OQS_SIG_alg_qruov_5q127l3_aes_ref,
-		OQS_SIG_alg_qruov_5q127l3_aes_avx2,
-		OQS_SIG_alg_qruov_5q127l3_shake_ref,
-		OQS_SIG_alg_qruov_5q127l3_shake_avx2,
-		OQS_SIG_alg_qruov_1q127l10_aes_ref,
-		OQS_SIG_alg_qruov_1q127l10_aes_avx2,
-		OQS_SIG_alg_qruov_1q127l10_shake_ref,
-		OQS_SIG_alg_qruov_1q127l10_shake_avx2,
-		OQS_SIG_alg_qruov_3q127l10_aes_ref,
-		OQS_SIG_alg_qruov_3q127l10_aes_avx2,
-		OQS_SIG_alg_qruov_3q127l10_shake_ref,
-		OQS_SIG_alg_qruov_3q127l10_shake_avx2,
-		OQS_SIG_alg_qruov_5q127l10_aes_ref,
-		OQS_SIG_alg_qruov_5q127l10_aes_avx2,
-		OQS_SIG_alg_qruov_5q127l10_shake_ref,
-		OQS_SIG_alg_qruov_5q127l10_shake_avx2,
-		///// OQS_COPY_FROM_UPSTREAM_FRAGMENT_ALG_IDENTIFIER_END
+		OQS_SIG_alg_sqisign_p324_3,
+		OQS_SIG_alg_sqisign_p500_27,
+		OQS_SIG_alg_sqisign_p664_17,
+		OQS_SIG_alg_faest_128s,
+		OQS_SIG_alg_faest_128f,
+		OQS_SIG_alg_faest_192s,
+		OQS_SIG_alg_faest_192f,
+		OQS_SIG_alg_faest_256s,
+		OQS_SIG_alg_faest_256f,
+		OQS_SIG_alg_faest_em_128s,
+		OQS_SIG_alg_faest_em_128f,
+		OQS_SIG_alg_faest_em_192s,
+		OQS_SIG_alg_faest_em_192f,
+		OQS_SIG_alg_faest_em_256s,
+		OQS_SIG_alg_faest_em_256f,
+		OQS_SIG_alg_sdith_cat1_short,
+		OQS_SIG_alg_sdith_cat1_fast,
+		OQS_SIG_alg_sdith_cat3_short,
+		OQS_SIG_alg_sdith_cat3_fast,
+		OQS_SIG_alg_sdith_cat5_short,
+		OQS_SIG_alg_sdith_cat5_fast,
+		OQS_SIG_alg_sdith_cat1_short_cipherpow,
+		OQS_SIG_alg_sdith_cat1_fast_cipherpow,
+		OQS_SIG_alg_sdith_cat3_short_cipherpow,
+		OQS_SIG_alg_sdith_cat3_fast_cipherpow,
+		OQS_SIG_alg_sdith_cat5_short_cipherpow,
+		OQS_SIG_alg_sdith_cat5_fast_cipherpow,
+		OQS_SIG_alg_qruov_1q127l3_aes,
+		OQS_SIG_alg_qruov_1q127l3_shake,
+		OQS_SIG_alg_qruov_1q127l10_aes,
+		OQS_SIG_alg_qruov_1q127l10_shake,
+		OQS_SIG_alg_qruov_1q31l3_aes,
+		OQS_SIG_alg_qruov_1q31l3_shake,
+		OQS_SIG_alg_qruov_1q31l10_aes,
+		OQS_SIG_alg_qruov_1q31l10_shake,
+		OQS_SIG_alg_qruov_1q7l10_aes,
+		OQS_SIG_alg_qruov_1q7l10_shake,
+		OQS_SIG_alg_qruov_3q127l3_aes,
+		OQS_SIG_alg_qruov_3q127l3_shake,
+		OQS_SIG_alg_qruov_3q127l10_aes,
+		OQS_SIG_alg_qruov_3q127l10_shake,
+		OQS_SIG_alg_qruov_3q31l3_aes,
+		OQS_SIG_alg_qruov_3q31l3_shake,
+		OQS_SIG_alg_qruov_3q31l10_aes,
+		OQS_SIG_alg_qruov_3q31l10_shake,
+		OQS_SIG_alg_qruov_3q7l10_aes,
+		OQS_SIG_alg_qruov_3q7l10_shake,
+		OQS_SIG_alg_qruov_5q127l3_aes,
+		OQS_SIG_alg_qruov_5q127l3_shake,
+		OQS_SIG_alg_qruov_5q127l10_aes,
+		OQS_SIG_alg_qruov_5q127l10_shake,
+		OQS_SIG_alg_qruov_5q31l3_aes,
+		OQS_SIG_alg_qruov_5q31l3_shake,
+		OQS_SIG_alg_qruov_5q31l10_aes,
+		OQS_SIG_alg_qruov_5q31l10_shake,
+		OQS_SIG_alg_qruov_5q7l10_aes,
+		OQS_SIG_alg_qruov_5q7l10_shake,///// OQS_COPY_FROM_UPSTREAM_FRAGMENT_ALG_IDENTIFIER_END
 		///// OQS_COPY_FROM_SLH_DSA_FRAGMENT_ALGID_START
 		OQS_SIG_alg_slh_dsa_pure_sha2_128s,
 		OQS_SIG_alg_slh_dsa_pure_sha2_128f,
@@ -946,829 +888,400 @@ OQS_API int OQS_SIG_alg_is_enabled(const char *method_name) {
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_fast_cipherpow_opt
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p324_3)) {
+#ifdef OQS_ENABLE_SIG_sqisign_p324_3
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_fast_cipherpow_ref
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p500_27)) {
+#ifdef OQS_ENABLE_SIG_sqisign_p500_27
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_fast_opt
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p664_17)) {
+#ifdef OQS_ENABLE_SIG_sqisign_p664_17
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_fast_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_short_cipherpow_opt
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_short_cipherpow_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_short_opt
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_short_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_fast_cipherpow_opt
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_fast_cipherpow_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_fast_opt
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_fast_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_short_cipherpow_opt
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_short_cipherpow_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_short_opt
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_short_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_fast_cipherpow_opt
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_fast_cipherpow_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_fast_opt
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_fast_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_short_cipherpow_opt
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_short_cipherpow_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_short_opt
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_short_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p324_3_ref)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p324_3_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p324_3_broadwell)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p324_3_broadwell
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p500_27_ref)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p500_27_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p500_27_broadwell)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p500_27_broadwell
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p664_17_ref)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p664_17_ref
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p664_17_broadwell)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p664_17_broadwell
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128s)) {
 #ifdef OQS_ENABLE_SIG_faest_128s
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_128s
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128f)) {
 #ifdef OQS_ENABLE_SIG_faest_128f
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_128f
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192s)) {
 #ifdef OQS_ENABLE_SIG_faest_192s
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_192s
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192f)) {
 #ifdef OQS_ENABLE_SIG_faest_192f
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_192f
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256s)) {
 #ifdef OQS_ENABLE_SIG_faest_256s
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_256s
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256f)) {
 #ifdef OQS_ENABLE_SIG_faest_256f
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_256f
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128s)) {
 #ifdef OQS_ENABLE_SIG_faest_em_128s
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_128s
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128f)) {
 #ifdef OQS_ENABLE_SIG_faest_em_128f
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_128f
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192s)) {
 #ifdef OQS_ENABLE_SIG_faest_em_192s
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_192s
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192f)) {
 #ifdef OQS_ENABLE_SIG_faest_em_192f
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_192f
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256s)) {
 #ifdef OQS_ENABLE_SIG_faest_em_256s
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_256s
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256f)) {
 #ifdef OQS_ENABLE_SIG_faest_em_256f
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_256f
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat1_short
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat1_fast
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat3_short
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat3_fast
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat5_short
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat5_fast
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat1_short_cipherpow
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat1_fast_cipherpow
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat3_short_cipherpow
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat3_fast_cipherpow
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat5_short_cipherpow
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat5_fast_cipherpow
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q127l3_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q127l3_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q127l10_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q127l10_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q31l3_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q31l3_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q31l10_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q31l10_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q7l10_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q7l10_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q127l3_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q127l3_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q127l10_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q127l10_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q31l3_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q31l3_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q31l10_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q31l10_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q7l10_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q7l10_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q127l3_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q127l3_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q127l10_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q127l10_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q31l3_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q31l3_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q31l10_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q31l10_shake
 		return 1;
 #else
 		return 0;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q7l10_aes
 		return 1;
 #else
 		return 0;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return 1;
-#else
-		return 0;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q7l10_shake
 		return 1;
 #else
 		return 0;
@@ -3283,830 +2796,401 @@ OQS_API OQS_SIG *OQS_SIG_new(const char *method_name) {
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_fast_cipherpow_opt
-		return OQS_SIG_sdith_cat1_fast_cipherpow_opt_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p324_3)) {
+#ifdef OQS_ENABLE_SIG_sqisign_p324_3
+		return OQS_SIG_sqisign_p324_3_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_fast_cipherpow_ref
-		return OQS_SIG_sdith_cat1_fast_cipherpow_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p500_27)) {
+#ifdef OQS_ENABLE_SIG_sqisign_p500_27
+		return OQS_SIG_sqisign_p500_27_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_fast_opt
-		return OQS_SIG_sdith_cat1_fast_opt_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p664_17)) {
+#ifdef OQS_ENABLE_SIG_sqisign_p664_17
+		return OQS_SIG_sqisign_p664_17_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_fast_ref
-		return OQS_SIG_sdith_cat1_fast_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_short_cipherpow_opt
-		return OQS_SIG_sdith_cat1_short_cipherpow_opt_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_short_cipherpow_ref
-		return OQS_SIG_sdith_cat1_short_cipherpow_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_short_opt
-		return OQS_SIG_sdith_cat1_short_opt_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat1_short_ref
-		return OQS_SIG_sdith_cat1_short_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_fast_cipherpow_opt
-		return OQS_SIG_sdith_cat3_fast_cipherpow_opt_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_fast_cipherpow_ref
-		return OQS_SIG_sdith_cat3_fast_cipherpow_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_fast_opt
-		return OQS_SIG_sdith_cat3_fast_opt_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_fast_ref
-		return OQS_SIG_sdith_cat3_fast_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_short_cipherpow_opt
-		return OQS_SIG_sdith_cat3_short_cipherpow_opt_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_short_cipherpow_ref
-		return OQS_SIG_sdith_cat3_short_cipherpow_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_short_opt
-		return OQS_SIG_sdith_cat3_short_opt_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat3_short_ref
-		return OQS_SIG_sdith_cat3_short_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_fast_cipherpow_opt
-		return OQS_SIG_sdith_cat5_fast_cipherpow_opt_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_fast_cipherpow_ref
-		return OQS_SIG_sdith_cat5_fast_cipherpow_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_fast_opt
-		return OQS_SIG_sdith_cat5_fast_opt_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_fast_ref
-		return OQS_SIG_sdith_cat5_fast_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short_cipherpow_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_short_cipherpow_opt
-		return OQS_SIG_sdith_cat5_short_cipherpow_opt_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short_cipherpow_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_short_cipherpow_ref
-		return OQS_SIG_sdith_cat5_short_cipherpow_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short_opt)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_short_opt
-		return OQS_SIG_sdith_cat5_short_opt_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short_ref)) {
-#ifdef OQS_ENABLE_SIG_sdith_cat5_short_ref
-		return OQS_SIG_sdith_cat5_short_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p324_3_ref)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p324_3_ref
-		return OQS_SIG_sqisign_p324_3_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p324_3_broadwell)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p324_3_broadwell
-		return OQS_SIG_sqisign_p324_3_broadwell_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p500_27_ref)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p500_27_ref
-		return OQS_SIG_sqisign_p500_27_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p500_27_broadwell)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p500_27_broadwell
-		return OQS_SIG_sqisign_p500_27_broadwell_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p664_17_ref)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p664_17_ref
-		return OQS_SIG_sqisign_p664_17_ref_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sqisign_p664_17_broadwell)) {
-#ifdef OQS_ENABLE_SIG_sqisign_p664_17_broadwell
-		return OQS_SIG_sqisign_p664_17_broadwell_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128s)) {
 #ifdef OQS_ENABLE_SIG_faest_128s
-		return OQS_SIG_faest_128s_ref_new();
+		return OQS_SIG_faest_128s_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_128s
-		return OQS_SIG_faest_128s_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128f)) {
 #ifdef OQS_ENABLE_SIG_faest_128f
-		return OQS_SIG_faest_128f_ref_new();
+		return OQS_SIG_faest_128f_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_128f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_128f
-		return OQS_SIG_faest_128f_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192s)) {
 #ifdef OQS_ENABLE_SIG_faest_192s
-		return OQS_SIG_faest_192s_ref_new();
+		return OQS_SIG_faest_192s_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_192s
-		return OQS_SIG_faest_192s_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192f)) {
 #ifdef OQS_ENABLE_SIG_faest_192f
-		return OQS_SIG_faest_192f_ref_new();
+		return OQS_SIG_faest_192f_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_192f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_192f
-		return OQS_SIG_faest_192f_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256s)) {
 #ifdef OQS_ENABLE_SIG_faest_256s
-		return OQS_SIG_faest_256s_ref_new();
+		return OQS_SIG_faest_256s_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_256s
-		return OQS_SIG_faest_256s_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256f)) {
 #ifdef OQS_ENABLE_SIG_faest_256f
-		return OQS_SIG_faest_256f_ref_new();
+		return OQS_SIG_faest_256f_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_256f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_256f
-		return OQS_SIG_faest_256f_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128s)) {
 #ifdef OQS_ENABLE_SIG_faest_em_128s
-		return OQS_SIG_faest_em_128s_ref_new();
+		return OQS_SIG_faest_em_128s_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_128s
-		return OQS_SIG_faest_em_128s_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128f)) {
 #ifdef OQS_ENABLE_SIG_faest_em_128f
-		return OQS_SIG_faest_em_128f_ref_new();
+		return OQS_SIG_faest_em_128f_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_128f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_128f
-		return OQS_SIG_faest_em_128f_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192s)) {
 #ifdef OQS_ENABLE_SIG_faest_em_192s
-		return OQS_SIG_faest_em_192s_ref_new();
+		return OQS_SIG_faest_em_192s_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_192s
-		return OQS_SIG_faest_em_192s_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192f)) {
 #ifdef OQS_ENABLE_SIG_faest_em_192f
-		return OQS_SIG_faest_em_192f_ref_new();
+		return OQS_SIG_faest_em_192f_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_192f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_192f
-		return OQS_SIG_faest_em_192f_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256s_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256s)) {
 #ifdef OQS_ENABLE_SIG_faest_em_256s
-		return OQS_SIG_faest_em_256s_ref_new();
+		return OQS_SIG_faest_em_256s_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256s_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_256s
-		return OQS_SIG_faest_em_256s_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256f_ref)) {
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256f)) {
 #ifdef OQS_ENABLE_SIG_faest_em_256f
-		return OQS_SIG_faest_em_256f_ref_new();
+		return OQS_SIG_faest_em_256f_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_faest_em_256f_avx2)) {
-#ifdef OQS_ENABLE_SIG_faest_em_256f
-		return OQS_SIG_faest_em_256f_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat1_short
+		return OQS_SIG_sdith_cat1_short_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q7l10_aes_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat1_fast
+		return OQS_SIG_sdith_cat1_fast_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q7l10_aes_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat3_short
+		return OQS_SIG_sdith_cat3_short_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q7l10_shake_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat3_fast
+		return OQS_SIG_sdith_cat3_fast_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q7l10_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat5_short
+		return OQS_SIG_sdith_cat5_short_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q7l10_aes_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat5_fast
+		return OQS_SIG_sdith_cat5_fast_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q7l10_aes_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_short_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat1_short_cipherpow
+		return OQS_SIG_sdith_cat1_short_cipherpow_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q7l10_shake_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat1_fast_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat1_fast_cipherpow
+		return OQS_SIG_sdith_cat1_fast_cipherpow_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q7l10_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_short_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat3_short_cipherpow
+		return OQS_SIG_sdith_cat3_short_cipherpow_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q7l10_aes_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat3_fast_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat3_fast_cipherpow
+		return OQS_SIG_sdith_cat3_fast_cipherpow_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q7l10_aes_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_short_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat5_short_cipherpow
+		return OQS_SIG_sdith_cat5_short_cipherpow_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q7l10_shake_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_sdith_cat5_fast_cipherpow)) {
+#ifdef OQS_ENABLE_SIG_sdith_cat5_fast_cipherpow
+		return OQS_SIG_sdith_cat5_fast_cipherpow_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q7l10_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q127l3_aes
+		return OQS_SIG_qruov_1q127l3_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q31l3_aes_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q127l3_shake
+		return OQS_SIG_qruov_1q127l3_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q31l3_aes_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q127l10_aes
+		return OQS_SIG_qruov_1q127l10_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q31l3_shake_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q127l10_shake
+		return OQS_SIG_qruov_1q127l10_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q31l3_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q31l3_aes
+		return OQS_SIG_qruov_1q31l3_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q31l3_aes_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q31l3_shake
+		return OQS_SIG_qruov_1q31l3_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q31l3_aes_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q31l10_aes
+		return OQS_SIG_qruov_1q31l10_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q31l3_shake_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q31l10_shake
+		return OQS_SIG_qruov_1q31l10_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q31l3_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q7l10_aes
+		return OQS_SIG_qruov_1q7l10_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q31l3_aes_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q7l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_1q7l10_shake
+		return OQS_SIG_qruov_1q7l10_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q31l3_aes_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q127l3_aes
+		return OQS_SIG_qruov_3q127l3_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q31l3_shake_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q127l3_shake
+		return OQS_SIG_qruov_3q127l3_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q31l3_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q127l10_aes
+		return OQS_SIG_qruov_3q127l10_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q31l10_aes_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q127l10_shake
+		return OQS_SIG_qruov_3q127l10_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q31l10_aes_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q31l3_aes
+		return OQS_SIG_qruov_3q31l3_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q31l10_shake_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q31l3_shake
+		return OQS_SIG_qruov_3q31l3_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q31l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q31l10_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q31l10_aes
+		return OQS_SIG_qruov_3q31l10_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q31l10_aes_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q31l10_shake
+		return OQS_SIG_qruov_3q31l10_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q31l10_aes_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q7l10_aes
+		return OQS_SIG_qruov_3q7l10_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q31l10_shake_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q7l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_3q7l10_shake
+		return OQS_SIG_qruov_3q7l10_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q31l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q31l10_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q127l3_aes
+		return OQS_SIG_qruov_5q127l3_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q31l10_aes_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q127l3_shake
+		return OQS_SIG_qruov_5q127l3_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q31l10_aes_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q127l10_aes
+		return OQS_SIG_qruov_5q127l10_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q31l10_shake_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q127l10_shake
+		return OQS_SIG_qruov_5q127l10_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q31l10_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q31l3_aes
+		return OQS_SIG_qruov_5q31l3_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q127l3_aes_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l3_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q31l3_shake
+		return OQS_SIG_qruov_5q31l3_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q127l3_aes_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q31l10_aes
+		return OQS_SIG_qruov_5q31l10_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q127l3_shake_ref_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q31l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q31l10_shake
+		return OQS_SIG_qruov_5q31l10_shake_new();
 #else
 		return NULL;
 #endif
 
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q127l3_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_aes)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q7l10_aes
+		return OQS_SIG_qruov_5q7l10_aes_new();
 #else
 		return NULL;
 #endif
 
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q127l3_aes_ref_new();
-#else
-		return NULL;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q127l3_aes_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q127l3_shake_ref_new();
-#else
-		return NULL;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q127l3_shake_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q127l3_aes_ref_new();
-#else
-		return NULL;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q127l3_aes_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q127l3_shake_ref_new();
-#else
-		return NULL;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l3_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q127l3_shake_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q127l10_aes_ref_new();
-#else
-		return NULL;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q127l10_aes_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q127l10_shake_ref_new();
-#else
-		return NULL;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_1q127l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_1q127l10_shake_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q127l10_aes_ref_new();
-#else
-		return NULL;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q127l10_aes_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q127l10_shake_ref_new();
-#else
-		return NULL;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_3q127l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_3q127l10_shake_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_aes_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q127l10_aes_ref_new();
-#else
-		return NULL;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_aes_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q127l10_aes_avx2_new();
-#else
-		return NULL;
-#endif
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_shake_ref)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q127l10_shake_ref_new();
-#else
-		return NULL;
-#endif
-
-
-	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q127l10_shake_avx2)) {
-#ifdef OQS_ENABLE_SIG_QRUOV
-		return OQS_SIG_qruov_5q127l10_shake_avx2_new();
+	} else if (0 == strcasecmp(method_name, OQS_SIG_alg_qruov_5q7l10_shake)) {
+#ifdef OQS_ENABLE_SIG_qruov_5q7l10_shake
+		return OQS_SIG_qruov_5q7l10_shake_new();
 #else
 		return NULL;
 #endif

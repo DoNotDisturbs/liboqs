@@ -1,12 +1,17 @@
-CC=gcc
-CFLAGS=-I../src -I../build/include
-LDFLAGS=-L../build/lib -loqs -loqs-internal -lcrypto -lssl -lgmp -lm
+# SPDX-License-Identifier: MIT
 
- .PHONY: all clean test_sig
+CC ?= gcc
+BUILD_DIR ?= ../../build
+CFLAGS ?= -O2 -Wall -Wextra
+CPPFLAGS += -I$(BUILD_DIR)/include
+LDFLAGS += -L$(BUILD_DIR)/lib
+LDLIBS += -loqs -lcrypto -lm -lpthread
+
+.PHONY: all clean test_sig
 all: test_sig
 
 test_sig: test_sig.c
-	$(CC) $(CFLAGS) test_sig.c $(LDFLAGS) -o test_sig
+	$(CC) $(CPPFLAGS) $(CFLAGS) test_sig.c $(LDFLAGS) $(LDLIBS) -o test_sig
 
 clean:
 	rm -f test_sig

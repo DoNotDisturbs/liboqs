@@ -54,6 +54,10 @@ def test_spdx():
 def test_memory_functions():
     c_h_files = []
     for path, _, files in os.walk('src'):
+        # src/round3bin holds the unmodified NIST submission packages that
+        # scripts/copy_from_upstream/round3 integrates; they are not compiled directly.
+        if path == os.path.join('src', 'round3bin') or path.startswith(os.path.join('src', 'round3bin') + os.sep):
+            continue
         c_h_files += [os.path.join(path, f) for f in files if f.endswith(('.c', '.h', '.fragment'))]
 
     memory_functions = ['free', 'malloc', 'calloc', 'realloc', 'strdup']

@@ -15,6 +15,15 @@
   - **avx2**:<a name="avx2"></a>
       - **Source**: https://github.com/pqov/pqov/commit/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4
       - **Implementation license (SPDX-Identifier)**: CC0 OR Apache-2.0
+  - **gfni**:<a name="gfni"></a>
+      - **Source**: https://github.com/pqov/pqov/commit/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4
+      - **Implementation license (SPDX-Identifier)**: CC0 OR Apache-2.0
+  - **ssse3**:<a name="ssse3"></a>
+      - **Source**: https://github.com/pqov/pqov/commit/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4
+      - **Implementation license (SPDX-Identifier)**: CC0 OR Apache-2.0
+  - **amd64**:<a name="amd64"></a>
+      - **Source**: https://github.com/pqov/pqov/commit/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4
+      - **Implementation license (SPDX-Identifier)**: CC0 OR Apache-2.0
 
 
 ## Support
@@ -46,6 +55,9 @@
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                 |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                 |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                 |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                 |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                 |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                 |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -58,6 +70,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -68,6 +83,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -78,6 +96,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -88,6 +109,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -98,6 +122,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -108,6 +135,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -118,6 +148,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -128,6 +161,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -138,6 +174,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -148,6 +187,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 
@@ -158,6 +200,9 @@ Are implementations chosen based on runtime CPU feature detection? **Yes**.
 | [Primary Source](#primary-source) | ref                      | All                         | All                             | None                    | True                               | True                                           | False                |
 | [Primary Source](#primary-source) | neon                     | ARM64\_V8                   | Linux,Darwin                    | None                    | True                               | False                                          | False                |
 | [Primary Source](#primary-source) | avx2                     | x86\_64                     | Linux,Darwin                    | AVX2                    | True                               | True                                           | False                |
+| [Primary Source](#primary-source) | gfni                     | x86\_64                     | Linux,Darwin                    | AVX2,GFNI               | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | ssse3                    | x86\_64                     | Linux,Darwin                    | SSSE3                   | False                              | False                                          | False                |
+| [Primary Source](#primary-source) | amd64                    | x86\_64                     | Linux,Darwin                    | SSE2                    | False                              | False                                          | False                |
 
 Are implementations chosen based on runtime CPU feature detection? **Yes**.
 

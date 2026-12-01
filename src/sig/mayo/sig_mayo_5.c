@@ -12,7 +12,7 @@ OQS_SIG *OQS_SIG_mayo_5_new(void) {
 		return NULL;
 	}
 	sig->method_name = OQS_SIG_alg_mayo_5;
-	sig->alg_version = "round2";
+	sig->alg_version = "round3";
 
 	sig->claimed_nist_level = 5;
 	sig->euf_cma = true;
@@ -36,6 +36,12 @@ extern int pqmayo_MAYO_5_opt_crypto_sign_keypair(uint8_t *pk, uint8_t *sk);
 extern int pqmayo_MAYO_5_opt_crypto_sign_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
 extern int pqmayo_MAYO_5_opt_crypto_sign_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
 
+#if defined(OQS_ENABLE_SIG_mayo_5_gfni)
+extern int pqmayo_MAYO_5_gfni_crypto_sign_keypair(uint8_t *pk, uint8_t *sk);
+extern int pqmayo_MAYO_5_gfni_crypto_sign_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
+extern int pqmayo_MAYO_5_gfni_crypto_sign_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
+#endif
+
 #if defined(OQS_ENABLE_SIG_mayo_5_avx2)
 extern int pqmayo_MAYO_5_avx2_crypto_sign_keypair(uint8_t *pk, uint8_t *sk);
 extern int pqmayo_MAYO_5_avx2_crypto_sign_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
@@ -49,7 +55,36 @@ extern int pqmayo_MAYO_5_neon_crypto_sign_verify(const uint8_t *sig, size_t sigl
 #endif
 
 OQS_API OQS_STATUS OQS_SIG_mayo_5_keypair(uint8_t *public_key, uint8_t *secret_key) {
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
+#if defined(OQS_ENABLE_SIG_mayo_5_gfni)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+		return (OQS_STATUS) pqmayo_MAYO_5_gfni_crypto_sign_keypair(public_key, secret_key);
+	}
+#endif
 #if defined(OQS_ENABLE_SIG_mayo_5_avx2)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
+		return (OQS_STATUS) pqmayo_MAYO_5_avx2_crypto_sign_keypair(public_key, secret_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_mayo_5_neon)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON)) {
+		return (OQS_STATUS) pqmayo_MAYO_5_neon_crypto_sign_keypair(public_key, secret_key);
+	}
+#endif
+	return (OQS_STATUS) pqmayo_MAYO_5_opt_crypto_sign_keypair(public_key, secret_key);
+#else /* !OQS_DIST_BUILD */
+#if defined(OQS_ENABLE_SIG_mayo_5_gfni)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) pqmayo_MAYO_5_gfni_crypto_sign_keypair(public_key, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) pqmayo_MAYO_5_opt_crypto_sign_keypair(public_key, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#elif defined(OQS_ENABLE_SIG_mayo_5_avx2)
 #if defined(OQS_DIST_BUILD)
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
 #endif /* OQS_DIST_BUILD */
@@ -72,10 +107,40 @@ OQS_API OQS_STATUS OQS_SIG_mayo_5_keypair(uint8_t *public_key, uint8_t *secret_k
 #else
 	return (OQS_STATUS) pqmayo_MAYO_5_opt_crypto_sign_keypair(public_key, secret_key);
 #endif
+#endif /* OQS_DIST_BUILD */
 }
 
 OQS_API OQS_STATUS OQS_SIG_mayo_5_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key) {
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
+#if defined(OQS_ENABLE_SIG_mayo_5_gfni)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+		return (OQS_STATUS) pqmayo_MAYO_5_gfni_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif
 #if defined(OQS_ENABLE_SIG_mayo_5_avx2)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
+		return (OQS_STATUS) pqmayo_MAYO_5_avx2_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_mayo_5_neon)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON)) {
+		return (OQS_STATUS) pqmayo_MAYO_5_neon_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif
+	return (OQS_STATUS) pqmayo_MAYO_5_opt_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+#else /* !OQS_DIST_BUILD */
+#if defined(OQS_ENABLE_SIG_mayo_5_gfni)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) pqmayo_MAYO_5_gfni_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) pqmayo_MAYO_5_opt_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#elif defined(OQS_ENABLE_SIG_mayo_5_avx2)
 #if defined(OQS_DIST_BUILD)
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
 #endif /* OQS_DIST_BUILD */
@@ -98,10 +163,40 @@ OQS_API OQS_STATUS OQS_SIG_mayo_5_sign(uint8_t *signature, size_t *signature_len
 #else
 	return (OQS_STATUS) pqmayo_MAYO_5_opt_crypto_sign_signature(signature, signature_len, message, message_len, secret_key);
 #endif
+#endif /* OQS_DIST_BUILD */
 }
 
 OQS_API OQS_STATUS OQS_SIG_mayo_5_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key) {
+#if defined(OQS_DIST_BUILD)
+	/* cascade_dispatch: try every compiled-in implementation in priority order */
+#if defined(OQS_ENABLE_SIG_mayo_5_gfni)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+		return (OQS_STATUS) pqmayo_MAYO_5_gfni_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif
 #if defined(OQS_ENABLE_SIG_mayo_5_avx2)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
+		return (OQS_STATUS) pqmayo_MAYO_5_avx2_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif
+#if defined(OQS_ENABLE_SIG_mayo_5_neon)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_NEON)) {
+		return (OQS_STATUS) pqmayo_MAYO_5_neon_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif
+	return (OQS_STATUS) pqmayo_MAYO_5_opt_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+#else /* !OQS_DIST_BUILD */
+#if defined(OQS_ENABLE_SIG_mayo_5_gfni)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512) && OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) pqmayo_MAYO_5_gfni_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) pqmayo_MAYO_5_opt_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#elif defined(OQS_ENABLE_SIG_mayo_5_avx2)
 #if defined(OQS_DIST_BUILD)
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2)) {
 #endif /* OQS_DIST_BUILD */
@@ -124,6 +219,7 @@ OQS_API OQS_STATUS OQS_SIG_mayo_5_verify(const uint8_t *message, size_t message_
 #else
 	return (OQS_STATUS) pqmayo_MAYO_5_opt_crypto_sign_verify(signature, signature_len, message, message_len, public_key);
 #endif
+#endif /* OQS_DIST_BUILD */
 }
 
 OQS_API OQS_STATUS OQS_SIG_mayo_5_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx_str, size_t ctx_str_len, const uint8_t *secret_key) {
