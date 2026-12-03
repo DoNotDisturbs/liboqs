@@ -115,6 +115,12 @@ add_library(oqs kem/kem.c
 # Internal library to be used only by test programs
 add_library(oqs-internal STATIC ${INTERNAL_OBJS})
 
+# Some algorithms (e.g., SDitH) use libm functions such as log2(). Link it
+# PUBLIC so that the dependency is exported to consumers of a static liboqs.
+if(UNIX)
+    target_link_libraries(oqs PUBLIC m)
+    target_link_libraries(oqs-internal PUBLIC m)
+endif()
 if(DEFINED SANITIZER_LD_FLAGS)
     target_link_libraries(oqs PUBLIC ${SANITIZER_LD_FLAGS})
     target_link_libraries(oqs-internal PUBLIC ${SANITIZER_LD_FLAGS})
