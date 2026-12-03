@@ -96,14 +96,14 @@ Options:
                          (default: min(jobs, 8)).
       --timeout SECS     With --test: per-algorithm timeout (default: ${TEST_TIMEOUT}).
       --no-link          Don't create/refresh the ./build -> build-<opt>
-                         symlink that src/test_sig/Makefile expects.
+                         symlink that tools/test_sig/Makefile expects.
   -n, --dry-run          Print the cmake commands and exit.
   -h, --help             Show this help.
 
 What --test does:
   For every enabled round-3 algorithm (selected via sig.c's algorithm list) it
   runs both
-    * src/test_sig/test_sig.c  (keygen, sign/verify small + large message), and
+    * tools/test_sig/test_sig.c  (keygen, sign/verify small + large message), and
     * tests/test_sig           (upstream liboqs test: also wrong-key/corrupted-
                                 signature rejection, context strings)
   Logs go to <build-dir>/round3_test_logs/. Exit status is non-zero if any
@@ -325,7 +325,7 @@ if [[ "${DRY_RUN}" -eq 1 ]]; then
     exit 0
 fi
 
-# Keep src/test_sig/Makefile (which uses ../build/{include,lib}) working.
+# Keep tools/test_sig/Makefile (which uses ../../build/{include,lib}) working.
 if [[ "${LINK_BUILD}" -eq 1 ]]; then
     link="${ROOT_DIR}/build"
     if [[ ! -e "${link}" || -L "${link}" ]]; then
@@ -383,7 +383,7 @@ EOF
 
 info "Compiling test programs"
 "${CC_BIN}" -O2 -I"${INCLUDE_DIR}" "${LOG_DIR}/list_algs.c" "${LINK_LIBS[@]}" -o "${LOG_DIR}/list_algs"
-"${CC_BIN}" -O2 -I"${INCLUDE_DIR}" "${ROOT_DIR}/src/test_sig/test_sig.c" "${LINK_LIBS[@]}" -o "${LOG_DIR}/round3_test_sig"
+"${CC_BIN}" -O2 -I"${INCLUDE_DIR}" "${ROOT_DIR}/tools/test_sig/test_sig.c" "${LINK_LIBS[@]}" -o "${LOG_DIR}/round3_test_sig"
 
 UPSTREAM_TEST="${BUILD_DIR}/tests/test_sig"
 [[ -x "${UPSTREAM_TEST}" ]] || { echo "note: ${UPSTREAM_TEST} not found; skipping upstream test_sig" >&2; UPSTREAM_TEST=""; }
@@ -471,8 +471,8 @@ wait || true
 
 # Summarize.
 fail=0
-printf '\n%-34s %-16s %-16s %-16s\n' "ALGORITHM" "src/test_sig" "tests/test_sig" "KAT"
-printf '%-34s %-16s %-16s %-16s\n' "---------" "------------" "--------------" "---"
+printf '\n%-34s %-16s %-16s %-16s\n' "ALGORITHM" "tools/test_sig" "tests/test_sig" "KAT"
+printf '%-34s %-16s %-16s %-16s\n' "---------" "--------------" "--------------" "---"
 for alg in "${ALGS[@]}"; do
     safe="$(echo "${alg}" | tr -c 'A-Za-z0-9._-' '_')"
     IFS=$'\t' read -r _ mine upstream kat <"${LOG_DIR}/${safe}.result"

@@ -4,11 +4,11 @@
 # Build and run the standalone OQS_SIG test harness.
 #
 # Examples:
-#   ./src/test_sig/run.sh FAEST-128s
-#   ./src/test_sig/run.sh --all
-#   ./src/test_sig/run.sh --list
-#   ./src/test_sig/run.sh --build-dir build-native MAYO-1
-#   ./src/test_sig/run.sh --asan SQIsign-p324-3
+#   ./tools/test_sig/run.sh FAEST-128s
+#   ./tools/test_sig/run.sh --all
+#   ./tools/test_sig/run.sh --list
+#   ./tools/test_sig/run.sh --build-dir build-native MAYO-1
+#   ./tools/test_sig/run.sh --asan SQIsign-p324-3
 
 set -euo pipefail
 

@@ -3,7 +3,7 @@
 All **109 parameter sets** across all **8 NIST Round 3 additional signature families** match their official Round 3 specification PDFs under `SPECS/` **byte-for-byte** (109/109 exact matches, 0 mismatches).
 
 Sources compared:
-- **liboqs:** `src/sig/<family>/sig_<family>.h`, `docs/algorithms/sig/<family>.yml`, and runtime `OQS_SIG` struct values verified via `src/test_sig/test_sig --all`.
+- **liboqs:** `src/sig/<family>/sig_<family>.h`, `docs/algorithms/sig/<family>.yml`, and runtime `OQS_SIG` struct values verified via `tools/test_sig/test_sig --all`.
 - **Specifications:** The 8 PDFs under `SPECS/`.
 
 ## Summary by Family
