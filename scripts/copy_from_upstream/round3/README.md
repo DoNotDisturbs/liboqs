@@ -48,9 +48,9 @@ The last generator steps regenerate `README.md`, `docs/algorithms/**.md` and the
 
 To change an integration:
 
-1. Clone the local upstream.
-2. Edit the files under `integration/liboqs/` (or `liboqs/META/` for SNOVA).
-3. Write the patch with `git diff HEAD -M > scripts/copy_from_upstream/patches/<patch>`.
+1. Clone the local upstream and apply its current patch with `git apply --index <patch>`.
+2. Edit the files under `integration/liboqs/` (or `liboqs/META/` for SNOVA). Fixes to submitter code (for example `src/util.h` in QR-UOV) also go here, not into `src/round3bin/`.
+3. Write the patch with `git add -A && git diff --cached HEAD -M > scripts/copy_from_upstream/patches/<patch>`. The `--index` and `git add -A` steps make sure files the patch creates are included. Unchanged, this round-trips the existing patches byte for byte.
 4. Regenerate as above.
 
 ## How it was verified

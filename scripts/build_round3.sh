@@ -20,7 +20,7 @@ OPT="native"
 OPT_TARGET_OVERRIDE=""
 BUILD_DIR=""
 BUILD_TYPE="Release"
-JOBS="$(nproc 2>/dev/null || echo 4)"
+JOBS="$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)"
 ONLY=""
 CLEAN=0
 LIB_ONLY=0
@@ -252,10 +252,30 @@ if [[ -n "${ONLY}" ]]; then
         [[ -n "${FAMILY_CMAKE[$fam]:-}" ]] \
             || die "unknown family '${fam}' in --only (valid: ${ALL_FAMILIES// /,})"
     done
-    for fam in ${ALL_FAMILIES}; do
-        if [[ " ${SELECTED_FAMILIES} " != *" ${fam} "* ]]; then
-            cmake_args+=("-D${FAMILY_CMAKE[$fam]}=OFF")
-        fi
+fi
+# Always pass every family explicitly: the values persist in CMakeCache.txt, so
+# a family turned OFF by an earlier --only run must be turned back ON.
+for fam in ${ALL_FAMILIES}; do
+    if [[ " ${SELECTED_FAMILIES} " == *" ${fam} "* ]]; then
+        cmake_args+=("-D${FAMILY_CMAKE[$fam]}=ON")
+    else
+        cmake_args+=("-D${FAMILY_CMAKE[$fam]}=OFF")
+    fi
+done
+
+# Kyber's aarch64 implementation is DISABLED on Linux ARM64 (added 2026-12-05)
+# because of an upstream liboqs 0.16.0 bug, not anything in the Round-3 work:
+# src/kem/kyber/oldpqclean_kyber*_aarch64/feat.S is only assembled when the
+# target has SHA3 (__ARM_FEATURE_SHA3), and is written in Apple assembler syntax
+# (e.g. `bcax.16b`), which GNU as rejects ("unknown mnemonic"). -mcpu=native
+# enables SHA3 on Linux on Apple Silicon VMs, AWS Graviton3/4, Neoverse V1/V2, ...
+# so the build fails there. Found while testing an arm64 Ubuntu 24.04 container
+# on an M4. Kyber still builds from its portable C code; Kyber is superseded by
+# ML-KEM and is not part of this project's signature benchmarks. Remove this
+# once upstream fixes feat.S. Override by passing the options again after `--`.
+if [[ "$(uname -s)" == "Linux" && "${HOST_ARCH}" =~ ^(aarch64|arm64)$ ]]; then
+    for lvl in 512 768 1024; do
+        cmake_args+=("-DOQS_ENABLE_KEM_kyber_${lvl}_aarch64=OFF")
     done
 fi
 
@@ -342,7 +362,7 @@ info "Build finished: ${BUILD_DIR}/lib"
 # (they are named OQS_ENABLE_SIG_<family>_<scheme>_<impl> in oqsconfig.h)
 info "Optional implementations compiled in (implementation x parameter sets):"
 for fam in ${SELECTED_FAMILIES}; do
-    impls="$(grep -E "^#define OQS_ENABLE_SIG_${fam}_" "${BUILD_DIR}/include/oqs/oqsconfig.h" \
+    impls="$( { grep -E "^#define OQS_ENABLE_SIG_${fam}_" "${BUILD_DIR}/include/oqs/oqsconfig.h" || true; } \
         | awk '{print $2}' \
         | sed -nE 's/.*_(ref|opt|avx2|gfni|avx512|neon|arm64|broadwell|ssse3|amd64|memopt)$/\1/p' \
         | sort | uniq -c | awk '{printf "%s x%s  ", $2, $1}')"
@@ -360,7 +380,19 @@ INCLUDE_DIR="${BUILD_DIR}/include"
 LIB_DIR="${BUILD_DIR}/lib"
 LOG_DIR="${BUILD_DIR}/round3_test_logs"
 CC_BIN="${CC:-cc}"
-LINK_LIBS=(-L"${LIB_DIR}" -Wl,-rpath,"${LIB_DIR}" -loqs -lcrypto -lm -lpthread)
+# Link the same libcrypto liboqs was configured with: on macOS, Homebrew/MacPorts
+# OpenSSL is not on the default linker path, so a bare -lcrypto fails there.
+CACHE_FILE="${BUILD_DIR}/CMakeCache.txt"
+USE_OPENSSL="$(sed -n 's/^OQS_USE_OPENSSL:[A-Z]*=//p' "${CACHE_FILE}" 2>/dev/null)"
+CRYPTO_LIB="$(sed -n 's/^OPENSSL_CRYPTO_LIBRARY:[A-Z]*=//p' "${CACHE_FILE}" 2>/dev/null)"
+if [[ "${USE_OPENSSL}" == "OFF" ]]; then
+    CRYPTO_LINK=()
+elif [[ -n "${CRYPTO_LIB}" ]]; then
+    CRYPTO_LINK=("${CRYPTO_LIB}")
+else
+    CRYPTO_LINK=(-lcrypto)
+fi
+LINK_LIBS=(-L"${LIB_DIR}" -Wl,-rpath,"${LIB_DIR}" -loqs "${CRYPTO_LINK[@]}" -lm -lpthread)
 
 rm -rf -- "${LOG_DIR}"
 mkdir -p "${LOG_DIR}"
@@ -395,7 +427,9 @@ done
 
 ALL_LISTED="$("${LOG_DIR}/list_algs" | grep -i -E "${family_regex}" || true)"
 if [[ -n "${TEST_FILTER}" ]]; then
-    ALL_LISTED="$(printf '%s\n' "${ALL_LISTED}" | grep -i -E "${TEST_FILTER}" || true)"
+    # Match the algorithm name only (column 1), so anchors like '$' work.
+    ALL_LISTED="$(printf '%s\n' "${ALL_LISTED}" \
+        | awk -F'\t' -v re="${TEST_FILTER}" 'BEGIN { re = tolower(re) } tolower($1) ~ re' || true)"
 fi
 mapfile -t ALGS < <(printf '%s\n' "${ALL_LISTED}" | awk -F'\t' '$2 == 1 {print $1}')
 mapfile -t NOT_ENABLED < <(printf '%s\n' "${ALL_LISTED}" | awk -F'\t' '$2 == 0 {print $1}')

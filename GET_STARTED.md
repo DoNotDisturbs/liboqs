@@ -10,12 +10,44 @@ This fork is pinned strictly to the official **liboqs `0.16.0`** release (`5a1a8
 
 ## 1. Prerequisites
 
-On Debian / Ubuntu:
+On Debian / Ubuntu (x86-64 or ARM64):
 
 ```bash
 sudo apt update
 sudo apt install -y cmake ninja-build build-essential libssl-dev python3
 ```
+
+On macOS (Apple Silicon M1–M4 or Intel):
+
+```bash
+# Apple's compiler toolchain (clang, make, ld)
+xcode-select --install
+
+# Homebrew (https://brew.sh). bash is needed because macOS ships bash 3.2, and
+# scripts/build_round3.sh needs bash >= 4 (associative arrays, mapfile, wait -n)
+brew install cmake ninja openssl@3 bash coreutils python3
+
+# openssl@3 is keg-only, so tell CMake where it lives (add to ~/.zshrc to make it stick)
+export OPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"
+```
+<br>
+
+<details>
+<summary><strong>Using MacPorts instead of Homebrew</strong></summary>
+
+```bash
+sudo port install cmake ninja openssl3 bash coreutils python312
+```
+
+CMake searches `/opt/local` by default, so there's no need to set `OPENSSL_ROOT_DIR`.
+</details>
+
+> [!NOTE]
+> **macOS notes:**
+> - The scripts start with `#!/usr/bin/env bash`, so the Homebrew/MacPorts `bash` must come before `/bin/bash` on your `PATH`. Check with `bash --version`.
+> - `coreutils` provides `timeout` and `sha256sum`, which `--test` and `--kat` use. Recent macOS releases include both, but older ones don't.
+> - `nproc` doesn't exist on macOS. Where this guide uses `$(nproc)`, use `$(sysctl -n hw.ncpu)` instead. `build_round3.sh` already falls back to it.
+> - **On Apple Silicon, use `--opt native` or `--opt neon`** (both pass `-mcpu=native` and build the ARM64/NEON implementations), or use `ref`/`portable`. The `avx2`, `avx2-gfni`, and `avx512` presets are x86-only.
 
 Optional (only needed if running the full `pytest` suite or regenerating Round-3 files):
 
@@ -42,6 +74,9 @@ pip install -r scripts/copy_from_upstream/requirements.txt
 
 # Build + run all 109 Round-3 functional tests + KAT verification
 ./scripts/build_round3.sh --opt native --clean --test --kat
+
+# ARM64 (Apple Silicon M1–M4, Linux on ARM): build the NEON implementations and test them
+./scripts/build_round3.sh --opt neon --clean --test --kat
 ```
 
 ### Optimization Presets (`--opt`)
@@ -54,11 +89,13 @@ pip install -r scripts/copy_from_upstream/requirements.txt
 | `avx2` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=haswell` | x86-64 AVX2/BMI2/AES-NI/PCLMUL/POPCNT (no GFNI/AVX-512) | `build-avx2/` |
 | `avx2-gfni` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=alderlake` | AVX2 + GFNI (enables UOV/SNOVA `gfni`) | `build-avx2-gfni/` |
 | `avx512` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=icelake-server` | AVX-512 F/BW/DQ/VL/VBMI/VPOPCNTDQ + GFNI + VAES (enables MAYO `gfni`, MQOM `avx512`) | `build-avx512/` |
-| `neon` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=auto` (`-mcpu=native`) | ARM64 NEON (`aarch64` hosts only) | `build-neon/` |
+| `neon` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=auto` (`-mcpu=native`) | ARM64 NEON (`aarch64`/`arm64` hosts only, including Apple Silicon) | `build-neon/` |
 | `dist` | `OQS_DIST_BUILD=ON`, `OQS_OPT_TARGET=auto` | All arch implementations compiled with runtime CPU dispatch | `build-dist/` |
 
 > [!NOTE]
 > **FAEST benchmarking caveat:** On recent GCC versions, `-march=haswell` (`--opt avx2`) does not enable AES-NI, causing FAEST to fall back to portable constant-time AES (~20–30× slower). Use `--opt native` or `--opt dist` for representative FAEST numbers.
+>
+> **FAEST on non-x86 (ARM64 / Apple Silicon):** FAEST's Round-3 submission only ships x86 AES-NI/AVX2 code. On other architectures the integration turns on the submitters' own optional OpenSSL backend for FAEST's PRG AES (`HAVE_OPENSSL` in `aes.c`), so it runs on OpenSSL's hardware AES (ARMv8 Crypto Extensions) instead of constant-time software AES. This happens only when liboqs uses OpenSSL for AES (`OQS_USE_OPENSSL` + `OQS_USE_AES_OPENSSL`, the defaults) and not with `OQS_DLOPEN_OPENSSL`. Output is unchanged (all 100 NIST KATs match for all 12 variants), and x86 builds are unaffected. On an M4 this takes FAEST-128s signing from about 3 s to about 41 ms. When reporting ARM numbers, describe the implementation as "FAEST reference + OpenSSL AES" and give the OpenSSL version.
 
 ### Useful Build Options
 
@@ -85,9 +122,12 @@ If you prefer calling `cmake` directly instead of `scripts/build_round3.sh`:
 
 ```bash
 cmake -G Ninja -B build-native -DCMAKE_BUILD_TYPE=Release -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=auto
-cmake --build build-native --parallel "$(nproc)"
+cmake --build build-native --parallel "$(nproc)"   # macOS: "$(sysctl -n hw.ncpu)"
 ln -sfn build-native build
 ```
+
+> [!NOTE]
+> **Linux on ARM64 with SHA3** (Apple Silicon VMs, AWS Graviton3/4, Neoverse V1/V2): upstream liboqs 0.16.0's deprecated Kyber `aarch64` code fails to assemble with GNU `as` on these CPUs. `build_round3.sh` handles this automatically. With plain CMake, add `-DOQS_ENABLE_KEM_kyber_512_aarch64=OFF -DOQS_ENABLE_KEM_kyber_768_aarch64=OFF -DOQS_ENABLE_KEM_kyber_1024_aarch64=OFF`.
 
 ---
 
@@ -113,7 +153,12 @@ Per-algorithm logs are saved to `<build-dir>/round3_test_logs/`.
 
 ### B. Standalone `OQS_SIG` Test Harness (`tools/test_sig/run.sh`)
 
-[`tools/test_sig/run.sh`](tools/test_sig/run.sh) compiles [`tools/test_sig/test_sig.c`](tools/test_sig/test_sig.c) against `./build` (or `-b <dir>`). It verifies keypair generation, small & large message sign/verify, bit-flip rejection, and buffer guard bytes, and prints PK/SK/signature sizes:
+[`tools/test_sig/run.sh`](tools/test_sig/run.sh) compiles [`tools/test_sig/test_sig.c`](tools/test_sig/test_sig.c) against `./build` (or `-b <dir>`). It verifies keypair generation, small & large message sign/verify, bit-flip rejection, and buffer guard bytes, and prints PK/SK/signature sizes.
+
+It also checks that every algorithm really uses fresh randomness:
+
+- **Within one run:** 5 keypairs per algorithm (change with `-n`). All public keys and all secret keys must differ. 5 signatures of the same message under one key must all verify. They must also all differ, unless the scheme signs deterministically: if all 5 are identical, the run passes and shows `sigs=determ`. A partial repeat fails.
+- **Across runs:** two separate processes each generate one keypair per algorithm, and the keys must differ. This catches an RNG that is seeded with a fixed value at start-up (for example, the deterministic NIST-KAT DRBG left switched on). Such an RNG gives the same keys on every run while each single run still looks fine. Skip with `--no-cross-process`.
 
 ```bash
 # List all 290+ signature algorithms, enabled status, and sizes
@@ -130,7 +175,12 @@ Per-algorithm logs are saved to `<build-dir>/round3_test_logs/`.
 
 # Point to a non-default build directory and force rebuild
 ./tools/test_sig/run.sh -b build-ref -r --all
+
+# More rounds for the uniqueness check (default 5)
+./tools/test_sig/run.sh -n 10 --all
 ```
+
+In `--all` mode each line ends with `unique x5 sigs=random` (or `sigs=determ`), and the run finishes with a `Cross-process:` PASS/FAIL line.
 
 ### C. Built-in `liboqs` Test, KAT, and Speed Binaries (`./build/tests/`)
 
@@ -174,12 +224,27 @@ python3 -m pytest tests/test_code_conventions.py  # SPDX / memory function check
 
 ---
 
-## 4. Regenerating Round-3 Code & Docs (Only If Modifying `src/round3bin/` or Patches)
+## 4. Regenerating Round-3 Code & Docs (Only If Modifying the Integration Patches)
 
-Do **not** hand-edit files under `src/sig/<family>/`, `src/sig/sig.{c,h}`, `.CMake/alg_support.cmake`, or `src/oqsconfig.h.cmake`. To regenerate from [`src/round3bin/`](src/round3bin) and [`scripts/copy_from_upstream/patches/`](scripts/copy_from_upstream/patches):
+Do **not** hand-edit files under `src/sig/<family>/`, `src/sig/sig.{c,h}`, `.CMake/alg_support.cmake`, or `src/oqsconfig.h.cmake`. Also leave [`src/round3bin/`](src/round3bin) alone: it holds the submitters' original packages, and [`copy_from_upstream.yml`](scripts/copy_from_upstream/copy_from_upstream.yml) pins their exact commit SHAs. Put every liboqs-specific change, including fixes to submitter code, in [`scripts/copy_from_upstream/patches/`](scripts/copy_from_upstream/patches).
+
+To change a patch (example: FAEST):
+
+```bash
+./scripts/copy_from_upstream/round3/make_local_upstreams.sh   # prints SHAs; they must match copy_from_upstream.yml
+git clone scripts/copy_from_upstream/repos/round3bin-upstreams/faest.git /tmp/faest
+cd /tmp/faest
+git apply --index <liboqs>/scripts/copy_from_upstream/patches/round3-faest-liboqs.patch
+# ... edit files (e.g. integration/liboqs/faest_oqs_config.h, *_META.yml) ...
+git add -A && git diff --cached HEAD -M > <liboqs>/scripts/copy_from_upstream/patches/round3-faest-liboqs.patch
+```
+
+Then regenerate:
 
 ```bash
 ./scripts/copy_from_upstream/round3/copy_from_upstream_round3.sh
 python3 scripts/copy_from_upstream/round3/sync_round3_docs.py
 ./scripts/copy_from_upstream/round3/copy_from_upstream_round3.sh
 ```
+
+The generator may also rewrite `ALGORITHMS.md` (table padding) and `tests/kat_sig.c` (a marker comment) with whitespace-only changes. If `git diff` shows only whitespace there, revert them with `git checkout -- ALGORITHMS.md tests/kat_sig.c`.

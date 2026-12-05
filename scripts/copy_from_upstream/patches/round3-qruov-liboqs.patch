@@ -2038,3 +2038,16 @@ index 0000000..0bd09ff
 +#define reevaluate_scalar_q7L10 QRUOV_OQS_NS(reevaluate_scalar_q7L10)
 +
 +#endif
+diff --git a/src/util.h b/src/util.h
+index 02dfaaf..1565309 100644
+--- a/src/util.h
++++ b/src/util.h
+@@ -28,7 +28,7 @@ static inline void store_u64_be(uint8_t out[8], uint64_t x)
+ 
+ static inline void secure_zero(void *ptr, size_t len)
+ {
+-#if defined(__GLIBC__) || defined(__APPLE__) || defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
++#if defined(__GLIBC__) || defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
+     explicit_bzero(ptr, len);
+ #else
+     static void *(*const volatile memset_ptr)(void *, int, size_t) = memset;

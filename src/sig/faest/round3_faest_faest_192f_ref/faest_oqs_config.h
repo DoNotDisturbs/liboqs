@@ -6,6 +6,10 @@
 //  1. re-enables the x86 SIMD code paths (AES-NI / SSE2 / AVX2, selected at run time
 //     through OQS_CPU_has_extension) that compat.h only auto-detects when *not*
 //     building with -DOQS, so liboqs uses exactly the code paths of the NIST package;
+//     on other architectures (e.g. ARM64), where those paths do not exist, it enables
+//     the package's own optional OpenSSL backend for the PRG's AES (HAVE_OPENSSL in
+//     aes.c/aes.h), so OpenSSL's hardware AES (e.g. ARMv8 Crypto Extensions) is used
+//     instead of the constant-time software AES. Output is identical (KAT-verified);
 //  2. prefixes every global FAEST symbol that does not already start with "faest_"
 //     so that the library only exports namespaced symbols.
 
@@ -28,6 +32,10 @@
 #if (defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 9) || (defined(__clang__) && __clang_major__ >= 8)
 #define HAVE_MM_LOADU_SI64
 #endif
+#elif defined(OQS_USE_OPENSSL) && defined(OQS_USE_AES_OPENSSL) && !defined(OQS_DLOPEN_OPENSSL)
+/* Non-x86: use the package's OpenSSL AES backend whenever liboqs itself uses
+ * OpenSSL for AES. Not with OQS_DLOPEN_OPENSSL, where libcrypto is not linked. */
+#define HAVE_OPENSSL
 #endif
 
 /* namespacing (generated from the global symbols of the FAEST objects) */
