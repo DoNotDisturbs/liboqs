@@ -76,6 +76,13 @@ static void set_available_cpu_extensions(void) {
 		cpu_ext_data[OQS_CPU_EXT_SSE] = is_bit_set(leaf_1.edx, 25);
 		cpu_ext_data[OQS_CPU_EXT_SSE2] = is_bit_set(leaf_1.edx, 26);
 		cpu_ext_data[OQS_CPU_EXT_SSE3] = is_bit_set(leaf_1.ecx, 0);
+		cpu_ext_data[OQS_CPU_EXT_SSSE3] = is_bit_set(leaf_1.ecx, 9);
+		/* GFNI and VAES also have SSE/AVX encodings; usable whenever XMM state is enabled */
+		cpu_ext_data[OQS_CPU_EXT_GFNI] = is_bit_set(leaf_7.ecx, 8);
+	}
+
+	if (has_mask(xcr0_eax, MASK_XMM | MASK_YMM)) {
+		cpu_ext_data[OQS_CPU_EXT_VAES] = is_bit_set(leaf_7.ecx, 9);
 	}
 
 	if (has_mask(xcr0_eax, MASK_XMM | MASK_YMM | MASK_MASKREG | MASK_ZMM0_15 | MASK_ZMM16_31)) {
@@ -86,6 +93,10 @@ static void set_available_cpu_extensions(void) {
 			cpu_ext_data[OQS_CPU_EXT_AVX512] = 1;
 		}
 		cpu_ext_data[OQS_CPU_EXT_VPCLMULQDQ] = is_bit_set(leaf_7.ecx, 10);
+		cpu_ext_data[OQS_CPU_EXT_AVX512VL] = is_bit_set(leaf_7.ebx, 31);
+		cpu_ext_data[OQS_CPU_EXT_AVX512VBMI] = is_bit_set(leaf_7.ecx, 1);
+		cpu_ext_data[OQS_CPU_EXT_AVX512VPOPCNTDQ] = is_bit_set(leaf_7.ecx, 14);
+		cpu_ext_data[OQS_CPU_EXT_AVX512VNNI] = is_bit_set(leaf_7.ecx, 11);
 	}
 }
 #elif defined(OQS_DIST_X86_BUILD)

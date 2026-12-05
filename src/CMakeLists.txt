@@ -71,6 +71,22 @@ if(OQS_ENABLE_SIG_MQOM)
     add_subdirectory(sig/mqom)
     set(SIG_OBJS ${SIG_OBJS} ${MQOM_OBJS})
 endif()
+if(OQS_ENABLE_SIG_SDITH)
+    add_subdirectory(sig/sdith)
+    set(SIG_OBJS ${SIG_OBJS} ${SDITH_OBJS})
+endif()
+if(OQS_ENABLE_SIG_FAEST)
+    add_subdirectory(sig/faest)
+    set(SIG_OBJS ${SIG_OBJS} ${FAEST_OBJS})
+endif()
+if(OQS_ENABLE_SIG_QRUOV)
+    add_subdirectory(sig/qruov)
+    set(SIG_OBJS ${SIG_OBJS} ${QRUOV_OBJS})
+endif()
+if(OQS_ENABLE_SIG_SQISIGN)
+    add_subdirectory(sig/sqisign)
+    set(SIG_OBJS ${SIG_OBJS} ${SQISIGN_OBJS})
+endif()
 ##### OQS_COPY_FROM_UPSTREAM_FRAGMENT_ADD_ALG_OBJECTS_END
 
 if(OQS_ENABLE_SIG_SLH_DSA)
@@ -99,6 +115,12 @@ add_library(oqs kem/kem.c
 # Internal library to be used only by test programs
 add_library(oqs-internal STATIC ${INTERNAL_OBJS})
 
+# Some algorithms (e.g., SDitH) use libm functions such as log2(). Link it
+# PUBLIC so that the dependency is exported to consumers of a static liboqs.
+if(UNIX)
+    target_link_libraries(oqs PUBLIC m)
+    target_link_libraries(oqs-internal PUBLIC m)
+endif()
 if(DEFINED SANITIZER_LD_FLAGS)
     target_link_libraries(oqs PUBLIC ${SANITIZER_LD_FLAGS})
     target_link_libraries(oqs-internal PUBLIC ${SANITIZER_LD_FLAGS})
@@ -149,6 +171,12 @@ set_target_properties(oqs
 set_property(TARGET oqs
     APPEND PROPERTY
     INTERFACE_INCLUDE_DIRECTORIES "$<BUILD_INTERFACE:${PROJECT_BINARY_DIR}/include>")
+
+if(OQS_CXX_IMPLEMENTATIONS)
+    # the C++ implementations need no C++ runtime library (no exceptions, RTTI or
+    # operator new), so liboqs stays a C library for its users
+    set_target_properties(oqs oqs-internal PROPERTIES LINKER_LANGUAGE C)
+endif()
 
 set_target_properties(oqs-internal
     PROPERTIES

@@ -200,6 +200,15 @@ typedef enum {
 	OQS_CPU_EXT_ARM_SHA2,
 	OQS_CPU_EXT_ARM_SHA3,
 	OQS_CPU_EXT_ARM_NEON,
+	/* Appended for the NIST additional-signature integrations;
+	 * kept at the end so that the values above stay ABI-stable. */
+	OQS_CPU_EXT_SSSE3,
+	OQS_CPU_EXT_GFNI,
+	OQS_CPU_EXT_VAES,
+	OQS_CPU_EXT_AVX512VL,
+	OQS_CPU_EXT_AVX512VBMI,
+	OQS_CPU_EXT_AVX512VPOPCNTDQ,
+	OQS_CPU_EXT_AVX512VNNI,
 	/* End extension list */
 	OQS_CPU_EXT_COUNT, /* Must be last */
 } OQS_CPU_EXT;

@@ -1,0 +1,733 @@
+diff --git a/integration/liboqs/META_Common.yml b/integration/liboqs/META_Common.yml
+new file mode 100644
+index 0000000..ca6a1c1
+--- /dev/null
++++ b/integration/liboqs/META_Common.yml
+@@ -0,0 +1,5 @@
++commons:
++  - name: sqisign_common
++    folder_name: .
++    compile_opts: -DENABLE_SIGN -DMINI_GMP -include sqisign_oqs_config.h -Wno-missing-braces -fno-strict-aliasing -DSQISIGN_BUILD_TYPE_REF -DSQISIGN_GF_IMPL_REF
++    sources: src/mini-gmp/mini-gmp-extra.c src/mini-gmp/mini-gmp.c src/mp/ref/generic/mp.c src/quaternion/ref/generic/algebra.c src/quaternion/ref/generic/dim2.c src/quaternion/ref/generic/dim4.c src/quaternion/ref/generic/finit.c src/quaternion/ref/generic/hnf/hnf.c src/quaternion/ref/generic/hnf/hnf_internal.c src/quaternion/ref/generic/hnf/ibz_division.c src/quaternion/ref/generic/ideal.c src/quaternion/ref/generic/intbig.c src/quaternion/ref/generic/integers.c src/quaternion/ref/generic/lat_ball.c src/quaternion/ref/generic/lattice.c src/quaternion/ref/generic/lll/l2.c src/quaternion/ref/generic/lll/lll_applications.c src/quaternion/ref/generic/lll/lll_verification.c src/quaternion/ref/generic/lll/rationals.c src/quaternion/ref/generic/normeq.c src/quaternion/ref/generic/printer.c include/sqisign_namespace.h src/common/generic/include/tutil.h src/mini-gmp/mini-gmp-extra.h src/mini-gmp/mini-gmp.h src/mp/ref/generic/include/mp.h src/quaternion/ref/generic/include/intbig.h src/quaternion/ref/generic/include/quaternion.h src/quaternion/ref/generic/internal_quaternion_headers/dpe.h src/quaternion/ref/generic/internal_quaternion_headers/hnf_internal.h src/quaternion/ref/generic/internal_quaternion_headers/intbig_internal.h src/quaternion/ref/generic/internal_quaternion_headers/internal.h src/quaternion/ref/generic/internal_quaternion_headers/lll_internals.h src/quaternion/ref/generic/internal_quaternion_headers/quaternion_tests.h LICENSE NOTICE COPYING.LGPL integration/liboqs/rng.h integration/liboqs/fips202.h integration/liboqs/sqisign_oqs_config.h
+diff --git a/integration/liboqs/SQIsign-lvl1_META.yml b/integration/liboqs/SQIsign-lvl1_META.yml
+new file mode 100644
+index 0000000..1a35b79
+--- /dev/null
++++ b/integration/liboqs/SQIsign-lvl1_META.yml
+@@ -0,0 +1,68 @@
++name: SQIsign-lvl1
++type: signature
++claimed-nist-level: 1
++length-public-key: 65
++length-secret-key: 353
++length-signature: 148
++nistkat-sha256: beb20e99de64fe016008e9c6b117070a93a230fab481df87fe510d0e70206c5b
++principal-submitters:
++  - Marius A. Aardal
++  - Gora Adj
++  - Diego F. Aranha
++  - Andrea Basso
++  - Isaac Andrés Canales Martínez
++  - Jorge Chávez-Saab
++  - Maria Corte-Real Santos
++  - Pierrick Dartois
++  - Luca De Feo
++  - Max Duparc
++  - Jonathan Komada Eriksen
++  - Tako Boris Fouotsa
++  - Décio Luiz Gazzoni Filho
++  - Basil Hess
++  - David Kohel
++  - Antonin Leroux
++  - Patrick Longa
++  - Luciano Maino
++  - Michael Meyer
++  - Kohei Nakagawa
++  - Hiroshi Onuki
++  - Lorenz Panny
++  - Sikhar Patranabis
++  - Christophe Petit
++  - Giacomo Pope
++  - Krijn Reijnders
++  - Damien Robert
++  - Francisco Rodríguez Henríquez
++  - Sina Schaeffler
++  - Benjamin Wesolowski
++implementations:
++  - name: ref
++    version: round2
++    folder_name: .
++    compile_opts: -DENABLE_SIGN -DMINI_GMP -include sqisign_oqs_config.h -Wno-missing-braces -fno-strict-aliasing -DSQISIGN_BUILD_TYPE_REF -DSQISIGN_GF_IMPL_REF -DSQISIGN_VARIANT=lvl1 -DSQISIGN_OQS_NS_PREFIX=sqisign_oqs_lvl1_ref_ -DSQISIGN_OQS_API_PREFIX=sqisign_oqs_ref_lvl1_
++    signature_keypair: sqisign_oqs_ref_lvl1_keypair
++    signature_signature: sqisign_oqs_ref_lvl1_signature
++    signature_verify: sqisign_oqs_ref_lvl1_verify
++    common_dep: sqisign_common
++    sources: include/sig.h include/sqisign_namespace.h src/common/generic/include/tools.h src/common/generic/include/tutil.h src/ec/ref/include/biextension.h src/ec/ref/include/ec.h src/ec/ref/include/isog.h src/ec/ref/lvlx/basis.c src/ec/ref/lvlx/biextension.c src/ec/ref/lvlx/ec.c src/ec/ref/lvlx/ec_jac.c src/ec/ref/lvlx/isog_chains.c src/ec/ref/lvlx/xeval.c src/ec/ref/lvlx/xisog.c src/gf/ref/include/fp.h src/gf/ref/include/fp2.h src/gf/ref/lvl1/fp_p5248_32.c src/gf/ref/lvl1/fp_p5248_64.c src/gf/ref/lvlx/fp.c src/gf/ref/lvlx/fp2.c src/hd/ref/include/hd.h src/hd/ref/lvlx/hd.c src/hd/ref/lvlx/theta_isogenies.c src/hd/ref/lvlx/theta_isogenies.h src/hd/ref/lvlx/theta_structure.c src/hd/ref/lvlx/theta_structure.h src/id2iso/ref/include/id2iso.h src/id2iso/ref/lvlx/dim2id2iso.c src/id2iso/ref/lvlx/id2iso.c src/mini-gmp/mini-gmp-extra.h src/mini-gmp/mini-gmp.h src/mp/ref/generic/include/mp.h src/precomp/ref/lvl1/e0_basis.c src/precomp/ref/lvl1/ec_params.c src/precomp/ref/lvl1/endomorphism_action.c src/precomp/ref/lvl1/hd_splitting_transforms.c src/precomp/ref/lvl1/include/e0_basis.h src/precomp/ref/lvl1/include/ec_params.h src/precomp/ref/lvl1/include/encoded_sizes.h src/precomp/ref/lvl1/include/endomorphism_action.h src/precomp/ref/lvl1/include/fp_constants.h src/precomp/ref/lvl1/include/hd_splitting_transforms.h src/precomp/ref/lvl1/include/quaternion_constants.h src/precomp/ref/lvl1/include/quaternion_data.h src/precomp/ref/lvl1/include/torsion_constants.h src/precomp/ref/lvl1/quaternion_data.c src/precomp/ref/lvl1/torsion_constants.c src/quaternion/ref/generic/include/intbig.h src/quaternion/ref/generic/include/quaternion.h src/quaternion/ref/generic/internal_quaternion_headers/dpe.h src/quaternion/ref/generic/internal_quaternion_headers/hnf_internal.h src/quaternion/ref/generic/internal_quaternion_headers/intbig_internal.h src/quaternion/ref/generic/internal_quaternion_headers/internal.h src/quaternion/ref/generic/internal_quaternion_headers/lll_internals.h src/quaternion/ref/generic/internal_quaternion_headers/quaternion_tests.h src/signature/ref/include/signature.h src/signature/ref/lvlx/encode_signature.c src/signature/ref/lvlx/keygen.c src/signature/ref/lvlx/sign.c src/sqisign.c src/verification/ref/include/verification.h src/verification/ref/lvlx/common.c src/verification/ref/lvlx/encode_verification.c src/verification/ref/lvlx/verify.c integration/liboqs/rng.h integration/liboqs/fips202.h integration/liboqs/sqisign_oqs_config.h integration/liboqs/sqisign_oqs.c
++    reference_implementation: true
++    large-stack-usage: true
++  - name: broadwell
++    version: round2
++    folder_name: .
++    compile_opts: -DENABLE_SIGN -DMINI_GMP -include sqisign_oqs_config.h -Wno-missing-braces -fno-strict-aliasing -DSQISIGN_BUILD_TYPE_BROADWELL -DSQISIGN_GF_IMPL_BROADWELL -DSQISIGN_VARIANT=lvl1 -DSQISIGN_OQS_NS_PREFIX=sqisign_oqs_lvl1_broadwell_ -DSQISIGN_OQS_API_PREFIX=sqisign_oqs_broadwell_lvl1_
++    signature_keypair: sqisign_oqs_broadwell_lvl1_keypair
++    signature_signature: sqisign_oqs_broadwell_lvl1_signature
++    signature_verify: sqisign_oqs_broadwell_lvl1_verify
++    common_dep: sqisign_common
++    sources: include/sig.h include/sqisign_namespace.h src/common/generic/include/tools.h src/common/generic/include/tutil.h src/ec/ref/include/biextension.h src/ec/ref/include/ec.h src/ec/ref/include/isog.h src/ec/ref/lvlx/basis.c src/ec/ref/lvlx/biextension.c src/ec/ref/lvlx/ec.c src/ec/ref/lvlx/ec_jac.c src/ec/ref/lvlx/isog_chains.c src/ec/ref/lvlx/xeval.c src/ec/ref/lvlx/xisog.c src/gf/broadwell/include/asm_preamble.h src/gf/broadwell/include/fp2x.h src/gf/broadwell/lvl1/fp.c src/gf/broadwell/lvl1/fp_asm.S src/gf/broadwell/lvl1/gf5248.c src/gf/broadwell/lvl1/include/fp.h src/gf/broadwell/lvl1/include/fp2.h src/gf/broadwell/lvl1/include/gf5248.h src/gf/broadwell/lvlx/fp2.c src/hd/ref/include/hd.h src/hd/ref/lvlx/hd.c src/hd/ref/lvlx/theta_isogenies.c src/hd/ref/lvlx/theta_isogenies.h src/hd/ref/lvlx/theta_structure.c src/hd/ref/lvlx/theta_structure.h src/id2iso/ref/include/id2iso.h src/id2iso/ref/lvlx/dim2id2iso.c src/id2iso/ref/lvlx/id2iso.c src/mini-gmp/mini-gmp-extra.h src/mini-gmp/mini-gmp.h src/mp/ref/generic/include/mp.h src/precomp/ref/lvl1/e0_basis.c src/precomp/ref/lvl1/ec_params.c src/precomp/ref/lvl1/endomorphism_action.c src/precomp/ref/lvl1/hd_splitting_transforms.c src/precomp/ref/lvl1/include/e0_basis.h src/precomp/ref/lvl1/include/ec_params.h src/precomp/ref/lvl1/include/encoded_sizes.h src/precomp/ref/lvl1/include/endomorphism_action.h src/precomp/ref/lvl1/include/fp_constants.h src/precomp/ref/lvl1/include/hd_splitting_transforms.h src/precomp/ref/lvl1/include/quaternion_constants.h src/precomp/ref/lvl1/include/quaternion_data.h src/precomp/ref/lvl1/include/torsion_constants.h src/precomp/ref/lvl1/quaternion_data.c src/precomp/ref/lvl1/torsion_constants.c src/quaternion/ref/generic/include/intbig.h src/quaternion/ref/generic/include/quaternion.h src/quaternion/ref/generic/internal_quaternion_headers/dpe.h src/quaternion/ref/generic/internal_quaternion_headers/hnf_internal.h src/quaternion/ref/generic/internal_quaternion_headers/intbig_internal.h src/quaternion/ref/generic/internal_quaternion_headers/internal.h src/quaternion/ref/generic/internal_quaternion_headers/lll_internals.h src/quaternion/ref/generic/internal_quaternion_headers/quaternion_tests.h src/signature/ref/include/signature.h src/signature/ref/lvlx/encode_signature.c src/signature/ref/lvlx/keygen.c src/signature/ref/lvlx/sign.c src/sqisign.c src/verification/ref/include/verification.h src/verification/ref/lvlx/common.c src/verification/ref/lvlx/encode_verification.c src/verification/ref/lvlx/verify.c integration/liboqs/rng.h integration/liboqs/fips202.h integration/liboqs/sqisign_oqs_config.h integration/liboqs/sqisign_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - bmi2
++          - adx
++    large-stack-usage: true
+diff --git a/integration/liboqs/SQIsign-lvl3_META.yml b/integration/liboqs/SQIsign-lvl3_META.yml
+new file mode 100644
+index 0000000..bfae7c8
+--- /dev/null
++++ b/integration/liboqs/SQIsign-lvl3_META.yml
+@@ -0,0 +1,68 @@
++name: SQIsign-lvl3
++type: signature
++claimed-nist-level: 3
++length-public-key: 97
++length-secret-key: 529
++length-signature: 224
++nistkat-sha256: 67a6ec3595b7cf6ba7641b76ccf9aabb0eb9ca17eb375f7ffad3d23ce17f0a8c
++principal-submitters:
++  - Marius A. Aardal
++  - Gora Adj
++  - Diego F. Aranha
++  - Andrea Basso
++  - Isaac Andrés Canales Martínez
++  - Jorge Chávez-Saab
++  - Maria Corte-Real Santos
++  - Pierrick Dartois
++  - Luca De Feo
++  - Max Duparc
++  - Jonathan Komada Eriksen
++  - Tako Boris Fouotsa
++  - Décio Luiz Gazzoni Filho
++  - Basil Hess
++  - David Kohel
++  - Antonin Leroux
++  - Patrick Longa
++  - Luciano Maino
++  - Michael Meyer
++  - Kohei Nakagawa
++  - Hiroshi Onuki
++  - Lorenz Panny
++  - Sikhar Patranabis
++  - Christophe Petit
++  - Giacomo Pope
++  - Krijn Reijnders
++  - Damien Robert
++  - Francisco Rodríguez Henríquez
++  - Sina Schaeffler
++  - Benjamin Wesolowski
++implementations:
++  - name: ref
++    version: round2
++    folder_name: .
++    compile_opts: -DENABLE_SIGN -DMINI_GMP -include sqisign_oqs_config.h -Wno-missing-braces -fno-strict-aliasing -DSQISIGN_BUILD_TYPE_REF -DSQISIGN_GF_IMPL_REF -DSQISIGN_VARIANT=lvl3 -DSQISIGN_OQS_NS_PREFIX=sqisign_oqs_lvl3_ref_ -DSQISIGN_OQS_API_PREFIX=sqisign_oqs_ref_lvl3_
++    signature_keypair: sqisign_oqs_ref_lvl3_keypair
++    signature_signature: sqisign_oqs_ref_lvl3_signature
++    signature_verify: sqisign_oqs_ref_lvl3_verify
++    common_dep: sqisign_common
++    sources: include/sig.h include/sqisign_namespace.h src/common/generic/include/tools.h src/common/generic/include/tutil.h src/ec/ref/include/biextension.h src/ec/ref/include/ec.h src/ec/ref/include/isog.h src/ec/ref/lvlx/basis.c src/ec/ref/lvlx/biextension.c src/ec/ref/lvlx/ec.c src/ec/ref/lvlx/ec_jac.c src/ec/ref/lvlx/isog_chains.c src/ec/ref/lvlx/xeval.c src/ec/ref/lvlx/xisog.c src/gf/ref/include/fp.h src/gf/ref/include/fp2.h src/gf/ref/lvl3/fp_p65376_32.c src/gf/ref/lvl3/fp_p65376_64.c src/gf/ref/lvlx/fp.c src/gf/ref/lvlx/fp2.c src/hd/ref/include/hd.h src/hd/ref/lvlx/hd.c src/hd/ref/lvlx/theta_isogenies.c src/hd/ref/lvlx/theta_isogenies.h src/hd/ref/lvlx/theta_structure.c src/hd/ref/lvlx/theta_structure.h src/id2iso/ref/include/id2iso.h src/id2iso/ref/lvlx/dim2id2iso.c src/id2iso/ref/lvlx/id2iso.c src/mini-gmp/mini-gmp-extra.h src/mini-gmp/mini-gmp.h src/mp/ref/generic/include/mp.h src/precomp/ref/lvl3/e0_basis.c src/precomp/ref/lvl3/ec_params.c src/precomp/ref/lvl3/endomorphism_action.c src/precomp/ref/lvl3/hd_splitting_transforms.c src/precomp/ref/lvl3/include/e0_basis.h src/precomp/ref/lvl3/include/ec_params.h src/precomp/ref/lvl3/include/encoded_sizes.h src/precomp/ref/lvl3/include/endomorphism_action.h src/precomp/ref/lvl3/include/fp_constants.h src/precomp/ref/lvl3/include/hd_splitting_transforms.h src/precomp/ref/lvl3/include/quaternion_constants.h src/precomp/ref/lvl3/include/quaternion_data.h src/precomp/ref/lvl3/include/torsion_constants.h src/precomp/ref/lvl3/quaternion_data.c src/precomp/ref/lvl3/torsion_constants.c src/quaternion/ref/generic/include/intbig.h src/quaternion/ref/generic/include/quaternion.h src/quaternion/ref/generic/internal_quaternion_headers/dpe.h src/quaternion/ref/generic/internal_quaternion_headers/hnf_internal.h src/quaternion/ref/generic/internal_quaternion_headers/intbig_internal.h src/quaternion/ref/generic/internal_quaternion_headers/internal.h src/quaternion/ref/generic/internal_quaternion_headers/lll_internals.h src/quaternion/ref/generic/internal_quaternion_headers/quaternion_tests.h src/signature/ref/include/signature.h src/signature/ref/lvlx/encode_signature.c src/signature/ref/lvlx/keygen.c src/signature/ref/lvlx/sign.c src/sqisign.c src/verification/ref/include/verification.h src/verification/ref/lvlx/common.c src/verification/ref/lvlx/encode_verification.c src/verification/ref/lvlx/verify.c integration/liboqs/rng.h integration/liboqs/fips202.h integration/liboqs/sqisign_oqs_config.h integration/liboqs/sqisign_oqs.c
++    reference_implementation: true
++    large-stack-usage: true
++  - name: broadwell
++    version: round2
++    folder_name: .
++    compile_opts: -DENABLE_SIGN -DMINI_GMP -include sqisign_oqs_config.h -Wno-missing-braces -fno-strict-aliasing -DSQISIGN_BUILD_TYPE_BROADWELL -DSQISIGN_GF_IMPL_BROADWELL -DSQISIGN_VARIANT=lvl3 -DSQISIGN_OQS_NS_PREFIX=sqisign_oqs_lvl3_broadwell_ -DSQISIGN_OQS_API_PREFIX=sqisign_oqs_broadwell_lvl3_
++    signature_keypair: sqisign_oqs_broadwell_lvl3_keypair
++    signature_signature: sqisign_oqs_broadwell_lvl3_signature
++    signature_verify: sqisign_oqs_broadwell_lvl3_verify
++    common_dep: sqisign_common
++    sources: include/sig.h include/sqisign_namespace.h src/common/generic/include/tools.h src/common/generic/include/tutil.h src/ec/ref/include/biextension.h src/ec/ref/include/ec.h src/ec/ref/include/isog.h src/ec/ref/lvlx/basis.c src/ec/ref/lvlx/biextension.c src/ec/ref/lvlx/ec.c src/ec/ref/lvlx/ec_jac.c src/ec/ref/lvlx/isog_chains.c src/ec/ref/lvlx/xeval.c src/ec/ref/lvlx/xisog.c src/gf/broadwell/include/asm_preamble.h src/gf/broadwell/include/fp2x.h src/gf/broadwell/lvl3/fp.c src/gf/broadwell/lvl3/fp_asm.S src/gf/broadwell/lvl3/gf65376.c src/gf/broadwell/lvl3/include/fp.h src/gf/broadwell/lvl3/include/fp2.h src/gf/broadwell/lvl3/include/gf65376.h src/gf/broadwell/lvlx/fp2.c src/hd/ref/include/hd.h src/hd/ref/lvlx/hd.c src/hd/ref/lvlx/theta_isogenies.c src/hd/ref/lvlx/theta_isogenies.h src/hd/ref/lvlx/theta_structure.c src/hd/ref/lvlx/theta_structure.h src/id2iso/ref/include/id2iso.h src/id2iso/ref/lvlx/dim2id2iso.c src/id2iso/ref/lvlx/id2iso.c src/mini-gmp/mini-gmp-extra.h src/mini-gmp/mini-gmp.h src/mp/ref/generic/include/mp.h src/precomp/ref/lvl3/e0_basis.c src/precomp/ref/lvl3/ec_params.c src/precomp/ref/lvl3/endomorphism_action.c src/precomp/ref/lvl3/hd_splitting_transforms.c src/precomp/ref/lvl3/include/e0_basis.h src/precomp/ref/lvl3/include/ec_params.h src/precomp/ref/lvl3/include/encoded_sizes.h src/precomp/ref/lvl3/include/endomorphism_action.h src/precomp/ref/lvl3/include/fp_constants.h src/precomp/ref/lvl3/include/hd_splitting_transforms.h src/precomp/ref/lvl3/include/quaternion_constants.h src/precomp/ref/lvl3/include/quaternion_data.h src/precomp/ref/lvl3/include/torsion_constants.h src/precomp/ref/lvl3/quaternion_data.c src/precomp/ref/lvl3/torsion_constants.c src/quaternion/ref/generic/include/intbig.h src/quaternion/ref/generic/include/quaternion.h src/quaternion/ref/generic/internal_quaternion_headers/dpe.h src/quaternion/ref/generic/internal_quaternion_headers/hnf_internal.h src/quaternion/ref/generic/internal_quaternion_headers/intbig_internal.h src/quaternion/ref/generic/internal_quaternion_headers/internal.h src/quaternion/ref/generic/internal_quaternion_headers/lll_internals.h src/quaternion/ref/generic/internal_quaternion_headers/quaternion_tests.h src/signature/ref/include/signature.h src/signature/ref/lvlx/encode_signature.c src/signature/ref/lvlx/keygen.c src/signature/ref/lvlx/sign.c src/sqisign.c src/verification/ref/include/verification.h src/verification/ref/lvlx/common.c src/verification/ref/lvlx/encode_verification.c src/verification/ref/lvlx/verify.c integration/liboqs/rng.h integration/liboqs/fips202.h integration/liboqs/sqisign_oqs_config.h integration/liboqs/sqisign_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - bmi2
++          - adx
++    large-stack-usage: true
+diff --git a/integration/liboqs/SQIsign-lvl5_META.yml b/integration/liboqs/SQIsign-lvl5_META.yml
+new file mode 100644
+index 0000000..b4d802d
+--- /dev/null
++++ b/integration/liboqs/SQIsign-lvl5_META.yml
+@@ -0,0 +1,68 @@
++name: SQIsign-lvl5
++type: signature
++claimed-nist-level: 5
++length-public-key: 129
++length-secret-key: 701
++length-signature: 292
++nistkat-sha256: ab4c24835843b316d94ea60252b2d81941c90dfb7a4a56d993d37ae958f7e570
++principal-submitters:
++  - Marius A. Aardal
++  - Gora Adj
++  - Diego F. Aranha
++  - Andrea Basso
++  - Isaac Andrés Canales Martínez
++  - Jorge Chávez-Saab
++  - Maria Corte-Real Santos
++  - Pierrick Dartois
++  - Luca De Feo
++  - Max Duparc
++  - Jonathan Komada Eriksen
++  - Tako Boris Fouotsa
++  - Décio Luiz Gazzoni Filho
++  - Basil Hess
++  - David Kohel
++  - Antonin Leroux
++  - Patrick Longa
++  - Luciano Maino
++  - Michael Meyer
++  - Kohei Nakagawa
++  - Hiroshi Onuki
++  - Lorenz Panny
++  - Sikhar Patranabis
++  - Christophe Petit
++  - Giacomo Pope
++  - Krijn Reijnders
++  - Damien Robert
++  - Francisco Rodríguez Henríquez
++  - Sina Schaeffler
++  - Benjamin Wesolowski
++implementations:
++  - name: ref
++    version: round2
++    folder_name: .
++    compile_opts: -DENABLE_SIGN -DMINI_GMP -include sqisign_oqs_config.h -Wno-missing-braces -fno-strict-aliasing -DSQISIGN_BUILD_TYPE_REF -DSQISIGN_GF_IMPL_REF -DSQISIGN_VARIANT=lvl5 -DSQISIGN_OQS_NS_PREFIX=sqisign_oqs_lvl5_ref_ -DSQISIGN_OQS_API_PREFIX=sqisign_oqs_ref_lvl5_
++    signature_keypair: sqisign_oqs_ref_lvl5_keypair
++    signature_signature: sqisign_oqs_ref_lvl5_signature
++    signature_verify: sqisign_oqs_ref_lvl5_verify
++    common_dep: sqisign_common
++    sources: include/sig.h include/sqisign_namespace.h src/common/generic/include/tools.h src/common/generic/include/tutil.h src/ec/ref/include/biextension.h src/ec/ref/include/ec.h src/ec/ref/include/isog.h src/ec/ref/lvlx/basis.c src/ec/ref/lvlx/biextension.c src/ec/ref/lvlx/ec.c src/ec/ref/lvlx/ec_jac.c src/ec/ref/lvlx/isog_chains.c src/ec/ref/lvlx/xeval.c src/ec/ref/lvlx/xisog.c src/gf/ref/include/fp.h src/gf/ref/include/fp2.h src/gf/ref/lvl5/fp_p27500_32.c src/gf/ref/lvl5/fp_p27500_64.c src/gf/ref/lvlx/fp.c src/gf/ref/lvlx/fp2.c src/hd/ref/include/hd.h src/hd/ref/lvlx/hd.c src/hd/ref/lvlx/theta_isogenies.c src/hd/ref/lvlx/theta_isogenies.h src/hd/ref/lvlx/theta_structure.c src/hd/ref/lvlx/theta_structure.h src/id2iso/ref/include/id2iso.h src/id2iso/ref/lvlx/dim2id2iso.c src/id2iso/ref/lvlx/id2iso.c src/mini-gmp/mini-gmp-extra.h src/mini-gmp/mini-gmp.h src/mp/ref/generic/include/mp.h src/precomp/ref/lvl5/e0_basis.c src/precomp/ref/lvl5/ec_params.c src/precomp/ref/lvl5/endomorphism_action.c src/precomp/ref/lvl5/hd_splitting_transforms.c src/precomp/ref/lvl5/include/e0_basis.h src/precomp/ref/lvl5/include/ec_params.h src/precomp/ref/lvl5/include/encoded_sizes.h src/precomp/ref/lvl5/include/endomorphism_action.h src/precomp/ref/lvl5/include/fp_constants.h src/precomp/ref/lvl5/include/hd_splitting_transforms.h src/precomp/ref/lvl5/include/quaternion_constants.h src/precomp/ref/lvl5/include/quaternion_data.h src/precomp/ref/lvl5/include/torsion_constants.h src/precomp/ref/lvl5/quaternion_data.c src/precomp/ref/lvl5/torsion_constants.c src/quaternion/ref/generic/include/intbig.h src/quaternion/ref/generic/include/quaternion.h src/quaternion/ref/generic/internal_quaternion_headers/dpe.h src/quaternion/ref/generic/internal_quaternion_headers/hnf_internal.h src/quaternion/ref/generic/internal_quaternion_headers/intbig_internal.h src/quaternion/ref/generic/internal_quaternion_headers/internal.h src/quaternion/ref/generic/internal_quaternion_headers/lll_internals.h src/quaternion/ref/generic/internal_quaternion_headers/quaternion_tests.h src/signature/ref/include/signature.h src/signature/ref/lvlx/encode_signature.c src/signature/ref/lvlx/keygen.c src/signature/ref/lvlx/sign.c src/sqisign.c src/verification/ref/include/verification.h src/verification/ref/lvlx/common.c src/verification/ref/lvlx/encode_verification.c src/verification/ref/lvlx/verify.c integration/liboqs/rng.h integration/liboqs/fips202.h integration/liboqs/sqisign_oqs_config.h integration/liboqs/sqisign_oqs.c
++    reference_implementation: true
++    large-stack-usage: true
++  - name: broadwell
++    version: round2
++    folder_name: .
++    compile_opts: -DENABLE_SIGN -DMINI_GMP -include sqisign_oqs_config.h -Wno-missing-braces -fno-strict-aliasing -DSQISIGN_BUILD_TYPE_BROADWELL -DSQISIGN_GF_IMPL_BROADWELL -DSQISIGN_VARIANT=lvl5 -DSQISIGN_OQS_NS_PREFIX=sqisign_oqs_lvl5_broadwell_ -DSQISIGN_OQS_API_PREFIX=sqisign_oqs_broadwell_lvl5_
++    signature_keypair: sqisign_oqs_broadwell_lvl5_keypair
++    signature_signature: sqisign_oqs_broadwell_lvl5_signature
++    signature_verify: sqisign_oqs_broadwell_lvl5_verify
++    common_dep: sqisign_common
++    sources: include/sig.h include/sqisign_namespace.h src/common/generic/include/tools.h src/common/generic/include/tutil.h src/ec/ref/include/biextension.h src/ec/ref/include/ec.h src/ec/ref/include/isog.h src/ec/ref/lvlx/basis.c src/ec/ref/lvlx/biextension.c src/ec/ref/lvlx/ec.c src/ec/ref/lvlx/ec_jac.c src/ec/ref/lvlx/isog_chains.c src/ec/ref/lvlx/xeval.c src/ec/ref/lvlx/xisog.c src/gf/broadwell/include/asm_preamble.h src/gf/broadwell/include/fp2x.h src/gf/broadwell/lvl5/fp.c src/gf/broadwell/lvl5/fp_asm.S src/gf/broadwell/lvl5/gf27500.c src/gf/broadwell/lvl5/include/fp.h src/gf/broadwell/lvl5/include/fp2.h src/gf/broadwell/lvl5/include/gf27500.h src/gf/broadwell/lvlx/fp2.c src/hd/ref/include/hd.h src/hd/ref/lvlx/hd.c src/hd/ref/lvlx/theta_isogenies.c src/hd/ref/lvlx/theta_isogenies.h src/hd/ref/lvlx/theta_structure.c src/hd/ref/lvlx/theta_structure.h src/id2iso/ref/include/id2iso.h src/id2iso/ref/lvlx/dim2id2iso.c src/id2iso/ref/lvlx/id2iso.c src/mini-gmp/mini-gmp-extra.h src/mini-gmp/mini-gmp.h src/mp/ref/generic/include/mp.h src/precomp/ref/lvl5/e0_basis.c src/precomp/ref/lvl5/ec_params.c src/precomp/ref/lvl5/endomorphism_action.c src/precomp/ref/lvl5/hd_splitting_transforms.c src/precomp/ref/lvl5/include/e0_basis.h src/precomp/ref/lvl5/include/ec_params.h src/precomp/ref/lvl5/include/encoded_sizes.h src/precomp/ref/lvl5/include/endomorphism_action.h src/precomp/ref/lvl5/include/fp_constants.h src/precomp/ref/lvl5/include/hd_splitting_transforms.h src/precomp/ref/lvl5/include/quaternion_constants.h src/precomp/ref/lvl5/include/quaternion_data.h src/precomp/ref/lvl5/include/torsion_constants.h src/precomp/ref/lvl5/quaternion_data.c src/precomp/ref/lvl5/torsion_constants.c src/quaternion/ref/generic/include/intbig.h src/quaternion/ref/generic/include/quaternion.h src/quaternion/ref/generic/internal_quaternion_headers/dpe.h src/quaternion/ref/generic/internal_quaternion_headers/hnf_internal.h src/quaternion/ref/generic/internal_quaternion_headers/intbig_internal.h src/quaternion/ref/generic/internal_quaternion_headers/internal.h src/quaternion/ref/generic/internal_quaternion_headers/lll_internals.h src/quaternion/ref/generic/internal_quaternion_headers/quaternion_tests.h src/signature/ref/include/signature.h src/signature/ref/lvlx/encode_signature.c src/signature/ref/lvlx/keygen.c src/signature/ref/lvlx/sign.c src/sqisign.c src/verification/ref/include/verification.h src/verification/ref/lvlx/common.c src/verification/ref/lvlx/encode_verification.c src/verification/ref/lvlx/verify.c integration/liboqs/rng.h integration/liboqs/fips202.h integration/liboqs/sqisign_oqs_config.h integration/liboqs/sqisign_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - bmi2
++          - adx
++    large-stack-usage: true
+diff --git a/integration/liboqs/fips202.h b/integration/liboqs/fips202.h
+new file mode 100644
+index 0000000..e5e4e80
+--- /dev/null
++++ b/integration/liboqs/fips202.h
+@@ -0,0 +1,42 @@
++// SPDX-License-Identifier: Apache-2.0
++// liboqs glue: replaces src/common/generic/include/fips202.h of the SQIsign package;
++// SHAKE256 is provided by liboqs.
++
++#ifndef FIPS202_H
++#define FIPS202_H
++
++#include <stddef.h>
++#include <stdint.h>
++#include <oqs/sha3.h>
++
++typedef OQS_SHA3_shake256_inc_ctx shake256incctx;
++
++static inline void
++shake256_inc_init(shake256incctx *ctx)
++{
++    OQS_SHA3_shake256_inc_init(ctx);
++}
++
++static inline void
++shake256_inc_absorb(shake256incctx *ctx, const uint8_t *input, size_t inlen)
++{
++    OQS_SHA3_shake256_inc_absorb(ctx, input, inlen);
++}
++
++static inline void
++shake256_inc_finalize(shake256incctx *ctx)
++{
++    OQS_SHA3_shake256_inc_finalize(ctx);
++}
++
++// SQIsign (verification/ref/lvlx/common.c) squeezes every context exactly once after
++// finalising it and then re-initialises or drops it, so the liboqs context (which owns
++// heap memory) is released right after the squeeze.
++static inline void
++shake256_inc_squeeze(uint8_t *output, size_t outlen, shake256incctx *ctx)
++{
++    OQS_SHA3_shake256_inc_squeeze(output, outlen, ctx);
++    OQS_SHA3_shake256_inc_ctx_release(ctx);
++}
++
++#endif
+diff --git a/integration/liboqs/rng.h b/integration/liboqs/rng.h
+new file mode 100644
+index 0000000..281c8b9
+--- /dev/null
++++ b/integration/liboqs/rng.h
+@@ -0,0 +1,17 @@
++// SPDX-License-Identifier: Apache-2.0
++// liboqs glue: replaces include/rng.h of the SQIsign package; randomness comes from OQS_randombytes.
++
++#ifndef rng_h
++#define rng_h
++
++#include <stddef.h>
++#include <oqs/rand.h>
++
++static inline int
++randombytes(unsigned char *x, unsigned long long xlen)
++{
++    OQS_randombytes(x, (size_t)xlen);
++    return 0;
++}
++
++#endif /* rng_h */
+diff --git a/integration/liboqs/sqisign_oqs.c b/integration/liboqs/sqisign_oqs.c
+new file mode 100644
+index 0000000..979b2fa
+--- /dev/null
++++ b/integration/liboqs/sqisign_oqs.c
+@@ -0,0 +1,54 @@
++// SPDX-License-Identifier: Apache-2.0
++// liboqs glue: detached-signature API on top of the SQIsign NIST API (src/sqisign.c).
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++#include <oqs/common.h>
++#include <sig.h>
++#include <encoded_sizes.h>
++
++#define SQISIGN_OQS_API_CAT_(a, b) a##b
++#define SQISIGN_OQS_API_CAT(a, b) SQISIGN_OQS_API_CAT_(a, b)
++#define SQISIGN_OQS_API(f) SQISIGN_OQS_API_CAT(SQISIGN_OQS_API_PREFIX, f)
++
++int SQISIGN_OQS_API(keypair)(uint8_t *pk, uint8_t *sk);
++int SQISIGN_OQS_API(signature)(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int SQISIGN_OQS_API(verify)(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int
++SQISIGN_OQS_API(keypair)(uint8_t *pk, uint8_t *sk)
++{
++    return sqisign_keypair(pk, sk);
++}
++
++int
++SQISIGN_OQS_API(signature)(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk)
++{
++    unsigned long long smlen = 0;
++    unsigned char *sm = OQS_MEM_malloc(SIGNATURE_BYTES + mlen);
++    int ret;
++
++    if (sm == NULL) {
++        return -1;
++    }
++    ret = sqisign_sign(sm, &smlen, m, (unsigned long long)mlen, sk);
++    if (ret == 0 && smlen == SIGNATURE_BYTES + (unsigned long long)mlen) {
++        memcpy(sig, sm, SIGNATURE_BYTES);
++        *siglen = SIGNATURE_BYTES;
++    } else {
++        ret = -1;
++    }
++    // sm only holds the (public) signature and message
++    OQS_MEM_insecure_free(sm);
++    return ret;
++}
++
++int
++SQISIGN_OQS_API(verify)(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk)
++{
++    if (siglen != SIGNATURE_BYTES) {
++        return -1;
++    }
++    return sqisign_verify(m, (unsigned long long)mlen, sig, (unsigned long long)siglen, pk);
++}
+diff --git a/integration/liboqs/sqisign_oqs_config.h b/integration/liboqs/sqisign_oqs_config.h
+new file mode 100644
+index 0000000..bd7162b
+--- /dev/null
++++ b/integration/liboqs/sqisign_oqs_config.h
+@@ -0,0 +1,255 @@
++// SPDX-License-Identifier: Apache-2.0
++// liboqs glue for SQIsign (NIST Round 2, nist-v2), force-included (-include) into every
++// SQIsign source file, including the broadwell .S files: preprocessor directives only.
++//
++// 1. Platform macros that the package's CMake (.cmake/target.cmake, .cmake/gmpconfig.cmake)
++//    normally passes on the command line.
++// 2. Renames for the global symbols that the package's include/sqisign_namespace.h does not
++//    namespace (precomputed constants, mini-gmp, broadwell field constants). The list was
++//    generated from `nm -g --defined-only` of the package objects (ref and broadwell builds).
++
++#ifndef SQISIGN_OQS_CONFIG_H
++#define SQISIGN_OQS_CONFIG_H
++
++#if !defined(RADIX_32) && !defined(RADIX_64)
++#if defined(__SIZEOF_INT128__)
++#define RADIX_64
++#define HAVE_UINT128
++#elif defined(_MSC_VER) && defined(_WIN64)
++#define RADIX_64
++#else
++#define RADIX_32
++#endif
++#endif
++
++// mini-gmp: mp_limb_t is unsigned long
++#if !defined(GMP_LIMB_BITS)
++#if defined(__SIZEOF_LONG__)
++#define GMP_LIMB_BITS (__SIZEOF_LONG__ * 8)
++#elif defined(_WIN32)
++#define GMP_LIMB_BITS 32
++#else
++#error "cannot determine the size of unsigned long for mini-gmp"
++#endif
++#endif
++
++#if defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__) && (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
++#ifndef TARGET_BIG_ENDIAN
++#define TARGET_BIG_ENDIAN
++#endif
++#endif
++
++#define SQISIGN_OQS_CAT_(a, b) a##b
++#define SQISIGN_OQS_CAT(a, b) SQISIGN_OQS_CAT_(a, b)
++
++// code shared by all levels and implementations (quaternion, mp, mini-gmp): built once
++#define SQISIGN_OQS_GEN(s) SQISIGN_OQS_CAT(sqisign_oqs_gen_, s)
++
++#define ibz_const_one SQISIGN_OQS_GEN(ibz_const_one)
++#define ibz_const_three SQISIGN_OQS_GEN(ibz_const_three)
++#define ibz_const_two SQISIGN_OQS_GEN(ibz_const_two)
++#define ibz_const_zero SQISIGN_OQS_GEN(ibz_const_zero)
++#define mini_mpz_get_d_2exp SQISIGN_OQS_GEN(mini_mpz_get_d_2exp)
++#define mini_mpz_legendre SQISIGN_OQS_GEN(mini_mpz_legendre)
++#define mp_bits_per_limb SQISIGN_OQS_GEN(mp_bits_per_limb)
++#define mp_get_memory_functions SQISIGN_OQS_GEN(mp_get_memory_functions)
++#define mp_set_memory_functions SQISIGN_OQS_GEN(mp_set_memory_functions)
++#define mpn_add SQISIGN_OQS_GEN(mpn_add)
++#define mpn_add_1 SQISIGN_OQS_GEN(mpn_add_1)
++#define mpn_add_n SQISIGN_OQS_GEN(mpn_add_n)
++#define mpn_addmul_1 SQISIGN_OQS_GEN(mpn_addmul_1)
++#define mpn_cmp SQISIGN_OQS_GEN(mpn_cmp)
++#define mpn_com SQISIGN_OQS_GEN(mpn_com)
++#define mpn_copyd SQISIGN_OQS_GEN(mpn_copyd)
++#define mpn_copyi SQISIGN_OQS_GEN(mpn_copyi)
++#define mpn_gcd SQISIGN_OQS_GEN(mpn_gcd)
++#define mpn_get_str SQISIGN_OQS_GEN(mpn_get_str)
++#define mpn_invert_3by2 SQISIGN_OQS_GEN(mpn_invert_3by2)
++#define mpn_lshift SQISIGN_OQS_GEN(mpn_lshift)
++#define mpn_mul SQISIGN_OQS_GEN(mpn_mul)
++#define mpn_mul_1 SQISIGN_OQS_GEN(mpn_mul_1)
++#define mpn_mul_n SQISIGN_OQS_GEN(mpn_mul_n)
++#define mpn_neg SQISIGN_OQS_GEN(mpn_neg)
++#define mpn_perfect_square_p SQISIGN_OQS_GEN(mpn_perfect_square_p)
++#define mpn_popcount SQISIGN_OQS_GEN(mpn_popcount)
++#define mpn_rshift SQISIGN_OQS_GEN(mpn_rshift)
++#define mpn_scan0 SQISIGN_OQS_GEN(mpn_scan0)
++#define mpn_scan1 SQISIGN_OQS_GEN(mpn_scan1)
++#define mpn_set_str SQISIGN_OQS_GEN(mpn_set_str)
++#define mpn_sqr SQISIGN_OQS_GEN(mpn_sqr)
++#define mpn_sqrtrem SQISIGN_OQS_GEN(mpn_sqrtrem)
++#define mpn_sub SQISIGN_OQS_GEN(mpn_sub)
++#define mpn_sub_1 SQISIGN_OQS_GEN(mpn_sub_1)
++#define mpn_sub_n SQISIGN_OQS_GEN(mpn_sub_n)
++#define mpn_submul_1 SQISIGN_OQS_GEN(mpn_submul_1)
++#define mpn_zero SQISIGN_OQS_GEN(mpn_zero)
++#define mpn_zero_p SQISIGN_OQS_GEN(mpn_zero_p)
++#define mpz_2fac_ui SQISIGN_OQS_GEN(mpz_2fac_ui)
++#define mpz_abs SQISIGN_OQS_GEN(mpz_abs)
++#define mpz_add SQISIGN_OQS_GEN(mpz_add)
++#define mpz_add_ui SQISIGN_OQS_GEN(mpz_add_ui)
++#define mpz_addmul SQISIGN_OQS_GEN(mpz_addmul)
++#define mpz_addmul_ui SQISIGN_OQS_GEN(mpz_addmul_ui)
++#define mpz_and SQISIGN_OQS_GEN(mpz_and)
++#define mpz_bin_uiui SQISIGN_OQS_GEN(mpz_bin_uiui)
++#define mpz_cdiv_q SQISIGN_OQS_GEN(mpz_cdiv_q)
++#define mpz_cdiv_q_2exp SQISIGN_OQS_GEN(mpz_cdiv_q_2exp)
++#define mpz_cdiv_q_ui SQISIGN_OQS_GEN(mpz_cdiv_q_ui)
++#define mpz_cdiv_qr SQISIGN_OQS_GEN(mpz_cdiv_qr)
++#define mpz_cdiv_qr_ui SQISIGN_OQS_GEN(mpz_cdiv_qr_ui)
++#define mpz_cdiv_r SQISIGN_OQS_GEN(mpz_cdiv_r)
++#define mpz_cdiv_r_2exp SQISIGN_OQS_GEN(mpz_cdiv_r_2exp)
++#define mpz_cdiv_r_ui SQISIGN_OQS_GEN(mpz_cdiv_r_ui)
++#define mpz_cdiv_ui SQISIGN_OQS_GEN(mpz_cdiv_ui)
++#define mpz_clear SQISIGN_OQS_GEN(mpz_clear)
++#define mpz_clrbit SQISIGN_OQS_GEN(mpz_clrbit)
++#define mpz_cmp SQISIGN_OQS_GEN(mpz_cmp)
++#define mpz_cmp_d SQISIGN_OQS_GEN(mpz_cmp_d)
++#define mpz_cmp_si SQISIGN_OQS_GEN(mpz_cmp_si)
++#define mpz_cmp_ui SQISIGN_OQS_GEN(mpz_cmp_ui)
++#define mpz_cmpabs SQISIGN_OQS_GEN(mpz_cmpabs)
++#define mpz_cmpabs_d SQISIGN_OQS_GEN(mpz_cmpabs_d)
++#define mpz_cmpabs_ui SQISIGN_OQS_GEN(mpz_cmpabs_ui)
++#define mpz_com SQISIGN_OQS_GEN(mpz_com)
++#define mpz_combit SQISIGN_OQS_GEN(mpz_combit)
++#define mpz_congruent_p SQISIGN_OQS_GEN(mpz_congruent_p)
++#define mpz_divexact SQISIGN_OQS_GEN(mpz_divexact)
++#define mpz_divexact_ui SQISIGN_OQS_GEN(mpz_divexact_ui)
++#define mpz_divisible_p SQISIGN_OQS_GEN(mpz_divisible_p)
++#define mpz_divisible_ui_p SQISIGN_OQS_GEN(mpz_divisible_ui_p)
++#define mpz_export SQISIGN_OQS_GEN(mpz_export)
++#define mpz_fac_ui SQISIGN_OQS_GEN(mpz_fac_ui)
++#define mpz_fdiv_q SQISIGN_OQS_GEN(mpz_fdiv_q)
++#define mpz_fdiv_q_2exp SQISIGN_OQS_GEN(mpz_fdiv_q_2exp)
++#define mpz_fdiv_q_ui SQISIGN_OQS_GEN(mpz_fdiv_q_ui)
++#define mpz_fdiv_qr SQISIGN_OQS_GEN(mpz_fdiv_qr)
++#define mpz_fdiv_qr_ui SQISIGN_OQS_GEN(mpz_fdiv_qr_ui)
++#define mpz_fdiv_r SQISIGN_OQS_GEN(mpz_fdiv_r)
++#define mpz_fdiv_r_2exp SQISIGN_OQS_GEN(mpz_fdiv_r_2exp)
++#define mpz_fdiv_r_ui SQISIGN_OQS_GEN(mpz_fdiv_r_ui)
++#define mpz_fdiv_ui SQISIGN_OQS_GEN(mpz_fdiv_ui)
++#define mpz_fits_sint_p SQISIGN_OQS_GEN(mpz_fits_sint_p)
++#define mpz_fits_slong_p SQISIGN_OQS_GEN(mpz_fits_slong_p)
++#define mpz_fits_sshort_p SQISIGN_OQS_GEN(mpz_fits_sshort_p)
++#define mpz_fits_uint_p SQISIGN_OQS_GEN(mpz_fits_uint_p)
++#define mpz_fits_ulong_p SQISIGN_OQS_GEN(mpz_fits_ulong_p)
++#define mpz_fits_ushort_p SQISIGN_OQS_GEN(mpz_fits_ushort_p)
++#define mpz_gcd SQISIGN_OQS_GEN(mpz_gcd)
++#define mpz_gcd_ui SQISIGN_OQS_GEN(mpz_gcd_ui)
++#define mpz_gcdext SQISIGN_OQS_GEN(mpz_gcdext)
++#define mpz_get_d SQISIGN_OQS_GEN(mpz_get_d)
++#define mpz_get_d_2exp SQISIGN_OQS_GEN(mpz_get_d_2exp)
++#define mpz_get_si SQISIGN_OQS_GEN(mpz_get_si)
++#define mpz_get_str SQISIGN_OQS_GEN(mpz_get_str)
++#define mpz_get_ui SQISIGN_OQS_GEN(mpz_get_ui)
++#define mpz_getlimbn SQISIGN_OQS_GEN(mpz_getlimbn)
++#define mpz_hamdist SQISIGN_OQS_GEN(mpz_hamdist)
++#define mpz_import SQISIGN_OQS_GEN(mpz_import)
++#define mpz_init SQISIGN_OQS_GEN(mpz_init)
++#define mpz_init2 SQISIGN_OQS_GEN(mpz_init2)
++#define mpz_init_set SQISIGN_OQS_GEN(mpz_init_set)
++#define mpz_init_set_d SQISIGN_OQS_GEN(mpz_init_set_d)
++#define mpz_init_set_si SQISIGN_OQS_GEN(mpz_init_set_si)
++#define mpz_init_set_str SQISIGN_OQS_GEN(mpz_init_set_str)
++#define mpz_init_set_ui SQISIGN_OQS_GEN(mpz_init_set_ui)
++#define mpz_invert SQISIGN_OQS_GEN(mpz_invert)
++#define mpz_ior SQISIGN_OQS_GEN(mpz_ior)
++#define mpz_lcm SQISIGN_OQS_GEN(mpz_lcm)
++#define mpz_lcm_ui SQISIGN_OQS_GEN(mpz_lcm_ui)
++#define mpz_legendre SQISIGN_OQS_GEN(mpz_legendre)
++#define mpz_limbs_finish SQISIGN_OQS_GEN(mpz_limbs_finish)
++#define mpz_limbs_modify SQISIGN_OQS_GEN(mpz_limbs_modify)
++#define mpz_limbs_read SQISIGN_OQS_GEN(mpz_limbs_read)
++#define mpz_limbs_write SQISIGN_OQS_GEN(mpz_limbs_write)
++#define mpz_mfac_uiui SQISIGN_OQS_GEN(mpz_mfac_uiui)
++#define mpz_mod SQISIGN_OQS_GEN(mpz_mod)
++#define mpz_mod_ui SQISIGN_OQS_GEN(mpz_mod_ui)
++#define mpz_mul SQISIGN_OQS_GEN(mpz_mul)
++#define mpz_mul_2exp SQISIGN_OQS_GEN(mpz_mul_2exp)
++#define mpz_mul_si SQISIGN_OQS_GEN(mpz_mul_si)
++#define mpz_mul_ui SQISIGN_OQS_GEN(mpz_mul_ui)
++#define mpz_neg SQISIGN_OQS_GEN(mpz_neg)
++#define mpz_out_str SQISIGN_OQS_GEN(mpz_out_str)
++#define mpz_perfect_square_p SQISIGN_OQS_GEN(mpz_perfect_square_p)
++#define mpz_popcount SQISIGN_OQS_GEN(mpz_popcount)
++#define mpz_pow_ui SQISIGN_OQS_GEN(mpz_pow_ui)
++#define mpz_powm SQISIGN_OQS_GEN(mpz_powm)
++#define mpz_powm_ui SQISIGN_OQS_GEN(mpz_powm_ui)
++#define mpz_probab_prime_p SQISIGN_OQS_GEN(mpz_probab_prime_p)
++#define mpz_realloc2 SQISIGN_OQS_GEN(mpz_realloc2)
++#define mpz_roinit_n SQISIGN_OQS_GEN(mpz_roinit_n)
++#define mpz_root SQISIGN_OQS_GEN(mpz_root)
++#define mpz_rootrem SQISIGN_OQS_GEN(mpz_rootrem)
++#define mpz_scan0 SQISIGN_OQS_GEN(mpz_scan0)
++#define mpz_scan1 SQISIGN_OQS_GEN(mpz_scan1)
++#define mpz_set SQISIGN_OQS_GEN(mpz_set)
++#define mpz_set_d SQISIGN_OQS_GEN(mpz_set_d)
++#define mpz_set_si SQISIGN_OQS_GEN(mpz_set_si)
++#define mpz_set_str SQISIGN_OQS_GEN(mpz_set_str)
++#define mpz_set_ui SQISIGN_OQS_GEN(mpz_set_ui)
++#define mpz_setbit SQISIGN_OQS_GEN(mpz_setbit)
++#define mpz_sgn SQISIGN_OQS_GEN(mpz_sgn)
++#define mpz_size SQISIGN_OQS_GEN(mpz_size)
++#define mpz_sizeinbase SQISIGN_OQS_GEN(mpz_sizeinbase)
++#define mpz_sqrt SQISIGN_OQS_GEN(mpz_sqrt)
++#define mpz_sqrtrem SQISIGN_OQS_GEN(mpz_sqrtrem)
++#define mpz_sub SQISIGN_OQS_GEN(mpz_sub)
++#define mpz_sub_ui SQISIGN_OQS_GEN(mpz_sub_ui)
++#define mpz_submul SQISIGN_OQS_GEN(mpz_submul)
++#define mpz_submul_ui SQISIGN_OQS_GEN(mpz_submul_ui)
++#define mpz_swap SQISIGN_OQS_GEN(mpz_swap)
++#define mpz_tdiv_q SQISIGN_OQS_GEN(mpz_tdiv_q)
++#define mpz_tdiv_q_2exp SQISIGN_OQS_GEN(mpz_tdiv_q_2exp)
++#define mpz_tdiv_q_ui SQISIGN_OQS_GEN(mpz_tdiv_q_ui)
++#define mpz_tdiv_qr SQISIGN_OQS_GEN(mpz_tdiv_qr)
++#define mpz_tdiv_qr_ui SQISIGN_OQS_GEN(mpz_tdiv_qr_ui)
++#define mpz_tdiv_r SQISIGN_OQS_GEN(mpz_tdiv_r)
++#define mpz_tdiv_r_2exp SQISIGN_OQS_GEN(mpz_tdiv_r_2exp)
++#define mpz_tdiv_r_ui SQISIGN_OQS_GEN(mpz_tdiv_r_ui)
++#define mpz_tdiv_ui SQISIGN_OQS_GEN(mpz_tdiv_ui)
++#define mpz_tstbit SQISIGN_OQS_GEN(mpz_tstbit)
++#define mpz_ui_pow_ui SQISIGN_OQS_GEN(mpz_ui_pow_ui)
++#define mpz_ui_sub SQISIGN_OQS_GEN(mpz_ui_sub)
++#define mpz_xor SQISIGN_OQS_GEN(mpz_xor)
++
++// level- and implementation-specific code
++#if defined(SQISIGN_OQS_NS_PREFIX)
++#define SQISIGN_OQS_NS(s) SQISIGN_OQS_CAT(SQISIGN_OQS_NS_PREFIX, s)
++
++#define BASIS_E0_PX SQISIGN_OQS_NS(BASIS_E0_PX)
++#define BASIS_E0_QX SQISIGN_OQS_NS(BASIS_E0_QX)
++#define CHI_EVAL SQISIGN_OQS_NS(CHI_EVAL)
++#define COM_DEGREE SQISIGN_OQS_NS(COM_DEGREE)
++#define CONJUGATING_ELEMENTS SQISIGN_OQS_NS(CONJUGATING_ELEMENTS)
++#define CONNECTING_IDEALS SQISIGN_OQS_NS(CONNECTING_IDEALS)
++#define CURVES_WITH_ENDOMORPHISMS SQISIGN_OQS_NS(CURVES_WITH_ENDOMORPHISMS)
++#define EVEN_INDEX SQISIGN_OQS_NS(EVEN_INDEX)
++#define EXTREMAL_ORDERS SQISIGN_OQS_NS(EXTREMAL_ORDERS)
++#define FP2_CONSTANTS SQISIGN_OQS_NS(FP2_CONSTANTS)
++#define NORMALIZATION_TRANSFORMS SQISIGN_OQS_NS(NORMALIZATION_TRANSFORMS)
++#define QUATALG_PINFTY SQISIGN_OQS_NS(QUATALG_PINFTY)
++#define QUAT_prime_cofactor SQISIGN_OQS_NS(QUAT_prime_cofactor)
++#define SEC_DEGREE SQISIGN_OQS_NS(SEC_DEGREE)
++#define SPLITTING_TRANSFORMS SQISIGN_OQS_NS(SPLITTING_TRANSFORMS)
++#define TORSION_PLUS_2POWER SQISIGN_OQS_NS(TORSION_PLUS_2POWER)
++#define TWO_TO_SECURITY_BITS SQISIGN_OQS_NS(TWO_TO_SECURITY_BITS)
++#define p_cofactor_for_2f SQISIGN_OQS_NS(p_cofactor_for_2f)
++#if defined(SQISIGN_GF_IMPL_REF)
++#define ONE SQISIGN_OQS_NS(ONE)
++#define ZERO SQISIGN_OQS_NS(ZERO)
++#elif defined(SQISIGN_GF_IMPL_BROADWELL)
++#define gf27500_MINUS_ONE SQISIGN_OQS_NS(gf27500_MINUS_ONE)
++#define gf27500_ONE SQISIGN_OQS_NS(gf27500_ONE)
++#define gf27500_ZERO SQISIGN_OQS_NS(gf27500_ZERO)
++#define gf5248_MINUS_ONE SQISIGN_OQS_NS(gf5248_MINUS_ONE)
++#define gf5248_ONE SQISIGN_OQS_NS(gf5248_ONE)
++#define gf5248_ZERO SQISIGN_OQS_NS(gf5248_ZERO)
++#define gf65376_MINUS_ONE SQISIGN_OQS_NS(gf65376_MINUS_ONE)
++#define gf65376_ONE SQISIGN_OQS_NS(gf65376_ONE)
++#define gf65376_ZERO SQISIGN_OQS_NS(gf65376_ZERO)
++#define p SQISIGN_OQS_NS(p)
++#define p2 SQISIGN_OQS_NS(p2)
++#endif
++#endif // SQISIGN_OQS_NS_PREFIX
++
++#endif // SQISIGN_OQS_CONFIG_H
+diff --git a/src/gf/ref/lvl1/fp_p5248_32.c b/src/gf/ref/lvl1/fp_p5248_32.c
+index a52add3..538dd29 100644
+--- a/src/gf/ref/lvl1/fp_p5248_32.c
++++ b/src/gf/ref/lvl1/fp_p5248_32.c
+@@ -1,6 +1,8 @@
+ // clang-format off
+ // Command line : python monty.py 32
+ // 0x4ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
++// liboqs: both radix variants are listed as sources; compile the one selected by RADIX_32
++#if defined(RADIX_32)
+ 
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -940,3 +942,4 @@ fp_decode_reduce(fp_t *d, const void *src, size_t len)
+         fp_add(d, d, &a);
+     }
+ }
++#endif // RADIX_32
+diff --git a/src/gf/ref/lvl1/fp_p5248_64.c b/src/gf/ref/lvl1/fp_p5248_64.c
+index cde28dd..7a4aec0 100644
+--- a/src/gf/ref/lvl1/fp_p5248_64.c
++++ b/src/gf/ref/lvl1/fp_p5248_64.c
+@@ -1,6 +1,8 @@
+ // clang-format off
+ // Command line : python monty.py 64
+ // 0x4ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
++// liboqs: both radix variants are listed as sources; compile the one selected by RADIX_64
++#if defined(RADIX_64)
+ 
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -789,3 +791,4 @@ fp_decode_reduce(fp_t *d, const void *src, size_t len)
+         fp_add(d, d, &a);
+     }
+ }
++#endif // RADIX_64
+diff --git a/src/gf/ref/lvl3/fp_p65376_32.c b/src/gf/ref/lvl3/fp_p65376_32.c
+index 1483461..ec362bd 100644
+--- a/src/gf/ref/lvl3/fp_p65376_32.c
++++ b/src/gf/ref/lvl3/fp_p65376_32.c
+@@ -1,6 +1,8 @@
+ // clang-format off
+ // Command line : python monty.py 32
+ // 0x40ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
++// liboqs: both radix variants are listed as sources; compile the one selected by RADIX_32
++#if defined(RADIX_32)
+ 
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -1229,3 +1231,4 @@ fp_decode_reduce(fp_t *d, const void *src, size_t len)
+         fp_add(d, d, &a);
+     }
+ }
++#endif // RADIX_32
+diff --git a/src/gf/ref/lvl3/fp_p65376_64.c b/src/gf/ref/lvl3/fp_p65376_64.c
+index 539cde5..6e97363 100644
+--- a/src/gf/ref/lvl3/fp_p65376_64.c
++++ b/src/gf/ref/lvl3/fp_p65376_64.c
+@@ -1,6 +1,8 @@
+ // clang-format off
+ // Command line : python monty.py 64
+ // 0x40ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
++// liboqs: both radix variants are listed as sources; compile the one selected by RADIX_64
++#if defined(RADIX_64)
+ 
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -870,3 +872,4 @@ fp_decode_reduce(fp_t *d, const void *src, size_t len)
+         fp_add(d, d, &a);
+     }
+ }
++#endif // RADIX_64
+diff --git a/src/gf/ref/lvl5/fp_p27500_32.c b/src/gf/ref/lvl5/fp_p27500_32.c
+index ecf5ea7..7ed470a 100644
+--- a/src/gf/ref/lvl5/fp_p27500_32.c
++++ b/src/gf/ref/lvl5/fp_p27500_32.c
+@@ -1,6 +1,8 @@
+ // clang-format off
+ // Command line : python monty.py 32
+ // 0x1afffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
++// liboqs: both radix variants are listed as sources; compile the one selected by RADIX_32
++#if defined(RADIX_32)
+ 
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -1512,3 +1514,4 @@ fp_decode_reduce(fp_t *d, const void *src, size_t len)
+         fp_add(d, d, &a);
+     }
+ }
++#endif // RADIX_32
+diff --git a/src/gf/ref/lvl5/fp_p27500_64.c b/src/gf/ref/lvl5/fp_p27500_64.c
+index 33bb75e..bfd01df 100644
+--- a/src/gf/ref/lvl5/fp_p27500_64.c
++++ b/src/gf/ref/lvl5/fp_p27500_64.c
+@@ -1,6 +1,8 @@
+ // clang-format off
+ // Command line : python monty.py 64
+ // 0x1afffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
++// liboqs: both radix variants are listed as sources; compile the one selected by RADIX_64
++#if defined(RADIX_64)
+ 
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -968,3 +970,4 @@ fp_decode_reduce(fp_t *d, const void *src, size_t len)
+         fp_add(d, d, &a);
+     }
+ }
++#endif // RADIX_64

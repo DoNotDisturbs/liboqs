@@ -60,6 +60,16 @@ def format_upstream_source(source: str) -> str:
     <handle>/<repository> otherwise
     with a link to the repository
     """
+    if "https://round2bin.local/" in source:
+        url_start = source.find("https://round2bin.local/")
+        url = source[url_start:].split()[0]
+        tokens = url[len("https://round2bin.local/"):].split("/")
+        repo = tokens[0]
+        output = f"round2bin/{repo}"
+        if "commit/" in url and len(tokens) >= 3:
+            commit = tokens[2][:COMMIT_HASH_LEN]
+            output += f"@{commit}"
+        return f"`{output}`"
     prefix = match_prefix(source)
     if not prefix:
         raise ValueError(f"Non-GitHub source {source}")

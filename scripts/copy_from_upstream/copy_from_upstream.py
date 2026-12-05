@@ -303,12 +303,13 @@ def load_instructions(file='copy_from_upstream.yml'):
                                 metadata['implementations'].append(imp)
                                 break
             scheme['metadata'] = metadata
-            # Sort implementations so that memory_optimized ones come before
-            # non-memory_optimized ones (preserving relative order within each group).
-            # This ensures memopt implementations take priority in the #if/#elif dispatch chain.
+            # Sort implementations so that reference_implementation ones come first,
+            # then memory_optimized ones, then all others (preserving relative order within
+            # each group). This ensures OQS_REFERENCE_BUILD / OQS_MEMOPT_BUILD implementations
+            # take priority in the #if/#elif dispatch chain.
             scheme['metadata']['implementations'] = sorted(
                 scheme['metadata']['implementations'],
-                key=lambda imp: (0 if imp.get('memory_optimized', False) else 1)
+                key=lambda imp: (0 if imp.get('reference_implementation', False) else (1 if imp.get('memory_optimized', False) else 2))
             )
             if not 'scheme_paths' in scheme:
                 scheme['scheme_paths'] = {}
@@ -410,12 +411,13 @@ def load_instructions(file='copy_from_upstream.yml'):
                                 metadata['implementations'].append(imp)
                                 break
             scheme['metadata'] = metadata
-            # Sort implementations so that memory_optimized ones come before
-            # non-memory_optimized ones (preserving relative order within each group).
-            # This ensures memopt implementations take priority in the #if/#elif dispatch chain.
+            # Sort implementations so that reference_implementation ones come first,
+            # then memory_optimized ones, then all others (preserving relative order within
+            # each group). This ensures OQS_REFERENCE_BUILD / OQS_MEMOPT_BUILD implementations
+            # take priority in the #if/#elif dispatch chain.
             scheme['metadata']['implementations'] = sorted(
                 scheme['metadata']['implementations'],
-                key=lambda imp: (0 if imp.get('memory_optimized', False) else 1)
+                key=lambda imp: (0 if imp.get('reference_implementation', False) else (1 if imp.get('memory_optimized', False) else 2))
             )
             if not 'scheme_paths' in scheme:
                 scheme['scheme_paths'] = {}
@@ -497,6 +499,17 @@ def handle_common_deps(common_dep, family, dst_basedir):
     # We checked before that 'sources' are available in the common dependency
     srcs = common_dep['sources']
     for s in srcs:
+        if common_dep.get('preserve_folder_structure', False):
+            # Keep the relative folder structure of the listed files/directories
+            # (needed by upstreams that #include headers via relative sub-paths)
+            rel = os.path.normpath(s)
+            if rel.startswith('..'):
+                # files from outside the folder (e.g. integration glue) go to the top level
+                rel = os.path.basename(rel)
+            dst = os.path.join(srcfolder, rel)
+            subprocess.run(['mkdir', '-p', os.path.dirname(dst)])
+            subprocess.run(['cp', '-r', os.path.join(origfolder, s), dst])
+            continue
         # Copy with flat directory structure (no subfolders)
         if os.path.isfile(os.path.join(origfolder, s)):
             subprocess.run(['cp', os.path.join(origfolder, s), os.path.join(srcfolder, os.path.basename(s))])
@@ -507,7 +520,8 @@ def handle_common_deps(common_dep, family, dst_basedir):
                     subprocess.run(['cp', os.path.join(root, f), os.path.join(srcfolder, f)])
 
 
-    extensions = ['.c', '.s']
+    # .cpp: C++ sources of upstream implementations (e.g. FAEST's AVX2 implementation)
+    extensions = ['.c', '.s', '.cpp']
     ffs = []
     for subdir, dirs, files in os.walk(srcfolder):
         for x in files:
@@ -611,7 +625,8 @@ def handle_implementation(impl, family, scheme, dst_basedir):
                                'Makefile.Microsoft_nmake'))
     except FileNotFoundError:
         pass
-    extensions = ['.c', '.s']
+    # .cpp: C++ sources of upstream implementations (e.g. FAEST's AVX2 implementation)
+    extensions = ['.c', '.s', '.cpp']
     ffs = []
     for subdir, dirs, files in os.walk(srcfolder):
         for x in files:
@@ -652,7 +667,7 @@ def process_families(instructions, basedir, with_kat, with_generator, with_libja
                 if DEBUG > 3:
                     print("SRCs found: %s" % (srcs))
                 if (common_dep['sources']):
-                    expected_sources = list(filter(lambda x: x.lower().endswith(".c") or x.lower().endswith(".s"), common_dep['sources']))
+                    expected_sources = list(filter(lambda x: x.lower().endswith(".c") or x.lower().endswith(".s") or x.lower().endswith(".cpp"), common_dep['sources']))
                     assert (len(expected_sources) == len(srcs))
                     common_dep['sources_addl'] = srcs
         for scheme in family['schemes']:
@@ -694,7 +709,7 @@ def process_families(instructions, basedir, with_kat, with_generator, with_libja
                                 family['all_required_flags'].update(req['required_flags'])
                     except KeyError as ke:
                         # should not trigger if there is a memory_optimized field and set to true
-                        if (impl['name'] != family['default_implementation'] and not 'memory_optimized' in impl and impl['memory_optimized'] == False):
+                        if (impl['name'] != family['default_implementation'] and not impl.get('memory_optimized', False) and not impl.get('reference_implementation', False)):
                             print("No required flags found for %s (KeyError %s on impl %s)" % (
                                 scheme['scheme'], str(ke), impl['name']))
                         pass

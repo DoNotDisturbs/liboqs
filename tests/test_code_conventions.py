@@ -51,6 +51,10 @@ def test_spdx():
 def test_memory_functions():
     c_h_files = []
     for path, _, files in os.walk('src'):
+        # src/round2bin holds the unmodified NIST submission packages that
+        # scripts/copy_from_upstream/round2 integrates; they are not compiled directly.
+        if path == os.path.join('src', 'round2bin') or path.startswith(os.path.join('src', 'round2bin') + os.sep):
+            continue
         c_h_files += [os.path.join(path, f) for f in files if f.endswith(('.c', '.h', '.fragment'))]
 
     memory_functions = ['free', 'malloc', 'calloc', 'realloc', 'strdup']

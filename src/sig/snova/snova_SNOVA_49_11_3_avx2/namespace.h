@@ -82,6 +82,16 @@
 #define verify_signture_opt SNOVA_NAMESPACE(verify_signture_opt)
 #define verify_signture_pkx_opt SNOVA_NAMESPACE(verify_signture_pkx_opt)
 
+// snova_ref (OPTIMISATION == 0)
+
+#define gen_F_ref SNOVA_NAMESPACE(gen_F_ref)
+#define gen_P22_ref SNOVA_NAMESPACE(gen_P22_ref)
+#define evaluation_ref SNOVA_NAMESPACE(evaluation_ref)
+#define verify_signture_ref_core SNOVA_NAMESPACE(verify_signture_ref_core)
+#define verify_signture_ref SNOVA_NAMESPACE(verify_signture_ref)
+#define verify_signture_pkx_ref SNOVA_NAMESPACE(verify_signture_pkx_ref)
+#define sign_digest_core_ref SNOVA_NAMESPACE(sign_digest_core_ref)
+
 // snova_plasma
 
 #define init_vector_table SNOVA_NAMESPACE(init_vector_table)

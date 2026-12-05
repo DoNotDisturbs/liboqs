@@ -51,6 +51,27 @@ int main(void) {
 #if defined(__SSE3__)
 	printf("SSE3;");
 #endif
+#if defined(__SSSE3__)
+	printf("SSSE3;");
+#endif
+#if defined(__GFNI__)
+	printf("GFNI;");
+#endif
+#if defined(__VAES__)
+	printf("VAES;");
+#endif
+#if defined(__AVX512VL__)
+	printf("AVX512VL;");
+#endif
+#if defined(__AVX512VBMI__)
+	printf("AVX512VBMI;");
+#endif
+#if defined(__AVX512VPOPCNTDQ__)
+	printf("AVX512VPOPCNTDQ;");
+#endif
+#if defined(__AVX512VNNI__)
+	printf("AVX512VNNI;");
+#endif
 #if defined(__ARM_FEATURE_AES)
 	printf("ARM_AES;");
 #endif

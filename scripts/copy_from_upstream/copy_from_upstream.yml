@@ -90,9 +90,10 @@ upstreams:
     name: pqov
     git_url: https://github.com/pqov/pqov.git
     git_branch: main
-    git_commit: 33fa5278754a32064c55901c3a17d48b06cc2351
+    git_commit: 49dc53c09717763759911c47c7e4c8000fda1cc5
     sig_scheme_path: '.'
     sig_meta_path: 'integration/liboqs/{pretty_name_full}_META.yml'
+    patches: [pqov-round2-extra-impls.patch]
   -
     name: snova
     git_url: https://github.com/vacuas/SNOVA-OQS
@@ -100,7 +101,7 @@ upstreams:
     git_commit: 1c3ca6f4f7286c0bde98d7d6f222cf63b9d52bff
     sig_scheme_path: '.'
     sig_meta_path: 'liboqs/META/{pretty_name_full}_META.yml'
-    patches: [snova-unused-param.patch]
+    patches: [snova-unused-param.patch, snova-round2-all-params-ref.patch]
   -
     name: mqom
     git_url: https://github.com/mqom/mqom-v2.git
@@ -109,6 +110,42 @@ upstreams:
     sig_scheme_path: '.'
     sig_meta_path: 'integration/liboqs/META_{pretty_name_full}.yml'
     common_meta_path: 'integration/liboqs/META_Common.yml'
+    patches: [mqom-round2-all-params-avx512.patch]
+  -
+    name: round2_sdith
+    git_url: https://round2bin.local/sdith.git
+    git_branch: main
+    git_commit: 9cfa7c885e8b22a52749fcc967d673066582ce2c
+    sig_scheme_path: '.'
+    sig_meta_path: 'integration/liboqs/{pretty_name_full}_META.yml'
+    common_meta_path: 'integration/liboqs/META_Common.yml'
+    patches: [round2-sdith-liboqs.patch]
+  -
+    name: round2_faest
+    git_url: https://round2bin.local/faest.git
+    git_branch: main
+    git_commit: 793c1a63810da973fb0b34d37546a321c416cc62
+    sig_scheme_path: '.'
+    sig_meta_path: 'integration/liboqs/{pretty_name_full}_META.yml'
+    common_meta_path: 'integration/liboqs/META_Common.yml'
+    patches: [round2-faest-liboqs.patch]
+  -
+    name: round2_qruov
+    git_url: https://round2bin.local/qruov.git
+    git_branch: main
+    git_commit: e8d1f8fe8b6a85ec2ccf01d0a1c38345aa402deb
+    sig_scheme_path: '.'
+    sig_meta_path: 'integration/liboqs/{pretty_name_full}_META.yml'
+    patches: [round2-qruov-liboqs.patch]
+  -
+    name: round2_sqisign
+    git_url: https://round2bin.local/sqisign.git
+    git_branch: main
+    git_commit: 7ef90063c483cb94dca898a762e74f94b8e4b7ed
+    sig_scheme_path: '.'
+    sig_meta_path: 'integration/liboqs/{pretty_name_full}_META.yml'
+    common_meta_path: 'integration/liboqs/META_Common.yml'
+    patches: [round2-sqisign-liboqs.patch]
 kems:
   -
     name: classic_mceliece
@@ -276,6 +313,7 @@ sigs:
         signed_msg_order: sig_then_msg
   -
     name: mayo
+    cascade_dispatch: true
     default_implementation: opt
     upstream_location: pqmayo
     schemes:
@@ -396,6 +434,7 @@ sigs:
         signed_msg_order: msg_then_sig
   -
     name: uov
+    cascade_dispatch: true
     default_implementation: ref
     upstream_location: pqov
     schemes:
@@ -461,6 +500,7 @@ sigs:
         signed_msg_order: msg_then_sig
   -
     name: snova
+    cascade_dispatch: true
     default_implementation: opt
     upstream_location: snova
     schemes:
@@ -490,9 +530,39 @@ sigs:
         pretty_name_full: SNOVA_37_17_2
         signed_msg_order: sig_then_msg
       -
+        scheme: "SNOVA_37_17_2_SHAKE"
+        pqclean_scheme: SNOVA_37_17_2_SHAKE
+        pretty_name_full: SNOVA_37_17_2_SHAKE
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_37_17_2_esk"
+        pqclean_scheme: SNOVA_37_17_2_esk
+        pretty_name_full: SNOVA_37_17_2_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_37_17_2_SHAKE_esk"
+        pqclean_scheme: SNOVA_37_17_2_SHAKE_esk
+        pretty_name_full: SNOVA_37_17_2_SHAKE_esk
+        signed_msg_order: sig_then_msg
+      -
         scheme: "SNOVA_25_8_3"
         pqclean_scheme: SNOVA_25_8_3
         pretty_name_full: SNOVA_25_8_3
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_25_8_3_SHAKE"
+        pqclean_scheme: SNOVA_25_8_3_SHAKE
+        pretty_name_full: SNOVA_25_8_3_SHAKE
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_25_8_3_esk"
+        pqclean_scheme: SNOVA_25_8_3_esk
+        pretty_name_full: SNOVA_25_8_3_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_25_8_3_SHAKE_esk"
+        pqclean_scheme: SNOVA_25_8_3_SHAKE_esk
+        pretty_name_full: SNOVA_25_8_3_SHAKE_esk
         signed_msg_order: sig_then_msg
       -
         scheme: "SNOVA_56_25_2"
@@ -500,9 +570,39 @@ sigs:
         pretty_name_full: SNOVA_56_25_2
         signed_msg_order: sig_then_msg
       -
+        scheme: "SNOVA_56_25_2_SHAKE"
+        pqclean_scheme: SNOVA_56_25_2_SHAKE
+        pretty_name_full: SNOVA_56_25_2_SHAKE
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_56_25_2_esk"
+        pqclean_scheme: SNOVA_56_25_2_esk
+        pretty_name_full: SNOVA_56_25_2_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_56_25_2_SHAKE_esk"
+        pqclean_scheme: SNOVA_56_25_2_SHAKE_esk
+        pretty_name_full: SNOVA_56_25_2_SHAKE_esk
+        signed_msg_order: sig_then_msg
+      -
         scheme: "SNOVA_49_11_3"
         pqclean_scheme: SNOVA_49_11_3
         pretty_name_full: SNOVA_49_11_3
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_49_11_3_SHAKE"
+        pqclean_scheme: SNOVA_49_11_3_SHAKE
+        pretty_name_full: SNOVA_49_11_3_SHAKE
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_49_11_3_esk"
+        pqclean_scheme: SNOVA_49_11_3_esk
+        pretty_name_full: SNOVA_49_11_3_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_49_11_3_SHAKE_esk"
+        pqclean_scheme: SNOVA_49_11_3_SHAKE_esk
+        pretty_name_full: SNOVA_49_11_3_SHAKE_esk
         signed_msg_order: sig_then_msg
       -
         scheme: "SNOVA_37_8_4"
@@ -510,9 +610,79 @@ sigs:
         pretty_name_full: SNOVA_37_8_4
         signed_msg_order: sig_then_msg
       -
+        scheme: "SNOVA_37_8_4_SHAKE"
+        pqclean_scheme: SNOVA_37_8_4_SHAKE
+        pretty_name_full: SNOVA_37_8_4_SHAKE
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_37_8_4_esk"
+        pqclean_scheme: SNOVA_37_8_4_esk
+        pretty_name_full: SNOVA_37_8_4_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_37_8_4_SHAKE_esk"
+        pqclean_scheme: SNOVA_37_8_4_SHAKE_esk
+        pretty_name_full: SNOVA_37_8_4_SHAKE_esk
+        signed_msg_order: sig_then_msg
+      -
         scheme: "SNOVA_24_5_5"
         pqclean_scheme: SNOVA_24_5_5
         pretty_name_full: SNOVA_24_5_5
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_24_5_5_SHAKE"
+        pqclean_scheme: SNOVA_24_5_5_SHAKE
+        pretty_name_full: SNOVA_24_5_5_SHAKE
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_24_5_5_esk"
+        pqclean_scheme: SNOVA_24_5_5_esk
+        pretty_name_full: SNOVA_24_5_5_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_24_5_5_SHAKE_esk"
+        pqclean_scheme: SNOVA_24_5_5_SHAKE_esk
+        pretty_name_full: SNOVA_24_5_5_SHAKE_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_75_33_2"
+        pqclean_scheme: SNOVA_75_33_2
+        pretty_name_full: SNOVA_75_33_2
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_75_33_2_SHAKE"
+        pqclean_scheme: SNOVA_75_33_2_SHAKE
+        pretty_name_full: SNOVA_75_33_2_SHAKE
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_75_33_2_esk"
+        pqclean_scheme: SNOVA_75_33_2_esk
+        pretty_name_full: SNOVA_75_33_2_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_75_33_2_SHAKE_esk"
+        pqclean_scheme: SNOVA_75_33_2_SHAKE_esk
+        pretty_name_full: SNOVA_75_33_2_SHAKE_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_66_15_3"
+        pqclean_scheme: SNOVA_66_15_3
+        pretty_name_full: SNOVA_66_15_3
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_66_15_3_SHAKE"
+        pqclean_scheme: SNOVA_66_15_3_SHAKE
+        pretty_name_full: SNOVA_66_15_3_SHAKE
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_66_15_3_esk"
+        pqclean_scheme: SNOVA_66_15_3_esk
+        pretty_name_full: SNOVA_66_15_3_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_66_15_3_SHAKE_esk"
+        pqclean_scheme: SNOVA_66_15_3_SHAKE_esk
+        pretty_name_full: SNOVA_66_15_3_SHAKE_esk
         signed_msg_order: sig_then_msg
       -
         scheme: "SNOVA_60_10_4"
@@ -520,15 +690,66 @@ sigs:
         pretty_name_full: SNOVA_60_10_4
         signed_msg_order: sig_then_msg
       -
+        scheme: "SNOVA_60_10_4_SHAKE"
+        pqclean_scheme: SNOVA_60_10_4_SHAKE
+        pretty_name_full: SNOVA_60_10_4_SHAKE
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_60_10_4_esk"
+        pqclean_scheme: SNOVA_60_10_4_esk
+        pretty_name_full: SNOVA_60_10_4_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_60_10_4_SHAKE_esk"
+        pqclean_scheme: SNOVA_60_10_4_SHAKE_esk
+        pretty_name_full: SNOVA_60_10_4_SHAKE_esk
+        signed_msg_order: sig_then_msg
+      -
         scheme: "SNOVA_29_6_5"
         pqclean_scheme: SNOVA_29_6_5
         pretty_name_full: SNOVA_29_6_5
         signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_29_6_5_SHAKE"
+        pqclean_scheme: SNOVA_29_6_5_SHAKE
+        pretty_name_full: SNOVA_29_6_5_SHAKE
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_29_6_5_esk"
+        pqclean_scheme: SNOVA_29_6_5_esk
+        pretty_name_full: SNOVA_29_6_5_esk
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "SNOVA_29_6_5_SHAKE_esk"
+        pqclean_scheme: SNOVA_29_6_5_SHAKE_esk
+        pretty_name_full: SNOVA_29_6_5_SHAKE_esk
+        signed_msg_order: sig_then_msg
   -
     name: mqom
+    cascade_dispatch: true
     default_implementation: default
     upstream_location: mqom
     schemes:
+      -
+        scheme: "mqom2_cat1_gf2_fast_r3"
+        pqclean_scheme: mqom2_cat1_gf2_fast_r3
+        pretty_name_full: mqom2_cat1_gf2_fast_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat1_gf2_fast_r5"
+        pqclean_scheme: mqom2_cat1_gf2_fast_r5
+        pretty_name_full: mqom2_cat1_gf2_fast_r5
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat1_gf2_short_r3"
+        pqclean_scheme: mqom2_cat1_gf2_short_r3
+        pretty_name_full: mqom2_cat1_gf2_short_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat1_gf2_short_r5"
+        pqclean_scheme: mqom2_cat1_gf2_short_r5
+        pretty_name_full: mqom2_cat1_gf2_short_r5
+        signed_msg_order: msg_then_sig
       -
         scheme: "mqom2_cat1_gf16_fast_r3"
         pqclean_scheme: mqom2_cat1_gf16_fast_r3
@@ -548,6 +769,46 @@ sigs:
         scheme: "mqom2_cat1_gf16_short_r5"
         pqclean_scheme: mqom2_cat1_gf16_short_r5
         pretty_name_full: mqom2_cat1_gf16_short_r5
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat1_gf256_fast_r3"
+        pqclean_scheme: mqom2_cat1_gf256_fast_r3
+        pretty_name_full: mqom2_cat1_gf256_fast_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat1_gf256_fast_r5"
+        pqclean_scheme: mqom2_cat1_gf256_fast_r5
+        pretty_name_full: mqom2_cat1_gf256_fast_r5
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat1_gf256_short_r3"
+        pqclean_scheme: mqom2_cat1_gf256_short_r3
+        pretty_name_full: mqom2_cat1_gf256_short_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat1_gf256_short_r5"
+        pqclean_scheme: mqom2_cat1_gf256_short_r5
+        pretty_name_full: mqom2_cat1_gf256_short_r5
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat3_gf2_fast_r3"
+        pqclean_scheme: mqom2_cat3_gf2_fast_r3
+        pretty_name_full: mqom2_cat3_gf2_fast_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat3_gf2_fast_r5"
+        pqclean_scheme: mqom2_cat3_gf2_fast_r5
+        pretty_name_full: mqom2_cat3_gf2_fast_r5
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat3_gf2_short_r3"
+        pqclean_scheme: mqom2_cat3_gf2_short_r3
+        pretty_name_full: mqom2_cat3_gf2_short_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat3_gf2_short_r5"
+        pqclean_scheme: mqom2_cat3_gf2_short_r5
+        pretty_name_full: mqom2_cat3_gf2_short_r5
         signed_msg_order: msg_then_sig
       -
         scheme: "mqom2_cat3_gf16_fast_r3"
@@ -570,6 +831,46 @@ sigs:
         pretty_name_full: mqom2_cat3_gf16_short_r5
         signed_msg_order: msg_then_sig
       -
+        scheme: "mqom2_cat3_gf256_fast_r3"
+        pqclean_scheme: mqom2_cat3_gf256_fast_r3
+        pretty_name_full: mqom2_cat3_gf256_fast_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat3_gf256_fast_r5"
+        pqclean_scheme: mqom2_cat3_gf256_fast_r5
+        pretty_name_full: mqom2_cat3_gf256_fast_r5
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat3_gf256_short_r3"
+        pqclean_scheme: mqom2_cat3_gf256_short_r3
+        pretty_name_full: mqom2_cat3_gf256_short_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat3_gf256_short_r5"
+        pqclean_scheme: mqom2_cat3_gf256_short_r5
+        pretty_name_full: mqom2_cat3_gf256_short_r5
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat5_gf2_fast_r3"
+        pqclean_scheme: mqom2_cat5_gf2_fast_r3
+        pretty_name_full: mqom2_cat5_gf2_fast_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat5_gf2_fast_r5"
+        pqclean_scheme: mqom2_cat5_gf2_fast_r5
+        pretty_name_full: mqom2_cat5_gf2_fast_r5
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat5_gf2_short_r3"
+        pqclean_scheme: mqom2_cat5_gf2_short_r3
+        pretty_name_full: mqom2_cat5_gf2_short_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat5_gf2_short_r5"
+        pqclean_scheme: mqom2_cat5_gf2_short_r5
+        pretty_name_full: mqom2_cat5_gf2_short_r5
+        signed_msg_order: msg_then_sig
+      -
         scheme: "mqom2_cat5_gf16_fast_r3"
         pqclean_scheme: mqom2_cat5_gf16_fast_r3
         pretty_name_full: mqom2_cat5_gf16_fast_r3
@@ -589,3 +890,269 @@ sigs:
         pqclean_scheme: mqom2_cat5_gf16_short_r5
         pretty_name_full: mqom2_cat5_gf16_short_r5
         signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat5_gf256_fast_r3"
+        pqclean_scheme: mqom2_cat5_gf256_fast_r3
+        pretty_name_full: mqom2_cat5_gf256_fast_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat5_gf256_fast_r5"
+        pqclean_scheme: mqom2_cat5_gf256_fast_r5
+        pretty_name_full: mqom2_cat5_gf256_fast_r5
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat5_gf256_short_r3"
+        pqclean_scheme: mqom2_cat5_gf256_short_r3
+        pretty_name_full: mqom2_cat5_gf256_short_r3
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "mqom2_cat5_gf256_short_r5"
+        pqclean_scheme: mqom2_cat5_gf256_short_r5
+        pretty_name_full: mqom2_cat5_gf256_short_r5
+        signed_msg_order: msg_then_sig
+  -
+    name: sdith
+    default_implementation: ref
+    upstream_location: round2_sdith
+    schemes:
+      -
+        scheme: "cat1_short"
+        pqclean_scheme: sdith_cat1_short
+        pretty_name_full: SDitH-CAT1-SHORT
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "cat1_fast"
+        pqclean_scheme: sdith_cat1_fast
+        pretty_name_full: SDitH-CAT1-FAST
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "cat3_short"
+        pqclean_scheme: sdith_cat3_short
+        pretty_name_full: SDitH-CAT3-SHORT
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "cat3_fast"
+        pqclean_scheme: sdith_cat3_fast
+        pretty_name_full: SDitH-CAT3-FAST
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "cat5_short"
+        pqclean_scheme: sdith_cat5_short
+        pretty_name_full: SDitH-CAT5-SHORT
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "cat5_fast"
+        pqclean_scheme: sdith_cat5_fast
+        pretty_name_full: SDitH-CAT5-FAST
+        signed_msg_order: msg_then_sig
+  -
+    name: faest
+    default_implementation: ref
+    upstream_location: round2_faest
+    schemes:
+      -
+        scheme: "128s"
+        pqclean_scheme: faest_128s
+        pretty_name_full: FAEST-128s
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "128f"
+        pqclean_scheme: faest_128f
+        pretty_name_full: FAEST-128f
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "192s"
+        pqclean_scheme: faest_192s
+        pretty_name_full: FAEST-192s
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "192f"
+        pqclean_scheme: faest_192f
+        pretty_name_full: FAEST-192f
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "256s"
+        pqclean_scheme: faest_256s
+        pretty_name_full: FAEST-256s
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "256f"
+        pqclean_scheme: faest_256f
+        pretty_name_full: FAEST-256f
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "em_128s"
+        pqclean_scheme: faest_em_128s
+        pretty_name_full: FAEST-EM-128s
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "em_128f"
+        pqclean_scheme: faest_em_128f
+        pretty_name_full: FAEST-EM-128f
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "em_192s"
+        pqclean_scheme: faest_em_192s
+        pretty_name_full: FAEST-EM-192s
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "em_192f"
+        pqclean_scheme: faest_em_192f
+        pretty_name_full: FAEST-EM-192f
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "em_256s"
+        pqclean_scheme: faest_em_256s
+        pretty_name_full: FAEST-EM-256s
+        signed_msg_order: msg_then_sig
+      -
+        scheme: "em_256f"
+        pqclean_scheme: faest_em_256f
+        pretty_name_full: FAEST-EM-256f
+        signed_msg_order: msg_then_sig
+  -
+    name: qruov
+    default_implementation: portable64
+    cascade_dispatch: true
+    upstream_location: round2_qruov
+    schemes:
+      -
+        scheme: "1q7l10_aes"
+        pqclean_scheme: qruov_1q7l10_aes
+        pretty_name_full: qruov1q7l10v740m100aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "1q7l10_shake"
+        pqclean_scheme: qruov_1q7l10_shake
+        pretty_name_full: qruov1q7l10v740m100shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "1q31l3_aes"
+        pqclean_scheme: qruov_1q31l3_aes
+        pretty_name_full: qruov1q31l3v165m60aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "1q31l3_shake"
+        pqclean_scheme: qruov_1q31l3_shake
+        pretty_name_full: qruov1q31l3v165m60shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "1q31l10_aes"
+        pqclean_scheme: qruov_1q31l10_aes
+        pretty_name_full: qruov1q31l10v600m70aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "1q31l10_shake"
+        pqclean_scheme: qruov_1q31l10_shake
+        pretty_name_full: qruov1q31l10v600m70shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "1q127l3_aes"
+        pqclean_scheme: qruov_1q127l3_aes
+        pretty_name_full: qruov1q127l3v156m54aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "1q127l3_shake"
+        pqclean_scheme: qruov_1q127l3_shake
+        pretty_name_full: qruov1q127l3v156m54shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "3q7l10_aes"
+        pqclean_scheme: qruov_3q7l10_aes
+        pretty_name_full: qruov3q7l10v1100m140aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "3q7l10_shake"
+        pqclean_scheme: qruov_3q7l10_shake
+        pretty_name_full: qruov3q7l10v1100m140shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "3q31l3_aes"
+        pqclean_scheme: qruov_3q31l3_aes
+        pretty_name_full: qruov3q31l3v246m87aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "3q31l3_shake"
+        pqclean_scheme: qruov_3q31l3_shake
+        pretty_name_full: qruov3q31l3v246m87shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "3q31l10_aes"
+        pqclean_scheme: qruov_3q31l10_aes
+        pretty_name_full: qruov3q31l10v890m100aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "3q31l10_shake"
+        pqclean_scheme: qruov_3q31l10_shake
+        pretty_name_full: qruov3q31l10v890m100shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "3q127l3_aes"
+        pqclean_scheme: qruov_3q127l3_aes
+        pretty_name_full: qruov3q127l3v228m78aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "3q127l3_shake"
+        pqclean_scheme: qruov_3q127l3_shake
+        pretty_name_full: qruov3q127l3v228m78shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "5q7l10_aes"
+        pqclean_scheme: qruov_5q7l10_aes
+        pretty_name_full: qruov5q7l10v1490m190aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "5q7l10_shake"
+        pqclean_scheme: qruov_5q7l10_shake
+        pretty_name_full: qruov5q7l10v1490m190shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "5q31l3_aes"
+        pqclean_scheme: qruov_5q31l3_aes
+        pretty_name_full: qruov5q31l3v324m114aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "5q31l3_shake"
+        pqclean_scheme: qruov_5q31l3_shake
+        pretty_name_full: qruov5q31l3v324m114shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "5q31l10_aes"
+        pqclean_scheme: qruov_5q31l10_aes
+        pretty_name_full: qruov5q31l10v1120m120aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "5q31l10_shake"
+        pqclean_scheme: qruov_5q31l10_shake
+        pretty_name_full: qruov5q31l10v1120m120shake
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "5q127l3_aes"
+        pqclean_scheme: qruov_5q127l3_aes
+        pretty_name_full: qruov5q127l3v306m105aes
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "5q127l3_shake"
+        pqclean_scheme: qruov_5q127l3_shake
+        pretty_name_full: qruov5q127l3v306m105shake
+        signed_msg_order: sig_then_msg
+  -
+    name: sqisign
+    default_implementation: ref
+    upstream_location: round2_sqisign
+    schemes:
+      -
+        scheme: "lvl1"
+        pqclean_scheme: sqisign_lvl1
+        pretty_name_full: SQIsign-lvl1
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "lvl3"
+        pqclean_scheme: sqisign_lvl3
+        pretty_name_full: SQIsign-lvl3
+        signed_msg_order: sig_then_msg
+      -
+        scheme: "lvl5"
+        pqclean_scheme: sqisign_lvl5
+        pretty_name_full: SQIsign-lvl5
+        signed_msg_order: sig_then_msg

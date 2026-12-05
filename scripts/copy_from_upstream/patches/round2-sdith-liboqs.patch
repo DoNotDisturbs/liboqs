@@ -1,0 +1,1265 @@
+diff --git a/Optimized_Implementation/sdith_cat1_fast/lib/aes/aes128_ctrle_special_avx2_unix.s b/Optimized_Implementation/sdith_cat1_fast/lib/aes/aes128_ctrle_special_avx2_unix.s.inc
+similarity index 100%
+rename from Optimized_Implementation/sdith_cat1_fast/lib/aes/aes128_ctrle_special_avx2_unix.s
+rename to Optimized_Implementation/sdith_cat1_fast/lib/aes/aes128_ctrle_special_avx2_unix.s.inc
+diff --git a/Optimized_Implementation/sdith_cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s b/Optimized_Implementation/sdith_cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
+similarity index 100%
+rename from Optimized_Implementation/sdith_cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s
+rename to Optimized_Implementation/sdith_cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
+diff --git a/Optimized_Implementation/sdith_cat1_fast/lib/sha3/macros.h b/Optimized_Implementation/sdith_cat1_fast/lib/sha3/macros.h
+index 350f234..96782d3 100644
+--- a/Optimized_Implementation/sdith_cat1_fast/lib/sha3/macros.h
++++ b/Optimized_Implementation/sdith_cat1_fast/lib/sha3/macros.h
+@@ -201,7 +201,7 @@
+ 
+ /* malloc attribute */
+ #if GNUC_CHECK(11, 0)
+-#define ATTR_MALLOC(arg) __attribute__((malloc, malloc(arg)))
++#define ATTR_MALLOC(arg) __attribute__((malloc, malloc(arg))) // IGNORE memory-check
+ #elif GNUC_CHECK(2, 96) || __has_attribute(malloc)
+ #define ATTR_MALLOC(arg) __attribute__((malloc))
+ #else
+diff --git a/Optimized_Implementation/sdith_cat1_fast/src/vole_parameters.cpp b/Optimized_Implementation/sdith_cat1_fast/src/vole_parameters.c
+similarity index 100%
+rename from Optimized_Implementation/sdith_cat1_fast/src/vole_parameters.cpp
+rename to Optimized_Implementation/sdith_cat1_fast/src/vole_parameters.c
+diff --git a/Optimized_Implementation/sdith_cat1_fast/src/vole_parameters_avx2.cpp b/Optimized_Implementation/sdith_cat1_fast/src/vole_parameters_avx2.c
+similarity index 100%
+rename from Optimized_Implementation/sdith_cat1_fast/src/vole_parameters_avx2.cpp
+rename to Optimized_Implementation/sdith_cat1_fast/src/vole_parameters_avx2.c
+diff --git a/Reference_Implementation/sdith_cat1_fast/lib/sha3/macros.h b/Reference_Implementation/sdith_cat1_fast/lib/sha3/macros.h
+index 350f234..96782d3 100644
+--- a/Reference_Implementation/sdith_cat1_fast/lib/sha3/macros.h
++++ b/Reference_Implementation/sdith_cat1_fast/lib/sha3/macros.h
+@@ -201,7 +201,7 @@
+ 
+ /* malloc attribute */
+ #if GNUC_CHECK(11, 0)
+-#define ATTR_MALLOC(arg) __attribute__((malloc, malloc(arg)))
++#define ATTR_MALLOC(arg) __attribute__((malloc, malloc(arg))) // IGNORE memory-check
+ #elif GNUC_CHECK(2, 96) || __has_attribute(malloc)
+ #define ATTR_MALLOC(arg) __attribute__((malloc))
+ #else
+diff --git a/Reference_Implementation/sdith_cat1_fast/src/sdith_prng.h b/Reference_Implementation/sdith_cat1_fast/src/sdith_prng.h
+index 23b28fa..6f78506 100644
+--- a/Reference_Implementation/sdith_cat1_fast/src/sdith_prng.h
++++ b/Reference_Implementation/sdith_cat1_fast/src/sdith_prng.h
+@@ -186,7 +186,7 @@ static const rng_functions rng_cat5_rijndael256_ctrle_ref = {
+     rng_init_and_seed_ivzero_cat5_rijndael256_ctrle_ref,  //
+     rng_output_cat5_rijndael256_ctrle_ref                 //
+ };
+-#ifdef __x86_64__
++#if defined(__x86_64__) && !defined(ONLY_REF_IMPLEMENTATION)
+ static const rng_functions rng_cat1_aes128_ctrle_avx2 = {
+     rng_init_and_seed_iv_cat1_aes128_ctrle_avx2,      //
+     rng_init_and_seed_ivzero_cat1_aes128_ctrle_avx2,  //
+diff --git a/Reference_Implementation/sdith_cat1_fast/src/vole_parameters.cpp b/Reference_Implementation/sdith_cat1_fast/src/vole_parameters.c
+similarity index 100%
+rename from Reference_Implementation/sdith_cat1_fast/src/vole_parameters.cpp
+rename to Reference_Implementation/sdith_cat1_fast/src/vole_parameters.c
+diff --git a/integration/liboqs/META_Common.yml b/integration/liboqs/META_Common.yml
+new file mode 100644
+index 0000000..5af9c90
+--- /dev/null
++++ b/integration/liboqs/META_Common.yml
+@@ -0,0 +1,19 @@
++commons:
++  - name: sdith_common_ref
++    folder_name: Reference_Implementation/sdith_cat1_fast
++    preserve_folder_structure: true
++    compile_opts: -DONLY_REF_IMPLEMENTATION -DSDITH_OQS_IMPL=ref -include sdith_oqs_config.h -I${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/src -I${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/aes -I${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3 -I${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3/opt64
++    sources: src/commons.c src/commons.h src/gf128.c src/gf192.c src/gf256.c src/ggm.c src/ggm.h src/matrix_transpose_f2.c src/matrix_vector_products_f2.c src/piop_circuit.c src/rsd.c src/sdith_algebra.h src/sdith_arithmetic.h src/sdith_piop_circuits.h src/sdith_prng.c src/sdith_prng.h src/sdith_prng_private.h src/sdith_rsd.h src/sdith_signature.c src/sdith_signature.h src/sdith_signature_parameters.c src/sdith_vole_to_piop.h src/vole_expansion.c src/vole_generation.h src/vole_parameters.c src/vole_parameters.h src/vole_private.h src/vole_to_piop.c lib/aes/rijndael256.c lib/aes/rijndael256.h lib/aes/aes_ansi_ref.c lib/aes/aes_ansi_ref.h lib/aes/aes128_ctrle.h lib/aes/aes128_ctrle_ref.c lib/aes/aes128_ctrle_special_ref.c lib/aes/aes128_ctrle_generics.impl.h lib/aes/rijndael256_ctrle.h lib/aes/rijndael256_ctrle_generics.impl.h lib/aes/rijndael256_ctrle_ref.c lib/aes/rijndael256_ctrle_special_ref.c lib/sha3/KeccakHash.c lib/sha3/KeccakHash.h lib/sha3/KeccakSponge.c lib/sha3/KeccakSponge.h lib/sha3/KeccakSponge.inc lib/sha3/KeccakSpongetimes4.c lib/sha3/KeccakSpongetimes4.h lib/sha3/KeccakSpongetimes4.inc lib/sha3/KeccakHashtimes4.c lib/sha3/KeccakHashtimes4.h lib/sha3/align.h lib/sha3/brg_endian.h lib/sha3/config.h lib/sha3/endian_compat.h lib/sha3/macros.h lib/sha3/s390_cpacf.h lib/sha3/SnP-Relaned.h lib/sha3/opt64/KeccakP-1600-64.macros lib/sha3/opt64/KeccakP-1600-SnP.h lib/sha3/opt64/KeccakP-1600-opt64-config.h lib/sha3/opt64/KeccakP-1600-opt64.c lib/sha3/opt64/KeccakP-1600-times4-SnP.h lib/sha3/opt64/KeccakP-1600-times4-on1.c lib/sha3/opt64/KeccakP-1600-unrolling.macros lib/sha3/opt64/PlSnP-Fallback.inc ../../integration/liboqs/sdith_oqs_config.h
++  - name: sdith_common_avx2
++    folder_name: Optimized_Implementation/sdith_cat1_fast
++    preserve_folder_structure: true
++    compile_opts: -Wno-psabi -DSDITH_OQS_IMPL=avx2 -include sdith_oqs_config.h -I${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/src -I${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/aes -I${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3 -I${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3/avx2
++    sources: src/commons.c src/commons.h src/gf128.c src/gf192.c src/gf256.c src/ggm.c src/ggm.h src/matrix_transpose_f2.c src/matrix_vector_products_f2.c src/piop_circuit.c src/rsd.c src/sdith_algebra.h src/sdith_arithmetic.h src/sdith_piop_circuits.h src/sdith_prng.c src/sdith_prng.h src/sdith_prng_private.h src/sdith_rsd.h src/sdith_signature.c src/sdith_signature.h src/sdith_signature_parameters.c src/sdith_vole_to_piop.h src/vole_expansion.c src/vole_generation.h src/vole_parameters.c src/vole_parameters.h src/vole_private.h src/vole_to_piop.c src/gf128_avx2.c src/gf192_avx2.c src/gf256_avx2.c src/matrix_vector_products_f2_avx2.c src/sdith_prng_avx2.c src/vole_parameters_avx2.c lib/aes/rijndael256.c lib/aes/rijndael256.h lib/aes/aes_ansi_ref.c lib/aes/aes_ansi_ref.h lib/aes/aes128_ctrle.h lib/aes/aes128_ctrle_ref.c lib/aes/aes128_ctrle_special_ref.c lib/aes/aes128_ctrle_generics.impl.h lib/aes/rijndael256_ctrle.h lib/aes/rijndael256_ctrle_generics.impl.h lib/aes/rijndael256_ctrle_ref.c lib/aes/rijndael256_ctrle_special_ref.c lib/aes/rijndael256_avx.c lib/aes/rijndael256_avx.h lib/aes/aes128_ctrle_special_avx2_unix.s.inc lib/aes/aes128_ctrle_avx2.c lib/aes/rijndael256_ctrle_avx2.c lib/sha3/KeccakHash.c lib/sha3/KeccakHash.h lib/sha3/KeccakSponge.c lib/sha3/KeccakSponge.h lib/sha3/KeccakSponge.inc lib/sha3/KeccakSpongetimes4.c lib/sha3/KeccakSpongetimes4.h lib/sha3/KeccakSpongetimes4.inc lib/sha3/KeccakHashtimes4.c lib/sha3/KeccakHashtimes4.h lib/sha3/align.h lib/sha3/brg_endian.h lib/sha3/config.h lib/sha3/endian_compat.h lib/sha3/macros.h lib/sha3/s390_cpacf.h lib/sha3/SnP-Relaned.h lib/sha3/avx2/KeccakP-1600-AVX2.s.inc lib/sha3/avx2/KeccakP-1600-SnP.h lib/sha3/avx2/KeccakP-1600-times4-SIMD256.c lib/sha3/avx2/KeccakP-1600-times4-SnP.h lib/sha3/avx2/KeccakP-1600-unrolling.macros lib/sha3/avx2/SIMD256-config.h ../../integration/liboqs/sdith_oqs_config.h ../../integration/liboqs/sdith_keccak_avx2.S ../../integration/liboqs/sdith_aes128_avx2.S
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
+diff --git a/integration/liboqs/SDitH-CAT1-FAST_META.yml b/integration/liboqs/SDitH-CAT1-FAST_META.yml
+new file mode 100644
+index 0000000..001c30c
+--- /dev/null
++++ b/integration/liboqs/SDitH-CAT1-FAST_META.yml
+@@ -0,0 +1,51 @@
++name: SDitH-CAT1-FAST
++type: signature
++claimed-nist-level: 1
++length-public-key: 70
++length-secret-key: 163
++length-signature: 4484
++nistkat-sha256: b9b70551f23f5d09db13f0f45ba8c93e36ed01804ecb25ab9c9ac4ad051f8880
++principal-submitters:
++  - Carlos Aguilar Melchor
++  - Slim Bettaieb
++  - Loïc Bidoux
++  - Thibauld Feneuil
++  - Philippe Gaborit
++  - Nicolas Gama
++  - Shay Gueron
++  - James Howe
++  - Andreas Hülsing
++  - David Joseph
++  - Antoine Joux
++  - Mukul Kulkarni
++  - Edoardo Persichetti
++  - Tovohery H. Randrianarisoa
++  - Matthieu Rivain
++  - Dongze Yue
++implementations:
++  - name: ref
++    version: round2
++    folder_name: Reference_Implementation/sdith_cat1_fast
++    compile_opts: -DONLY_REF_IMPLEMENTATION -DSDITH_OQS_IMPL=ref -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3/opt64 -DSDITH_OQS_SET=cat1_fast -DSDITH_OQS_PARAMS=CAT1_FAST_PARAMETERS
++    signature_keypair: sdith_oqs_ref_cat1_fast_keypair
++    signature_signature: sdith_oqs_ref_cat1_fast_signature
++    signature_verify: sdith_oqs_ref_cat1_fast_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_ref
++  - name: avx2
++    version: round2
++    folder_name: Optimized_Implementation/sdith_cat1_fast
++    compile_opts: -Wno-psabi -DSDITH_OQS_IMPL=avx2 -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3/avx2 -DSDITH_OQS_SET=cat1_fast -DSDITH_OQS_PARAMS=CAT1_FAST_PARAMETERS
++    signature_keypair: sdith_oqs_avx2_cat1_fast_keypair
++    signature_signature: sdith_oqs_avx2_cat1_fast_signature
++    signature_verify: sdith_oqs_avx2_cat1_fast_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_avx2
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
+diff --git a/integration/liboqs/SDitH-CAT1-SHORT_META.yml b/integration/liboqs/SDitH-CAT1-SHORT_META.yml
+new file mode 100644
+index 0000000..3125567
+--- /dev/null
++++ b/integration/liboqs/SDitH-CAT1-SHORT_META.yml
+@@ -0,0 +1,51 @@
++name: SDitH-CAT1-SHORT
++type: signature
++claimed-nist-level: 1
++length-public-key: 70
++length-secret-key: 163
++length-signature: 3705
++nistkat-sha256: 0b1d2960a744c8fa55418d130d235e9fc90e7f57bbb035d50e5fd9447176f313
++principal-submitters:
++  - Carlos Aguilar Melchor
++  - Slim Bettaieb
++  - Loïc Bidoux
++  - Thibauld Feneuil
++  - Philippe Gaborit
++  - Nicolas Gama
++  - Shay Gueron
++  - James Howe
++  - Andreas Hülsing
++  - David Joseph
++  - Antoine Joux
++  - Mukul Kulkarni
++  - Edoardo Persichetti
++  - Tovohery H. Randrianarisoa
++  - Matthieu Rivain
++  - Dongze Yue
++implementations:
++  - name: ref
++    version: round2
++    folder_name: Reference_Implementation/sdith_cat1_fast
++    compile_opts: -DONLY_REF_IMPLEMENTATION -DSDITH_OQS_IMPL=ref -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3/opt64 -DSDITH_OQS_SET=cat1_short -DSDITH_OQS_PARAMS=CAT1_SHORT_PARAMETERS
++    signature_keypair: sdith_oqs_ref_cat1_short_keypair
++    signature_signature: sdith_oqs_ref_cat1_short_signature
++    signature_verify: sdith_oqs_ref_cat1_short_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_ref
++  - name: avx2
++    version: round2
++    folder_name: Optimized_Implementation/sdith_cat1_fast
++    compile_opts: -Wno-psabi -DSDITH_OQS_IMPL=avx2 -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3/avx2 -DSDITH_OQS_SET=cat1_short -DSDITH_OQS_PARAMS=CAT1_SHORT_PARAMETERS
++    signature_keypair: sdith_oqs_avx2_cat1_short_keypair
++    signature_signature: sdith_oqs_avx2_cat1_short_signature
++    signature_verify: sdith_oqs_avx2_cat1_short_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_avx2
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
+diff --git a/integration/liboqs/SDitH-CAT3-FAST_META.yml b/integration/liboqs/SDitH-CAT3-FAST_META.yml
+new file mode 100644
+index 0000000..5459c6e
+--- /dev/null
++++ b/integration/liboqs/SDitH-CAT3-FAST_META.yml
+@@ -0,0 +1,51 @@
++name: SDitH-CAT3-FAST
++type: signature
++claimed-nist-level: 3
++length-public-key: 98
++length-secret-key: 232
++length-signature: 9916
++nistkat-sha256: f7a4a9db1fa7e673f00c364e93178b215d5c851080d9ac4fe849ff354136d080
++principal-submitters:
++  - Carlos Aguilar Melchor
++  - Slim Bettaieb
++  - Loïc Bidoux
++  - Thibauld Feneuil
++  - Philippe Gaborit
++  - Nicolas Gama
++  - Shay Gueron
++  - James Howe
++  - Andreas Hülsing
++  - David Joseph
++  - Antoine Joux
++  - Mukul Kulkarni
++  - Edoardo Persichetti
++  - Tovohery H. Randrianarisoa
++  - Matthieu Rivain
++  - Dongze Yue
++implementations:
++  - name: ref
++    version: round2
++    folder_name: Reference_Implementation/sdith_cat1_fast
++    compile_opts: -DONLY_REF_IMPLEMENTATION -DSDITH_OQS_IMPL=ref -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3/opt64 -DSDITH_OQS_SET=cat3_fast -DSDITH_OQS_PARAMS=CAT3_FAST_PARAMETERS
++    signature_keypair: sdith_oqs_ref_cat3_fast_keypair
++    signature_signature: sdith_oqs_ref_cat3_fast_signature
++    signature_verify: sdith_oqs_ref_cat3_fast_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_ref
++  - name: avx2
++    version: round2
++    folder_name: Optimized_Implementation/sdith_cat1_fast
++    compile_opts: -Wno-psabi -DSDITH_OQS_IMPL=avx2 -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3/avx2 -DSDITH_OQS_SET=cat3_fast -DSDITH_OQS_PARAMS=CAT3_FAST_PARAMETERS
++    signature_keypair: sdith_oqs_avx2_cat3_fast_keypair
++    signature_signature: sdith_oqs_avx2_cat3_fast_signature
++    signature_verify: sdith_oqs_avx2_cat3_fast_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_avx2
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
+diff --git a/integration/liboqs/SDitH-CAT3-SHORT_META.yml b/integration/liboqs/SDitH-CAT3-SHORT_META.yml
+new file mode 100644
+index 0000000..1fd62d9
+--- /dev/null
++++ b/integration/liboqs/SDitH-CAT3-SHORT_META.yml
+@@ -0,0 +1,51 @@
++name: SDitH-CAT3-SHORT
++type: signature
++claimed-nist-level: 3
++length-public-key: 98
++length-secret-key: 232
++length-signature: 7964
++nistkat-sha256: f84c1cf5c5306cdaf9e1ab2d84fc0bb0c66c50dcc9a7295def4d92f70c9f3a45
++principal-submitters:
++  - Carlos Aguilar Melchor
++  - Slim Bettaieb
++  - Loïc Bidoux
++  - Thibauld Feneuil
++  - Philippe Gaborit
++  - Nicolas Gama
++  - Shay Gueron
++  - James Howe
++  - Andreas Hülsing
++  - David Joseph
++  - Antoine Joux
++  - Mukul Kulkarni
++  - Edoardo Persichetti
++  - Tovohery H. Randrianarisoa
++  - Matthieu Rivain
++  - Dongze Yue
++implementations:
++  - name: ref
++    version: round2
++    folder_name: Reference_Implementation/sdith_cat1_fast
++    compile_opts: -DONLY_REF_IMPLEMENTATION -DSDITH_OQS_IMPL=ref -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3/opt64 -DSDITH_OQS_SET=cat3_short -DSDITH_OQS_PARAMS=CAT3_SHORT_PARAMETERS
++    signature_keypair: sdith_oqs_ref_cat3_short_keypair
++    signature_signature: sdith_oqs_ref_cat3_short_signature
++    signature_verify: sdith_oqs_ref_cat3_short_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_ref
++  - name: avx2
++    version: round2
++    folder_name: Optimized_Implementation/sdith_cat1_fast
++    compile_opts: -Wno-psabi -DSDITH_OQS_IMPL=avx2 -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3/avx2 -DSDITH_OQS_SET=cat3_short -DSDITH_OQS_PARAMS=CAT3_SHORT_PARAMETERS
++    signature_keypair: sdith_oqs_avx2_cat3_short_keypair
++    signature_signature: sdith_oqs_avx2_cat3_short_signature
++    signature_verify: sdith_oqs_avx2_cat3_short_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_avx2
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
+diff --git a/integration/liboqs/SDitH-CAT5-FAST_META.yml b/integration/liboqs/SDitH-CAT5-FAST_META.yml
+new file mode 100644
+index 0000000..6f3f2ff
+--- /dev/null
++++ b/integration/liboqs/SDitH-CAT5-FAST_META.yml
+@@ -0,0 +1,51 @@
++name: SDitH-CAT5-FAST
++type: signature
++claimed-nist-level: 5
++length-public-key: 132
++length-secret-key: 307
++length-signature: 17540
++nistkat-sha256: ad0a105ce880c14a8f06d63bf6bf419ec4b7cd79c56f7c64a6931edc29ec251c
++principal-submitters:
++  - Carlos Aguilar Melchor
++  - Slim Bettaieb
++  - Loïc Bidoux
++  - Thibauld Feneuil
++  - Philippe Gaborit
++  - Nicolas Gama
++  - Shay Gueron
++  - James Howe
++  - Andreas Hülsing
++  - David Joseph
++  - Antoine Joux
++  - Mukul Kulkarni
++  - Edoardo Persichetti
++  - Tovohery H. Randrianarisoa
++  - Matthieu Rivain
++  - Dongze Yue
++implementations:
++  - name: ref
++    version: round2
++    folder_name: Reference_Implementation/sdith_cat1_fast
++    compile_opts: -DONLY_REF_IMPLEMENTATION -DSDITH_OQS_IMPL=ref -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3/opt64 -DSDITH_OQS_SET=cat5_fast -DSDITH_OQS_PARAMS=CAT5_FAST_PARAMETERS
++    signature_keypair: sdith_oqs_ref_cat5_fast_keypair
++    signature_signature: sdith_oqs_ref_cat5_fast_signature
++    signature_verify: sdith_oqs_ref_cat5_fast_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_ref
++  - name: avx2
++    version: round2
++    folder_name: Optimized_Implementation/sdith_cat1_fast
++    compile_opts: -Wno-psabi -DSDITH_OQS_IMPL=avx2 -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3/avx2 -DSDITH_OQS_SET=cat5_fast -DSDITH_OQS_PARAMS=CAT5_FAST_PARAMETERS
++    signature_keypair: sdith_oqs_avx2_cat5_fast_keypair
++    signature_signature: sdith_oqs_avx2_cat5_fast_signature
++    signature_verify: sdith_oqs_avx2_cat5_fast_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_avx2
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
+diff --git a/integration/liboqs/SDitH-CAT5-SHORT_META.yml b/integration/liboqs/SDitH-CAT5-SHORT_META.yml
+new file mode 100644
+index 0000000..b723792
+--- /dev/null
++++ b/integration/liboqs/SDitH-CAT5-SHORT_META.yml
+@@ -0,0 +1,51 @@
++name: SDitH-CAT5-SHORT
++type: signature
++claimed-nist-level: 5
++length-public-key: 132
++length-secret-key: 307
++length-signature: 14121
++nistkat-sha256: 84d762faf3696e84bb70541e32acace135798f8dd75c6060a69ff5aa2f31cff9
++principal-submitters:
++  - Carlos Aguilar Melchor
++  - Slim Bettaieb
++  - Loïc Bidoux
++  - Thibauld Feneuil
++  - Philippe Gaborit
++  - Nicolas Gama
++  - Shay Gueron
++  - James Howe
++  - Andreas Hülsing
++  - David Joseph
++  - Antoine Joux
++  - Mukul Kulkarni
++  - Edoardo Persichetti
++  - Tovohery H. Randrianarisoa
++  - Matthieu Rivain
++  - Dongze Yue
++implementations:
++  - name: ref
++    version: round2
++    folder_name: Reference_Implementation/sdith_cat1_fast
++    compile_opts: -DONLY_REF_IMPLEMENTATION -DSDITH_OQS_IMPL=ref -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_ref/lib/sha3/opt64 -DSDITH_OQS_SET=cat5_short -DSDITH_OQS_PARAMS=CAT5_SHORT_PARAMETERS
++    signature_keypair: sdith_oqs_ref_cat5_short_keypair
++    signature_signature: sdith_oqs_ref_cat5_short_signature
++    signature_verify: sdith_oqs_ref_cat5_short_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_ref
++  - name: avx2
++    version: round2
++    folder_name: Optimized_Implementation/sdith_cat1_fast
++    compile_opts: -Wno-psabi -DSDITH_OQS_IMPL=avx2 -include sdith_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/src -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/aes -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3 -iquote${CMAKE_CURRENT_LIST_DIR}/round2_sdith_sdith_common_avx2/lib/sha3/avx2 -DSDITH_OQS_SET=cat5_short -DSDITH_OQS_PARAMS=CAT5_SHORT_PARAMETERS
++    signature_keypair: sdith_oqs_avx2_cat5_short_keypair
++    signature_signature: sdith_oqs_avx2_cat5_short_signature
++    signature_verify: sdith_oqs_avx2_cat5_short_verify
++    sources: ../../integration/liboqs/sdith_oqs.c ../../integration/liboqs/sdith_oqs_config.h
++    common_dep: sdith_common_avx2
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
+diff --git a/integration/liboqs/sdith_aes128_avx2.S b/integration/liboqs/sdith_aes128_avx2.S
+new file mode 100644
+index 0000000..28d9646
+--- /dev/null
++++ b/integration/liboqs/sdith_aes128_avx2.S
+@@ -0,0 +1,9 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs wrapper around the AES-128 CTR AVX2/AES-NI assembly shipped in the SDitH
++// optimized implementation (lib/aes/aes128_ctrle_special_avx2_unix.s, renamed to
++// aes128_ctrle_special_avx2_unix.s.inc by the liboqs integration patch so that it is
++// only assembled through this file). Assembling it through the C preprocessor lets the
++// symbol prefixes of sdith_oqs_config.h (force-included) apply to the assembly as well.
++
++#include "aes128_ctrle_special_avx2_unix.s.inc"
+diff --git a/integration/liboqs/sdith_keccak_avx2.S b/integration/liboqs/sdith_keccak_avx2.S
+new file mode 100644
+index 0000000..e1330b0
+--- /dev/null
++++ b/integration/liboqs/sdith_keccak_avx2.S
+@@ -0,0 +1,9 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs wrapper around the XKCP AVX2 Keccak-p[1600] assembly shipped in the SDitH
++// optimized implementation (lib/sha3/avx2/KeccakP-1600-AVX2.s, renamed to
++// KeccakP-1600-AVX2.s.inc by the liboqs integration patch so that it is only
++// assembled through this file). Assembling it through the C preprocessor lets the
++// symbol prefixes of sdith_oqs_config.h (force-included) apply to the assembly as well.
++
++#include "KeccakP-1600-AVX2.s.inc"
+diff --git a/integration/liboqs/sdith_oqs.c b/integration/liboqs/sdith_oqs.c
+new file mode 100644
+index 0000000..5c881dc
+--- /dev/null
++++ b/integration/liboqs/sdith_oqs.c
+@@ -0,0 +1,70 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for SDitH: exposes one parameter set (selected at compile time
++// through SDITH_OQS_PARAMS / SDITH_OQS_SET) with the detached NIST-style signature
++// API expected by liboqs. Mirrors generator/sign.c of the NIST package (same
++// randomness consumption, hence identical KATs), but without message copies.
++
++#include <stdint.h>
++#include <stdlib.h>
++
++#include <oqs/oqs.h>
++
++#include "sdith_signature.h"
++
++#define SDITH_OQS_PASTE5(a, b, c, d, e) a##b##c##d##e
++#define SDITH_OQS_XPASTE5(a, b, c, d, e) SDITH_OQS_PASTE5(a, b, c, d, e)
++#define SDITH_OQS_API(fn) SDITH_OQS_XPASTE5(sdith_oqs_, SDITH_OQS_IMPL, _, SDITH_OQS_SET, _##fn)
++
++int SDITH_OQS_API(keypair)(uint8_t *pk, uint8_t *sk);
++int SDITH_OQS_API(signature)(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int SDITH_OQS_API(verify)(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int SDITH_OQS_API(keypair)(uint8_t *pk, uint8_t *sk) {
++	const uint64_t entropy_bytes = sdith_keygen_entropy_bytes(&SDITH_OQS_PARAMS);
++	const uint64_t tmp_bytes = sdith_keygen_tmp_bytes(&SDITH_OQS_PARAMS);
++	uint8_t *entropy = OQS_MEM_malloc(entropy_bytes);
++	uint8_t *tmp_space = OQS_MEM_malloc(tmp_bytes);
++	if (entropy == NULL || tmp_space == NULL) {
++		OQS_MEM_secure_free(entropy, entropy_bytes);
++		OQS_MEM_secure_free(tmp_space, tmp_bytes);
++		return -1;
++	}
++	OQS_randombytes(entropy, entropy_bytes);
++	sdith_keygen(&SDITH_OQS_PARAMS, sk, pk, entropy, tmp_space);
++	OQS_MEM_secure_free(tmp_space, tmp_bytes);
++	OQS_MEM_secure_free(entropy, entropy_bytes);
++	return 0;
++}
++
++int SDITH_OQS_API(signature)(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	const uint64_t entropy_bytes = sdith_signature_entropy_bytes(&SDITH_OQS_PARAMS);
++	const uint64_t tmp_bytes = sdith_signature_tmp_bytes(&SDITH_OQS_PARAMS);
++	uint8_t *entropy = OQS_MEM_malloc(entropy_bytes);
++	uint8_t *tmp_space = OQS_MEM_malloc(tmp_bytes);
++	if (entropy == NULL || tmp_space == NULL) {
++		OQS_MEM_secure_free(entropy, entropy_bytes);
++		OQS_MEM_secure_free(tmp_space, tmp_bytes);
++		return -1;
++	}
++	OQS_randombytes(entropy, entropy_bytes);
++	sdith_sign(&SDITH_OQS_PARAMS, sig, m, mlen, sk, entropy, tmp_space);
++	*siglen = sdith_signature_bytes(&SDITH_OQS_PARAMS);
++	OQS_MEM_secure_free(tmp_space, tmp_bytes);
++	OQS_MEM_secure_free(entropy, entropy_bytes);
++	return 0;
++}
++
++int SDITH_OQS_API(verify)(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	if (siglen != sdith_signature_bytes(&SDITH_OQS_PARAMS)) {
++		return -1;
++	}
++	const uint64_t tmp_bytes = sdith_verify_tmp_bytes(&SDITH_OQS_PARAMS);
++	uint8_t *tmp_space = OQS_MEM_malloc(tmp_bytes);
++	if (tmp_space == NULL) {
++		return -1;
++	}
++	uint8_t res = sdith_verify(&SDITH_OQS_PARAMS, sig, m, mlen, pk, tmp_space);
++	OQS_MEM_insecure_free(tmp_space);
++	return res ? 0 : -1;
++}
+diff --git a/integration/liboqs/sdith_oqs_config.h b/integration/liboqs/sdith_oqs_config.h
+new file mode 100644
+index 0000000..63f4075
+--- /dev/null
++++ b/integration/liboqs/sdith_oqs_config.h
+@@ -0,0 +1,727 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs integration of the SDitH Round-2 (v2) implementations.
++// Force-included (-include sdith_oqs_config.h) into every SDitH translation unit
++// (C and assembly) built inside liboqs. liboqs builds the SDitH library twice --
++// once from Reference_Implementation (impl "ref", -DSDITH_OQS_IMPL=ref) and once from
++// Optimized_Implementation (impl "avx2", -DSDITH_OQS_IMPL=avx2) -- so every global
++// symbol is prefixed with sdith_<impl>_ to keep both copies (and the rest of
++// liboqs, which has its own XKCP Keccak) apart.
++
++#ifndef SDITH_OQS_CONFIG_H
++#define SDITH_OQS_CONFIG_H
++
++#if !defined(SDITH_OQS_IMPL)
++#error "SDITH_OQS_IMPL must be defined (ref or avx2)"
++#endif
++#define SDITH_OQS_PASTE3(a, b, c) a##b##c
++#define SDITH_OQS_XPASTE3(a, b, c) SDITH_OQS_PASTE3(a, b, c)
++#define SDITH_OQS_NS(s) SDITH_OQS_XPASTE3(sdith_, SDITH_OQS_IMPL, _##s)
++
++/* global symbols of the reference build (Reference_Implementation, -DONLY_REF_IMPLEMENTATION) */
++#if defined(ONLY_REF_IMPLEMENTATION)
++#define CAT1_FAST_PARAMETERS SDITH_OQS_NS(CAT1_FAST_PARAMETERS)
++#define CAT1_SHORT_PARAMETERS SDITH_OQS_NS(CAT1_SHORT_PARAMETERS)
++#define CAT3_FAST_PARAMETERS SDITH_OQS_NS(CAT3_FAST_PARAMETERS)
++#define CAT3_SHORT_PARAMETERS SDITH_OQS_NS(CAT3_SHORT_PARAMETERS)
++#define CAT5_FAST_PARAMETERS SDITH_OQS_NS(CAT5_FAST_PARAMETERS)
++#define CAT5_SHORT_PARAMETERS SDITH_OQS_NS(CAT5_SHORT_PARAMETERS)
++#define FLAMBDA_2P32 SDITH_OQS_NS(FLAMBDA_2P32)
++#define GF128_ONE SDITH_OQS_NS(GF128_ONE)
++#define GF128_ZERO SDITH_OQS_NS(GF128_ZERO)
++#define GF192_ONE SDITH_OQS_NS(GF192_ONE)
++#define GF192_ZERO SDITH_OQS_NS(GF192_ZERO)
++#define GF256_ONE SDITH_OQS_NS(GF256_ONE)
++#define GF256_ZERO SDITH_OQS_NS(GF256_ZERO)
++#define HASH_AUX_PREFIX SDITH_OQS_NS(HASH_AUX_PREFIX)
++#define HASH_BAVC_PREFIX SDITH_OQS_NS(HASH_BAVC_PREFIX)
++#define HASH_LINES_PREFIX SDITH_OQS_NS(HASH_LINES_PREFIX)
++#define HASH_PIOP_PREFIX SDITH_OQS_NS(HASH_PIOP_PREFIX)
++#define KeccakF1600_FastLoop_Absorb SDITH_OQS_NS(KeccakF1600_FastLoop_Absorb)
++#define KeccakP1600_12rounds_FastLoop_Absorb SDITH_OQS_NS(KeccakP1600_12rounds_FastLoop_Absorb)
++#define KeccakP1600_AddBytes SDITH_OQS_NS(KeccakP1600_AddBytes)
++#define KeccakP1600_AddBytesInLane SDITH_OQS_NS(KeccakP1600_AddBytesInLane)
++#define KeccakP1600_AddLanes SDITH_OQS_NS(KeccakP1600_AddLanes)
++#define KeccakP1600_ExtractAndAddBytes SDITH_OQS_NS(KeccakP1600_ExtractAndAddBytes)
++#define KeccakP1600_ExtractAndAddBytesInLane SDITH_OQS_NS(KeccakP1600_ExtractAndAddBytesInLane)
++#define KeccakP1600_ExtractAndAddLanes SDITH_OQS_NS(KeccakP1600_ExtractAndAddLanes)
++#define KeccakP1600_ExtractBytes SDITH_OQS_NS(KeccakP1600_ExtractBytes)
++#define KeccakP1600_ExtractBytesInLane SDITH_OQS_NS(KeccakP1600_ExtractBytesInLane)
++#define KeccakP1600_ExtractLanes SDITH_OQS_NS(KeccakP1600_ExtractLanes)
++#define KeccakP1600_Initialize SDITH_OQS_NS(KeccakP1600_Initialize)
++#define KeccakP1600_OverwriteBytes SDITH_OQS_NS(KeccakP1600_OverwriteBytes)
++#define KeccakP1600_OverwriteBytesInLane SDITH_OQS_NS(KeccakP1600_OverwriteBytesInLane)
++#define KeccakP1600_OverwriteLanes SDITH_OQS_NS(KeccakP1600_OverwriteLanes)
++#define KeccakP1600_OverwriteWithZeroes SDITH_OQS_NS(KeccakP1600_OverwriteWithZeroes)
++#define KeccakP1600_Permute_12rounds SDITH_OQS_NS(KeccakP1600_Permute_12rounds)
++#define KeccakP1600_Permute_24rounds SDITH_OQS_NS(KeccakP1600_Permute_24rounds)
++#define KeccakP1600_Permute_Nrounds SDITH_OQS_NS(KeccakP1600_Permute_Nrounds)
++#define KeccakP1600times4_AddByte SDITH_OQS_NS(KeccakP1600times4_AddByte)
++#define KeccakP1600times4_AddBytes SDITH_OQS_NS(KeccakP1600times4_AddBytes)
++#define KeccakP1600times4_AddLanesAll SDITH_OQS_NS(KeccakP1600times4_AddLanesAll)
++#define KeccakP1600times4_ExtractAndAddBytes SDITH_OQS_NS(KeccakP1600times4_ExtractAndAddBytes)
++#define KeccakP1600times4_ExtractAndAddLanesAll SDITH_OQS_NS(KeccakP1600times4_ExtractAndAddLanesAll)
++#define KeccakP1600times4_ExtractBytes SDITH_OQS_NS(KeccakP1600times4_ExtractBytes)
++#define KeccakP1600times4_ExtractLanesAll SDITH_OQS_NS(KeccakP1600times4_ExtractLanesAll)
++#define KeccakP1600times4_InitializeAll SDITH_OQS_NS(KeccakP1600times4_InitializeAll)
++#define KeccakP1600times4_OverwriteBytes SDITH_OQS_NS(KeccakP1600times4_OverwriteBytes)
++#define KeccakP1600times4_OverwriteLanesAll SDITH_OQS_NS(KeccakP1600times4_OverwriteLanesAll)
++#define KeccakP1600times4_OverwriteWithZeroes SDITH_OQS_NS(KeccakP1600times4_OverwriteWithZeroes)
++#define KeccakP1600times4_PermuteAll_12rounds SDITH_OQS_NS(KeccakP1600times4_PermuteAll_12rounds)
++#define KeccakP1600times4_PermuteAll_24rounds SDITH_OQS_NS(KeccakP1600times4_PermuteAll_24rounds)
++#define KeccakP1600times4_PermuteAll_4rounds SDITH_OQS_NS(KeccakP1600times4_PermuteAll_4rounds)
++#define KeccakP1600times4_PermuteAll_6rounds SDITH_OQS_NS(KeccakP1600times4_PermuteAll_6rounds)
++#define KeccakP1600times4_StaticInitialize SDITH_OQS_NS(KeccakP1600times4_StaticInitialize)
++#define KeccakWidth1600_12rounds_Sponge SDITH_OQS_NS(KeccakWidth1600_12rounds_Sponge)
++#define KeccakWidth1600_12rounds_SpongeAbsorb SDITH_OQS_NS(KeccakWidth1600_12rounds_SpongeAbsorb)
++#define KeccakWidth1600_12rounds_SpongeAbsorbLastFewBits SDITH_OQS_NS(KeccakWidth1600_12rounds_SpongeAbsorbLastFewBits)
++#define KeccakWidth1600_12rounds_SpongeInitialize SDITH_OQS_NS(KeccakWidth1600_12rounds_SpongeInitialize)
++#define KeccakWidth1600_12rounds_SpongeSqueeze SDITH_OQS_NS(KeccakWidth1600_12rounds_SpongeSqueeze)
++#define KeccakWidth1600_Sponge SDITH_OQS_NS(KeccakWidth1600_Sponge)
++#define KeccakWidth1600_SpongeAbsorb SDITH_OQS_NS(KeccakWidth1600_SpongeAbsorb)
++#define KeccakWidth1600_SpongeAbsorbLastFewBits SDITH_OQS_NS(KeccakWidth1600_SpongeAbsorbLastFewBits)
++#define KeccakWidth1600_SpongeInitialize SDITH_OQS_NS(KeccakWidth1600_SpongeInitialize)
++#define KeccakWidth1600_SpongeSqueeze SDITH_OQS_NS(KeccakWidth1600_SpongeSqueeze)
++#define KeccakWidth1600times4_SpongeAbsorb SDITH_OQS_NS(KeccakWidth1600times4_SpongeAbsorb)
++#define KeccakWidth1600times4_SpongeAbsorbLastFewBits SDITH_OQS_NS(KeccakWidth1600times4_SpongeAbsorbLastFewBits)
++#define KeccakWidth1600times4_SpongeInitialize SDITH_OQS_NS(KeccakWidth1600times4_SpongeInitialize)
++#define KeccakWidth1600times4_SpongeSqueeze SDITH_OQS_NS(KeccakWidth1600times4_SpongeSqueeze)
++#define Keccak_HashFinal SDITH_OQS_NS(Keccak_HashFinal)
++#define Keccak_HashFinaltimes4 SDITH_OQS_NS(Keccak_HashFinaltimes4)
++#define Keccak_HashInitialize SDITH_OQS_NS(Keccak_HashInitialize)
++#define Keccak_HashInitializetimes4 SDITH_OQS_NS(Keccak_HashInitializetimes4)
++#define Keccak_HashSqueeze SDITH_OQS_NS(Keccak_HashSqueeze)
++#define Keccak_HashSqueezetimes4 SDITH_OQS_NS(Keccak_HashSqueezetimes4)
++#define Keccak_HashUpdate SDITH_OQS_NS(Keccak_HashUpdate)
++#define Keccak_HashUpdatetimes4 SDITH_OQS_NS(Keccak_HashUpdatetimes4)
++#define PROOFOW_CTR_REVEALED_BYTES SDITH_OQS_NS(PROOFOW_CTR_REVEALED_BYTES)
++#define aes128_ctrle_encrypt_nblocks_ref SDITH_OQS_NS(aes128_ctrle_encrypt_nblocks_ref)
++#define aes128_ctrle_get_bytes_ref SDITH_OQS_NS(aes128_ctrle_get_bytes_ref)
++#define aes128_ctrle_init_key_iv_ref SDITH_OQS_NS(aes128_ctrle_init_key_iv_ref)
++#define aes128_ctrle_init_key_ivzero_ref SDITH_OQS_NS(aes128_ctrle_init_key_ivzero_ref)
++#define aes128_ctrle_oneshot_encrypt_2blocks_ref SDITH_OQS_NS(aes128_ctrle_oneshot_encrypt_2blocks_ref)
++#define aes128_ctrle_seek_ref SDITH_OQS_NS(aes128_ctrle_seek_ref)
++#define aes128_ctrle_set_key_ref SDITH_OQS_NS(aes128_ctrle_set_key_ref)
++#define aes128_encrypt_1block_ref SDITH_OQS_NS(aes128_encrypt_1block_ref)
++#define aes128_set_key_ref SDITH_OQS_NS(aes128_set_key_ref)
++#define binval_of SDITH_OQS_NS(binval_of)
++#define bit_of SDITH_OQS_NS(bit_of)
++#define bitmat_get_value SDITH_OQS_NS(bitmat_get_value)
++#define bitvec_is_zero_nonct SDITH_OQS_NS(bitvec_is_zero_nonct)
++#define bitvec_xor_ref SDITH_OQS_NS(bitvec_xor_ref)
++#define bitvec_xor_to_ref SDITH_OQS_NS(bitvec_xor_to_ref)
++#define both_vole_consistency_check_matrix SDITH_OQS_NS(both_vole_consistency_check_matrix)
++#define bytes_of_full_ggm_tree SDITH_OQS_NS(bytes_of_full_ggm_tree)
++#define bytes_of_ggm_multi_sibling_tree SDITH_OQS_NS(bytes_of_ggm_multi_sibling_tree)
++#define ceil_log2i SDITH_OQS_NS(ceil_log2i)
++#define compute_extended_parameters SDITH_OQS_NS(compute_extended_parameters)
++#define compute_rsd_codim SDITH_OQS_NS(compute_rsd_codim)
++#define delta1_from_delta0_ref SDITH_OQS_NS(delta1_from_delta0_ref)
++#define delta2_from_delta1_ref SDITH_OQS_NS(delta2_from_delta1_ref)
++#define estimate_topen SDITH_OQS_NS(estimate_topen)
++#define estimate_topen_tmp_bytes SDITH_OQS_NS(estimate_topen_tmp_bytes)
++#define extract_kappabit_uint SDITH_OQS_NS(extract_kappabit_uint)
++#define flambda_is_zero_nonct SDITH_OQS_NS(flambda_is_zero_nonct)
++#define flambda_power SDITH_OQS_NS(flambda_power)
++#define floor_log2i SDITH_OQS_NS(floor_log2i)
++#define full_ggm_tree_get_leaf_seed_commit SDITH_OQS_NS(full_ggm_tree_get_leaf_seed_commit)
++#define full_ggm_tree_get_leaf_seed_commit_naive SDITH_OQS_NS(full_ggm_tree_get_leaf_seed_commit_naive)
++#define full_ggm_tree_get_node_seed SDITH_OQS_NS(full_ggm_tree_get_node_seed)
++#define full_ggm_tree_get_node_seed_naive SDITH_OQS_NS(full_ggm_tree_get_node_seed_naive)
++#define full_ggm_tree_init SDITH_OQS_NS(full_ggm_tree_init)
++#define full_ggm_tree_open_sibling_path SDITH_OQS_NS(full_ggm_tree_open_sibling_path)
++#define full_ggm_tree_single_seed_rng SDITH_OQS_NS(full_ggm_tree_single_seed_rng)
++#define gf128_echelon_pow2_naive SDITH_OQS_NS(gf128_echelon_pow2_naive)
++#define gf128_echelon_pow2_ref SDITH_OQS_NS(gf128_echelon_pow2_ref)
++#define gf128_inverse_ref SDITH_OQS_NS(gf128_inverse_ref)
++#define gf128_product_f2_ref SDITH_OQS_NS(gf128_product_f2_ref)
++#define gf128_product_ref SDITH_OQS_NS(gf128_product_ref)
++#define gf128_set_ref SDITH_OQS_NS(gf128_set_ref)
++#define gf128_sum_pow2_naive SDITH_OQS_NS(gf128_sum_pow2_naive)
++#define gf128_sum_pow2_ref SDITH_OQS_NS(gf128_sum_pow2_ref)
++#define gf128_sum_ref SDITH_OQS_NS(gf128_sum_ref)
++#define gf128p_lsh SDITH_OQS_NS(gf128p_lsh)
++#define gf128p_mul SDITH_OQS_NS(gf128p_mul)
++#define gf128p_rsh SDITH_OQS_NS(gf128p_rsh)
++#define gf128p_sum SDITH_OQS_NS(gf128p_sum)
++#define gf128v_bitof SDITH_OQS_NS(gf128v_bitof)
++#define gf128v_equals SDITH_OQS_NS(gf128v_equals)
++#define gf128v_lsh SDITH_OQS_NS(gf128v_lsh)
++#define gf128v_mul SDITH_OQS_NS(gf128v_mul)
++#define gf128v_rsh SDITH_OQS_NS(gf128v_rsh)
++#define gf128v_sum SDITH_OQS_NS(gf128v_sum)
++#define gf192_echelon_pow2_naive SDITH_OQS_NS(gf192_echelon_pow2_naive)
++#define gf192_echelon_pow2_ref SDITH_OQS_NS(gf192_echelon_pow2_ref)
++#define gf192_inverse_ref SDITH_OQS_NS(gf192_inverse_ref)
++#define gf192_product_f2_ref SDITH_OQS_NS(gf192_product_f2_ref)
++#define gf192_product_ref SDITH_OQS_NS(gf192_product_ref)
++#define gf192_set_ref SDITH_OQS_NS(gf192_set_ref)
++#define gf192_sum_pow2_naive SDITH_OQS_NS(gf192_sum_pow2_naive)
++#define gf192_sum_pow2_ref SDITH_OQS_NS(gf192_sum_pow2_ref)
++#define gf192_sum_ref SDITH_OQS_NS(gf192_sum_ref)
++#define gf192p_lsh SDITH_OQS_NS(gf192p_lsh)
++#define gf192p_rsh SDITH_OQS_NS(gf192p_rsh)
++#define gf192v_bitof SDITH_OQS_NS(gf192v_bitof)
++#define gf192v_equals SDITH_OQS_NS(gf192v_equals)
++#define gf192v_lsh SDITH_OQS_NS(gf192v_lsh)
++#define gf192v_mul SDITH_OQS_NS(gf192v_mul)
++#define gf192v_rsh SDITH_OQS_NS(gf192v_rsh)
++#define gf192v_sum SDITH_OQS_NS(gf192v_sum)
++#define gf256_echelon_pow2_naive SDITH_OQS_NS(gf256_echelon_pow2_naive)
++#define gf256_echelon_pow2_ref SDITH_OQS_NS(gf256_echelon_pow2_ref)
++#define gf256_inverse_ref SDITH_OQS_NS(gf256_inverse_ref)
++#define gf256_product_f2_ref SDITH_OQS_NS(gf256_product_f2_ref)
++#define gf256_product_ref SDITH_OQS_NS(gf256_product_ref)
++#define gf256_set_ref SDITH_OQS_NS(gf256_set_ref)
++#define gf256_sum_pow2_naive SDITH_OQS_NS(gf256_sum_pow2_naive)
++#define gf256_sum_pow2_ref SDITH_OQS_NS(gf256_sum_pow2_ref)
++#define gf256_sum_ref SDITH_OQS_NS(gf256_sum_ref)
++#define gf256p_lsh SDITH_OQS_NS(gf256p_lsh)
++#define gf256p_rsh SDITH_OQS_NS(gf256p_rsh)
++#define gf256v_bitof SDITH_OQS_NS(gf256v_bitof)
++#define gf256v_equals SDITH_OQS_NS(gf256v_equals)
++#define gf256v_lsh SDITH_OQS_NS(gf256v_lsh)
++#define gf256v_mul SDITH_OQS_NS(gf256v_mul)
++#define gf256v_rsh SDITH_OQS_NS(gf256v_rsh)
++#define gf256v_sum SDITH_OQS_NS(gf256v_sum)
++#define gfprod128 SDITH_OQS_NS(gfprod128)
++#define gfprod128_f2 SDITH_OQS_NS(gfprod128_f2)
++#define ggm_commit_rng_cat1_aes128_ref SDITH_OQS_NS(ggm_commit_rng_cat1_aes128_ref)
++#define ggm_commit_rng_cat1_shake128 SDITH_OQS_NS(ggm_commit_rng_cat1_shake128)
++#define ggm_commit_rng_cat3_rijndael256_ref SDITH_OQS_NS(ggm_commit_rng_cat3_rijndael256_ref)
++#define ggm_commit_rng_cat3_shake256 SDITH_OQS_NS(ggm_commit_rng_cat3_shake256)
++#define ggm_commit_rng_cat5_rijndael256_ref SDITH_OQS_NS(ggm_commit_rng_cat5_rijndael256_ref)
++#define ggm_commit_rng_cat5_shake256 SDITH_OQS_NS(ggm_commit_rng_cat5_shake256)
++#define ggm_multi_sibling_tree_get_leaf_seed_commit SDITH_OQS_NS(ggm_multi_sibling_tree_get_leaf_seed_commit)
++#define ggm_multi_sibling_tree_get_leaf_seed_commit_naive SDITH_OQS_NS(ggm_multi_sibling_tree_get_leaf_seed_commit_naive)
++#define ggm_multi_sibling_tree_get_node_data SDITH_OQS_NS(ggm_multi_sibling_tree_get_node_data)
++#define ggm_multi_sibling_tree_get_node_data_naive SDITH_OQS_NS(ggm_multi_sibling_tree_get_node_data_naive)
++#define ggm_multi_sibling_tree_init SDITH_OQS_NS(ggm_multi_sibling_tree_init)
++#define ggm_multi_sibling_tree_single_seed_rng SDITH_OQS_NS(ggm_multi_sibling_tree_single_seed_rng)
++#define ggm_seed_rng_lr_cat1_aes128_ref SDITH_OQS_NS(ggm_seed_rng_lr_cat1_aes128_ref)
++#define ggm_seed_rng_lr_cat1_shake128 SDITH_OQS_NS(ggm_seed_rng_lr_cat1_shake128)
++#define ggm_seed_rng_lr_cat3_rijndael256_ref SDITH_OQS_NS(ggm_seed_rng_lr_cat3_rijndael256_ref)
++#define ggm_seed_rng_lr_cat3_shake256 SDITH_OQS_NS(ggm_seed_rng_lr_cat3_shake256)
++#define ggm_seed_rng_lr_cat5_rijndael256_ref SDITH_OQS_NS(ggm_seed_rng_lr_cat5_rijndael256_ref)
++#define ggm_seed_rng_lr_cat5_shake256 SDITH_OQS_NS(ggm_seed_rng_lr_cat5_shake256)
++#define grey_of SDITH_OQS_NS(grey_of)
++#define hidden_leaves_indexes SDITH_OQS_NS(hidden_leaves_indexes)
++#define hidden_leaves_indexes2 SDITH_OQS_NS(hidden_leaves_indexes2)
++#define inv_grey_of SDITH_OQS_NS(inv_grey_of)
++#define largest_prefix_length_sib SDITH_OQS_NS(largest_prefix_length_sib)
++#define map_public_key SDITH_OQS_NS(map_public_key)
++#define map_secret_key SDITH_OQS_NS(map_secret_key)
++#define map_signature SDITH_OQS_NS(map_signature)
++#define matrix_f2_times_vector_flambda_ref SDITH_OQS_NS(matrix_f2_times_vector_flambda_ref)
++#define matrix_vector_product_f2_ref SDITH_OQS_NS(matrix_vector_product_f2_ref)
++#define partition SDITH_OQS_NS(partition)
++#define proofow_rng_cat1_shake128 SDITH_OQS_NS(proofow_rng_cat1_shake128)
++#define proofow_rng_cat3_shake256 SDITH_OQS_NS(proofow_rng_cat3_shake256)
++#define proofow_rng_cat5_shake256 SDITH_OQS_NS(proofow_rng_cat5_shake256)
++#define prover_cst_check_unitary_gate_ct_ref SDITH_OQS_NS(prover_cst_check_unitary_gate_ct_ref)
++#define prover_cst_check_unitary_gate_ct_ref_tmp_bytes SDITH_OQS_NS(prover_cst_check_unitary_gate_ct_ref_tmp_bytes)
++#define prover_cst_mux_circuit_ct_ref SDITH_OQS_NS(prover_cst_mux_circuit_ct_ref)
++#define prover_cst_mux_circuit_ct_ref_tmp_bytes SDITH_OQS_NS(prover_cst_mux_circuit_ct_ref_tmp_bytes)
++#define prover_cst_vole_check_zero_gate_ct_ref SDITH_OQS_NS(prover_cst_vole_check_zero_gate_ct_ref)
++#define prover_cst_vole_echelon_pow2_ct_ref SDITH_OQS_NS(prover_cst_vole_echelon_pow2_ct_ref)
++#define prover_cst_vole_mul_gate_ct_ref SDITH_OQS_NS(prover_cst_vole_mul_gate_ct_ref)
++#define prover_cst_vole_packed_secret_input_ct_ref SDITH_OQS_NS(prover_cst_vole_packed_secret_input_ct_ref)
++#define prover_cst_vole_qary_mux_gate_ct_f2_ref SDITH_OQS_NS(prover_cst_vole_qary_mux_gate_ct_f2_ref)
++#define prover_cst_vole_qary_mux_gate_ct_ref SDITH_OQS_NS(prover_cst_vole_qary_mux_gate_ct_ref)
++#define prover_cst_vole_qary_mux_gate_ct_ref_tmp_bytes SDITH_OQS_NS(prover_cst_vole_qary_mux_gate_ct_ref_tmp_bytes)
++#define prover_cst_vole_xor_gate_ct_ref SDITH_OQS_NS(prover_cst_vole_xor_gate_ct_ref)
++#define prover_f2_std_to_cst_vole_ct_ref SDITH_OQS_NS(prover_f2_std_to_cst_vole_ct_ref)
++#define prover_f2_to_flambda_deg1_std_vole_ct_ref SDITH_OQS_NS(prover_f2_to_flambda_deg1_std_vole_ct_ref)
++#define prover_flambda_deg1_to_degd_vole_ref SDITH_OQS_NS(prover_flambda_deg1_to_degd_vole_ref)
++#define prover_flambda_degd_std_to_cst_vole_ct_ref SDITH_OQS_NS(prover_flambda_degd_std_to_cst_vole_ct_ref)
++#define prover_generate_midsize_grey_vole_from_seeds_ct_ref SDITH_OQS_NS(prover_generate_midsize_grey_vole_from_seeds_ct_ref)
++#define prover_midsize_to_fullsize_std_vole_ct_ref SDITH_OQS_NS(prover_midsize_to_fullsize_std_vole_ct_ref)
++#define prover_vole_consistency_check SDITH_OQS_NS(prover_vole_consistency_check)
++#define quickSort SDITH_OQS_NS(quickSort)
++#define rijndael256_ctr_encrypt_2blocks_ref SDITH_OQS_NS(rijndael256_ctr_encrypt_2blocks_ref)
++#define rijndael256_ctrle_encrypt_nblocks_ref SDITH_OQS_NS(rijndael256_ctrle_encrypt_nblocks_ref)
++#define rijndael256_ctrle_get_bytes_ref SDITH_OQS_NS(rijndael256_ctrle_get_bytes_ref)
++#define rijndael256_ctrle_init_key_iv_ref SDITH_OQS_NS(rijndael256_ctrle_init_key_iv_ref)
++#define rijndael256_ctrle_init_key_ivzero_ref SDITH_OQS_NS(rijndael256_ctrle_init_key_ivzero_ref)
++#define rijndael256_ctrle_oneshot_encrypt_2blocks_ref SDITH_OQS_NS(rijndael256_ctrle_oneshot_encrypt_2blocks_ref)
++#define rijndael256_ctrle_seek_ref SDITH_OQS_NS(rijndael256_ctrle_seek_ref)
++#define rijndael256_ctrle_set_key_ref SDITH_OQS_NS(rijndael256_ctrle_set_key_ref)
++#define rijndael256_ecb_encrypt_1block_ref SDITH_OQS_NS(rijndael256_ecb_encrypt_1block_ref)
++#define rijndael256_ecb_encrypt_2blocks_ref SDITH_OQS_NS(rijndael256_ecb_encrypt_2blocks_ref)
++#define rijndael256_ecb_encrypt_4blocks_ref SDITH_OQS_NS(rijndael256_ecb_encrypt_4blocks_ref)
++#define rijndael256_key_schedule_ref SDITH_OQS_NS(rijndael256_key_schedule_ref)
++#define rijndaelEncrypt SDITH_OQS_NS(rijndaelEncrypt)
++#define rijndaelKeySetupEnc SDITH_OQS_NS(rijndaelKeySetupEnc)
++#define rng_init_and_seed_iv_cat1_aes128_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_iv_cat1_aes128_ctrle_ref)
++#define rng_init_and_seed_iv_cat1_shake128 SDITH_OQS_NS(rng_init_and_seed_iv_cat1_shake128)
++#define rng_init_and_seed_iv_cat3_rijndael256_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_iv_cat3_rijndael256_ctrle_ref)
++#define rng_init_and_seed_iv_cat3_shake256 SDITH_OQS_NS(rng_init_and_seed_iv_cat3_shake256)
++#define rng_init_and_seed_iv_cat5_rijndael256_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_iv_cat5_rijndael256_ctrle_ref)
++#define rng_init_and_seed_iv_cat5_shake256 SDITH_OQS_NS(rng_init_and_seed_iv_cat5_shake256)
++#define rng_init_and_seed_ivzero_cat1_aes128_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_ivzero_cat1_aes128_ctrle_ref)
++#define rng_init_and_seed_ivzero_cat1_shake128 SDITH_OQS_NS(rng_init_and_seed_ivzero_cat1_shake128)
++#define rng_init_and_seed_ivzero_cat3_rijndael256_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_ivzero_cat3_rijndael256_ctrle_ref)
++#define rng_init_and_seed_ivzero_cat3_shake256 SDITH_OQS_NS(rng_init_and_seed_ivzero_cat3_shake256)
++#define rng_init_and_seed_ivzero_cat5_rijndael256_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_ivzero_cat5_rijndael256_ctrle_ref)
++#define rng_init_and_seed_ivzero_cat5_shake256 SDITH_OQS_NS(rng_init_and_seed_ivzero_cat5_shake256)
++#define rng_output_cat1_aes128_ctrle_ref SDITH_OQS_NS(rng_output_cat1_aes128_ctrle_ref)
++#define rng_output_cat1_shake128 SDITH_OQS_NS(rng_output_cat1_shake128)
++#define rng_output_cat3_rijndael256_ctrle_ref SDITH_OQS_NS(rng_output_cat3_rijndael256_ctrle_ref)
++#define rng_output_cat3_shake256 SDITH_OQS_NS(rng_output_cat3_shake256)
++#define rng_output_cat5_rijndael256_ctrle_ref SDITH_OQS_NS(rng_output_cat5_rijndael256_ctrle_ref)
++#define rng_output_cat5_shake256 SDITH_OQS_NS(rng_output_cat5_shake256)
++#define rsd_encode_solution_ref SDITH_OQS_NS(rsd_encode_solution_ref)
++#define rsd_expand_public_key_ref SDITH_OQS_NS(rsd_expand_public_key_ref)
++#define rsd_expanded_public_key_times_challenge_ref SDITH_OQS_NS(rsd_expanded_public_key_times_challenge_ref)
++#define rsd_generate_random_instance_expanded_ref SDITH_OQS_NS(rsd_generate_random_instance_expanded_ref)
++#define rsd_public_key_times_challenge_ref SDITH_OQS_NS(rsd_public_key_times_challenge_ref)
++#define rsd_public_key_times_challenge_tmp_bytes SDITH_OQS_NS(rsd_public_key_times_challenge_tmp_bytes)
++#define sdith_keygen SDITH_OQS_NS(sdith_keygen)
++#define sdith_keygen_entropy_bytes SDITH_OQS_NS(sdith_keygen_entropy_bytes)
++#define sdith_keygen_tmp_bytes SDITH_OQS_NS(sdith_keygen_tmp_bytes)
++#define sdith_public_key_bytes SDITH_OQS_NS(sdith_public_key_bytes)
++#define sdith_secret_key_bytes SDITH_OQS_NS(sdith_secret_key_bytes)
++#define sdith_sign SDITH_OQS_NS(sdith_sign)
++#define sdith_signature_bytes SDITH_OQS_NS(sdith_signature_bytes)
++#define sdith_signature_entropy_bytes SDITH_OQS_NS(sdith_signature_entropy_bytes)
++#define sdith_signature_tmp_bytes SDITH_OQS_NS(sdith_signature_tmp_bytes)
++#define sdith_verify SDITH_OQS_NS(sdith_verify)
++#define sdith_verify_tmp_bytes SDITH_OQS_NS(sdith_verify_tmp_bytes)
++#define swap SDITH_OQS_NS(swap)
++#define tmp_bytes_init SDITH_OQS_NS(tmp_bytes_init)
++#define tmp_bytes_reserve_call SDITH_OQS_NS(tmp_bytes_reserve_call)
++#define tmp_bytes_reserve_local_var SDITH_OQS_NS(tmp_bytes_reserve_local_var)
++#define tmp_bytes_reserve_local_var_aligned SDITH_OQS_NS(tmp_bytes_reserve_local_var_aligned)
++#define transpose_128_128_naive SDITH_OQS_NS(transpose_128_128_naive)
++#define transpose_128_128_ref SDITH_OQS_NS(transpose_128_128_ref)
++#define transpose_128_L_naive SDITH_OQS_NS(transpose_128_L_naive)
++#define transpose_128_L_ref SDITH_OQS_NS(transpose_128_L_ref)
++#define transpose_192_192_naive SDITH_OQS_NS(transpose_192_192_naive)
++#define transpose_192_192_ref SDITH_OQS_NS(transpose_192_192_ref)
++#define transpose_192_L_naive SDITH_OQS_NS(transpose_192_L_naive)
++#define transpose_192_L_ref SDITH_OQS_NS(transpose_192_L_ref)
++#define transpose_256_256_naive SDITH_OQS_NS(transpose_256_256_naive)
++#define transpose_256_256_ref SDITH_OQS_NS(transpose_256_256_ref)
++#define transpose_256_L_naive SDITH_OQS_NS(transpose_256_L_naive)
++#define transpose_256_L_ref SDITH_OQS_NS(transpose_256_L_ref)
++#define verifier_cst_check_unitary_gate_ref SDITH_OQS_NS(verifier_cst_check_unitary_gate_ref)
++#define verifier_cst_check_unitary_gate_ref_tmp_bytes SDITH_OQS_NS(verifier_cst_check_unitary_gate_ref_tmp_bytes)
++#define verifier_cst_mux_circuit_ref SDITH_OQS_NS(verifier_cst_mux_circuit_ref)
++#define verifier_cst_mux_circuit_ref_tmp_bytes SDITH_OQS_NS(verifier_cst_mux_circuit_ref_tmp_bytes)
++#define verifier_cst_vole_check_zero_gate_ref SDITH_OQS_NS(verifier_cst_vole_check_zero_gate_ref)
++#define verifier_cst_vole_echelon_pow2_ref SDITH_OQS_NS(verifier_cst_vole_echelon_pow2_ref)
++#define verifier_cst_vole_mul_gate_ref SDITH_OQS_NS(verifier_cst_vole_mul_gate_ref)
++#define verifier_cst_vole_packed_secret_input_ref SDITH_OQS_NS(verifier_cst_vole_packed_secret_input_ref)
++#define verifier_cst_vole_qary_mux_gate_ref SDITH_OQS_NS(verifier_cst_vole_qary_mux_gate_ref)
++#define verifier_cst_vole_qary_mux_gate_ref_tmp_bytes SDITH_OQS_NS(verifier_cst_vole_qary_mux_gate_ref_tmp_bytes)
++#define verifier_cst_vole_xor_gate_ref SDITH_OQS_NS(verifier_cst_vole_xor_gate_ref)
++#define verifier_f2_std_to_cst_vole_ref SDITH_OQS_NS(verifier_f2_std_to_cst_vole_ref)
++#define verifier_f2_to_flambda_deg1_std_vole_ref SDITH_OQS_NS(verifier_f2_to_flambda_deg1_std_vole_ref)
++#define verifier_flambda_deg1_to_degd_vole_ref SDITH_OQS_NS(verifier_flambda_deg1_to_degd_vole_ref)
++#define verifier_flambda_degd_std_to_cst_vole_ref SDITH_OQS_NS(verifier_flambda_degd_std_to_cst_vole_ref)
++#define verifier_midsize_to_fullsize_std_vole_ref SDITH_OQS_NS(verifier_midsize_to_fullsize_std_vole_ref)
++#define verifier_open_midsize_grey_vole_from_seeds_ref SDITH_OQS_NS(verifier_open_midsize_grey_vole_from_seeds_ref)
++#define verifier_vole_consistency_check SDITH_OQS_NS(verifier_vole_consistency_check)
++#define vole_consistency_check_matrix_ncols SDITH_OQS_NS(vole_consistency_check_matrix_ncols)
++#define vole_consistency_check_matrix_nrows SDITH_OQS_NS(vole_consistency_check_matrix_nrows)
++#define vole_parameters_init SDITH_OQS_NS(vole_parameters_init)
++#define vole_parameters_init_ref SDITH_OQS_NS(vole_parameters_init_ref)
++#define vole_rng_cat1_aes128_ctrle_ref SDITH_OQS_NS(vole_rng_cat1_aes128_ctrle_ref)
++#define vole_rng_cat3_rijndael256_ctrle_ref SDITH_OQS_NS(vole_rng_cat3_rijndael256_ctrle_ref)
++#define vole_rng_cat5_rijndael256_ctrle_ref SDITH_OQS_NS(vole_rng_cat5_rijndael256_ctrle_ref)
++#define xof_finalize_and_output_shake128 SDITH_OQS_NS(xof_finalize_and_output_shake128)
++#define xof_finalize_and_output_shake256 SDITH_OQS_NS(xof_finalize_and_output_shake256)
++#define xof_finalize_shake128 SDITH_OQS_NS(xof_finalize_shake128)
++#define xof_finalize_shake256 SDITH_OQS_NS(xof_finalize_shake256)
++#define xof_init_and_seed_shake128 SDITH_OQS_NS(xof_init_and_seed_shake128)
++#define xof_init_and_seed_shake256 SDITH_OQS_NS(xof_init_and_seed_shake256)
++#define xof_init_shake128 SDITH_OQS_NS(xof_init_shake128)
++#define xof_init_shake256 SDITH_OQS_NS(xof_init_shake256)
++#define xof_output_shake128 SDITH_OQS_NS(xof_output_shake128)
++#define xof_output_shake256 SDITH_OQS_NS(xof_output_shake256)
++#define xof_seed_shake128 SDITH_OQS_NS(xof_seed_shake128)
++#define xof_seed_shake256 SDITH_OQS_NS(xof_seed_shake256)
++#define xorto_kappabit_uint SDITH_OQS_NS(xorto_kappabit_uint)
++#else
++/* global symbols of the optimized build (Optimized_Implementation) */
++#define CAT1_FAST_PARAMETERS SDITH_OQS_NS(CAT1_FAST_PARAMETERS)
++#define CAT1_SHORT_PARAMETERS SDITH_OQS_NS(CAT1_SHORT_PARAMETERS)
++#define CAT3_FAST_PARAMETERS SDITH_OQS_NS(CAT3_FAST_PARAMETERS)
++#define CAT3_SHORT_PARAMETERS SDITH_OQS_NS(CAT3_SHORT_PARAMETERS)
++#define CAT5_FAST_PARAMETERS SDITH_OQS_NS(CAT5_FAST_PARAMETERS)
++#define CAT5_SHORT_PARAMETERS SDITH_OQS_NS(CAT5_SHORT_PARAMETERS)
++#define FLAMBDA_2P32 SDITH_OQS_NS(FLAMBDA_2P32)
++#define GF128_ONE SDITH_OQS_NS(GF128_ONE)
++#define GF128_ZERO SDITH_OQS_NS(GF128_ZERO)
++#define GF192_ONE SDITH_OQS_NS(GF192_ONE)
++#define GF192_ZERO SDITH_OQS_NS(GF192_ZERO)
++#define GF256_ONE SDITH_OQS_NS(GF256_ONE)
++#define GF256_ZERO SDITH_OQS_NS(GF256_ZERO)
++#define HASH_AUX_PREFIX SDITH_OQS_NS(HASH_AUX_PREFIX)
++#define HASH_BAVC_PREFIX SDITH_OQS_NS(HASH_BAVC_PREFIX)
++#define HASH_LINES_PREFIX SDITH_OQS_NS(HASH_LINES_PREFIX)
++#define HASH_PIOP_PREFIX SDITH_OQS_NS(HASH_PIOP_PREFIX)
++#define KeccakF1600_FastLoop_Absorb SDITH_OQS_NS(KeccakF1600_FastLoop_Absorb)
++#define KeccakF1600times4_FastLoop_Absorb SDITH_OQS_NS(KeccakF1600times4_FastLoop_Absorb)
++#define KeccakP1600_12rounds_FastLoop_Absorb SDITH_OQS_NS(KeccakP1600_12rounds_FastLoop_Absorb)
++#define KeccakP1600_AddByte SDITH_OQS_NS(KeccakP1600_AddByte)
++#define KeccakP1600_AddBytes SDITH_OQS_NS(KeccakP1600_AddBytes)
++#define KeccakP1600_ExtractAndAddBytes SDITH_OQS_NS(KeccakP1600_ExtractAndAddBytes)
++#define KeccakP1600_ExtractBytes SDITH_OQS_NS(KeccakP1600_ExtractBytes)
++#define KeccakP1600_Initialize SDITH_OQS_NS(KeccakP1600_Initialize)
++#define KeccakP1600_OverwriteBytes SDITH_OQS_NS(KeccakP1600_OverwriteBytes)
++#define KeccakP1600_OverwriteWithZeroes SDITH_OQS_NS(KeccakP1600_OverwriteWithZeroes)
++#define KeccakP1600_Permute_12rounds SDITH_OQS_NS(KeccakP1600_Permute_12rounds)
++#define KeccakP1600_Permute_24rounds SDITH_OQS_NS(KeccakP1600_Permute_24rounds)
++#define KeccakP1600_Permute_Nrounds SDITH_OQS_NS(KeccakP1600_Permute_Nrounds)
++#define KeccakP1600times4_12rounds_FastLoop_Absorb SDITH_OQS_NS(KeccakP1600times4_12rounds_FastLoop_Absorb)
++#define KeccakP1600times4_AddBytes SDITH_OQS_NS(KeccakP1600times4_AddBytes)
++#define KeccakP1600times4_AddLanesAll SDITH_OQS_NS(KeccakP1600times4_AddLanesAll)
++#define KeccakP1600times4_ExtractAndAddBytes SDITH_OQS_NS(KeccakP1600times4_ExtractAndAddBytes)
++#define KeccakP1600times4_ExtractAndAddLanesAll SDITH_OQS_NS(KeccakP1600times4_ExtractAndAddLanesAll)
++#define KeccakP1600times4_ExtractBytes SDITH_OQS_NS(KeccakP1600times4_ExtractBytes)
++#define KeccakP1600times4_ExtractLanesAll SDITH_OQS_NS(KeccakP1600times4_ExtractLanesAll)
++#define KeccakP1600times4_InitializeAll SDITH_OQS_NS(KeccakP1600times4_InitializeAll)
++#define KeccakP1600times4_KravatteCompress SDITH_OQS_NS(KeccakP1600times4_KravatteCompress)
++#define KeccakP1600times4_KravatteExpand SDITH_OQS_NS(KeccakP1600times4_KravatteExpand)
++#define KeccakP1600times4_OverwriteBytes SDITH_OQS_NS(KeccakP1600times4_OverwriteBytes)
++#define KeccakP1600times4_OverwriteLanesAll SDITH_OQS_NS(KeccakP1600times4_OverwriteLanesAll)
++#define KeccakP1600times4_OverwriteWithZeroes SDITH_OQS_NS(KeccakP1600times4_OverwriteWithZeroes)
++#define KeccakP1600times4_PermuteAll_12rounds SDITH_OQS_NS(KeccakP1600times4_PermuteAll_12rounds)
++#define KeccakP1600times4_PermuteAll_24rounds SDITH_OQS_NS(KeccakP1600times4_PermuteAll_24rounds)
++#define KeccakP1600times4_PermuteAll_4rounds SDITH_OQS_NS(KeccakP1600times4_PermuteAll_4rounds)
++#define KeccakP1600times4_PermuteAll_6rounds SDITH_OQS_NS(KeccakP1600times4_PermuteAll_6rounds)
++#define KeccakWidth1600_12rounds_Sponge SDITH_OQS_NS(KeccakWidth1600_12rounds_Sponge)
++#define KeccakWidth1600_12rounds_SpongeAbsorb SDITH_OQS_NS(KeccakWidth1600_12rounds_SpongeAbsorb)
++#define KeccakWidth1600_12rounds_SpongeAbsorbLastFewBits SDITH_OQS_NS(KeccakWidth1600_12rounds_SpongeAbsorbLastFewBits)
++#define KeccakWidth1600_12rounds_SpongeInitialize SDITH_OQS_NS(KeccakWidth1600_12rounds_SpongeInitialize)
++#define KeccakWidth1600_12rounds_SpongeSqueeze SDITH_OQS_NS(KeccakWidth1600_12rounds_SpongeSqueeze)
++#define KeccakWidth1600_Sponge SDITH_OQS_NS(KeccakWidth1600_Sponge)
++#define KeccakWidth1600_SpongeAbsorb SDITH_OQS_NS(KeccakWidth1600_SpongeAbsorb)
++#define KeccakWidth1600_SpongeAbsorbLastFewBits SDITH_OQS_NS(KeccakWidth1600_SpongeAbsorbLastFewBits)
++#define KeccakWidth1600_SpongeInitialize SDITH_OQS_NS(KeccakWidth1600_SpongeInitialize)
++#define KeccakWidth1600_SpongeSqueeze SDITH_OQS_NS(KeccakWidth1600_SpongeSqueeze)
++#define KeccakWidth1600times4_SpongeAbsorb SDITH_OQS_NS(KeccakWidth1600times4_SpongeAbsorb)
++#define KeccakWidth1600times4_SpongeAbsorbLastFewBits SDITH_OQS_NS(KeccakWidth1600times4_SpongeAbsorbLastFewBits)
++#define KeccakWidth1600times4_SpongeInitialize SDITH_OQS_NS(KeccakWidth1600times4_SpongeInitialize)
++#define KeccakWidth1600times4_SpongeSqueeze SDITH_OQS_NS(KeccakWidth1600times4_SpongeSqueeze)
++#define Keccak_HashFinal SDITH_OQS_NS(Keccak_HashFinal)
++#define Keccak_HashFinaltimes4 SDITH_OQS_NS(Keccak_HashFinaltimes4)
++#define Keccak_HashInitialize SDITH_OQS_NS(Keccak_HashInitialize)
++#define Keccak_HashInitializetimes4 SDITH_OQS_NS(Keccak_HashInitializetimes4)
++#define Keccak_HashSqueeze SDITH_OQS_NS(Keccak_HashSqueeze)
++#define Keccak_HashSqueezetimes4 SDITH_OQS_NS(Keccak_HashSqueezetimes4)
++#define Keccak_HashUpdate SDITH_OQS_NS(Keccak_HashUpdate)
++#define Keccak_HashUpdatetimes4 SDITH_OQS_NS(Keccak_HashUpdatetimes4)
++#define PROOFOW_CTR_REVEALED_BYTES SDITH_OQS_NS(PROOFOW_CTR_REVEALED_BYTES)
++#define aes128_ctrle_encrypt_nblocks_avx2 SDITH_OQS_NS(aes128_ctrle_encrypt_nblocks_avx2)
++#define aes128_ctrle_encrypt_nblocks_ref SDITH_OQS_NS(aes128_ctrle_encrypt_nblocks_ref)
++#define aes128_ctrle_get_bytes_avx2 SDITH_OQS_NS(aes128_ctrle_get_bytes_avx2)
++#define aes128_ctrle_get_bytes_ref SDITH_OQS_NS(aes128_ctrle_get_bytes_ref)
++#define aes128_ctrle_init_key_iv_avx2 SDITH_OQS_NS(aes128_ctrle_init_key_iv_avx2)
++#define aes128_ctrle_init_key_iv_ref SDITH_OQS_NS(aes128_ctrle_init_key_iv_ref)
++#define aes128_ctrle_init_key_ivzero_avx2 SDITH_OQS_NS(aes128_ctrle_init_key_ivzero_avx2)
++#define aes128_ctrle_init_key_ivzero_ref SDITH_OQS_NS(aes128_ctrle_init_key_ivzero_ref)
++#define aes128_ctrle_oneshot_encrypt_2blocks_avx2 SDITH_OQS_NS(aes128_ctrle_oneshot_encrypt_2blocks_avx2)
++#define aes128_ctrle_oneshot_encrypt_2blocks_ref SDITH_OQS_NS(aes128_ctrle_oneshot_encrypt_2blocks_ref)
++#define aes128_ctrle_seek_avx2 SDITH_OQS_NS(aes128_ctrle_seek_avx2)
++#define aes128_ctrle_seek_ref SDITH_OQS_NS(aes128_ctrle_seek_ref)
++#define aes128_ctrle_set_key_avx2 SDITH_OQS_NS(aes128_ctrle_set_key_avx2)
++#define aes128_ctrle_set_key_ref SDITH_OQS_NS(aes128_ctrle_set_key_ref)
++#define aes128_encrypt_1block_avx2 SDITH_OQS_NS(aes128_encrypt_1block_avx2)
++#define aes128_encrypt_1block_ref SDITH_OQS_NS(aes128_encrypt_1block_ref)
++#define aes128_encrypt_2blocks_avx2 SDITH_OQS_NS(aes128_encrypt_2blocks_avx2)
++#define aes128_encrypt_4blocks_avx2 SDITH_OQS_NS(aes128_encrypt_4blocks_avx2)
++#define aes128_set_key_ref SDITH_OQS_NS(aes128_set_key_ref)
++#define binval_of SDITH_OQS_NS(binval_of)
++#define bit_of SDITH_OQS_NS(bit_of)
++#define bitmat_get_value SDITH_OQS_NS(bitmat_get_value)
++#define bitvec_is_zero_nonct SDITH_OQS_NS(bitvec_is_zero_nonct)
++#define bitvec_xor_ref SDITH_OQS_NS(bitvec_xor_ref)
++#define bitvec_xor_to_ref SDITH_OQS_NS(bitvec_xor_to_ref)
++#define both_vole_consistency_check_matrix SDITH_OQS_NS(both_vole_consistency_check_matrix)
++#define bytes_of_full_ggm_tree SDITH_OQS_NS(bytes_of_full_ggm_tree)
++#define bytes_of_ggm_multi_sibling_tree SDITH_OQS_NS(bytes_of_ggm_multi_sibling_tree)
++#define ceil_log2i SDITH_OQS_NS(ceil_log2i)
++#define compute_extended_parameters SDITH_OQS_NS(compute_extended_parameters)
++#define compute_rsd_codim SDITH_OQS_NS(compute_rsd_codim)
++#define delta1_from_delta0_ref SDITH_OQS_NS(delta1_from_delta0_ref)
++#define delta2_from_delta1_ref SDITH_OQS_NS(delta2_from_delta1_ref)
++#define estimate_topen SDITH_OQS_NS(estimate_topen)
++#define estimate_topen_tmp_bytes SDITH_OQS_NS(estimate_topen_tmp_bytes)
++#define extract_kappabit_uint SDITH_OQS_NS(extract_kappabit_uint)
++#define flambda_is_zero_nonct SDITH_OQS_NS(flambda_is_zero_nonct)
++#define flambda_power SDITH_OQS_NS(flambda_power)
++#define floor_log2i SDITH_OQS_NS(floor_log2i)
++#define full_ggm_tree_get_leaf_seed_commit SDITH_OQS_NS(full_ggm_tree_get_leaf_seed_commit)
++#define full_ggm_tree_get_leaf_seed_commit_naive SDITH_OQS_NS(full_ggm_tree_get_leaf_seed_commit_naive)
++#define full_ggm_tree_get_node_seed SDITH_OQS_NS(full_ggm_tree_get_node_seed)
++#define full_ggm_tree_get_node_seed_naive SDITH_OQS_NS(full_ggm_tree_get_node_seed_naive)
++#define full_ggm_tree_init SDITH_OQS_NS(full_ggm_tree_init)
++#define full_ggm_tree_open_sibling_path SDITH_OQS_NS(full_ggm_tree_open_sibling_path)
++#define full_ggm_tree_single_seed_rng SDITH_OQS_NS(full_ggm_tree_single_seed_rng)
++#define gf128_echelon_pow2_avx SDITH_OQS_NS(gf128_echelon_pow2_avx)
++#define gf128_echelon_pow2_naive SDITH_OQS_NS(gf128_echelon_pow2_naive)
++#define gf128_echelon_pow2_ref SDITH_OQS_NS(gf128_echelon_pow2_ref)
++#define gf128_inverse_pclmul SDITH_OQS_NS(gf128_inverse_pclmul)
++#define gf128_inverse_ref SDITH_OQS_NS(gf128_inverse_ref)
++#define gf128_product_f2_ref SDITH_OQS_NS(gf128_product_f2_ref)
++#define gf128_product_pclmul SDITH_OQS_NS(gf128_product_pclmul)
++#define gf128_product_pclmul_f2 SDITH_OQS_NS(gf128_product_pclmul_f2)
++#define gf128_product_ref SDITH_OQS_NS(gf128_product_ref)
++#define gf128_product_small_pclmul SDITH_OQS_NS(gf128_product_small_pclmul)
++#define gf128_set_ref SDITH_OQS_NS(gf128_set_ref)
++#define gf128_sum_avx2 SDITH_OQS_NS(gf128_sum_avx2)
++#define gf128_sum_pow2_naive SDITH_OQS_NS(gf128_sum_pow2_naive)
++#define gf128_sum_pow2_ref SDITH_OQS_NS(gf128_sum_pow2_ref)
++#define gf128_sum_ref SDITH_OQS_NS(gf128_sum_ref)
++#define gf128p_lsh SDITH_OQS_NS(gf128p_lsh)
++#define gf128p_mul SDITH_OQS_NS(gf128p_mul)
++#define gf128p_rsh SDITH_OQS_NS(gf128p_rsh)
++#define gf128p_sum SDITH_OQS_NS(gf128p_sum)
++#define gf128v_bitof SDITH_OQS_NS(gf128v_bitof)
++#define gf128v_equals SDITH_OQS_NS(gf128v_equals)
++#define gf128v_lsh SDITH_OQS_NS(gf128v_lsh)
++#define gf128v_mul SDITH_OQS_NS(gf128v_mul)
++#define gf128v_rsh SDITH_OQS_NS(gf128v_rsh)
++#define gf128v_sum SDITH_OQS_NS(gf128v_sum)
++#define gf192_echelon_pow2_avx SDITH_OQS_NS(gf192_echelon_pow2_avx)
++#define gf192_echelon_pow2_naive SDITH_OQS_NS(gf192_echelon_pow2_naive)
++#define gf192_echelon_pow2_ref SDITH_OQS_NS(gf192_echelon_pow2_ref)
++#define gf192_inverse_pclmul SDITH_OQS_NS(gf192_inverse_pclmul)
++#define gf192_inverse_ref SDITH_OQS_NS(gf192_inverse_ref)
++#define gf192_product_f2_ref SDITH_OQS_NS(gf192_product_f2_ref)
++#define gf192_product_pclmul SDITH_OQS_NS(gf192_product_pclmul)
++#define gf192_product_ref SDITH_OQS_NS(gf192_product_ref)
++#define gf192_product_small_pclmul SDITH_OQS_NS(gf192_product_small_pclmul)
++#define gf192_set_ref SDITH_OQS_NS(gf192_set_ref)
++#define gf192_sum_pow2_avx2 SDITH_OQS_NS(gf192_sum_pow2_avx2)
++#define gf192_sum_pow2_naive SDITH_OQS_NS(gf192_sum_pow2_naive)
++#define gf192_sum_pow2_ref SDITH_OQS_NS(gf192_sum_pow2_ref)
++#define gf192_sum_ref SDITH_OQS_NS(gf192_sum_ref)
++#define gf192p_lsh SDITH_OQS_NS(gf192p_lsh)
++#define gf192p_rsh SDITH_OQS_NS(gf192p_rsh)
++#define gf192v_bitof SDITH_OQS_NS(gf192v_bitof)
++#define gf192v_equals SDITH_OQS_NS(gf192v_equals)
++#define gf192v_lsh SDITH_OQS_NS(gf192v_lsh)
++#define gf192v_mul SDITH_OQS_NS(gf192v_mul)
++#define gf192v_rsh SDITH_OQS_NS(gf192v_rsh)
++#define gf192v_sum SDITH_OQS_NS(gf192v_sum)
++#define gf256_echelon_pow2_avx SDITH_OQS_NS(gf256_echelon_pow2_avx)
++#define gf256_echelon_pow2_naive SDITH_OQS_NS(gf256_echelon_pow2_naive)
++#define gf256_echelon_pow2_ref SDITH_OQS_NS(gf256_echelon_pow2_ref)
++#define gf256_inverse_pclmul SDITH_OQS_NS(gf256_inverse_pclmul)
++#define gf256_inverse_ref SDITH_OQS_NS(gf256_inverse_ref)
++#define gf256_product_f2_ref SDITH_OQS_NS(gf256_product_f2_ref)
++#define gf256_product_pclmul SDITH_OQS_NS(gf256_product_pclmul)
++#define gf256_product_pclmul_f2 SDITH_OQS_NS(gf256_product_pclmul_f2)
++#define gf256_product_ref SDITH_OQS_NS(gf256_product_ref)
++#define gf256_product_small_pclmul SDITH_OQS_NS(gf256_product_small_pclmul)
++#define gf256_set_ref SDITH_OQS_NS(gf256_set_ref)
++#define gf256_sum_avx2 SDITH_OQS_NS(gf256_sum_avx2)
++#define gf256_sum_pow2_naive SDITH_OQS_NS(gf256_sum_pow2_naive)
++#define gf256_sum_pow2_ref SDITH_OQS_NS(gf256_sum_pow2_ref)
++#define gf256_sum_ref SDITH_OQS_NS(gf256_sum_ref)
++#define gf256p_lsh SDITH_OQS_NS(gf256p_lsh)
++#define gf256p_rsh SDITH_OQS_NS(gf256p_rsh)
++#define gf256v_bitof SDITH_OQS_NS(gf256v_bitof)
++#define gf256v_equals SDITH_OQS_NS(gf256v_equals)
++#define gf256v_lsh SDITH_OQS_NS(gf256v_lsh)
++#define gf256v_mul SDITH_OQS_NS(gf256v_mul)
++#define gf256v_rsh SDITH_OQS_NS(gf256v_rsh)
++#define gf256v_sum SDITH_OQS_NS(gf256v_sum)
++#define gfprod128 SDITH_OQS_NS(gfprod128)
++#define gfprod128_f2 SDITH_OQS_NS(gfprod128_f2)
++#define ggm_commit_rng_cat1_aes128_avx2 SDITH_OQS_NS(ggm_commit_rng_cat1_aes128_avx2)
++#define ggm_commit_rng_cat1_aes128_ref SDITH_OQS_NS(ggm_commit_rng_cat1_aes128_ref)
++#define ggm_commit_rng_cat1_shake128 SDITH_OQS_NS(ggm_commit_rng_cat1_shake128)
++#define ggm_commit_rng_cat3_rijndael256_avx2 SDITH_OQS_NS(ggm_commit_rng_cat3_rijndael256_avx2)
++#define ggm_commit_rng_cat3_rijndael256_ref SDITH_OQS_NS(ggm_commit_rng_cat3_rijndael256_ref)
++#define ggm_commit_rng_cat3_shake256 SDITH_OQS_NS(ggm_commit_rng_cat3_shake256)
++#define ggm_commit_rng_cat5_rijndael256_avx2 SDITH_OQS_NS(ggm_commit_rng_cat5_rijndael256_avx2)
++#define ggm_commit_rng_cat5_rijndael256_ref SDITH_OQS_NS(ggm_commit_rng_cat5_rijndael256_ref)
++#define ggm_commit_rng_cat5_shake256 SDITH_OQS_NS(ggm_commit_rng_cat5_shake256)
++#define ggm_multi_sibling_tree_get_leaf_seed_commit SDITH_OQS_NS(ggm_multi_sibling_tree_get_leaf_seed_commit)
++#define ggm_multi_sibling_tree_get_leaf_seed_commit_naive SDITH_OQS_NS(ggm_multi_sibling_tree_get_leaf_seed_commit_naive)
++#define ggm_multi_sibling_tree_get_node_data SDITH_OQS_NS(ggm_multi_sibling_tree_get_node_data)
++#define ggm_multi_sibling_tree_get_node_data_naive SDITH_OQS_NS(ggm_multi_sibling_tree_get_node_data_naive)
++#define ggm_multi_sibling_tree_init SDITH_OQS_NS(ggm_multi_sibling_tree_init)
++#define ggm_multi_sibling_tree_single_seed_rng SDITH_OQS_NS(ggm_multi_sibling_tree_single_seed_rng)
++#define ggm_seed_rng_lr_cat1_aes128_avx2 SDITH_OQS_NS(ggm_seed_rng_lr_cat1_aes128_avx2)
++#define ggm_seed_rng_lr_cat1_aes128_ref SDITH_OQS_NS(ggm_seed_rng_lr_cat1_aes128_ref)
++#define ggm_seed_rng_lr_cat1_shake128 SDITH_OQS_NS(ggm_seed_rng_lr_cat1_shake128)
++#define ggm_seed_rng_lr_cat3_rijndael256_avx2 SDITH_OQS_NS(ggm_seed_rng_lr_cat3_rijndael256_avx2)
++#define ggm_seed_rng_lr_cat3_rijndael256_ref SDITH_OQS_NS(ggm_seed_rng_lr_cat3_rijndael256_ref)
++#define ggm_seed_rng_lr_cat3_shake256 SDITH_OQS_NS(ggm_seed_rng_lr_cat3_shake256)
++#define ggm_seed_rng_lr_cat5_rijndael256_avx2 SDITH_OQS_NS(ggm_seed_rng_lr_cat5_rijndael256_avx2)
++#define ggm_seed_rng_lr_cat5_rijndael256_ref SDITH_OQS_NS(ggm_seed_rng_lr_cat5_rijndael256_ref)
++#define ggm_seed_rng_lr_cat5_shake256 SDITH_OQS_NS(ggm_seed_rng_lr_cat5_shake256)
++#define grey_of SDITH_OQS_NS(grey_of)
++#define hidden_leaves_indexes SDITH_OQS_NS(hidden_leaves_indexes)
++#define hidden_leaves_indexes2 SDITH_OQS_NS(hidden_leaves_indexes2)
++#define inv_grey_of SDITH_OQS_NS(inv_grey_of)
++#define largest_prefix_length_sib SDITH_OQS_NS(largest_prefix_length_sib)
++#define map_public_key SDITH_OQS_NS(map_public_key)
++#define map_secret_key SDITH_OQS_NS(map_secret_key)
++#define map_signature SDITH_OQS_NS(map_signature)
++#define matrix_f2_times_vector_flambda_avx2 SDITH_OQS_NS(matrix_f2_times_vector_flambda_avx2)
++#define matrix_f2_times_vector_flambda_ref SDITH_OQS_NS(matrix_f2_times_vector_flambda_ref)
++#define matrix_vector_product_f2_avx2 SDITH_OQS_NS(matrix_vector_product_f2_avx2)
++#define matrix_vector_product_f2_ref SDITH_OQS_NS(matrix_vector_product_f2_ref)
++#define partition SDITH_OQS_NS(partition)
++#define proofow_rng_cat1_shake128 SDITH_OQS_NS(proofow_rng_cat1_shake128)
++#define proofow_rng_cat3_shake256 SDITH_OQS_NS(proofow_rng_cat3_shake256)
++#define proofow_rng_cat5_shake256 SDITH_OQS_NS(proofow_rng_cat5_shake256)
++#define prover_cst_check_unitary_gate_ct_ref SDITH_OQS_NS(prover_cst_check_unitary_gate_ct_ref)
++#define prover_cst_check_unitary_gate_ct_ref_tmp_bytes SDITH_OQS_NS(prover_cst_check_unitary_gate_ct_ref_tmp_bytes)
++#define prover_cst_mux_circuit_ct_ref SDITH_OQS_NS(prover_cst_mux_circuit_ct_ref)
++#define prover_cst_mux_circuit_ct_ref_tmp_bytes SDITH_OQS_NS(prover_cst_mux_circuit_ct_ref_tmp_bytes)
++#define prover_cst_vole_check_zero_gate_ct_ref SDITH_OQS_NS(prover_cst_vole_check_zero_gate_ct_ref)
++#define prover_cst_vole_echelon_pow2_ct_ref SDITH_OQS_NS(prover_cst_vole_echelon_pow2_ct_ref)
++#define prover_cst_vole_mul_gate_ct_ref SDITH_OQS_NS(prover_cst_vole_mul_gate_ct_ref)
++#define prover_cst_vole_packed_secret_input_ct_ref SDITH_OQS_NS(prover_cst_vole_packed_secret_input_ct_ref)
++#define prover_cst_vole_qary_mux_gate_ct_f2_ref SDITH_OQS_NS(prover_cst_vole_qary_mux_gate_ct_f2_ref)
++#define prover_cst_vole_qary_mux_gate_ct_ref SDITH_OQS_NS(prover_cst_vole_qary_mux_gate_ct_ref)
++#define prover_cst_vole_qary_mux_gate_ct_ref_tmp_bytes SDITH_OQS_NS(prover_cst_vole_qary_mux_gate_ct_ref_tmp_bytes)
++#define prover_cst_vole_xor_gate_ct_ref SDITH_OQS_NS(prover_cst_vole_xor_gate_ct_ref)
++#define prover_f2_std_to_cst_vole_ct_ref SDITH_OQS_NS(prover_f2_std_to_cst_vole_ct_ref)
++#define prover_f2_to_flambda_deg1_std_vole_ct_ref SDITH_OQS_NS(prover_f2_to_flambda_deg1_std_vole_ct_ref)
++#define prover_flambda_deg1_to_degd_vole_ref SDITH_OQS_NS(prover_flambda_deg1_to_degd_vole_ref)
++#define prover_flambda_degd_std_to_cst_vole_ct_ref SDITH_OQS_NS(prover_flambda_degd_std_to_cst_vole_ct_ref)
++#define prover_generate_midsize_grey_vole_from_seeds_ct_ref SDITH_OQS_NS(prover_generate_midsize_grey_vole_from_seeds_ct_ref)
++#define prover_midsize_to_fullsize_std_vole_ct_ref SDITH_OQS_NS(prover_midsize_to_fullsize_std_vole_ct_ref)
++#define prover_vole_consistency_check SDITH_OQS_NS(prover_vole_consistency_check)
++#define quickSort SDITH_OQS_NS(quickSort)
++#define rijndael256_ctr_encrypt_2blocks_avx SDITH_OQS_NS(rijndael256_ctr_encrypt_2blocks_avx)
++#define rijndael256_ctr_encrypt_2blocks_ref SDITH_OQS_NS(rijndael256_ctr_encrypt_2blocks_ref)
++#define rijndael256_ctrle_encrypt_nblocks_avx2 SDITH_OQS_NS(rijndael256_ctrle_encrypt_nblocks_avx2)
++#define rijndael256_ctrle_encrypt_nblocks_ref SDITH_OQS_NS(rijndael256_ctrle_encrypt_nblocks_ref)
++#define rijndael256_ctrle_get_bytes_avx2 SDITH_OQS_NS(rijndael256_ctrle_get_bytes_avx2)
++#define rijndael256_ctrle_get_bytes_ref SDITH_OQS_NS(rijndael256_ctrle_get_bytes_ref)
++#define rijndael256_ctrle_init_key_iv_avx2 SDITH_OQS_NS(rijndael256_ctrle_init_key_iv_avx2)
++#define rijndael256_ctrle_init_key_iv_ref SDITH_OQS_NS(rijndael256_ctrle_init_key_iv_ref)
++#define rijndael256_ctrle_init_key_ivzero_avx2 SDITH_OQS_NS(rijndael256_ctrle_init_key_ivzero_avx2)
++#define rijndael256_ctrle_init_key_ivzero_ref SDITH_OQS_NS(rijndael256_ctrle_init_key_ivzero_ref)
++#define rijndael256_ctrle_oneshot_encrypt_2blocks_avx2 SDITH_OQS_NS(rijndael256_ctrle_oneshot_encrypt_2blocks_avx2)
++#define rijndael256_ctrle_oneshot_encrypt_2blocks_ref SDITH_OQS_NS(rijndael256_ctrle_oneshot_encrypt_2blocks_ref)
++#define rijndael256_ctrle_seek_avx2 SDITH_OQS_NS(rijndael256_ctrle_seek_avx2)
++#define rijndael256_ctrle_seek_ref SDITH_OQS_NS(rijndael256_ctrle_seek_ref)
++#define rijndael256_ctrle_set_key_avx2 SDITH_OQS_NS(rijndael256_ctrle_set_key_avx2)
++#define rijndael256_ctrle_set_key_ref SDITH_OQS_NS(rijndael256_ctrle_set_key_ref)
++#define rijndael256_ecb_encrypt_1block_avx SDITH_OQS_NS(rijndael256_ecb_encrypt_1block_avx)
++#define rijndael256_ecb_encrypt_1block_ref SDITH_OQS_NS(rijndael256_ecb_encrypt_1block_ref)
++#define rijndael256_ecb_encrypt_2blocks_avx SDITH_OQS_NS(rijndael256_ecb_encrypt_2blocks_avx)
++#define rijndael256_ecb_encrypt_2blocks_ref SDITH_OQS_NS(rijndael256_ecb_encrypt_2blocks_ref)
++#define rijndael256_ecb_encrypt_4blocks_avx SDITH_OQS_NS(rijndael256_ecb_encrypt_4blocks_avx)
++#define rijndael256_ecb_encrypt_4blocks_ref SDITH_OQS_NS(rijndael256_ecb_encrypt_4blocks_ref)
++#define rijndael256_key_expansion SDITH_OQS_NS(rijndael256_key_expansion)
++#define rijndael256_key_schedule_avx SDITH_OQS_NS(rijndael256_key_schedule_avx)
++#define rijndael256_key_schedule_ref SDITH_OQS_NS(rijndael256_key_schedule_ref)
++#define rijndaelEncrypt SDITH_OQS_NS(rijndaelEncrypt)
++#define rijndaelKeySetupEnc SDITH_OQS_NS(rijndaelKeySetupEnc)
++#define rng_init_and_seed_iv_cat1_aes128_ctrle_avx2 SDITH_OQS_NS(rng_init_and_seed_iv_cat1_aes128_ctrle_avx2)
++#define rng_init_and_seed_iv_cat1_aes128_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_iv_cat1_aes128_ctrle_ref)
++#define rng_init_and_seed_iv_cat1_shake128 SDITH_OQS_NS(rng_init_and_seed_iv_cat1_shake128)
++#define rng_init_and_seed_iv_cat3_rijndael256_ctrle_avx2 SDITH_OQS_NS(rng_init_and_seed_iv_cat3_rijndael256_ctrle_avx2)
++#define rng_init_and_seed_iv_cat3_rijndael256_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_iv_cat3_rijndael256_ctrle_ref)
++#define rng_init_and_seed_iv_cat3_shake256 SDITH_OQS_NS(rng_init_and_seed_iv_cat3_shake256)
++#define rng_init_and_seed_iv_cat5_rijndael256_ctrle_avx2 SDITH_OQS_NS(rng_init_and_seed_iv_cat5_rijndael256_ctrle_avx2)
++#define rng_init_and_seed_iv_cat5_rijndael256_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_iv_cat5_rijndael256_ctrle_ref)
++#define rng_init_and_seed_iv_cat5_shake256 SDITH_OQS_NS(rng_init_and_seed_iv_cat5_shake256)
++#define rng_init_and_seed_ivzero_cat1_aes128_ctrle_avx2 SDITH_OQS_NS(rng_init_and_seed_ivzero_cat1_aes128_ctrle_avx2)
++#define rng_init_and_seed_ivzero_cat1_aes128_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_ivzero_cat1_aes128_ctrle_ref)
++#define rng_init_and_seed_ivzero_cat1_shake128 SDITH_OQS_NS(rng_init_and_seed_ivzero_cat1_shake128)
++#define rng_init_and_seed_ivzero_cat3_rijndael256_ctrle_avx2 SDITH_OQS_NS(rng_init_and_seed_ivzero_cat3_rijndael256_ctrle_avx2)
++#define rng_init_and_seed_ivzero_cat3_rijndael256_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_ivzero_cat3_rijndael256_ctrle_ref)
++#define rng_init_and_seed_ivzero_cat3_shake256 SDITH_OQS_NS(rng_init_and_seed_ivzero_cat3_shake256)
++#define rng_init_and_seed_ivzero_cat5_rijndael256_ctrle_avx2 SDITH_OQS_NS(rng_init_and_seed_ivzero_cat5_rijndael256_ctrle_avx2)
++#define rng_init_and_seed_ivzero_cat5_rijndael256_ctrle_ref SDITH_OQS_NS(rng_init_and_seed_ivzero_cat5_rijndael256_ctrle_ref)
++#define rng_init_and_seed_ivzero_cat5_shake256 SDITH_OQS_NS(rng_init_and_seed_ivzero_cat5_shake256)
++#define rng_output_cat1_aes128_ctrle_avx2 SDITH_OQS_NS(rng_output_cat1_aes128_ctrle_avx2)
++#define rng_output_cat1_aes128_ctrle_ref SDITH_OQS_NS(rng_output_cat1_aes128_ctrle_ref)
++#define rng_output_cat1_shake128 SDITH_OQS_NS(rng_output_cat1_shake128)
++#define rng_output_cat3_rijndael256_ctrle_avx2 SDITH_OQS_NS(rng_output_cat3_rijndael256_ctrle_avx2)
++#define rng_output_cat3_rijndael256_ctrle_ref SDITH_OQS_NS(rng_output_cat3_rijndael256_ctrle_ref)
++#define rng_output_cat3_shake256 SDITH_OQS_NS(rng_output_cat3_shake256)
++#define rng_output_cat5_rijndael256_ctrle_avx2 SDITH_OQS_NS(rng_output_cat5_rijndael256_ctrle_avx2)
++#define rng_output_cat5_rijndael256_ctrle_ref SDITH_OQS_NS(rng_output_cat5_rijndael256_ctrle_ref)
++#define rng_output_cat5_shake256 SDITH_OQS_NS(rng_output_cat5_shake256)
++#define rsd_encode_solution_ref SDITH_OQS_NS(rsd_encode_solution_ref)
++#define rsd_expand_public_key_ref SDITH_OQS_NS(rsd_expand_public_key_ref)
++#define rsd_expanded_public_key_times_challenge_ref SDITH_OQS_NS(rsd_expanded_public_key_times_challenge_ref)
++#define rsd_generate_random_instance_expanded_ref SDITH_OQS_NS(rsd_generate_random_instance_expanded_ref)
++#define rsd_public_key_times_challenge_ref SDITH_OQS_NS(rsd_public_key_times_challenge_ref)
++#define rsd_public_key_times_challenge_tmp_bytes SDITH_OQS_NS(rsd_public_key_times_challenge_tmp_bytes)
++#define sdith_keygen SDITH_OQS_NS(sdith_keygen)
++#define sdith_keygen_entropy_bytes SDITH_OQS_NS(sdith_keygen_entropy_bytes)
++#define sdith_keygen_tmp_bytes SDITH_OQS_NS(sdith_keygen_tmp_bytes)
++#define sdith_public_key_bytes SDITH_OQS_NS(sdith_public_key_bytes)
++#define sdith_secret_key_bytes SDITH_OQS_NS(sdith_secret_key_bytes)
++#define sdith_sign SDITH_OQS_NS(sdith_sign)
++#define sdith_signature_bytes SDITH_OQS_NS(sdith_signature_bytes)
++#define sdith_signature_entropy_bytes SDITH_OQS_NS(sdith_signature_entropy_bytes)
++#define sdith_signature_tmp_bytes SDITH_OQS_NS(sdith_signature_tmp_bytes)
++#define sdith_verify SDITH_OQS_NS(sdith_verify)
++#define sdith_verify_tmp_bytes SDITH_OQS_NS(sdith_verify_tmp_bytes)
++#define swap SDITH_OQS_NS(swap)
++#define tmp_bytes_init SDITH_OQS_NS(tmp_bytes_init)
++#define tmp_bytes_reserve_call SDITH_OQS_NS(tmp_bytes_reserve_call)
++#define tmp_bytes_reserve_local_var SDITH_OQS_NS(tmp_bytes_reserve_local_var)
++#define tmp_bytes_reserve_local_var_aligned SDITH_OQS_NS(tmp_bytes_reserve_local_var_aligned)
++#define transpose_128_128_naive SDITH_OQS_NS(transpose_128_128_naive)
++#define transpose_128_128_ref SDITH_OQS_NS(transpose_128_128_ref)
++#define transpose_128_L_naive SDITH_OQS_NS(transpose_128_L_naive)
++#define transpose_128_L_ref SDITH_OQS_NS(transpose_128_L_ref)
++#define transpose_192_192_naive SDITH_OQS_NS(transpose_192_192_naive)
++#define transpose_192_192_ref SDITH_OQS_NS(transpose_192_192_ref)
++#define transpose_192_L_naive SDITH_OQS_NS(transpose_192_L_naive)
++#define transpose_192_L_ref SDITH_OQS_NS(transpose_192_L_ref)
++#define transpose_256_256_naive SDITH_OQS_NS(transpose_256_256_naive)
++#define transpose_256_256_ref SDITH_OQS_NS(transpose_256_256_ref)
++#define transpose_256_L_naive SDITH_OQS_NS(transpose_256_L_naive)
++#define transpose_256_L_ref SDITH_OQS_NS(transpose_256_L_ref)
++#define verifier_cst_check_unitary_gate_ref SDITH_OQS_NS(verifier_cst_check_unitary_gate_ref)
++#define verifier_cst_check_unitary_gate_ref_tmp_bytes SDITH_OQS_NS(verifier_cst_check_unitary_gate_ref_tmp_bytes)
++#define verifier_cst_mux_circuit_ref SDITH_OQS_NS(verifier_cst_mux_circuit_ref)
++#define verifier_cst_mux_circuit_ref_tmp_bytes SDITH_OQS_NS(verifier_cst_mux_circuit_ref_tmp_bytes)
++#define verifier_cst_vole_check_zero_gate_ref SDITH_OQS_NS(verifier_cst_vole_check_zero_gate_ref)
++#define verifier_cst_vole_echelon_pow2_ref SDITH_OQS_NS(verifier_cst_vole_echelon_pow2_ref)
++#define verifier_cst_vole_mul_gate_ref SDITH_OQS_NS(verifier_cst_vole_mul_gate_ref)
++#define verifier_cst_vole_packed_secret_input_ref SDITH_OQS_NS(verifier_cst_vole_packed_secret_input_ref)
++#define verifier_cst_vole_qary_mux_gate_ref SDITH_OQS_NS(verifier_cst_vole_qary_mux_gate_ref)
++#define verifier_cst_vole_qary_mux_gate_ref_tmp_bytes SDITH_OQS_NS(verifier_cst_vole_qary_mux_gate_ref_tmp_bytes)
++#define verifier_cst_vole_xor_gate_ref SDITH_OQS_NS(verifier_cst_vole_xor_gate_ref)
++#define verifier_f2_std_to_cst_vole_ref SDITH_OQS_NS(verifier_f2_std_to_cst_vole_ref)
++#define verifier_f2_to_flambda_deg1_std_vole_ref SDITH_OQS_NS(verifier_f2_to_flambda_deg1_std_vole_ref)
++#define verifier_flambda_deg1_to_degd_vole_ref SDITH_OQS_NS(verifier_flambda_deg1_to_degd_vole_ref)
++#define verifier_flambda_degd_std_to_cst_vole_ref SDITH_OQS_NS(verifier_flambda_degd_std_to_cst_vole_ref)
++#define verifier_midsize_to_fullsize_std_vole_ref SDITH_OQS_NS(verifier_midsize_to_fullsize_std_vole_ref)
++#define verifier_open_midsize_grey_vole_from_seeds_ref SDITH_OQS_NS(verifier_open_midsize_grey_vole_from_seeds_ref)
++#define verifier_vole_consistency_check SDITH_OQS_NS(verifier_vole_consistency_check)
++#define vole_consistency_check_matrix_ncols SDITH_OQS_NS(vole_consistency_check_matrix_ncols)
++#define vole_consistency_check_matrix_nrows SDITH_OQS_NS(vole_consistency_check_matrix_nrows)
++#define vole_parameters_init SDITH_OQS_NS(vole_parameters_init)
++#define vole_parameters_init_avx SDITH_OQS_NS(vole_parameters_init_avx)
++#define vole_parameters_init_ref SDITH_OQS_NS(vole_parameters_init_ref)
++#define vole_rng_cat1_aes128_ctrle_avx2 SDITH_OQS_NS(vole_rng_cat1_aes128_ctrle_avx2)
++#define vole_rng_cat1_aes128_ctrle_ref SDITH_OQS_NS(vole_rng_cat1_aes128_ctrle_ref)
++#define vole_rng_cat3_rijndael256_ctrle_avx2 SDITH_OQS_NS(vole_rng_cat3_rijndael256_ctrle_avx2)
++#define vole_rng_cat3_rijndael256_ctrle_ref SDITH_OQS_NS(vole_rng_cat3_rijndael256_ctrle_ref)
++#define vole_rng_cat5_rijndael256_ctrle_avx2 SDITH_OQS_NS(vole_rng_cat5_rijndael256_ctrle_avx2)
++#define vole_rng_cat5_rijndael256_ctrle_ref SDITH_OQS_NS(vole_rng_cat5_rijndael256_ctrle_ref)
++#define xof_finalize_and_output_shake128 SDITH_OQS_NS(xof_finalize_and_output_shake128)
++#define xof_finalize_and_output_shake256 SDITH_OQS_NS(xof_finalize_and_output_shake256)
++#define xof_finalize_shake128 SDITH_OQS_NS(xof_finalize_shake128)
++#define xof_finalize_shake256 SDITH_OQS_NS(xof_finalize_shake256)
++#define xof_init_and_seed_shake128 SDITH_OQS_NS(xof_init_and_seed_shake128)
++#define xof_init_and_seed_shake256 SDITH_OQS_NS(xof_init_and_seed_shake256)
++#define xof_init_shake128 SDITH_OQS_NS(xof_init_shake128)
++#define xof_init_shake256 SDITH_OQS_NS(xof_init_shake256)
++#define xof_output_shake128 SDITH_OQS_NS(xof_output_shake128)
++#define xof_output_shake256 SDITH_OQS_NS(xof_output_shake256)
++#define xof_seed_shake128 SDITH_OQS_NS(xof_seed_shake128)
++#define xof_seed_shake256 SDITH_OQS_NS(xof_seed_shake256)
++#define xorto_kappabit_uint SDITH_OQS_NS(xorto_kappabit_uint)
++#endif
++
++#endif /* SDITH_OQS_CONFIG_H */

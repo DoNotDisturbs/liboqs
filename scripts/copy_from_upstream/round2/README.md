@@ -1,0 +1,96 @@
+# NIST additional signatures, Round 2
+
+This directory holds the tooling that integrates the NIST additional-signatures Round 2 submissions into liboqs. The packages are in `src/round2bin/`. Integration uses liboqs' own generator, `scripts/copy_from_upstream/copy_from_upstream.py`, so these families are generated exactly like every other upstream-maintained liboqs algorithm. Nothing under `src/sig/<family>/`, `src/sig/sig.c`, `src/sig/sig.h`, `.CMake/alg_support.cmake` or `src/oqsconfig.h.cmake` is edited by hand.
+
+Only the authors' implementations are integrated; liboqs adds glue (API adapters, namespacing, RNG/SHA3 hooks) but no algorithm code of its own. Every parameter set the authors implemented is available. Key and signature sizes are checked against the specifications in [`docs/round2_spec_size_comparison.md`](../../../docs/round2_spec_size_comparison.md).
+
+## Families and implementations
+
+| Family | Source | Instances | Implementations (liboqs name) |
+|---|---|---:|---|
+| FAEST | `src/round2bin/faest_nist_submission_round2` | 12 | `ref` (default), `avx2` (the authors' C++23 AVX2/AES-NI implementation) |
+| MAYO | upstream MAYO-C, as pinned by liboqs 0.16.0 (Round 2 parameters) | 4 | `opt` (default), `avx2`, `neon` |
+| MQOM | upstream mqom-v2 | 36 (18 × 3-round/5-round) | `default`, `memopt`, `avx2`, `avx512` |
+| QR-UOV | `src/round2bin/QRUOV-round2-main` | 24 (12 × AES/SHAKE) | `portable64` (default), `ref`, `avx2`, `avx512` |
+| SDitH | `src/round2bin/sdith-package-v2` | 6 | `ref` (default), `avx2` |
+| SNOVA | upstream SNOVA-OQS + patch | 44 (11 × AES/SHAKE × ssk/esk) | `opt` (default), `ref`, `avx2`, `neon` |
+| SQIsign | `src/round2bin/the-sqisign-nist-v2` (= tag `nist-v2`) | 3 | `ref` (default), `broadwell` |
+| UOV | upstream pqov | 12 (4 × classic/pkc/pkc_skc) | `ref` (default), `avx2`, `gfni`, `ssse3`, `amd64`, `neon` |
+| **Total** | | **141** | |
+
+liboqs 0.16.0 shipped only part of SNOVA, MQOM and UOV, and had no FAEST, QR-UOV, SDitH or SQIsign. All of them are now complete.
+
+## How the build picks an implementation
+
+These CMake options decide which implementation a build uses (see `CONFIGURE.md`):
+
+- **`OQS_DIST_BUILD=ON`**: compiles every implementation for the target architecture and picks one at run time from the CPU features.
+- **`OQS_OPT_TARGET=<cpu>` with `OQS_DIST_BUILD=OFF`**: enables the implementations whose instruction-set requirements the target meets.
+- **`OQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic`**: portable code only. For families whose default is `ref`, this is how to test the reference implementation.
+
+`scripts/build_round2.sh --opt {ref,portable,avx2,avx2-gfni,avx512,neon,native,dist}` wraps these options. See [`GET_STARTED.md`](../../../GET_STARTED.md).
+
+## How the integration is wired
+
+- **Local upstreams.** `make_local_upstreams.sh` turns each package used directly from `src/round2bin/` into a one-commit git repository. The commits are deterministic: fixed author, date and message. The repositories go in `scripts/copy_from_upstream/repos/round2bin-upstreams/`.
+- **Pinned commits.** `copy_from_upstream.yml` refers to these repositories as `https://round2bin.local/<name>.git` (`round2_faest`, `round2_qruov`, `round2_sdith`, `round2_sqisign`) and pins the commit SHAs that `make_local_upstreams.sh` prints. If a package changes, its SHA changes and the pin must be updated. MAYO, MQOM, SNOVA and UOV use their public upstreams.
+- **Integration patches** in `scripts/copy_from_upstream/patches/` hold the META files, the API adapters, the namespacing headers, and the glue that replaces OpenSSL/OS calls with liboqs SHA3, RNG and memory functions:
+  - `round2-{faest,qruov,sdith,sqisign}-liboqs.patch`
+  - `snova-round2-all-params-ref.patch` (all 44 instances, plus the `ref` implementation)
+  - `mqom-round2-all-params-avx512.patch`
+  - `pqov-round2-extra-impls.patch`
+- **Generator run.** `copy_from_upstream_round2.sh` recreates the local repositories and runs `copy_from_upstream.py`. Git fetches `https://round2bin.local/` from the local repositories, through `GIT_CONFIG_*` variables set only for that run.
+- **Docs.** `sync_round2_docs.py` creates or extends `docs/algorithms/sig/<family>.yml`. The generator's `update_upstream_alg_docs.py` only updates documentation files and implementation entries that already exist.
+- **Namespacing.** Package symbols are renamed with force-included, preprocessor-only config headers (`-include <family>_oqs_config.h`), whose rename lists come from `nm` of the package objects. Assembly files are assembled through `.S` wrappers that `#include` the original as `.s.inc`, so the renames apply to them too. Every exported symbol passes the namespace rule of `tests/test_binary.py`.
+
+### Generator changes made for Round 2
+
+- **C++ sources.** `copy_from_upstream.py` accepts `.cpp` sources for the FAEST AVX2 implementation.
+- **CMake.** `CMakeLists.txt` enables the CXX language only when such an implementation is ON. It requires a compiler that accepts `-std=c++23`; without one it prints a warning and turns those implementations OFF. The library still links as C, and the C++ code needs no libstdc++: it is built with `-fno-exceptions -fno-rtti`.
+- **Namespace test.** `tests/test_binary.py` accepts Itanium-mangled names in a liboqs namespace.
+
+## Regenerating
+
+```sh
+scripts/copy_from_upstream/round2/copy_from_upstream_round2.sh      # runs copy_from_upstream.py -k copy
+python3 scripts/copy_from_upstream/round2/sync_round2_docs.py
+```
+
+Two of the generator's last steps regenerate `README.md`, `docs/algorithms/**.md` and the CBOM. They need the Python packages `tabulate` and `GitPython`, from `scripts/copy_from_upstream/requirements.txt`. Without them, the run ends with a `ModuleNotFoundError` after all sources, CMake files and `kats.json` have been written.
+
+The generator copies each META `nistkat-sha256` into `tests/KATs/sig/kats.json` (`single`), so the verified digests live in the patches.
+
+To change an integration:
+
+1. Clone the local upstream at its pinned commit.
+2. Apply the patch.
+3. Edit the files under `integration/liboqs/` (or `liboqs/META/` for SNOVA).
+4. Write the patch with `git add -A && git diff --cached HEAD -M > scripts/copy_from_upstream/patches/<patch>`.
+5. Regenerate as above.
+
+## How it was verified
+
+- **KATs.** For every parameter set, the package's own `PQCgenKAT_sign` produced a reference `.rsp` file, using the NIST generator and the package's build files. That file was compared byte-for-byte with `tests/kat_sig <alg> --all` (100 records) of the liboqs build, once per implementation that can run on x86-64. Two cross-checks support the reference files:
+  - The SQIsign reference KATs equal the `.rsp` files shipped in the package.
+  - The FAEST AVX2 package build gives the same KATs as the reference build.
+- **`kats.json`.** `tests/KATs/sig/kats.json` holds the resulting digests (`single` and `all`) for all 141 instances.
+- **SNOVA_75_33_2.** The upstream SNOVA-OQS META hash for this instance is stale. The patch corrects it to the verified value.
+- **Sanitizers.** `scripts/build_round2.sh --test --kat` ran in Debug builds with `-fsanitize=address,undefined`, for both `--opt ref` and `--opt dist`.
+  - **AddressSanitizer:** 0 errors, and all 141 instances pass `test_sig` and the KAT check in both builds.
+  - **Timeouts:** in the `ref` build, the upstream `tests/test_sig` for FAEST-192s, -256s, -EM-192s and -EM-256s ran past the 3000 s limit. These sets use software AES at `-O0` under ASan.
+  - **UndefinedBehaviorSanitizer** found the following, all in the authors' code. They are left unchanged, and none of them changes a result:
+    - unaligned loads in SDitH (bundled Keccak, `ggm.c`, AVX2 matrix and Rijndael code), MQOM (`rijndael_ct64_enc.h`) and FAEST `avx2` (bundled Keccak);
+    - signed overflow and a shift of a negative value in SQIsign (`dpe.h`, `theta_isogenies.c`).
+- **Sizes.** All 141 key and signature sizes match the specs; see [`docs/round2_spec_size_comparison.md`](../../../docs/round2_spec_size_comparison.md).
+
+## Notes
+
+- **FAEST `avx2` needs a C++23 compiler** (GCC 14+ or a recent Clang). It also requires AVX2, AES-NI, PCLMULQDQ and BMI1/2.
+- **Unoptimised builds.** GCC 15 enables libstdc++ assertions when it does not optimise, which would make the FAEST `avx2` code depend on libstdc++. Its compile options therefore set `-D_GLIBCXX_NO_ASSERTIONS`. In the same kind of build, SDitH's AVX2 RNG tables are left out of reference-only builds (`ONLY_REF_IMPLEMENTATION`).
+- **`-march=haswell` has no AES-NI or ADX in GCC.** `--opt avx2` (`OQS_OPT_TARGET=haswell`) therefore leaves out FAEST `avx2` and SQIsign `broadwell`. Use `dist` or `native` for representative numbers.
+- **SQIsign** bundles mini-gmp (LGPL-3.0-or-later or GPL-2.0-or-later) and DPE (LGPL-3.0-or-later). The `docs/algorithms/sig/sqisign.yml` SPDX entry records this.
+- **Not integrated, because there is no author implementation:**
+  - the MAYO spec's Table 2.2 "additional parameter sets";
+  - the SDitH spec's Section 6 variants (F256 and TCitH);
+  - the MQOM spec's Table 19 comparison variant.
+- **Untested here.** The AVX-512 implementations (MQOM and QR-UOV `avx512`) and the ARM implementations (`neon`) only compile on the development machine. They still need a KAT run on hardware that supports them.

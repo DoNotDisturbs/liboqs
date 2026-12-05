@@ -1,0 +1,320 @@
+// SPDX-License-Identifier: MIT
+
+#ifndef OQS_SIG_QRUOV_H
+#define OQS_SIG_QRUOV_H
+
+#include <oqs/oqs.h>
+
+#if defined(OQS_ENABLE_SIG_qruov_1q7l10_aes)
+#define OQS_SIG_qruov_1q7l10_aes_length_public_key 20641
+#define OQS_SIG_qruov_1q7l10_aes_length_secret_key 32
+#define OQS_SIG_qruov_1q7l10_aes_length_signature 331
+
+OQS_SIG *OQS_SIG_qruov_1q7l10_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q7l10_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q7l10_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q7l10_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q7l10_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q7l10_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_1q7l10_shake)
+#define OQS_SIG_qruov_1q7l10_shake_length_public_key 20641
+#define OQS_SIG_qruov_1q7l10_shake_length_secret_key 32
+#define OQS_SIG_qruov_1q7l10_shake_length_signature 331
+
+OQS_SIG *OQS_SIG_qruov_1q7l10_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q7l10_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q7l10_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q7l10_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q7l10_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q7l10_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_1q31l3_aes)
+#define OQS_SIG_qruov_1q31l3_aes_length_public_key 23641
+#define OQS_SIG_qruov_1q31l3_aes_length_secret_key 32
+#define OQS_SIG_qruov_1q31l3_aes_length_signature 157
+
+OQS_SIG *OQS_SIG_qruov_1q31l3_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l3_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l3_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l3_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l3_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l3_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_1q31l3_shake)
+#define OQS_SIG_qruov_1q31l3_shake_length_public_key 23641
+#define OQS_SIG_qruov_1q31l3_shake_length_secret_key 32
+#define OQS_SIG_qruov_1q31l3_shake_length_signature 157
+
+OQS_SIG *OQS_SIG_qruov_1q31l3_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l3_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l3_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l3_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l3_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l3_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_1q31l10_aes)
+#define OQS_SIG_qruov_1q31l10_aes_length_public_key 12266
+#define OQS_SIG_qruov_1q31l10_aes_length_secret_key 32
+#define OQS_SIG_qruov_1q31l10_aes_length_signature 435
+
+OQS_SIG *OQS_SIG_qruov_1q31l10_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l10_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l10_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l10_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l10_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l10_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_1q31l10_shake)
+#define OQS_SIG_qruov_1q31l10_shake_length_public_key 12266
+#define OQS_SIG_qruov_1q31l10_shake_length_secret_key 32
+#define OQS_SIG_qruov_1q31l10_shake_length_signature 435
+
+OQS_SIG *OQS_SIG_qruov_1q31l10_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l10_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l10_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l10_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l10_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q31l10_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_1q127l3_aes)
+#define OQS_SIG_qruov_1q127l3_aes_length_public_key 24256
+#define OQS_SIG_qruov_1q127l3_aes_length_secret_key 32
+#define OQS_SIG_qruov_1q127l3_aes_length_signature 200
+
+OQS_SIG *OQS_SIG_qruov_1q127l3_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q127l3_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q127l3_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q127l3_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q127l3_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q127l3_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_1q127l3_shake)
+#define OQS_SIG_qruov_1q127l3_shake_length_public_key 24256
+#define OQS_SIG_qruov_1q127l3_shake_length_secret_key 32
+#define OQS_SIG_qruov_1q127l3_shake_length_signature 200
+
+OQS_SIG *OQS_SIG_qruov_1q127l3_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q127l3_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q127l3_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q127l3_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q127l3_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_1q127l3_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_3q7l10_aes)
+#define OQS_SIG_qruov_3q7l10_aes_length_public_key 55149
+#define OQS_SIG_qruov_3q7l10_aes_length_secret_key 48
+#define OQS_SIG_qruov_3q7l10_aes_length_signature 489
+
+OQS_SIG *OQS_SIG_qruov_3q7l10_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q7l10_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q7l10_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q7l10_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q7l10_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q7l10_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_3q7l10_shake)
+#define OQS_SIG_qruov_3q7l10_shake_length_public_key 55149
+#define OQS_SIG_qruov_3q7l10_shake_length_secret_key 48
+#define OQS_SIG_qruov_3q7l10_shake_length_signature 489
+
+OQS_SIG *OQS_SIG_qruov_3q7l10_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q7l10_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q7l10_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q7l10_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q7l10_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q7l10_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_3q31l3_aes)
+#define OQS_SIG_qruov_3q31l3_aes_length_public_key 70984
+#define OQS_SIG_qruov_3q31l3_aes_length_secret_key 48
+#define OQS_SIG_qruov_3q31l3_aes_length_signature 233
+
+OQS_SIG *OQS_SIG_qruov_3q31l3_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l3_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l3_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l3_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l3_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l3_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_3q31l3_shake)
+#define OQS_SIG_qruov_3q31l3_shake_length_public_key 70984
+#define OQS_SIG_qruov_3q31l3_shake_length_secret_key 48
+#define OQS_SIG_qruov_3q31l3_shake_length_signature 233
+
+OQS_SIG *OQS_SIG_qruov_3q31l3_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l3_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l3_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l3_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l3_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l3_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_3q31l10_aes)
+#define OQS_SIG_qruov_3q31l10_aes_length_public_key 34399
+#define OQS_SIG_qruov_3q31l10_aes_length_secret_key 48
+#define OQS_SIG_qruov_3q31l10_aes_length_signature 643
+
+OQS_SIG *OQS_SIG_qruov_3q31l10_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l10_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l10_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l10_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l10_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l10_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_3q31l10_shake)
+#define OQS_SIG_qruov_3q31l10_shake_length_public_key 34399
+#define OQS_SIG_qruov_3q31l10_shake_length_secret_key 48
+#define OQS_SIG_qruov_3q31l10_shake_length_signature 643
+
+OQS_SIG *OQS_SIG_qruov_3q31l10_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l10_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l10_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l10_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l10_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q31l10_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_3q127l3_aes)
+#define OQS_SIG_qruov_3q127l3_aes_length_public_key 71892
+#define OQS_SIG_qruov_3q127l3_aes_length_secret_key 48
+#define OQS_SIG_qruov_3q127l3_aes_length_signature 292
+
+OQS_SIG *OQS_SIG_qruov_3q127l3_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q127l3_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q127l3_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q127l3_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q127l3_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q127l3_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_3q127l3_shake)
+#define OQS_SIG_qruov_3q127l3_shake_length_public_key 71892
+#define OQS_SIG_qruov_3q127l3_shake_length_secret_key 48
+#define OQS_SIG_qruov_3q127l3_shake_length_signature 292
+
+OQS_SIG *OQS_SIG_qruov_3q127l3_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q127l3_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q127l3_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q127l3_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q127l3_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_3q127l3_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_5q7l10_aes)
+#define OQS_SIG_qruov_5q7l10_aes_length_public_key 135407
+#define OQS_SIG_qruov_5q7l10_aes_length_secret_key 64
+#define OQS_SIG_qruov_5q7l10_aes_length_signature 662
+
+OQS_SIG *OQS_SIG_qruov_5q7l10_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q7l10_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q7l10_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q7l10_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q7l10_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q7l10_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_5q7l10_shake)
+#define OQS_SIG_qruov_5q7l10_shake_length_public_key 135407
+#define OQS_SIG_qruov_5q7l10_shake_length_secret_key 64
+#define OQS_SIG_qruov_5q7l10_shake_length_signature 662
+
+OQS_SIG *OQS_SIG_qruov_5q7l10_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q7l10_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q7l10_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q7l10_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q7l10_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q7l10_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_5q31l3_aes)
+#define OQS_SIG_qruov_5q31l3_aes_length_public_key 158421
+#define OQS_SIG_qruov_5q31l3_aes_length_secret_key 64
+#define OQS_SIG_qruov_5q31l3_aes_length_signature 306
+
+OQS_SIG *OQS_SIG_qruov_5q31l3_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l3_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l3_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l3_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l3_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l3_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_5q31l3_shake)
+#define OQS_SIG_qruov_5q31l3_shake_length_public_key 158421
+#define OQS_SIG_qruov_5q31l3_shake_length_secret_key 64
+#define OQS_SIG_qruov_5q31l3_shake_length_signature 306
+
+OQS_SIG *OQS_SIG_qruov_5q31l3_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l3_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l3_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l3_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l3_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l3_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_5q31l10_aes)
+#define OQS_SIG_qruov_5q31l10_aes_length_public_key 58532
+#define OQS_SIG_qruov_5q31l10_aes_length_secret_key 64
+#define OQS_SIG_qruov_5q31l10_aes_length_signature 807
+
+OQS_SIG *OQS_SIG_qruov_5q31l10_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l10_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l10_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l10_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l10_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l10_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_5q31l10_shake)
+#define OQS_SIG_qruov_5q31l10_shake_length_public_key 58532
+#define OQS_SIG_qruov_5q31l10_shake_length_secret_key 64
+#define OQS_SIG_qruov_5q31l10_shake_length_signature 807
+
+OQS_SIG *OQS_SIG_qruov_5q31l10_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l10_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l10_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l10_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l10_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q31l10_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_5q127l3_aes)
+#define OQS_SIG_qruov_5q127l3_aes_length_public_key 173676
+#define OQS_SIG_qruov_5q127l3_aes_length_secret_key 64
+#define OQS_SIG_qruov_5q127l3_aes_length_signature 392
+
+OQS_SIG *OQS_SIG_qruov_5q127l3_aes_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q127l3_aes_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q127l3_aes_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q127l3_aes_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q127l3_aes_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q127l3_aes_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_qruov_5q127l3_shake)
+#define OQS_SIG_qruov_5q127l3_shake_length_public_key 173676
+#define OQS_SIG_qruov_5q127l3_shake_length_secret_key 64
+#define OQS_SIG_qruov_5q127l3_shake_length_signature 392
+
+OQS_SIG *OQS_SIG_qruov_5q127l3_shake_new(void);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q127l3_shake_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q127l3_shake_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q127l3_shake_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q127l3_shake_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_qruov_5q127l3_shake_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#endif

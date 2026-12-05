@@ -1,0 +1,2833 @@
+diff --git a/liboqs/META/SNOVA_24_5_4_META.yml b/liboqs/META/SNOVA_24_5_4_META.yml
+index 162ee41..32c1cb2 100644
+--- a/liboqs/META/SNOVA_24_5_4_META.yml
++++ b/liboqs/META/SNOVA_24_5_4_META.yml
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_4_aes_ssk_ref_keypair
++    signature_signature: _snova_24_5_4_aes_ssk_ref_sign
++    signature_verify: _snova_24_5_4_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_24_5_4_SHAKE_META.yml b/liboqs/META/SNOVA_24_5_4_SHAKE_META.yml
+index 576cf3b..f36f458 100644
+--- a/liboqs/META/SNOVA_24_5_4_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_24_5_4_SHAKE_META.yml
+@@ -4,7 +4,7 @@ claimed-nist-level: 1
+ length-public-key: 1016
+ length-secret-key: 48
+ length-signature: 248
+-nistkat-sha256: 40f943cbf34a57ebb3b5113f94c15c93a4e2d9b7deca02aef88a6ab2554da303
++nistkat-sha256: 40f943cbf34a57ebb3b5113f94c15c93a4e2d9b7deca02aef88a6ab2554da303
+ principal-submitters:
+   - Lih-Chung Wang
+   - Chun-Yen Chou
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_4_shake_ssk_ref_keypair
++    signature_signature: _snova_24_5_4_shake_ssk_ref_sign
++    signature_verify: _snova_24_5_4_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_24_5_4_SHAKE_esk_META.yml b/liboqs/META/SNOVA_24_5_4_SHAKE_esk_META.yml
+index eafaafe..177a766 100644
+--- a/liboqs/META/SNOVA_24_5_4_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_24_5_4_SHAKE_esk_META.yml
+@@ -4,7 +4,7 @@ claimed-nist-level: 1
+ length-public-key: 1016
+ length-secret-key: 36848
+ length-signature: 248
+-nistkat-sha256: 5b7cb908641e564f41f27fd69d53fb8eff263d038afd2964fad57af82b291eba
++nistkat-sha256: 5b7cb908641e564f41f27fd69d53fb8eff263d038afd2964fad57af82b291eba
+ principal-submitters:
+   - Lih-Chung Wang
+   - Chun-Yen Chou
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_4_shake_esk_ref_keypair
++    signature_signature: _snova_24_5_4_shake_esk_ref_sign
++    signature_verify: _snova_24_5_4_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_24_5_4_esk_META.yml b/liboqs/META/SNOVA_24_5_4_esk_META.yml
+index 939f9a1..39560e1 100644
+--- a/liboqs/META/SNOVA_24_5_4_esk_META.yml
++++ b/liboqs/META/SNOVA_24_5_4_esk_META.yml
+@@ -4,7 +4,7 @@ claimed-nist-level: 1
+ length-public-key: 1016
+ length-secret-key: 36848
+ length-signature: 248
+-nistkat-sha256: a971a22090bcf3f1146f334980bec96b95046eea30c43bc5a8e3e656e339348a
++nistkat-sha256: a971a22090bcf3f1146f334980bec96b95046eea30c43bc5a8e3e656e339348a
+ principal-submitters:
+   - Lih-Chung Wang
+   - Chun-Yen Chou
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_4_aes_esk_ref_keypair
++    signature_signature: _snova_24_5_4_aes_esk_ref_sign
++    signature_verify: _snova_24_5_4_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_24_5_5_META.yml b/liboqs/META/SNOVA_24_5_5_META.yml
+index f9b944d..a023fb1 100644
+--- a/liboqs/META/SNOVA_24_5_5_META.yml
++++ b/liboqs/META/SNOVA_24_5_5_META.yml
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_aes_ssk_ref_keypair
++    signature_signature: _snova_24_5_5_aes_ssk_ref_sign
++    signature_verify: _snova_24_5_5_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_24_5_5_SHAKE_META.yml b/liboqs/META/SNOVA_24_5_5_SHAKE_META.yml
+new file mode 100644
+index 0000000..947a727
+--- /dev/null
++++ b/liboqs/META/SNOVA_24_5_5_SHAKE_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_24_5_5_SHAKE
++type: signature
++claimed-nist-level: 3
++length-public-key: 1579
++length-secret-key: 48
++length-signature: 379
++nistkat-sha256: 0369ea50b7e221d56b1af1f0b952ca21d253dcc5c0cd58731366ebc1226fa52f
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_shake_ssk_opt_keypair
++    signature_signature: _snova_24_5_5_shake_ssk_opt_sign
++    signature_verify: _snova_24_5_5_shake_ssk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_shake_ssk_ref_keypair
++    signature_signature: _snova_24_5_5_shake_ssk_ref_sign
++    signature_verify: _snova_24_5_5_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_shake_ssk_avx2_keypair
++    signature_signature: _snova_24_5_5_shake_ssk_avx2_sign
++    signature_verify: _snova_24_5_5_shake_ssk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_shake_ssk_neon_keypair
++    signature_signature: _snova_24_5_5_shake_ssk_neon_sign
++    signature_verify: _snova_24_5_5_shake_ssk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_24_5_5_SHAKE_esk_META.yml b/liboqs/META/SNOVA_24_5_5_SHAKE_esk_META.yml
+new file mode 100644
+index 0000000..3157d78
+--- /dev/null
++++ b/liboqs/META/SNOVA_24_5_5_SHAKE_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_24_5_5_SHAKE_esk
++type: signature
++claimed-nist-level: 3
++length-public-key: 1579
++length-secret-key: 60048
++length-signature: 379
++nistkat-sha256: 5ee73b962a670b54af99495b337bf18cecb3afe7a09d9872771deb431040605b
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_shake_esk_opt_keypair
++    signature_signature: _snova_24_5_5_shake_esk_opt_sign
++    signature_verify: _snova_24_5_5_shake_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_shake_esk_ref_keypair
++    signature_signature: _snova_24_5_5_shake_esk_ref_sign
++    signature_verify: _snova_24_5_5_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_shake_esk_avx2_keypair
++    signature_signature: _snova_24_5_5_shake_esk_avx2_sign
++    signature_verify: _snova_24_5_5_shake_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_shake_esk_neon_keypair
++    signature_signature: _snova_24_5_5_shake_esk_neon_sign
++    signature_verify: _snova_24_5_5_shake_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_24_5_5_esk_META.yml b/liboqs/META/SNOVA_24_5_5_esk_META.yml
+new file mode 100644
+index 0000000..902016d
+--- /dev/null
++++ b/liboqs/META/SNOVA_24_5_5_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_24_5_5_esk
++type: signature
++claimed-nist-level: 3
++length-public-key: 1579
++length-secret-key: 60048
++length-signature: 379
++nistkat-sha256: a68ec72ade822203cd895827c072ce02a5b1d491639f0c4a0ca0434da8b9cf4d
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_aes_esk_opt_keypair
++    signature_signature: _snova_24_5_5_aes_esk_opt_sign
++    signature_verify: _snova_24_5_5_aes_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_aes_esk_ref_keypair
++    signature_signature: _snova_24_5_5_aes_esk_ref_sign
++    signature_verify: _snova_24_5_5_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_aes_esk_avx2_keypair
++    signature_signature: _snova_24_5_5_aes_esk_avx2_sign
++    signature_verify: _snova_24_5_5_aes_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=24 -Do_SNOVA=5 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_24_5_5_aes_esk_neon_keypair
++    signature_signature: _snova_24_5_5_aes_esk_neon_sign
++    signature_verify: _snova_24_5_5_aes_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_25_8_3_META.yml b/liboqs/META/SNOVA_25_8_3_META.yml
+index 9109c41..702ea26 100644
+--- a/liboqs/META/SNOVA_25_8_3_META.yml
++++ b/liboqs/META/SNOVA_25_8_3_META.yml
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_aes_ssk_ref_keypair
++    signature_signature: _snova_25_8_3_aes_ssk_ref_sign
++    signature_verify: _snova_25_8_3_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_25_8_3_SHAKE_META.yml b/liboqs/META/SNOVA_25_8_3_SHAKE_META.yml
+new file mode 100644
+index 0000000..6a2c722
+--- /dev/null
++++ b/liboqs/META/SNOVA_25_8_3_SHAKE_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_25_8_3_SHAKE
++type: signature
++claimed-nist-level: 1
++length-public-key: 2320
++length-secret-key: 48
++length-signature: 165
++nistkat-sha256: 432ac1b8448086ef246ad74077a23db20943c3b62cc2cf5513c09cacdae60265
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_shake_ssk_opt_keypair
++    signature_signature: _snova_25_8_3_shake_ssk_opt_sign
++    signature_verify: _snova_25_8_3_shake_ssk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_shake_ssk_ref_keypair
++    signature_signature: _snova_25_8_3_shake_ssk_ref_sign
++    signature_verify: _snova_25_8_3_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_shake_ssk_avx2_keypair
++    signature_signature: _snova_25_8_3_shake_ssk_avx2_sign
++    signature_verify: _snova_25_8_3_shake_ssk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_shake_ssk_neon_keypair
++    signature_signature: _snova_25_8_3_shake_ssk_neon_sign
++    signature_verify: _snova_25_8_3_shake_ssk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_25_8_3_SHAKE_esk_META.yml b/liboqs/META/SNOVA_25_8_3_SHAKE_esk_META.yml
+new file mode 100644
+index 0000000..3216aa0
+--- /dev/null
++++ b/liboqs/META/SNOVA_25_8_3_SHAKE_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_25_8_3_SHAKE_esk
++type: signature
++claimed-nist-level: 1
++length-public-key: 2320
++length-secret-key: 39576
++length-signature: 165
++nistkat-sha256: 9090077acd7d5efe5691ae51621c6150b169970c9ced6b5dc937a4ff2a5cbecf
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_shake_esk_opt_keypair
++    signature_signature: _snova_25_8_3_shake_esk_opt_sign
++    signature_verify: _snova_25_8_3_shake_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_shake_esk_ref_keypair
++    signature_signature: _snova_25_8_3_shake_esk_ref_sign
++    signature_verify: _snova_25_8_3_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_shake_esk_avx2_keypair
++    signature_signature: _snova_25_8_3_shake_esk_avx2_sign
++    signature_verify: _snova_25_8_3_shake_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_shake_esk_neon_keypair
++    signature_signature: _snova_25_8_3_shake_esk_neon_sign
++    signature_verify: _snova_25_8_3_shake_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_25_8_3_esk_META.yml b/liboqs/META/SNOVA_25_8_3_esk_META.yml
+new file mode 100644
+index 0000000..9ab14db
+--- /dev/null
++++ b/liboqs/META/SNOVA_25_8_3_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_25_8_3_esk
++type: signature
++claimed-nist-level: 1
++length-public-key: 2320
++length-secret-key: 39576
++length-signature: 165
++nistkat-sha256: f14fd2c94b7ce267e89be3b2cf44255578cb044944ac63efda07837153accf30
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_aes_esk_opt_keypair
++    signature_signature: _snova_25_8_3_aes_esk_opt_sign
++    signature_verify: _snova_25_8_3_aes_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_aes_esk_ref_keypair
++    signature_signature: _snova_25_8_3_aes_esk_ref_sign
++    signature_verify: _snova_25_8_3_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_aes_esk_avx2_keypair
++    signature_signature: _snova_25_8_3_aes_esk_avx2_sign
++    signature_verify: _snova_25_8_3_aes_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=25 -Do_SNOVA=8 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_25_8_3_aes_esk_neon_keypair
++    signature_signature: _snova_25_8_3_aes_esk_neon_sign
++    signature_verify: _snova_25_8_3_aes_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_29_6_5_META.yml b/liboqs/META/SNOVA_29_6_5_META.yml
+index 579fbb5..8da61b0 100644
+--- a/liboqs/META/SNOVA_29_6_5_META.yml
++++ b/liboqs/META/SNOVA_29_6_5_META.yml
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_aes_ssk_ref_keypair
++    signature_signature: _snova_29_6_5_aes_ssk_ref_sign
++    signature_verify: _snova_29_6_5_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_29_6_5_SHAKE_META.yml b/liboqs/META/SNOVA_29_6_5_SHAKE_META.yml
+new file mode 100644
+index 0000000..425f3ab
+--- /dev/null
++++ b/liboqs/META/SNOVA_29_6_5_SHAKE_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_29_6_5_SHAKE
++type: signature
++claimed-nist-level: 5
++length-public-key: 2716
++length-secret-key: 48
++length-signature: 454
++nistkat-sha256: 76dc5817ec8b36a29c9570bd73fb2ea4c88246f94653c63d5340e92ede743dc4
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_shake_ssk_opt_keypair
++    signature_signature: _snova_29_6_5_shake_ssk_opt_sign
++    signature_verify: _snova_29_6_5_shake_ssk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_shake_ssk_ref_keypair
++    signature_signature: _snova_29_6_5_shake_ssk_ref_sign
++    signature_verify: _snova_29_6_5_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_shake_ssk_avx2_keypair
++    signature_signature: _snova_29_6_5_shake_ssk_avx2_sign
++    signature_verify: _snova_29_6_5_shake_ssk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_shake_ssk_neon_keypair
++    signature_signature: _snova_29_6_5_shake_ssk_neon_sign
++    signature_verify: _snova_29_6_5_shake_ssk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_29_6_5_SHAKE_esk_META.yml b/liboqs/META/SNOVA_29_6_5_SHAKE_esk_META.yml
+new file mode 100644
+index 0000000..5adcfbb
+--- /dev/null
++++ b/liboqs/META/SNOVA_29_6_5_SHAKE_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_29_6_5_SHAKE_esk
++type: signature
++claimed-nist-level: 5
++length-public-key: 2716
++length-secret-key: 100398
++length-signature: 454
++nistkat-sha256: d6569df68d6a26b747f81bb493d78ac0c26120bee2f15da26798a18c02991c05
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_shake_esk_opt_keypair
++    signature_signature: _snova_29_6_5_shake_esk_opt_sign
++    signature_verify: _snova_29_6_5_shake_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_shake_esk_ref_keypair
++    signature_signature: _snova_29_6_5_shake_esk_ref_sign
++    signature_verify: _snova_29_6_5_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_shake_esk_avx2_keypair
++    signature_signature: _snova_29_6_5_shake_esk_avx2_sign
++    signature_verify: _snova_29_6_5_shake_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_shake_esk_neon_keypair
++    signature_signature: _snova_29_6_5_shake_esk_neon_sign
++    signature_verify: _snova_29_6_5_shake_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_29_6_5_esk_META.yml b/liboqs/META/SNOVA_29_6_5_esk_META.yml
+new file mode 100644
+index 0000000..b6baebb
+--- /dev/null
++++ b/liboqs/META/SNOVA_29_6_5_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_29_6_5_esk
++type: signature
++claimed-nist-level: 5
++length-public-key: 2716
++length-secret-key: 100398
++length-signature: 454
++nistkat-sha256: 500806a165d569e6a6391c2880dffe1ca49ef7e3b945f92fc4175161e9753de7
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_aes_esk_opt_keypair
++    signature_signature: _snova_29_6_5_aes_esk_opt_sign
++    signature_verify: _snova_29_6_5_aes_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_aes_esk_ref_keypair
++    signature_signature: _snova_29_6_5_aes_esk_ref_sign
++    signature_verify: _snova_29_6_5_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_aes_esk_avx2_keypair
++    signature_signature: _snova_29_6_5_aes_esk_avx2_sign
++    signature_verify: _snova_29_6_5_aes_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=29 -Do_SNOVA=6 -Dl_SNOVA=5 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_29_6_5_aes_esk_neon_keypair
++    signature_signature: _snova_29_6_5_aes_esk_neon_sign
++    signature_verify: _snova_29_6_5_aes_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_37_17_2_META.yml b/liboqs/META/SNOVA_37_17_2_META.yml
+index 33458de..e0ffa17 100644
+--- a/liboqs/META/SNOVA_37_17_2_META.yml
++++ b/liboqs/META/SNOVA_37_17_2_META.yml
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: false
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_aes_ssk_ref_keypair
++    signature_signature: _snova_37_17_2_aes_ssk_ref_sign
++    signature_verify: _snova_37_17_2_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_37_17_2_SHAKE_META.yml b/liboqs/META/SNOVA_37_17_2_SHAKE_META.yml
+new file mode 100644
+index 0000000..b5637bd
+--- /dev/null
++++ b/liboqs/META/SNOVA_37_17_2_SHAKE_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_37_17_2_SHAKE
++type: signature
++claimed-nist-level: 1
++length-public-key: 9842
++length-secret-key: 48
++length-signature: 124
++nistkat-sha256: 6daee90ba409f2636f71ad540bb0168697ed79eb2f9f586c06b5b737f299376f
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_shake_ssk_opt_keypair
++    signature_signature: _snova_37_17_2_shake_ssk_opt_sign
++    signature_verify: _snova_37_17_2_shake_ssk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_shake_ssk_ref_keypair
++    signature_signature: _snova_37_17_2_shake_ssk_ref_sign
++    signature_verify: _snova_37_17_2_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_shake_ssk_avx2_keypair
++    signature_signature: _snova_37_17_2_shake_ssk_avx2_sign
++    signature_verify: _snova_37_17_2_shake_ssk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_shake_ssk_neon_keypair
++    signature_signature: _snova_37_17_2_shake_ssk_neon_sign
++    signature_verify: _snova_37_17_2_shake_ssk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_37_17_2_SHAKE_esk_META.yml b/liboqs/META/SNOVA_37_17_2_SHAKE_esk_META.yml
+new file mode 100644
+index 0000000..e6f1fc6
+--- /dev/null
++++ b/liboqs/META/SNOVA_37_17_2_SHAKE_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_37_17_2_SHAKE_esk
++type: signature
++claimed-nist-level: 1
++length-public-key: 9842
++length-secret-key: 91440
++length-signature: 124
++nistkat-sha256: ea67954b38246d4ac7f451b14156119e1d570d627177579c5ab939b481912c15
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_shake_esk_opt_keypair
++    signature_signature: _snova_37_17_2_shake_esk_opt_sign
++    signature_verify: _snova_37_17_2_shake_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_shake_esk_ref_keypair
++    signature_signature: _snova_37_17_2_shake_esk_ref_sign
++    signature_verify: _snova_37_17_2_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_shake_esk_avx2_keypair
++    signature_signature: _snova_37_17_2_shake_esk_avx2_sign
++    signature_verify: _snova_37_17_2_shake_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_shake_esk_neon_keypair
++    signature_signature: _snova_37_17_2_shake_esk_neon_sign
++    signature_verify: _snova_37_17_2_shake_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_37_17_2_esk_META.yml b/liboqs/META/SNOVA_37_17_2_esk_META.yml
+new file mode 100644
+index 0000000..d7bb178
+--- /dev/null
++++ b/liboqs/META/SNOVA_37_17_2_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_37_17_2_esk
++type: signature
++claimed-nist-level: 1
++length-public-key: 9842
++length-secret-key: 91440
++length-signature: 124
++nistkat-sha256: 206dd54b3022104d3e455c8d412a65c4f643368d8dcc57e12e2ec941106f8536
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_aes_esk_opt_keypair
++    signature_signature: _snova_37_17_2_aes_esk_opt_sign
++    signature_verify: _snova_37_17_2_aes_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_aes_esk_ref_keypair
++    signature_signature: _snova_37_17_2_aes_esk_ref_sign
++    signature_verify: _snova_37_17_2_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_aes_esk_avx2_keypair
++    signature_signature: _snova_37_17_2_aes_esk_avx2_sign
++    signature_verify: _snova_37_17_2_aes_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=17 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_17_2_aes_esk_neon_keypair
++    signature_signature: _snova_37_17_2_aes_esk_neon_sign
++    signature_verify: _snova_37_17_2_aes_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: false
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_37_8_4_META.yml b/liboqs/META/SNOVA_37_8_4_META.yml
+index cb96b32..0bd8ba7 100644
+--- a/liboqs/META/SNOVA_37_8_4_META.yml
++++ b/liboqs/META/SNOVA_37_8_4_META.yml
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_aes_ssk_ref_keypair
++    signature_signature: _snova_37_8_4_aes_ssk_ref_sign
++    signature_verify: _snova_37_8_4_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_37_8_4_SHAKE_META.yml b/liboqs/META/SNOVA_37_8_4_SHAKE_META.yml
+new file mode 100644
+index 0000000..44fc48e
+--- /dev/null
++++ b/liboqs/META/SNOVA_37_8_4_SHAKE_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_37_8_4_SHAKE
++type: signature
++claimed-nist-level: 3
++length-public-key: 4112
++length-secret-key: 48
++length-signature: 376
++nistkat-sha256: 12f8e1db87e1e1242f157f2ecd41e9fbc51d5e31bfa37417fd2fc8cc965ba5db
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_shake_ssk_opt_keypair
++    signature_signature: _snova_37_8_4_shake_ssk_opt_sign
++    signature_verify: _snova_37_8_4_shake_ssk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_shake_ssk_ref_keypair
++    signature_signature: _snova_37_8_4_shake_ssk_ref_sign
++    signature_verify: _snova_37_8_4_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_shake_ssk_avx2_keypair
++    signature_signature: _snova_37_8_4_shake_ssk_avx2_sign
++    signature_verify: _snova_37_8_4_shake_ssk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_shake_ssk_neon_keypair
++    signature_signature: _snova_37_8_4_shake_ssk_neon_sign
++    signature_verify: _snova_37_8_4_shake_ssk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_37_8_4_SHAKE_esk_META.yml b/liboqs/META/SNOVA_37_8_4_SHAKE_esk_META.yml
+new file mode 100644
+index 0000000..7a70741
+--- /dev/null
++++ b/liboqs/META/SNOVA_37_8_4_SHAKE_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_37_8_4_SHAKE_esk
++type: signature
++claimed-nist-level: 3
++length-public-key: 4112
++length-secret-key: 133040
++length-signature: 376
++nistkat-sha256: 75a517b076a8ae3259002291f4f1efc6a61de99a964bf732686c7308a04f0c0f
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_shake_esk_opt_keypair
++    signature_signature: _snova_37_8_4_shake_esk_opt_sign
++    signature_verify: _snova_37_8_4_shake_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_shake_esk_ref_keypair
++    signature_signature: _snova_37_8_4_shake_esk_ref_sign
++    signature_verify: _snova_37_8_4_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_shake_esk_avx2_keypair
++    signature_signature: _snova_37_8_4_shake_esk_avx2_sign
++    signature_verify: _snova_37_8_4_shake_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_shake_esk_neon_keypair
++    signature_signature: _snova_37_8_4_shake_esk_neon_sign
++    signature_verify: _snova_37_8_4_shake_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_37_8_4_esk_META.yml b/liboqs/META/SNOVA_37_8_4_esk_META.yml
+new file mode 100644
+index 0000000..ea832c6
+--- /dev/null
++++ b/liboqs/META/SNOVA_37_8_4_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_37_8_4_esk
++type: signature
++claimed-nist-level: 3
++length-public-key: 4112
++length-secret-key: 133040
++length-signature: 376
++nistkat-sha256: b20f664dd61289de79b21bcd1f7084c1ea7686b90aebc485a65a58bffd42281c
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_aes_esk_opt_keypair
++    signature_signature: _snova_37_8_4_aes_esk_opt_sign
++    signature_verify: _snova_37_8_4_aes_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_aes_esk_ref_keypair
++    signature_signature: _snova_37_8_4_aes_esk_ref_sign
++    signature_verify: _snova_37_8_4_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_aes_esk_avx2_keypair
++    signature_signature: _snova_37_8_4_aes_esk_avx2_sign
++    signature_verify: _snova_37_8_4_aes_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=37 -Do_SNOVA=8 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_37_8_4_aes_esk_neon_keypair
++    signature_signature: _snova_37_8_4_aes_esk_neon_sign
++    signature_verify: _snova_37_8_4_aes_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_49_11_3_META.yml b/liboqs/META/SNOVA_49_11_3_META.yml
+index 525e9dc..a6f9abb 100644
+--- a/liboqs/META/SNOVA_49_11_3_META.yml
++++ b/liboqs/META/SNOVA_49_11_3_META.yml
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_aes_ssk_ref_keypair
++    signature_signature: _snova_49_11_3_aes_ssk_ref_sign
++    signature_verify: _snova_49_11_3_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_49_11_3_SHAKE_META.yml b/liboqs/META/SNOVA_49_11_3_SHAKE_META.yml
+new file mode 100644
+index 0000000..346d379
+--- /dev/null
++++ b/liboqs/META/SNOVA_49_11_3_SHAKE_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_49_11_3_SHAKE
++type: signature
++claimed-nist-level: 3
++length-public-key: 6006
++length-secret-key: 48
++length-signature: 286
++nistkat-sha256: 7b720b5924e89565a6ae638c8819e1fa3232009a2be7f55ae6b622ee2999f845
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_shake_ssk_opt_keypair
++    signature_signature: _snova_49_11_3_shake_ssk_opt_sign
++    signature_verify: _snova_49_11_3_shake_ssk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_shake_ssk_ref_keypair
++    signature_signature: _snova_49_11_3_shake_ssk_ref_sign
++    signature_verify: _snova_49_11_3_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_shake_ssk_avx2_keypair
++    signature_signature: _snova_49_11_3_shake_ssk_avx2_sign
++    signature_verify: _snova_49_11_3_shake_ssk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_shake_ssk_neon_keypair
++    signature_signature: _snova_49_11_3_shake_ssk_neon_sign
++    signature_verify: _snova_49_11_3_shake_ssk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_49_11_3_SHAKE_esk_META.yml b/liboqs/META/SNOVA_49_11_3_SHAKE_esk_META.yml
+new file mode 100644
+index 0000000..51151aa
+--- /dev/null
++++ b/liboqs/META/SNOVA_49_11_3_SHAKE_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_49_11_3_SHAKE_esk
++type: signature
++claimed-nist-level: 3
++length-public-key: 6006
++length-secret-key: 177060
++length-signature: 286
++nistkat-sha256: 3e98f2ca0a137b479e7b96df68aac740ffb973dcb418007e5a081f201beaaa49
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_shake_esk_opt_keypair
++    signature_signature: _snova_49_11_3_shake_esk_opt_sign
++    signature_verify: _snova_49_11_3_shake_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_shake_esk_ref_keypair
++    signature_signature: _snova_49_11_3_shake_esk_ref_sign
++    signature_verify: _snova_49_11_3_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_shake_esk_avx2_keypair
++    signature_signature: _snova_49_11_3_shake_esk_avx2_sign
++    signature_verify: _snova_49_11_3_shake_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_shake_esk_neon_keypair
++    signature_signature: _snova_49_11_3_shake_esk_neon_sign
++    signature_verify: _snova_49_11_3_shake_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_49_11_3_esk_META.yml b/liboqs/META/SNOVA_49_11_3_esk_META.yml
+new file mode 100644
+index 0000000..547c622
+--- /dev/null
++++ b/liboqs/META/SNOVA_49_11_3_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_49_11_3_esk
++type: signature
++claimed-nist-level: 3
++length-public-key: 6006
++length-secret-key: 177060
++length-signature: 286
++nistkat-sha256: ebc4edac47938b1a67979f973446007dbce0f876e0f78e3094c94e0c38308ffe
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_aes_esk_opt_keypair
++    signature_signature: _snova_49_11_3_aes_esk_opt_sign
++    signature_verify: _snova_49_11_3_aes_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_aes_esk_ref_keypair
++    signature_signature: _snova_49_11_3_aes_esk_ref_sign
++    signature_verify: _snova_49_11_3_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_aes_esk_avx2_keypair
++    signature_signature: _snova_49_11_3_aes_esk_avx2_sign
++    signature_verify: _snova_49_11_3_aes_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=49 -Do_SNOVA=11 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_49_11_3_aes_esk_neon_keypair
++    signature_signature: _snova_49_11_3_aes_esk_neon_sign
++    signature_verify: _snova_49_11_3_aes_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_56_25_2_META.yml b/liboqs/META/SNOVA_56_25_2_META.yml
+index d43a323..47004e2 100644
+--- a/liboqs/META/SNOVA_56_25_2_META.yml
++++ b/liboqs/META/SNOVA_56_25_2_META.yml
+@@ -26,6 +26,17 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_aes_ssk_ref_keypair
++    signature_signature: _snova_56_25_2_aes_ssk_ref_sign
++    signature_verify: _snova_56_25_2_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -56,4 +67,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_56_25_2_SHAKE_META.yml b/liboqs/META/SNOVA_56_25_2_SHAKE_META.yml
+new file mode 100644
+index 0000000..322ae60
+--- /dev/null
++++ b/liboqs/META/SNOVA_56_25_2_SHAKE_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_56_25_2_SHAKE
++type: signature
++claimed-nist-level: 3
++length-public-key: 31266
++length-secret-key: 48
++length-signature: 178
++nistkat-sha256: 23820ae604f0bccc092d7769b20394d4adde9393fde51534cc3e26a3effb987b
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_shake_ssk_opt_keypair
++    signature_signature: _snova_56_25_2_shake_ssk_opt_sign
++    signature_verify: _snova_56_25_2_shake_ssk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_shake_ssk_ref_keypair
++    signature_signature: _snova_56_25_2_shake_ssk_ref_sign
++    signature_verify: _snova_56_25_2_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_shake_ssk_avx2_keypair
++    signature_signature: _snova_56_25_2_shake_ssk_avx2_sign
++    signature_verify: _snova_56_25_2_shake_ssk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_shake_ssk_neon_keypair
++    signature_signature: _snova_56_25_2_shake_ssk_neon_sign
++    signature_verify: _snova_56_25_2_shake_ssk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_56_25_2_SHAKE_esk_META.yml b/liboqs/META/SNOVA_56_25_2_SHAKE_esk_META.yml
+new file mode 100644
+index 0000000..f071169
+--- /dev/null
++++ b/liboqs/META/SNOVA_56_25_2_SHAKE_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_56_25_2_SHAKE_esk
++type: signature
++claimed-nist-level: 3
++length-public-key: 31266
++length-secret-key: 300848
++length-signature: 178
++nistkat-sha256: 28a37a33e1d59eb6f07eb7f3d47ae40a6353dd0aa43eeec68305a50aeec0e659
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_shake_esk_opt_keypair
++    signature_signature: _snova_56_25_2_shake_esk_opt_sign
++    signature_verify: _snova_56_25_2_shake_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_shake_esk_ref_keypair
++    signature_signature: _snova_56_25_2_shake_esk_ref_sign
++    signature_verify: _snova_56_25_2_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_shake_esk_avx2_keypair
++    signature_signature: _snova_56_25_2_shake_esk_avx2_sign
++    signature_verify: _snova_56_25_2_shake_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_shake_esk_neon_keypair
++    signature_signature: _snova_56_25_2_shake_esk_neon_sign
++    signature_verify: _snova_56_25_2_shake_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_56_25_2_esk_META.yml b/liboqs/META/SNOVA_56_25_2_esk_META.yml
+new file mode 100644
+index 0000000..53d5a40
+--- /dev/null
++++ b/liboqs/META/SNOVA_56_25_2_esk_META.yml
+@@ -0,0 +1,70 @@
++name: SNOVA_56_25_2_esk
++type: signature
++claimed-nist-level: 3
++length-public-key: 31266
++length-secret-key: 300848
++length-signature: 178
++nistkat-sha256: 0c7084ad6a60d8de8791911de2a820179a037364525bfd06e7847e4b7c40ea90
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_aes_esk_opt_keypair
++    signature_signature: _snova_56_25_2_aes_esk_opt_sign
++    signature_verify: _snova_56_25_2_aes_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_aes_esk_ref_keypair
++    signature_signature: _snova_56_25_2_aes_esk_ref_sign
++    signature_verify: _snova_56_25_2_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_aes_esk_avx2_keypair
++    signature_signature: _snova_56_25_2_aes_esk_avx2_sign
++    signature_verify: _snova_56_25_2_aes_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=56 -Do_SNOVA=25 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    signature_keypair: _snova_56_25_2_aes_esk_neon_keypair
++    signature_signature: _snova_56_25_2_aes_esk_neon_sign
++    signature_verify: _snova_56_25_2_aes_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_60_10_4_META.yml b/liboqs/META/SNOVA_60_10_4_META.yml
+index a487c99..1703261 100644
+--- a/liboqs/META/SNOVA_60_10_4_META.yml
++++ b/liboqs/META/SNOVA_60_10_4_META.yml
+@@ -27,6 +27,18 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_aes_ssk_ref_keypair
++    signature_signature: _snova_60_10_4_aes_ssk_ref_sign
++    signature_verify: _snova_60_10_4_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -59,4 +71,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_60_10_4_SHAKE_META.yml b/liboqs/META/SNOVA_60_10_4_SHAKE_META.yml
+new file mode 100644
+index 0000000..7ca4298
+--- /dev/null
++++ b/liboqs/META/SNOVA_60_10_4_SHAKE_META.yml
+@@ -0,0 +1,74 @@
++name: SNOVA_60_10_4_SHAKE
++type: signature
++claimed-nist-level: 5
++length-public-key: 8016
++length-secret-key: 48
++length-signature: 576
++nistkat-sha256: 03b1d5e90b33ec71e4d4587c0d952db7690821835c085e2018f07ff5c41217eb
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_shake_ssk_opt_keypair
++    signature_signature: _snova_60_10_4_shake_ssk_opt_sign
++    signature_verify: _snova_60_10_4_shake_ssk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_shake_ssk_ref_keypair
++    signature_signature: _snova_60_10_4_shake_ssk_ref_sign
++    signature_verify: _snova_60_10_4_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_shake_ssk_avx2_keypair
++    signature_signature: _snova_60_10_4_shake_ssk_avx2_sign
++    signature_verify: _snova_60_10_4_shake_ssk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_shake_ssk_neon_keypair
++    signature_signature: _snova_60_10_4_shake_ssk_neon_sign
++    signature_verify: _snova_60_10_4_shake_ssk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_60_10_4_SHAKE_esk_META.yml b/liboqs/META/SNOVA_60_10_4_SHAKE_esk_META.yml
+new file mode 100644
+index 0000000..af00d92
+--- /dev/null
++++ b/liboqs/META/SNOVA_60_10_4_SHAKE_esk_META.yml
+@@ -0,0 +1,74 @@
++name: SNOVA_60_10_4_SHAKE_esk
++type: signature
++claimed-nist-level: 5
++length-public-key: 8016
++length-secret-key: 395248
++length-signature: 576
++nistkat-sha256: 4e2d08a4be94ea237d68d363020b8a6398dbb34795efe3b7e72975df59c260a4
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_shake_esk_opt_keypair
++    signature_signature: _snova_60_10_4_shake_esk_opt_sign
++    signature_verify: _snova_60_10_4_shake_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_shake_esk_ref_keypair
++    signature_signature: _snova_60_10_4_shake_esk_ref_sign
++    signature_verify: _snova_60_10_4_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_shake_esk_avx2_keypair
++    signature_signature: _snova_60_10_4_shake_esk_avx2_sign
++    signature_verify: _snova_60_10_4_shake_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_shake_esk_neon_keypair
++    signature_signature: _snova_60_10_4_shake_esk_neon_sign
++    signature_verify: _snova_60_10_4_shake_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_60_10_4_esk_META.yml b/liboqs/META/SNOVA_60_10_4_esk_META.yml
+new file mode 100644
+index 0000000..8a8e93b
+--- /dev/null
++++ b/liboqs/META/SNOVA_60_10_4_esk_META.yml
+@@ -0,0 +1,74 @@
++name: SNOVA_60_10_4_esk
++type: signature
++claimed-nist-level: 5
++length-public-key: 8016
++length-secret-key: 395248
++length-signature: 576
++nistkat-sha256: 974caa6d06c0bd3407e4164b5eee7f2813fd90e62f26ee6cd4d9f60a36cbe75f
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_aes_esk_opt_keypair
++    signature_signature: _snova_60_10_4_aes_esk_opt_sign
++    signature_verify: _snova_60_10_4_aes_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_aes_esk_ref_keypair
++    signature_signature: _snova_60_10_4_aes_esk_ref_sign
++    signature_verify: _snova_60_10_4_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_aes_esk_avx2_keypair
++    signature_signature: _snova_60_10_4_aes_esk_avx2_sign
++    signature_verify: _snova_60_10_4_aes_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=60 -Do_SNOVA=10 -Dl_SNOVA=4 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: false
++    signature_keypair: _snova_60_10_4_aes_esk_neon_keypair
++    signature_signature: _snova_60_10_4_aes_esk_neon_sign
++    signature_verify: _snova_60_10_4_aes_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_66_15_3_META.yml b/liboqs/META/SNOVA_66_15_3_META.yml
+index 1337f59..4ee07a4 100644
+--- a/liboqs/META/SNOVA_66_15_3_META.yml
++++ b/liboqs/META/SNOVA_66_15_3_META.yml
+@@ -27,6 +27,18 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_aes_ssk_ref_keypair
++    signature_signature: _snova_66_15_3_aes_ssk_ref_sign
++    signature_verify: _snova_66_15_3_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -59,4 +71,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_66_15_3_SHAKE_META.yml b/liboqs/META/SNOVA_66_15_3_SHAKE_META.yml
+new file mode 100644
+index 0000000..b632104
+--- /dev/null
++++ b/liboqs/META/SNOVA_66_15_3_SHAKE_META.yml
+@@ -0,0 +1,74 @@
++name: SNOVA_66_15_3_SHAKE
++type: signature
++claimed-nist-level: 5
++length-public-key: 15204
++length-secret-key: 48
++length-signature: 381
++nistkat-sha256: 790f59d52a75febf88a54ceae1eb73baa092a5c952a7475b9aecd1e56e21820b
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_shake_ssk_opt_keypair
++    signature_signature: _snova_66_15_3_shake_ssk_opt_sign
++    signature_verify: _snova_66_15_3_shake_ssk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_shake_ssk_ref_keypair
++    signature_signature: _snova_66_15_3_shake_ssk_ref_sign
++    signature_verify: _snova_66_15_3_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_shake_ssk_avx2_keypair
++    signature_signature: _snova_66_15_3_shake_ssk_avx2_sign
++    signature_verify: _snova_66_15_3_shake_ssk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_shake_ssk_neon_keypair
++    signature_signature: _snova_66_15_3_shake_ssk_neon_sign
++    signature_verify: _snova_66_15_3_shake_ssk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_66_15_3_SHAKE_esk_META.yml b/liboqs/META/SNOVA_66_15_3_SHAKE_esk_META.yml
+new file mode 100644
+index 0000000..1f0bf58
+--- /dev/null
++++ b/liboqs/META/SNOVA_66_15_3_SHAKE_esk_META.yml
+@@ -0,0 +1,74 @@
++name: SNOVA_66_15_3_SHAKE_esk
++type: signature
++claimed-nist-level: 5
++length-public-key: 15204
++length-secret-key: 435423
++length-signature: 381
++nistkat-sha256: 40701f6dd5a3bac2e8f6e598880373de4b666c6781420e32982dcb6f844fadf1
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_shake_esk_opt_keypair
++    signature_signature: _snova_66_15_3_shake_esk_opt_sign
++    signature_verify: _snova_66_15_3_shake_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_shake_esk_ref_keypair
++    signature_signature: _snova_66_15_3_shake_esk_ref_sign
++    signature_verify: _snova_66_15_3_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_shake_esk_avx2_keypair
++    signature_signature: _snova_66_15_3_shake_esk_avx2_sign
++    signature_verify: _snova_66_15_3_shake_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_shake_esk_neon_keypair
++    signature_signature: _snova_66_15_3_shake_esk_neon_sign
++    signature_verify: _snova_66_15_3_shake_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_66_15_3_esk_META.yml b/liboqs/META/SNOVA_66_15_3_esk_META.yml
+new file mode 100644
+index 0000000..41eb5af
+--- /dev/null
++++ b/liboqs/META/SNOVA_66_15_3_esk_META.yml
+@@ -0,0 +1,74 @@
++name: SNOVA_66_15_3_esk
++type: signature
++claimed-nist-level: 5
++length-public-key: 15204
++length-secret-key: 435423
++length-signature: 381
++nistkat-sha256: fb3301ca3487568fb2ea8c92ee0ff882536977f7d0db8e6872269ce46d3a7d73
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_aes_esk_opt_keypair
++    signature_signature: _snova_66_15_3_aes_esk_opt_sign
++    signature_verify: _snova_66_15_3_aes_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_aes_esk_ref_keypair
++    signature_signature: _snova_66_15_3_aes_esk_ref_sign
++    signature_verify: _snova_66_15_3_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_aes_esk_avx2_keypair
++    signature_signature: _snova_66_15_3_aes_esk_avx2_sign
++    signature_verify: _snova_66_15_3_aes_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=66 -Do_SNOVA=15 -Dl_SNOVA=3 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_66_15_3_aes_esk_neon_keypair
++    signature_signature: _snova_66_15_3_aes_esk_neon_sign
++    signature_verify: _snova_66_15_3_aes_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_75_33_2_META.yml b/liboqs/META/SNOVA_75_33_2_META.yml
+index a37d118..be15d95 100644
+--- a/liboqs/META/SNOVA_75_33_2_META.yml
++++ b/liboqs/META/SNOVA_75_33_2_META.yml
+@@ -4,7 +4,7 @@ claimed-nist-level: 5
+ length-public-key: 71890
+ length-secret-key: 48
+ length-signature: 232
+-nistkat-sha256: 58653d6403d4f3fdd707d0287249737c6a244bb8cbbdd524928dd323aebc141e
++nistkat-sha256: b9fba3450ee2af1926093cc83f2c357193f7b2b020a4411debeb9b2660f7032a
+ principal-submitters:
+   - Lih-Chung Wang
+   - Chun-Yen Chou
+@@ -27,6 +27,18 @@ implementations:
+     sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
+     large-stack-usage: true
+     supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_aes_ssk_ref_keypair
++    signature_signature: _snova_75_33_2_aes_ssk_ref_sign
++    signature_verify: _snova_75_33_2_aes_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
+   - name: avx2
+     version: round2
+     folder_name: .
+@@ -59,4 +71,4 @@ implementations:
+           - Darwin
+           - Linux
+         required_flags:
+-          - asimd
+\ No newline at end of file
++          - asimd
+diff --git a/liboqs/META/SNOVA_75_33_2_SHAKE_META.yml b/liboqs/META/SNOVA_75_33_2_SHAKE_META.yml
+new file mode 100644
+index 0000000..cfeacb1
+--- /dev/null
++++ b/liboqs/META/SNOVA_75_33_2_SHAKE_META.yml
+@@ -0,0 +1,74 @@
++name: SNOVA_75_33_2_SHAKE
++type: signature
++claimed-nist-level: 5
++length-public-key: 71890
++length-secret-key: 48
++length-signature: 232
++nistkat-sha256: 573f0cb590ee2bc0105c64bca6f93823da42fa490c37a24c431d5d2a7b736447
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_shake_ssk_opt_keypair
++    signature_signature: _snova_75_33_2_shake_ssk_opt_sign
++    signature_verify: _snova_75_33_2_shake_ssk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_shake_ssk_ref_keypair
++    signature_signature: _snova_75_33_2_shake_ssk_ref_sign
++    signature_verify: _snova_75_33_2_shake_ssk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_shake_ssk_avx2_keypair
++    signature_signature: _snova_75_33_2_shake_ssk_avx2_sign
++    signature_verify: _snova_75_33_2_shake_ssk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=1 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_shake_ssk_neon_keypair
++    signature_signature: _snova_75_33_2_shake_ssk_neon_sign
++    signature_verify: _snova_75_33_2_shake_ssk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_75_33_2_SHAKE_esk_META.yml b/liboqs/META/SNOVA_75_33_2_SHAKE_esk_META.yml
+new file mode 100644
+index 0000000..fa92d55
+--- /dev/null
++++ b/liboqs/META/SNOVA_75_33_2_SHAKE_esk_META.yml
+@@ -0,0 +1,74 @@
++name: SNOVA_75_33_2_SHAKE_esk
++type: signature
++claimed-nist-level: 5
++length-public-key: 71890
++length-secret-key: 704532
++length-signature: 232
++nistkat-sha256: 40d9c23766425296b37d57ece62fa9637f5a2772e5bbd1f970be60d86b5dd1e0
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_shake_esk_opt_keypair
++    signature_signature: _snova_75_33_2_shake_esk_opt_sign
++    signature_verify: _snova_75_33_2_shake_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_shake_esk_ref_keypair
++    signature_signature: _snova_75_33_2_shake_esk_ref_sign
++    signature_verify: _snova_75_33_2_shake_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_shake_esk_avx2_keypair
++    signature_signature: _snova_75_33_2_shake_esk_avx2_sign
++    signature_verify: _snova_75_33_2_shake_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=1 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_shake_esk_neon_keypair
++    signature_signature: _snova_75_33_2_shake_esk_neon_sign
++    signature_verify: _snova_75_33_2_shake_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/liboqs/META/SNOVA_75_33_2_esk_META.yml b/liboqs/META/SNOVA_75_33_2_esk_META.yml
+new file mode 100644
+index 0000000..ce577c9
+--- /dev/null
++++ b/liboqs/META/SNOVA_75_33_2_esk_META.yml
+@@ -0,0 +1,74 @@
++name: SNOVA_75_33_2_esk
++type: signature
++claimed-nist-level: 5
++length-public-key: 71890
++length-secret-key: 704532
++length-signature: 232
++nistkat-sha256: 153a88945bbeb741778262bb128473656dd06eb65667da4ddbdc5487cf1a09d5
++principal-submitters:
++  - Lih-Chung Wang
++  - Chun-Yen Chou
++  - Jintai Ding
++  - Yen-Liang Kuan
++  - Jan Adriaan Leegwater
++  - Ming-Siou Li
++  - Bo-Shu Tseng
++  - Po-En Tseng
++  - Chia-Chun Wang
++implementations:
++  - name: opt
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=1 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_aes_esk_opt_keypair
++    signature_signature: _snova_75_33_2_aes_esk_opt_sign
++    signature_verify: _snova_75_33_2_aes_esk_opt_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: ref
++    version: round2
++    folder_name: .
++    reference_implementation: true
++    compile_opts: -DOPTIMISATION=0 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_aes_esk_ref_keypair
++    signature_signature: _snova_75_33_2_aes_esk_ref_sign
++    signature_verify: _snova_75_33_2_aes_esk_ref_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_shake_ref.c src/snova_ref.h src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported-platforms: all
++  - name: avx2
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_aes_esk_avx2_keypair
++    signature_signature: _snova_75_33_2_aes_esk_avx2_sign
++    signature_verify: _snova_75_33_2_aes_esk_avx2_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++        required_flags:
++          - avx2
++  - name: neon
++    version: round2
++    folder_name: .
++    compile_opts: -DOPTIMISATION=2 -Dv_SNOVA=75 -Do_SNOVA=33 -Dl_SNOVA=2 -Dsk_is_seed=0 -DPK_EXPAND_SHAKE=0 -DSNOVA_LIBOQS
++    large-stack-usage: true
++    signature_keypair: _snova_75_33_2_aes_esk_neon_keypair
++    signature_signature: _snova_75_33_2_aes_esk_neon_sign
++    signature_verify: _snova_75_33_2_aes_esk_neon_verify
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    large-stack-usage: true
++    supported_platforms:
++      - architecture: arm_8
++        operating_systems:
++          - Darwin
++          - Linux
++        required_flags:
++          - asimd
+diff --git a/src/namespace.h b/src/namespace.h
+index 1991e4b..89f1ba6 100644
+--- a/src/namespace.h
++++ b/src/namespace.h
+@@ -82,6 +82,16 @@
+ #define verify_signture_opt SNOVA_NAMESPACE(verify_signture_opt)
+ #define verify_signture_pkx_opt SNOVA_NAMESPACE(verify_signture_pkx_opt)
+ 
++// snova_ref (OPTIMISATION == 0)
++
++#define gen_F_ref SNOVA_NAMESPACE(gen_F_ref)
++#define gen_P22_ref SNOVA_NAMESPACE(gen_P22_ref)
++#define evaluation_ref SNOVA_NAMESPACE(evaluation_ref)
++#define verify_signture_ref_core SNOVA_NAMESPACE(verify_signture_ref_core)
++#define verify_signture_ref SNOVA_NAMESPACE(verify_signture_ref)
++#define verify_signture_pkx_ref SNOVA_NAMESPACE(verify_signture_pkx_ref)
++#define sign_digest_core_ref SNOVA_NAMESPACE(sign_digest_core_ref)
++
+ // snova_plasma
+ 
+ #define init_vector_table SNOVA_NAMESPACE(init_vector_table)
+diff --git a/src/snova_shake_ref.c b/src/snova_shake_ref.c
+index 168572a..d8b0493 100644
+--- a/src/snova_shake_ref.c
++++ b/src/snova_shake_ref.c
+@@ -11,6 +11,41 @@
+ 
+ #include "snova.h"
+ 
++#if defined(SNOVA_LIBOQS)
++/**
++ * Reference version, using the liboqs SHA3 API (same SHAKE128 CTR-XOF as below:
++ * block i = SHAKE128(seed || le64(i)), truncated to the SHAKE128 rate).
++ */
++#include <oqs/sha3.h>
++
++void snova_shake(const uint8_t *pt_seed_array, size_t input_bytes, uint64_t *data64, size_t output_bytes) {
++	assert(input_bytes <= 152);
++	assert(output_bytes % 8 == 0);
++
++	size_t index = 0;
++	uint64_t block = 0;
++	uint8_t *data = (uint8_t *)data64;
++	uint8_t input[152 + 8];
++
++	memcpy(input, pt_seed_array, input_bytes);
++	while (index < output_bytes) {
++		// Turn SHAKE128 into SHAKE128 CTR-XOF
++		for (int idx = 0; idx < 8; idx++) {
++			// Little endian
++			input[input_bytes + idx] = (block >> (8 * idx)) & 0xff;
++		}
++		size_t bytes = output_bytes - index;
++		if (bytes > OQS_SHA3_SHAKE128_RATE) {
++			bytes = OQS_SHA3_SHAKE128_RATE;
++		}
++		OQS_SHA3_shake128(data, bytes, input, input_bytes + 8);
++
++		block++;
++		data += bytes;
++		index += bytes;
++	}
++}
++#else
+ /**
+  * Reference version
+  */
+@@ -47,3 +82,4 @@ void snova_shake(const uint8_t *pt_seed_array, size_t input_bytes, uint64_t *dat
+ 		index += bytes;
+ 	}
+ }
++#endif

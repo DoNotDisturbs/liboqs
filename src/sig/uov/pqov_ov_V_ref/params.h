@@ -133,10 +133,16 @@
 #endif
 
 
-#if defined(_BLAS_NEON_)
+#if defined(_BLAS_GFNI_)
+#define PQOV_NAMESPACE_IMPL avx2gfni
+#elif defined(_BLAS_NEON_)
 #define PQOV_NAMESPACE_IMPL neon
 #elif defined(_BLAS_AVX2_)
 #define PQOV_NAMESPACE_IMPL avx2
+#elif defined(_BLAS_SSE_)
+#define PQOV_NAMESPACE_IMPL ssse3
+#elif defined(_BLAS_UINT64_)
+#define PQOV_NAMESPACE_IMPL amd64
 #else
 #define PQOV_NAMESPACE_IMPL ref
 #endif

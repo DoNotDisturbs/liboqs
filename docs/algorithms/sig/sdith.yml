@@ -1,0 +1,207 @@
+name: SDitH
+type: signature
+principal-submitters:
+- Carlos Aguilar Melchor
+- Slim Bettaieb
+- Loïc Bidoux
+- Thibauld Feneuil
+- Philippe Gaborit
+- Nicolas Gama
+- Shay Gueron
+- James Howe
+- Andreas Hülsing
+- David Joseph
+- Antoine Joux
+- Mukul Kulkarni
+- Edoardo Persichetti
+- Tovohery H. Randrianarisoa
+- Matthieu Rivain
+- Dongze Yue
+crypto-assumption: Hardness of the syndrome decoding problem (VOLE-in-the-head variant)
+website: https://sdith.org/
+nist-round: 2
+spec-version: NIST Additional Digital Signatures Round 2
+standardization-status: Under [NIST](https://csrc.nist.gov/projects/pqc-dig-sig/round-2-additional-signatures)
+  consideration (additional signatures, Round 2)
+oqs-support-tier: 3
+upstream-maintenance: Best effort
+upstream-statement-url: null
+primary-upstream:
+  source: https://round2bin.local/sdith/commit/9cfa7c885e8b22a52749fcc967d673066582ce2c
+    with copy_from_upstream patches
+  spdx-license-identifier: Unknown (no license file in the NIST Round 2 package)
+parameter-sets:
+- name: SDitH-CAT1-SHORT
+  oqs_alg: OQS_SIG_alg_sdith_cat1_short
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 70
+  length-secret-key: 163
+  length-signature: 3705
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT1-FAST
+  oqs_alg: OQS_SIG_alg_sdith_cat1_fast
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 70
+  length-secret-key: 163
+  length-signature: 4484
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT3-SHORT
+  oqs_alg: OQS_SIG_alg_sdith_cat3_short
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 98
+  length-secret-key: 232
+  length-signature: 7964
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT3-FAST
+  oqs_alg: OQS_SIG_alg_sdith_cat3_fast
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 98
+  length-secret-key: 232
+  length-signature: 9916
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT5-SHORT
+  oqs_alg: OQS_SIG_alg_sdith_cat5_short
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 132
+  length-secret-key: 307
+  length-signature: 14121
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: SDitH-CAT5-FAST
+  oqs_alg: OQS_SIG_alg_sdith_cat5_fast
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 132
+  length-secret-key: 307
+  length-signature: 17540
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      required_flags:
+      - aes
+      - avx2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false

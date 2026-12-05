@@ -2,6 +2,7 @@
 
 import helpers
 import os
+import re
 import pytest
 import sys
 import glob
@@ -33,7 +34,7 @@ def test_namespace():
             symbols.append(line)
 
     # ideally this would be just ['oqs', 'pqclean'], but contains exceptions (e.g., providing compat implementations of unavailable platform functions)
-    namespaces = ['oqs', 'pqclean', 'keccak', 'pqcrystals', 'pqmayo', 'init', 'fini', 'seedexpander', '__x86.get_pc_thunk', 'libjade', 'jade', '__jade', '__jasmin_syscall', 'pqcp', 'pqov', '_snova', 'sha3', 'slh', 'sha2', 'shake', 'hash', 'openssh', 'hqc', 'pqchqc']
+    namespaces = ['oqs', 'pqclean', 'keccak', 'pqcrystals', 'pqmayo', 'init', 'fini', 'seedexpander', '__x86.get_pc_thunk', 'libjade', 'jade', '__jade', '__jasmin_syscall', 'pqcp', 'pqov', '_snova', 'sha3', 'slh', 'sha2', 'shake', 'hash', 'openssh', 'hqc', 'pqchqc', 'faest', 'sdith', 'qruov', 'sqisign']
     non_namespaced = []
 
     for symbolstr in symbols:
@@ -43,6 +44,11 @@ def test_namespace():
             for namespace in namespaces:
                 if symbol.lower().startswith(namespace) or symbol.lower().startswith('_' + namespace):
                     is_namespaced = True
+            # C++ (Itanium ABI) symbols: accept nested names whose outermost namespace is allowed,
+            # e.g. _ZN5faest... for the FAEST AVX2 implementation (namespace faest)
+            cxx = re.match(r'_ZN[rVK]*(\d+)', symbol)
+            if cxx and symbol[cxx.end():cxx.end() + int(cxx.group(1))].lower() in namespaces:
+                is_namespaced = True
             if not(is_namespaced):
                 non_namespaced.append(symbol)
 

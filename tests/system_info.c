@@ -135,6 +135,27 @@ static void print_cpu_extensions(void) {
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_SSE3)) {
 		printf(" SSE3");
 	}
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_SSSE3)) {
+		printf(" SSSE3");
+	}
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_GFNI)) {
+		printf(" GFNI");
+	}
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_VAES)) {
+		printf(" VAES");
+	}
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VL)) {
+		printf(" AVX512VL");
+	}
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VBMI)) {
+		printf(" AVX512VBMI");
+	}
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VPOPCNTDQ)) {
+		printf(" AVX512VPOPCNTDQ");
+	}
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX512VNNI)) {
+		printf(" AVX512VNNI");
+	}
 	if (OQS_CPU_has_extension(OQS_CPU_EXT_ARM_AES)) {
 		printf(" AES");
 	}

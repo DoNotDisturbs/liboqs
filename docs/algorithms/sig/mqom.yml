@@ -16,36 +16,47 @@ oqs-support-tier: 3
 spec-version: NIST Round 2
 primary-upstream:
   source: https://github.com/mqom/mqom-v2/commit/ec6b7fa86e232a25f8b2f151a4b4eebb8e81b5e7
+    with copy_from_upstream patches
   spdx-license-identifier: MIT
 parameter-sets:
-- name: mqom2_cat1_gf16_fast_r5
-  oqs_alg: OQS_SIG_mqom2_cat1_gf16_fast_r5
+- name: mqom2_cat1_gf2_fast_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat1_gf2_fast_r3
   claimed-nist-level: 1
   claimed-security: EUF-CMA
-  length-public-key: 60
-  length-secret-key: 88
-  length-signature: 3280
-  implementations-switch-on-runtime-cpu-features: false
+  length-public-key: 52
+  length-secret-key: 72
+  length-signature: 3212
+  implementations-switch-on-runtime-cpu-features: true
   implementations:
   - upstream: primary-upstream
     upstream-id: default
     supported-platforms: all
-    common-crypto:
-    - SHA3: liboqs
-    - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
     default: true
   - upstream: primary-upstream
     upstream-id: memopt
     supported-platforms: all
-    common-crypto:
-    - SHA3: liboqs
-    - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
   - upstream: primary-upstream
     upstream-id: avx2
     supported-platforms:
@@ -56,11 +67,161 @@ parameter-sets:
       required_flags:
       - avx2
       - aes
-    common-crypto:
-    - SHA3: liboqs
-    - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat1_gf2_fast_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat1_gf2_fast_r5
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 52
+  length-secret-key: 72
+  length-signature: 3144
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat1_gf2_short_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat1_gf2_short_r3
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 52
+  length-secret-key: 72
+  length-signature: 2868
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat1_gf2_short_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat1_gf2_short_r5
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 52
+  length-secret-key: 72
+  length-signature: 2820
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom2_cat1_gf16_fast_r3
   oqs_alg: OQS_SIG_mqom2_cat1_gf16_fast_r3
@@ -106,13 +267,29 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
-- name: mqom2_cat1_gf16_short_r5
-  oqs_alg: OQS_SIG_mqom2_cat1_gf16_short_r5
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat1_gf16_fast_r5
+  oqs_alg: OQS_SIG_mqom2_cat1_gf16_fast_r5
   claimed-nist-level: 1
   claimed-security: EUF-CMA
   length-public-key: 60
   length-secret-key: 88
-  length-signature: 2916
+  length-signature: 3280
   implementations-switch-on-runtime-cpu-features: false
   implementations:
   - upstream: primary-upstream
@@ -149,6 +326,22 @@ parameter-sets:
     - AES: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom2_cat1_gf16_short_r3
   oqs_alg: OQS_SIG_mqom2_cat1_gf16_short_r3
@@ -194,13 +387,29 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
-- name: mqom2_cat3_gf16_fast_r5
-  oqs_alg: OQS_SIG_mqom2_cat3_gf16_fast_r5
-  claimed-nist-level: 3
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat1_gf16_short_r5
+  oqs_alg: OQS_SIG_mqom2_cat1_gf16_short_r5
+  claimed-nist-level: 1
   claimed-security: EUF-CMA
-  length-public-key: 90
-  length-secret-key: 132
-  length-signature: 7738
+  length-public-key: 60
+  length-secret-key: 88
+  length-signature: 2916
   implementations-switch-on-runtime-cpu-features: false
   implementations:
   - upstream: primary-upstream
@@ -208,6 +417,7 @@ parameter-sets:
     supported-platforms: all
     common-crypto:
     - SHA3: liboqs
+    - AES: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
@@ -217,6 +427,7 @@ parameter-sets:
     supported-platforms: all
     common-crypto:
     - SHA3: liboqs
+    - AES: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: false
@@ -232,8 +443,433 @@ parameter-sets:
       - aes
     common-crypto:
     - SHA3: liboqs
+    - AES: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat1_gf256_fast_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat1_gf256_fast_r3
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 80
+  length-secret-key: 128
+  length-signature: 4164
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat1_gf256_fast_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat1_gf256_fast_r5
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 80
+  length-secret-key: 128
+  length-signature: 3620
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat1_gf256_short_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat1_gf256_short_r3
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 80
+  length-secret-key: 128
+  length-signature: 3540
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat1_gf256_short_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat1_gf256_short_r5
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 80
+  length-secret-key: 128
+  length-signature: 3156
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat3_gf2_fast_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat3_gf2_fast_r3
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 78
+  length-secret-key: 108
+  length-signature: 7576
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat3_gf2_fast_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat3_gf2_fast_r5
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 78
+  length-secret-key: 108
+  length-signature: 7414
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat3_gf2_short_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat3_gf2_short_r3
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 78
+  length-secret-key: 108
+  length-signature: 6388
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat3_gf2_short_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat3_gf2_short_r5
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 78
+  length-secret-key: 108
+  length-signature: 6280
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom2_cat3_gf16_fast_r3
   oqs_alg: OQS_SIG_mqom2_cat3_gf16_fast_r3
@@ -276,13 +912,29 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
-- name: mqom2_cat3_gf16_short_r5
-  oqs_alg: OQS_SIG_mqom2_cat3_gf16_short_r5
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat3_gf16_fast_r5
+  oqs_alg: OQS_SIG_mqom2_cat3_gf16_fast_r5
   claimed-nist-level: 3
   claimed-security: EUF-CMA
   length-public-key: 90
   length-secret-key: 132
-  length-signature: 6496
+  length-signature: 7738
   implementations-switch-on-runtime-cpu-features: false
   implementations:
   - upstream: primary-upstream
@@ -316,6 +968,22 @@ parameter-sets:
     - SHA3: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom2_cat3_gf16_short_r3
   oqs_alg: OQS_SIG_mqom2_cat3_gf16_short_r3
@@ -358,13 +1026,29 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
-- name: mqom2_cat5_gf16_fast_r5
-  oqs_alg: OQS_SIG_mqom2_cat5_gf16_fast_r5
-  claimed-nist-level: 5
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat3_gf16_short_r5
+  oqs_alg: OQS_SIG_mqom2_cat3_gf16_short_r5
+  claimed-nist-level: 3
   claimed-security: EUF-CMA
-  length-public-key: 122
-  length-secret-key: 180
-  length-signature: 13772
+  length-public-key: 90
+  length-secret-key: 132
+  length-signature: 6496
   implementations-switch-on-runtime-cpu-features: false
   implementations:
   - upstream: primary-upstream
@@ -398,6 +1082,430 @@ parameter-sets:
     - SHA3: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat3_gf256_fast_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat3_gf256_fast_r3
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 120
+  length-secret-key: 192
+  length-signature: 9844
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat3_gf256_fast_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat3_gf256_fast_r5
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 120
+  length-secret-key: 192
+  length-signature: 8548
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat3_gf256_short_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat3_gf256_short_r3
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 120
+  length-secret-key: 192
+  length-signature: 7900
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat3_gf256_short_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat3_gf256_short_r5
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 120
+  length-secret-key: 192
+  length-signature: 7036
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat5_gf2_fast_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat5_gf2_fast_r3
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 104
+  length-secret-key: 144
+  length-signature: 13412
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat5_gf2_fast_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat5_gf2_fast_r5
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 104
+  length-secret-key: 144
+  length-signature: 13124
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat5_gf2_short_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat5_gf2_short_r3
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 104
+  length-secret-key: 144
+  length-signature: 11764
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat5_gf2_short_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat5_gf2_short_r5
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 104
+  length-secret-key: 144
+  length-signature: 11564
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom2_cat5_gf16_fast_r3
   oqs_alg: OQS_SIG_mqom2_cat5_gf16_fast_r3
@@ -440,13 +1548,29 @@ parameter-sets:
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
     large-stack-usage: true
-- name: mqom2_cat5_gf16_short_r5
-  oqs_alg: OQS_SIG_mqom2_cat5_gf16_short_r5
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat5_gf16_fast_r5
+  oqs_alg: OQS_SIG_mqom2_cat5_gf16_fast_r5
   claimed-nist-level: 5
   claimed-security: EUF-CMA
   length-public-key: 122
   length-secret-key: 180
-  length-signature: 12014
+  length-signature: 13772
   implementations-switch-on-runtime-cpu-features: false
   implementations:
   - upstream: primary-upstream
@@ -480,6 +1604,22 @@ parameter-sets:
     - SHA3: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
 - name: mqom2_cat5_gf16_short_r3
   oqs_alg: OQS_SIG_mqom2_cat5_gf16_short_r3
@@ -521,4 +1661,281 @@ parameter-sets:
     - SHA3: liboqs
     no-secret-dependent-branching-claimed: true
     no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat5_gf16_short_r5
+  oqs_alg: OQS_SIG_mqom2_cat5_gf16_short_r5
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 122
+  length-secret-key: 180
+  length-signature: 12014
+  implementations-switch-on-runtime-cpu-features: false
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    common-crypto:
+    - SHA3: liboqs
+    no-secret-dependent-branching-claimed: true
+    no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    common-crypto:
+    - SHA3: liboqs
+    no-secret-dependent-branching-claimed: true
+    no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    common-crypto:
+    - SHA3: liboqs
+    no-secret-dependent-branching-claimed: true
+    no-secret-dependent-branching-checked-by-valgrind: true
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat5_gf256_fast_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat5_gf256_fast_r3
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 160
+  length-secret-key: 256
+  length-signature: 17444
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat5_gf256_fast_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat5_gf256_fast_r5
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 160
+  length-secret-key: 256
+  length-signature: 15140
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat5_gf256_short_r3
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat5_gf256_short_r3
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 160
+  length-secret-key: 256
+  length-signature: 14564
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+- name: mqom2_cat5_gf256_short_r5
+  oqs_alg: OQS_SIG_alg_mqom_mqom2_cat5_gf256_short_r5
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 160
+  length-secret-key: 256
+  length-signature: 12964
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: default
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+    default: true
+  - upstream: primary-upstream
+    upstream-id: memopt
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+  - upstream: primary-upstream
+    upstream-id: avx512
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx512
+      - avx512vl
+      - avx512vbmi
+      - avx512vpopcntdq
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - avx2
+      - aes
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true

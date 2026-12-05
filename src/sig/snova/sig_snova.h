@@ -70,6 +70,45 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_sign_with_ctx_str(uint8_t *signat
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
 #endif
 
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_37_17_2_SHAKE)
+#define OQS_SIG_snova_SNOVA_37_17_2_SHAKE_length_public_key 9842
+#define OQS_SIG_snova_SNOVA_37_17_2_SHAKE_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_37_17_2_SHAKE_length_signature 124
+
+OQS_SIG *OQS_SIG_snova_SNOVA_37_17_2_SHAKE_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_SHAKE_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_SHAKE_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_SHAKE_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_SHAKE_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_SHAKE_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_37_17_2_esk)
+#define OQS_SIG_snova_SNOVA_37_17_2_esk_length_public_key 9842
+#define OQS_SIG_snova_SNOVA_37_17_2_esk_length_secret_key 91440
+#define OQS_SIG_snova_SNOVA_37_17_2_esk_length_signature 124
+
+OQS_SIG *OQS_SIG_snova_SNOVA_37_17_2_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_37_17_2_SHAKE_esk)
+#define OQS_SIG_snova_SNOVA_37_17_2_SHAKE_esk_length_public_key 9842
+#define OQS_SIG_snova_SNOVA_37_17_2_SHAKE_esk_length_secret_key 91440
+#define OQS_SIG_snova_SNOVA_37_17_2_SHAKE_esk_length_signature 124
+
+OQS_SIG *OQS_SIG_snova_SNOVA_37_17_2_SHAKE_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_SHAKE_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_SHAKE_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_SHAKE_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_SHAKE_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_17_2_SHAKE_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_25_8_3)
 #define OQS_SIG_snova_SNOVA_25_8_3_length_public_key 2320
 #define OQS_SIG_snova_SNOVA_25_8_3_length_secret_key 48
@@ -81,6 +120,45 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_sign(uint8_t *signature, size_t *s
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_25_8_3_SHAKE)
+#define OQS_SIG_snova_SNOVA_25_8_3_SHAKE_length_public_key 2320
+#define OQS_SIG_snova_SNOVA_25_8_3_SHAKE_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_25_8_3_SHAKE_length_signature 165
+
+OQS_SIG *OQS_SIG_snova_SNOVA_25_8_3_SHAKE_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_SHAKE_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_SHAKE_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_SHAKE_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_SHAKE_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_SHAKE_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_25_8_3_esk)
+#define OQS_SIG_snova_SNOVA_25_8_3_esk_length_public_key 2320
+#define OQS_SIG_snova_SNOVA_25_8_3_esk_length_secret_key 39576
+#define OQS_SIG_snova_SNOVA_25_8_3_esk_length_signature 165
+
+OQS_SIG *OQS_SIG_snova_SNOVA_25_8_3_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_25_8_3_SHAKE_esk)
+#define OQS_SIG_snova_SNOVA_25_8_3_SHAKE_esk_length_public_key 2320
+#define OQS_SIG_snova_SNOVA_25_8_3_SHAKE_esk_length_secret_key 39576
+#define OQS_SIG_snova_SNOVA_25_8_3_SHAKE_esk_length_signature 165
+
+OQS_SIG *OQS_SIG_snova_SNOVA_25_8_3_SHAKE_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_SHAKE_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_SHAKE_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_SHAKE_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_SHAKE_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_25_8_3_SHAKE_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
 #endif
 
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_56_25_2)
@@ -96,6 +174,45 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_sign_with_ctx_str(uint8_t *signat
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
 #endif
 
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_56_25_2_SHAKE)
+#define OQS_SIG_snova_SNOVA_56_25_2_SHAKE_length_public_key 31266
+#define OQS_SIG_snova_SNOVA_56_25_2_SHAKE_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_56_25_2_SHAKE_length_signature 178
+
+OQS_SIG *OQS_SIG_snova_SNOVA_56_25_2_SHAKE_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_SHAKE_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_SHAKE_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_SHAKE_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_SHAKE_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_SHAKE_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_56_25_2_esk)
+#define OQS_SIG_snova_SNOVA_56_25_2_esk_length_public_key 31266
+#define OQS_SIG_snova_SNOVA_56_25_2_esk_length_secret_key 300848
+#define OQS_SIG_snova_SNOVA_56_25_2_esk_length_signature 178
+
+OQS_SIG *OQS_SIG_snova_SNOVA_56_25_2_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_56_25_2_SHAKE_esk)
+#define OQS_SIG_snova_SNOVA_56_25_2_SHAKE_esk_length_public_key 31266
+#define OQS_SIG_snova_SNOVA_56_25_2_SHAKE_esk_length_secret_key 300848
+#define OQS_SIG_snova_SNOVA_56_25_2_SHAKE_esk_length_signature 178
+
+OQS_SIG *OQS_SIG_snova_SNOVA_56_25_2_SHAKE_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_SHAKE_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_SHAKE_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_SHAKE_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_SHAKE_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_56_25_2_SHAKE_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_49_11_3)
 #define OQS_SIG_snova_SNOVA_49_11_3_length_public_key 6006
 #define OQS_SIG_snova_SNOVA_49_11_3_length_secret_key 48
@@ -107,6 +224,45 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_sign(uint8_t *signature, size_t *
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_49_11_3_SHAKE)
+#define OQS_SIG_snova_SNOVA_49_11_3_SHAKE_length_public_key 6006
+#define OQS_SIG_snova_SNOVA_49_11_3_SHAKE_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_49_11_3_SHAKE_length_signature 286
+
+OQS_SIG *OQS_SIG_snova_SNOVA_49_11_3_SHAKE_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_SHAKE_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_SHAKE_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_SHAKE_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_SHAKE_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_SHAKE_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_49_11_3_esk)
+#define OQS_SIG_snova_SNOVA_49_11_3_esk_length_public_key 6006
+#define OQS_SIG_snova_SNOVA_49_11_3_esk_length_secret_key 177060
+#define OQS_SIG_snova_SNOVA_49_11_3_esk_length_signature 286
+
+OQS_SIG *OQS_SIG_snova_SNOVA_49_11_3_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_49_11_3_SHAKE_esk)
+#define OQS_SIG_snova_SNOVA_49_11_3_SHAKE_esk_length_public_key 6006
+#define OQS_SIG_snova_SNOVA_49_11_3_SHAKE_esk_length_secret_key 177060
+#define OQS_SIG_snova_SNOVA_49_11_3_SHAKE_esk_length_signature 286
+
+OQS_SIG *OQS_SIG_snova_SNOVA_49_11_3_SHAKE_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_SHAKE_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_SHAKE_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_SHAKE_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_SHAKE_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_49_11_3_SHAKE_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
 #endif
 
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_37_8_4)
@@ -122,6 +278,45 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_sign_with_ctx_str(uint8_t *signatu
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
 #endif
 
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_37_8_4_SHAKE)
+#define OQS_SIG_snova_SNOVA_37_8_4_SHAKE_length_public_key 4112
+#define OQS_SIG_snova_SNOVA_37_8_4_SHAKE_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_37_8_4_SHAKE_length_signature 376
+
+OQS_SIG *OQS_SIG_snova_SNOVA_37_8_4_SHAKE_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_SHAKE_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_SHAKE_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_SHAKE_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_SHAKE_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_SHAKE_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_37_8_4_esk)
+#define OQS_SIG_snova_SNOVA_37_8_4_esk_length_public_key 4112
+#define OQS_SIG_snova_SNOVA_37_8_4_esk_length_secret_key 133040
+#define OQS_SIG_snova_SNOVA_37_8_4_esk_length_signature 376
+
+OQS_SIG *OQS_SIG_snova_SNOVA_37_8_4_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_37_8_4_SHAKE_esk)
+#define OQS_SIG_snova_SNOVA_37_8_4_SHAKE_esk_length_public_key 4112
+#define OQS_SIG_snova_SNOVA_37_8_4_SHAKE_esk_length_secret_key 133040
+#define OQS_SIG_snova_SNOVA_37_8_4_SHAKE_esk_length_signature 376
+
+OQS_SIG *OQS_SIG_snova_SNOVA_37_8_4_SHAKE_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_SHAKE_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_SHAKE_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_SHAKE_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_SHAKE_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_37_8_4_SHAKE_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_24_5_5)
 #define OQS_SIG_snova_SNOVA_24_5_5_length_public_key 1579
 #define OQS_SIG_snova_SNOVA_24_5_5_length_secret_key 48
@@ -133,6 +328,149 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_sign(uint8_t *signature, size_t *s
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_24_5_5_SHAKE)
+#define OQS_SIG_snova_SNOVA_24_5_5_SHAKE_length_public_key 1579
+#define OQS_SIG_snova_SNOVA_24_5_5_SHAKE_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_24_5_5_SHAKE_length_signature 379
+
+OQS_SIG *OQS_SIG_snova_SNOVA_24_5_5_SHAKE_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_SHAKE_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_SHAKE_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_SHAKE_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_SHAKE_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_SHAKE_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_24_5_5_esk)
+#define OQS_SIG_snova_SNOVA_24_5_5_esk_length_public_key 1579
+#define OQS_SIG_snova_SNOVA_24_5_5_esk_length_secret_key 60048
+#define OQS_SIG_snova_SNOVA_24_5_5_esk_length_signature 379
+
+OQS_SIG *OQS_SIG_snova_SNOVA_24_5_5_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_24_5_5_SHAKE_esk)
+#define OQS_SIG_snova_SNOVA_24_5_5_SHAKE_esk_length_public_key 1579
+#define OQS_SIG_snova_SNOVA_24_5_5_SHAKE_esk_length_secret_key 60048
+#define OQS_SIG_snova_SNOVA_24_5_5_SHAKE_esk_length_signature 379
+
+OQS_SIG *OQS_SIG_snova_SNOVA_24_5_5_SHAKE_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_SHAKE_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_SHAKE_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_SHAKE_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_SHAKE_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_24_5_5_SHAKE_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_75_33_2)
+#define OQS_SIG_snova_SNOVA_75_33_2_length_public_key 71890
+#define OQS_SIG_snova_SNOVA_75_33_2_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_75_33_2_length_signature 232
+
+OQS_SIG *OQS_SIG_snova_SNOVA_75_33_2_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_75_33_2_SHAKE)
+#define OQS_SIG_snova_SNOVA_75_33_2_SHAKE_length_public_key 71890
+#define OQS_SIG_snova_SNOVA_75_33_2_SHAKE_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_75_33_2_SHAKE_length_signature 232
+
+OQS_SIG *OQS_SIG_snova_SNOVA_75_33_2_SHAKE_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_SHAKE_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_SHAKE_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_SHAKE_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_SHAKE_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_SHAKE_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_75_33_2_esk)
+#define OQS_SIG_snova_SNOVA_75_33_2_esk_length_public_key 71890
+#define OQS_SIG_snova_SNOVA_75_33_2_esk_length_secret_key 704532
+#define OQS_SIG_snova_SNOVA_75_33_2_esk_length_signature 232
+
+OQS_SIG *OQS_SIG_snova_SNOVA_75_33_2_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_75_33_2_SHAKE_esk)
+#define OQS_SIG_snova_SNOVA_75_33_2_SHAKE_esk_length_public_key 71890
+#define OQS_SIG_snova_SNOVA_75_33_2_SHAKE_esk_length_secret_key 704532
+#define OQS_SIG_snova_SNOVA_75_33_2_SHAKE_esk_length_signature 232
+
+OQS_SIG *OQS_SIG_snova_SNOVA_75_33_2_SHAKE_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_SHAKE_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_SHAKE_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_SHAKE_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_SHAKE_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_75_33_2_SHAKE_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_66_15_3)
+#define OQS_SIG_snova_SNOVA_66_15_3_length_public_key 15204
+#define OQS_SIG_snova_SNOVA_66_15_3_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_66_15_3_length_signature 381
+
+OQS_SIG *OQS_SIG_snova_SNOVA_66_15_3_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_66_15_3_SHAKE)
+#define OQS_SIG_snova_SNOVA_66_15_3_SHAKE_length_public_key 15204
+#define OQS_SIG_snova_SNOVA_66_15_3_SHAKE_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_66_15_3_SHAKE_length_signature 381
+
+OQS_SIG *OQS_SIG_snova_SNOVA_66_15_3_SHAKE_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_SHAKE_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_SHAKE_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_SHAKE_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_SHAKE_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_SHAKE_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_66_15_3_esk)
+#define OQS_SIG_snova_SNOVA_66_15_3_esk_length_public_key 15204
+#define OQS_SIG_snova_SNOVA_66_15_3_esk_length_secret_key 435423
+#define OQS_SIG_snova_SNOVA_66_15_3_esk_length_signature 381
+
+OQS_SIG *OQS_SIG_snova_SNOVA_66_15_3_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_66_15_3_SHAKE_esk)
+#define OQS_SIG_snova_SNOVA_66_15_3_SHAKE_esk_length_public_key 15204
+#define OQS_SIG_snova_SNOVA_66_15_3_SHAKE_esk_length_secret_key 435423
+#define OQS_SIG_snova_SNOVA_66_15_3_SHAKE_esk_length_signature 381
+
+OQS_SIG *OQS_SIG_snova_SNOVA_66_15_3_SHAKE_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_SHAKE_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_SHAKE_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_SHAKE_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_SHAKE_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_66_15_3_SHAKE_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
 #endif
 
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_60_10_4)
@@ -148,6 +486,45 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_sign_with_ctx_str(uint8_t *signat
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
 #endif
 
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_60_10_4_SHAKE)
+#define OQS_SIG_snova_SNOVA_60_10_4_SHAKE_length_public_key 8016
+#define OQS_SIG_snova_SNOVA_60_10_4_SHAKE_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_60_10_4_SHAKE_length_signature 576
+
+OQS_SIG *OQS_SIG_snova_SNOVA_60_10_4_SHAKE_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_SHAKE_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_SHAKE_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_SHAKE_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_SHAKE_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_SHAKE_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_60_10_4_esk)
+#define OQS_SIG_snova_SNOVA_60_10_4_esk_length_public_key 8016
+#define OQS_SIG_snova_SNOVA_60_10_4_esk_length_secret_key 395248
+#define OQS_SIG_snova_SNOVA_60_10_4_esk_length_signature 576
+
+OQS_SIG *OQS_SIG_snova_SNOVA_60_10_4_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_60_10_4_SHAKE_esk)
+#define OQS_SIG_snova_SNOVA_60_10_4_SHAKE_esk_length_public_key 8016
+#define OQS_SIG_snova_SNOVA_60_10_4_SHAKE_esk_length_secret_key 395248
+#define OQS_SIG_snova_SNOVA_60_10_4_SHAKE_esk_length_signature 576
+
+OQS_SIG *OQS_SIG_snova_SNOVA_60_10_4_SHAKE_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_SHAKE_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_SHAKE_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_SHAKE_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_SHAKE_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_60_10_4_SHAKE_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
 #if defined(OQS_ENABLE_SIG_snova_SNOVA_29_6_5)
 #define OQS_SIG_snova_SNOVA_29_6_5_length_public_key 2716
 #define OQS_SIG_snova_SNOVA_29_6_5_length_secret_key 48
@@ -159,6 +536,45 @@ OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_sign(uint8_t *signature, size_t *s
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
 OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_29_6_5_SHAKE)
+#define OQS_SIG_snova_SNOVA_29_6_5_SHAKE_length_public_key 2716
+#define OQS_SIG_snova_SNOVA_29_6_5_SHAKE_length_secret_key 48
+#define OQS_SIG_snova_SNOVA_29_6_5_SHAKE_length_signature 454
+
+OQS_SIG *OQS_SIG_snova_SNOVA_29_6_5_SHAKE_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_SHAKE_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_SHAKE_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_SHAKE_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_SHAKE_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_SHAKE_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_29_6_5_esk)
+#define OQS_SIG_snova_SNOVA_29_6_5_esk_length_public_key 2716
+#define OQS_SIG_snova_SNOVA_29_6_5_esk_length_secret_key 100398
+#define OQS_SIG_snova_SNOVA_29_6_5_esk_length_signature 454
+
+OQS_SIG *OQS_SIG_snova_SNOVA_29_6_5_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
+#endif
+
+#if defined(OQS_ENABLE_SIG_snova_SNOVA_29_6_5_SHAKE_esk)
+#define OQS_SIG_snova_SNOVA_29_6_5_SHAKE_esk_length_public_key 2716
+#define OQS_SIG_snova_SNOVA_29_6_5_SHAKE_esk_length_secret_key 100398
+#define OQS_SIG_snova_SNOVA_29_6_5_SHAKE_esk_length_signature 454
+
+OQS_SIG *OQS_SIG_snova_SNOVA_29_6_5_SHAKE_esk_new(void);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_SHAKE_esk_keypair(uint8_t *public_key, uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_SHAKE_esk_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_SHAKE_esk_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_SHAKE_esk_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *secret_key);
+OQS_API OQS_STATUS OQS_SIG_snova_SNOVA_29_6_5_SHAKE_esk_verify_with_ctx_str(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx, size_t ctxlen, const uint8_t *public_key);
 #endif
 
 #endif

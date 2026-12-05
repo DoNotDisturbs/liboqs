@@ -1,0 +1,414 @@
+name: FAEST
+type: signature
+principal-submitters:
+- Carsten Baum
+- Ward Beullens
+- Lennart Braun
+- Cyprien Delpech de Saint Guilhem
+- Michael Klooß
+- Christian Majenz
+- Shibam Mukherjee
+- Emmanuela Orsini
+- Sebastian Ramacher
+- Christian Rechberger
+- Lawrence Roy
+- Peter Scholl
+crypto-assumption: Security of AES (FAEST) / the Even-Mansour cipher (FAEST-EM) as
+  one-way function, proven with VOLE-in-the-head
+website: https://faest.info/
+nist-round: 2
+spec-version: NIST Additional Digital Signatures Round 2
+standardization-status: Under [NIST](https://csrc.nist.gov/projects/pqc-dig-sig/round-2-additional-signatures)
+  consideration (additional signatures, Round 2)
+oqs-support-tier: 3
+upstream-maintenance: Best effort
+upstream-statement-url: null
+primary-upstream:
+  source: https://round2bin.local/faest/commit/793c1a63810da973fb0b34d37546a321c416cc62
+    with copy_from_upstream patches
+  spdx-license-identifier: MIT
+parameter-sets:
+- name: FAEST-128s
+  oqs_alg: OQS_SIG_alg_faest_128s
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 32
+  length-secret-key: 32
+  length-signature: 4506
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-128f
+  oqs_alg: OQS_SIG_alg_faest_128f
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 32
+  length-secret-key: 32
+  length-signature: 5924
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-192s
+  oqs_alg: OQS_SIG_alg_faest_192s
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 48
+  length-secret-key: 40
+  length-signature: 11260
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-192f
+  oqs_alg: OQS_SIG_alg_faest_192f
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 48
+  length-secret-key: 40
+  length-signature: 14948
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-256s
+  oqs_alg: OQS_SIG_alg_faest_256s
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 48
+  length-secret-key: 48
+  length-signature: 20696
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-256f
+  oqs_alg: OQS_SIG_alg_faest_256f
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 48
+  length-secret-key: 48
+  length-signature: 26548
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-EM-128s
+  oqs_alg: OQS_SIG_alg_faest_em_128s
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 32
+  length-secret-key: 32
+  length-signature: 3906
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-EM-128f
+  oqs_alg: OQS_SIG_alg_faest_em_128f
+  claimed-nist-level: 1
+  claimed-security: EUF-CMA
+  length-public-key: 32
+  length-secret-key: 32
+  length-signature: 5060
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-EM-192s
+  oqs_alg: OQS_SIG_alg_faest_em_192s
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 48
+  length-secret-key: 48
+  length-signature: 9340
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-EM-192f
+  oqs_alg: OQS_SIG_alg_faest_em_192f
+  claimed-nist-level: 3
+  claimed-security: EUF-CMA
+  length-public-key: 48
+  length-secret-key: 48
+  length-signature: 12380
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-EM-256s
+  oqs_alg: OQS_SIG_alg_faest_em_256s
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 64
+  length-secret-key: 64
+  length-signature: 17984
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+- name: FAEST-EM-256f
+  oqs_alg: OQS_SIG_alg_faest_em_256f
+  claimed-nist-level: 5
+  claimed-security: EUF-CMA
+  length-public-key: 64
+  length-secret-key: 64
+  length-signature: 23476
+  implementations-switch-on-runtime-cpu-features: true
+  implementations:
+  - upstream: primary-upstream
+    upstream-id: ref
+    supported-platforms: all
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
+    default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
