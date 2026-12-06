@@ -1,6 +1,6 @@
 diff --git a/integration/liboqs/qruov1q127l3v156m54aes_META.yml b/integration/liboqs/qruov1q127l3v156m54aes_META.yml
 new file mode 100644
-index 0000000..0318548
+index 0000000..dacded3
 --- /dev/null
 +++ b/integration/liboqs/qruov1q127l3v156m54aes_META.yml
 @@ -0,0 +1,74 @@
@@ -80,7 +80,7 @@ index 0000000..0318548
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov1q127l3v156m54shake_META.yml b/integration/liboqs/qruov1q127l3v156m54shake_META.yml
 new file mode 100644
-index 0000000..d2b194b
+index 0000000..654c850
 --- /dev/null
 +++ b/integration/liboqs/qruov1q127l3v156m54shake_META.yml
 @@ -0,0 +1,74 @@
@@ -160,7 +160,7 @@ index 0000000..d2b194b
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov1q31l10v600m70aes_META.yml b/integration/liboqs/qruov1q31l10v600m70aes_META.yml
 new file mode 100644
-index 0000000..596e719
+index 0000000..44b49b2
 --- /dev/null
 +++ b/integration/liboqs/qruov1q31l10v600m70aes_META.yml
 @@ -0,0 +1,74 @@
@@ -240,7 +240,7 @@ index 0000000..596e719
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov1q31l10v600m70shake_META.yml b/integration/liboqs/qruov1q31l10v600m70shake_META.yml
 new file mode 100644
-index 0000000..e4312c4
+index 0000000..320b9aa
 --- /dev/null
 +++ b/integration/liboqs/qruov1q31l10v600m70shake_META.yml
 @@ -0,0 +1,74 @@
@@ -320,7 +320,7 @@ index 0000000..e4312c4
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov1q31l3v165m60aes_META.yml b/integration/liboqs/qruov1q31l3v165m60aes_META.yml
 new file mode 100644
-index 0000000..63729c3
+index 0000000..bd6cb3f
 --- /dev/null
 +++ b/integration/liboqs/qruov1q31l3v165m60aes_META.yml
 @@ -0,0 +1,74 @@
@@ -400,7 +400,7 @@ index 0000000..63729c3
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov1q31l3v165m60shake_META.yml b/integration/liboqs/qruov1q31l3v165m60shake_META.yml
 new file mode 100644
-index 0000000..d4f48c2
+index 0000000..1498cd8
 --- /dev/null
 +++ b/integration/liboqs/qruov1q31l3v165m60shake_META.yml
 @@ -0,0 +1,74 @@
@@ -480,7 +480,7 @@ index 0000000..d4f48c2
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov1q7l10v740m100aes_META.yml b/integration/liboqs/qruov1q7l10v740m100aes_META.yml
 new file mode 100644
-index 0000000..afcb500
+index 0000000..48e5894
 --- /dev/null
 +++ b/integration/liboqs/qruov1q7l10v740m100aes_META.yml
 @@ -0,0 +1,74 @@
@@ -560,7 +560,7 @@ index 0000000..afcb500
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov1q7l10v740m100shake_META.yml b/integration/liboqs/qruov1q7l10v740m100shake_META.yml
 new file mode 100644
-index 0000000..7172914
+index 0000000..b7ec3f5
 --- /dev/null
 +++ b/integration/liboqs/qruov1q7l10v740m100shake_META.yml
 @@ -0,0 +1,74 @@
@@ -640,7 +640,7 @@ index 0000000..7172914
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov3q127l3v228m78aes_META.yml b/integration/liboqs/qruov3q127l3v228m78aes_META.yml
 new file mode 100644
-index 0000000..6d508cb
+index 0000000..a42a69b
 --- /dev/null
 +++ b/integration/liboqs/qruov3q127l3v228m78aes_META.yml
 @@ -0,0 +1,74 @@
@@ -720,7 +720,7 @@ index 0000000..6d508cb
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov3q127l3v228m78shake_META.yml b/integration/liboqs/qruov3q127l3v228m78shake_META.yml
 new file mode 100644
-index 0000000..9fcdbbf
+index 0000000..24f4ba0
 --- /dev/null
 +++ b/integration/liboqs/qruov3q127l3v228m78shake_META.yml
 @@ -0,0 +1,74 @@
@@ -800,7 +800,7 @@ index 0000000..9fcdbbf
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov3q31l10v890m100aes_META.yml b/integration/liboqs/qruov3q31l10v890m100aes_META.yml
 new file mode 100644
-index 0000000..5cc1d60
+index 0000000..71dc531
 --- /dev/null
 +++ b/integration/liboqs/qruov3q31l10v890m100aes_META.yml
 @@ -0,0 +1,74 @@
@@ -880,7 +880,7 @@ index 0000000..5cc1d60
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov3q31l10v890m100shake_META.yml b/integration/liboqs/qruov3q31l10v890m100shake_META.yml
 new file mode 100644
-index 0000000..a59c3d6
+index 0000000..25f5599
 --- /dev/null
 +++ b/integration/liboqs/qruov3q31l10v890m100shake_META.yml
 @@ -0,0 +1,74 @@
@@ -960,7 +960,7 @@ index 0000000..a59c3d6
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov3q31l3v246m87aes_META.yml b/integration/liboqs/qruov3q31l3v246m87aes_META.yml
 new file mode 100644
-index 0000000..211acf4
+index 0000000..fa2cddd
 --- /dev/null
 +++ b/integration/liboqs/qruov3q31l3v246m87aes_META.yml
 @@ -0,0 +1,74 @@
@@ -1040,7 +1040,7 @@ index 0000000..211acf4
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov3q31l3v246m87shake_META.yml b/integration/liboqs/qruov3q31l3v246m87shake_META.yml
 new file mode 100644
-index 0000000..9f39b92
+index 0000000..5ab58a9
 --- /dev/null
 +++ b/integration/liboqs/qruov3q31l3v246m87shake_META.yml
 @@ -0,0 +1,74 @@
@@ -1120,7 +1120,7 @@ index 0000000..9f39b92
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov3q7l10v1100m140aes_META.yml b/integration/liboqs/qruov3q7l10v1100m140aes_META.yml
 new file mode 100644
-index 0000000..9e63627
+index 0000000..1162271
 --- /dev/null
 +++ b/integration/liboqs/qruov3q7l10v1100m140aes_META.yml
 @@ -0,0 +1,74 @@
@@ -1200,7 +1200,7 @@ index 0000000..9e63627
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov3q7l10v1100m140shake_META.yml b/integration/liboqs/qruov3q7l10v1100m140shake_META.yml
 new file mode 100644
-index 0000000..4082a98
+index 0000000..354c456
 --- /dev/null
 +++ b/integration/liboqs/qruov3q7l10v1100m140shake_META.yml
 @@ -0,0 +1,74 @@
@@ -1280,7 +1280,7 @@ index 0000000..4082a98
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov5q127l3v306m105aes_META.yml b/integration/liboqs/qruov5q127l3v306m105aes_META.yml
 new file mode 100644
-index 0000000..ace099d
+index 0000000..82acd88
 --- /dev/null
 +++ b/integration/liboqs/qruov5q127l3v306m105aes_META.yml
 @@ -0,0 +1,74 @@
@@ -1360,7 +1360,7 @@ index 0000000..ace099d
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov5q127l3v306m105shake_META.yml b/integration/liboqs/qruov5q127l3v306m105shake_META.yml
 new file mode 100644
-index 0000000..63c1877
+index 0000000..ade299a
 --- /dev/null
 +++ b/integration/liboqs/qruov5q127l3v306m105shake_META.yml
 @@ -0,0 +1,74 @@
@@ -1440,7 +1440,7 @@ index 0000000..63c1877
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov5q31l10v1120m120aes_META.yml b/integration/liboqs/qruov5q31l10v1120m120aes_META.yml
 new file mode 100644
-index 0000000..908a932
+index 0000000..e74a54b
 --- /dev/null
 +++ b/integration/liboqs/qruov5q31l10v1120m120aes_META.yml
 @@ -0,0 +1,74 @@
@@ -1520,7 +1520,7 @@ index 0000000..908a932
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov5q31l10v1120m120shake_META.yml b/integration/liboqs/qruov5q31l10v1120m120shake_META.yml
 new file mode 100644
-index 0000000..b90406f
+index 0000000..4b8e04a
 --- /dev/null
 +++ b/integration/liboqs/qruov5q31l10v1120m120shake_META.yml
 @@ -0,0 +1,74 @@
@@ -1600,7 +1600,7 @@ index 0000000..b90406f
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov5q31l3v324m114aes_META.yml b/integration/liboqs/qruov5q31l3v324m114aes_META.yml
 new file mode 100644
-index 0000000..ecb4f1b
+index 0000000..3b31070
 --- /dev/null
 +++ b/integration/liboqs/qruov5q31l3v324m114aes_META.yml
 @@ -0,0 +1,74 @@
@@ -1680,7 +1680,7 @@ index 0000000..ecb4f1b
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov5q31l3v324m114shake_META.yml b/integration/liboqs/qruov5q31l3v324m114shake_META.yml
 new file mode 100644
-index 0000000..7ebe971
+index 0000000..c0146be
 --- /dev/null
 +++ b/integration/liboqs/qruov5q31l3v324m114shake_META.yml
 @@ -0,0 +1,74 @@
@@ -1760,7 +1760,7 @@ index 0000000..7ebe971
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov5q7l10v1490m190aes_META.yml b/integration/liboqs/qruov5q7l10v1490m190aes_META.yml
 new file mode 100644
-index 0000000..0c88961
+index 0000000..89517d2
 --- /dev/null
 +++ b/integration/liboqs/qruov5q7l10v1490m190aes_META.yml
 @@ -0,0 +1,74 @@
@@ -1840,7 +1840,7 @@ index 0000000..0c88961
 +          - avx512vnni
 diff --git a/integration/liboqs/qruov5q7l10v1490m190shake_META.yml b/integration/liboqs/qruov5q7l10v1490m190shake_META.yml
 new file mode 100644
-index 0000000..3248a4d
+index 0000000..6312ce5
 --- /dev/null
 +++ b/integration/liboqs/qruov5q7l10v1490m190shake_META.yml
 @@ -0,0 +1,74 @@
@@ -1934,10 +1934,10 @@ index 0000000..7f804c7
 +#pragma once
 diff --git a/integration/liboqs/qruov_oqs.c b/integration/liboqs/qruov_oqs.c
 new file mode 100644
-index 0000000..3afa19c
+index 0000000..3394413
 --- /dev/null
 +++ b/integration/liboqs/qruov_oqs.c
-@@ -0,0 +1,101 @@
+@@ -0,0 +1,105 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs adapter for QR-UOV: exposes one parameter set / PRG variant (selected at
@@ -1962,6 +1962,10 @@ index 0000000..3afa19c
 +#define QRUOV_OQS_PUBLICKEYBYTES (QRUOV_SEED_LEN + BITS2BYTES(QRUOV_ceil_log_2_q * QRUOV_L * ((QRUOV_M * (QRUOV_M + 1)) / 2) * QRUOV_m))
 +#define QRUOV_OQS_BYTES (QRUOV_SALT_LEN + BITS2BYTES(QRUOV_ceil_log_2_q * QRUOV_n))
 +
++/* OQS_MEM_aligned_alloc needs a size that is a multiple of the alignment
++ * (C11 aligned_alloc; macOS returns NULL otherwise). */
++#define QRUOV_OQS_P3_ALLOC_SIZE ((sizeof(QRUOV_P3) + 63) & ~(size_t)63)
++
 +int QRUOV_OQS_API(keypair)(uint8_t *pk, uint8_t *sk);
 +int QRUOV_OQS_API(signature)(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
 +int QRUOV_OQS_API(verify)(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
@@ -1969,7 +1973,7 @@ index 0000000..3afa19c
 +int QRUOV_OQS_API(keypair)(uint8_t *pk, uint8_t *sk) {
 +	QRUOV_SEED seed_sk;
 +	QRUOV_SEED seed_pk;
-+	QRUOV_P3 *P3 = OQS_MEM_aligned_alloc(64, sizeof(QRUOV_P3));
++	QRUOV_P3 *P3 = OQS_MEM_aligned_alloc(64, QRUOV_OQS_P3_ALLOC_SIZE);
 +	if (P3 == NULL) {
 +		return OQS_ERROR;
 +	}
@@ -2022,7 +2026,7 @@ index 0000000..3afa19c
 +	if (siglen != QRUOV_OQS_BYTES) {
 +		return OQS_ERROR;
 +	}
-+	QRUOV_P3 *P3 = OQS_MEM_aligned_alloc(64, sizeof(QRUOV_P3));
++	QRUOV_P3 *P3 = OQS_MEM_aligned_alloc(64, QRUOV_OQS_P3_ALLOC_SIZE);
 +	if (P3 == NULL) {
 +		return OQS_ERROR;
 +	}

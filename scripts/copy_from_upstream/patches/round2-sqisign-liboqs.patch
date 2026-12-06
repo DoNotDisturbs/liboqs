@@ -1,6 +1,6 @@
 diff --git a/integration/liboqs/META_Common.yml b/integration/liboqs/META_Common.yml
 new file mode 100644
-index 0000000..ca6a1c1
+index 0000000..985f32c
 --- /dev/null
 +++ b/integration/liboqs/META_Common.yml
 @@ -0,0 +1,5 @@
@@ -11,7 +11,7 @@ index 0000000..ca6a1c1
 +    sources: src/mini-gmp/mini-gmp-extra.c src/mini-gmp/mini-gmp.c src/mp/ref/generic/mp.c src/quaternion/ref/generic/algebra.c src/quaternion/ref/generic/dim2.c src/quaternion/ref/generic/dim4.c src/quaternion/ref/generic/finit.c src/quaternion/ref/generic/hnf/hnf.c src/quaternion/ref/generic/hnf/hnf_internal.c src/quaternion/ref/generic/hnf/ibz_division.c src/quaternion/ref/generic/ideal.c src/quaternion/ref/generic/intbig.c src/quaternion/ref/generic/integers.c src/quaternion/ref/generic/lat_ball.c src/quaternion/ref/generic/lattice.c src/quaternion/ref/generic/lll/l2.c src/quaternion/ref/generic/lll/lll_applications.c src/quaternion/ref/generic/lll/lll_verification.c src/quaternion/ref/generic/lll/rationals.c src/quaternion/ref/generic/normeq.c src/quaternion/ref/generic/printer.c include/sqisign_namespace.h src/common/generic/include/tutil.h src/mini-gmp/mini-gmp-extra.h src/mini-gmp/mini-gmp.h src/mp/ref/generic/include/mp.h src/quaternion/ref/generic/include/intbig.h src/quaternion/ref/generic/include/quaternion.h src/quaternion/ref/generic/internal_quaternion_headers/dpe.h src/quaternion/ref/generic/internal_quaternion_headers/hnf_internal.h src/quaternion/ref/generic/internal_quaternion_headers/intbig_internal.h src/quaternion/ref/generic/internal_quaternion_headers/internal.h src/quaternion/ref/generic/internal_quaternion_headers/lll_internals.h src/quaternion/ref/generic/internal_quaternion_headers/quaternion_tests.h LICENSE NOTICE COPYING.LGPL integration/liboqs/rng.h integration/liboqs/fips202.h integration/liboqs/sqisign_oqs_config.h
 diff --git a/integration/liboqs/SQIsign-lvl1_META.yml b/integration/liboqs/SQIsign-lvl1_META.yml
 new file mode 100644
-index 0000000..1a35b79
+index 0000000..1feddff
 --- /dev/null
 +++ b/integration/liboqs/SQIsign-lvl1_META.yml
 @@ -0,0 +1,68 @@
@@ -85,7 +85,7 @@ index 0000000..1a35b79
 +    large-stack-usage: true
 diff --git a/integration/liboqs/SQIsign-lvl3_META.yml b/integration/liboqs/SQIsign-lvl3_META.yml
 new file mode 100644
-index 0000000..bfae7c8
+index 0000000..65bc387
 --- /dev/null
 +++ b/integration/liboqs/SQIsign-lvl3_META.yml
 @@ -0,0 +1,68 @@
@@ -159,7 +159,7 @@ index 0000000..bfae7c8
 +    large-stack-usage: true
 diff --git a/integration/liboqs/SQIsign-lvl5_META.yml b/integration/liboqs/SQIsign-lvl5_META.yml
 new file mode 100644
-index 0000000..b4d802d
+index 0000000..c4c7c5d
 --- /dev/null
 +++ b/integration/liboqs/SQIsign-lvl5_META.yml
 @@ -0,0 +1,68 @@
@@ -623,6 +623,25 @@ index 0000000..bd7162b
 +#endif // SQISIGN_OQS_NS_PREFIX
 +
 +#endif // SQISIGN_OQS_CONFIG_H
+diff --git a/src/gf/broadwell/include/asm_preamble.h b/src/gf/broadwell/include/asm_preamble.h
+index 3ef7927..c525a2e 100644
+--- a/src/gf/broadwell/include/asm_preamble.h
++++ b/src/gf/broadwell/include/asm_preamble.h
+@@ -9,8 +9,12 @@
+ #undef fp2_mul_c1
+ #undef fp2_sq_c0
+ #undef fp2_sq_c1
+-#define p2 CAT(_, p2)
+-#define p CAT(_, p)
++// p and p2 are renamed to sqisign_oqs_<lvl>_<impl>_p{,2} by sqisign_oqs_config.h;
++// keep that namespace and only add the Mach-O leading underscore.
++#undef p
++#undef p2
++#define p2 CAT(_, SQISIGN_OQS_NS(p2))
++#define p CAT(_, SQISIGN_OQS_NS(p))
+ #define fp_add CAT(_, SQISIGN_NAMESPACE(fp_add))
+ #define fp_sub CAT(_, SQISIGN_NAMESPACE(fp_sub))
+ #define fp_mul CAT(_, SQISIGN_NAMESPACE(fp_mul))
 diff --git a/src/gf/ref/lvl1/fp_p5248_32.c b/src/gf/ref/lvl1/fp_p5248_32.c
 index a52add3..538dd29 100644
 --- a/src/gf/ref/lvl1/fp_p5248_32.c

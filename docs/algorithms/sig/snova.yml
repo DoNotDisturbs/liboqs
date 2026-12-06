@@ -49,6 +49,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -101,6 +102,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -153,6 +155,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -205,6 +208,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -257,6 +261,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -312,6 +317,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -355,6 +361,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -398,6 +405,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -438,6 +446,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -493,6 +502,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -536,6 +546,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -579,6 +590,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -619,6 +631,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -674,6 +687,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -717,6 +731,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -760,6 +775,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -800,6 +816,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -855,6 +872,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -898,6 +916,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -941,6 +960,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -981,6 +1001,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -1036,6 +1057,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1079,6 +1101,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1122,6 +1145,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1162,6 +1186,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -1217,6 +1242,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1260,6 +1286,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1303,6 +1330,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1346,6 +1374,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1389,6 +1418,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1432,6 +1462,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1475,6 +1506,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1518,6 +1550,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1561,6 +1594,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1604,6 +1638,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1647,6 +1682,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1687,6 +1723,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -1742,6 +1779,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1785,6 +1823,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1828,6 +1867,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1868,6 +1908,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     common-crypto:
@@ -1923,6 +1964,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -1966,6 +2008,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false
@@ -2009,6 +2052,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - avx2
     no-secret-dependent-branching-claimed: false

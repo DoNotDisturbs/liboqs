@@ -1,3 +1,15 @@
+diff --git a/Additional_Implementations/avx2/faest_128f/quicksilver.hpp b/Additional_Implementations/avx2/faest_128f/quicksilver.hpp
+index 2f970e6..3fba047 100644
+--- a/Additional_Implementations/avx2/faest_128f/quicksilver.hpp
++++ b/Additional_Implementations/avx2/faest_128f/quicksilver.hpp
+@@ -1,6 +1,7 @@
+ #ifndef QUICKSILVER_HPP
+ #define QUICKSILVER_HPP
+ 
++#include <algorithm>
+ #include <array>
+ #include "polynomials.hpp"
+ #include "poly2d.hpp"
 diff --git a/Additional_Implementations/avx2/faest_128f/sha3/KeccakP-1600-AVX2.s b/Additional_Implementations/avx2/faest_128f/sha3/KeccakP-1600-AVX2.s.inc
 similarity index 100%
 rename from Additional_Implementations/avx2/faest_128f/sha3/KeccakP-1600-AVX2.s
@@ -2636,10 +2648,10 @@ index 0000000..1fcb5d7
 +}
 diff --git a/integration/liboqs/faest_avx2_keccak.S b/integration/liboqs/faest_avx2_keccak.S
 new file mode 100644
-index 0000000..f136794
+index 0000000..8e02d17
 --- /dev/null
 +++ b/integration/liboqs/faest_avx2_keccak.S
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,16 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs wrapper around the XKCP AVX2 Keccak-p[1600] assembly shipped with the FAEST
@@ -2647,6 +2659,13 @@ index 0000000..f136794
 +// KeccakP-1600-AVX2.s.inc by the liboqs integration patch so that it is only assembled
 +// through this file). Assembling it through the C preprocessor lets the symbol renames
 +// of faest_avx2_oqs_config.h (force-included) apply to the assembly as well.
++
++#ifdef __APPLE__
++// Mach-O has no ELF .type/.size directives and no PLT.
++.set no_type, 1
++.set no_size, 1
++.set no_plt, 1
++#endif
 +
 +#include "sha3/KeccakP-1600-AVX2.s.inc"
 diff --git a/integration/liboqs/faest_avx2_oqs_config.h b/integration/liboqs/faest_avx2_oqs_config.h

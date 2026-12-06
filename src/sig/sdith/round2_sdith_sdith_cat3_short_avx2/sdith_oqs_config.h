@@ -11,6 +11,10 @@
 #ifndef SDITH_OQS_CONFIG_H
 #define SDITH_OQS_CONFIG_H
 
+#if defined(__APPLE__) && !defined(__ASSEMBLER__) && !defined(__always_inline)
+#define __always_inline inline __attribute((always_inline))
+#endif
+
 #if !defined(SDITH_OQS_IMPL)
 #error "SDITH_OQS_IMPL must be defined (ref or avx2)"
 #endif

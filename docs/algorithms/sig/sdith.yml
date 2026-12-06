@@ -53,6 +53,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - aes
       - avx2
@@ -82,6 +83,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - aes
       - avx2
@@ -111,6 +113,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - aes
       - avx2
@@ -140,6 +143,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - aes
       - avx2
@@ -169,6 +173,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - aes
       - avx2
@@ -198,6 +203,7 @@ parameter-sets:
     - architecture: x86_64
       operating_systems:
       - Linux
+      - Darwin
       required_flags:
       - aes
       - avx2

@@ -10,8 +10,7 @@ aes128_ctrle_keygenassist_aux_xmm0_xmm1:
   pslldq $4, %xmm0
   pxor %xmm1, %xmm0               # update xmm0 for next time!
   ret
-.size	aes128_ctrle_keygenassist_aux_xmm0_xmm1, .-aes128_ctrle_keygenassist_aux_xmm0_xmm1
-
+SDITH_ASM_SIZE(aes128_ctrle_keygenassist_aux_xmm0_xmm1)
 .globl aes128_ctrle_set_key_avx2
 aes128_ctrle_set_key_avx2:
   movdqu (%rsi), %xmm0      /* copy the original key */
@@ -47,8 +46,7 @@ aes128_ctrle_set_key_avx2:
   call aes128_ctrle_keygenassist_aux_xmm0_xmm1
   movdqu %xmm0, 0xa0(%rdi)
   ret
-.size	aes128_ctrle_set_key_avx2, .-aes128_ctrle_set_key_avx2
-
+SDITH_ASM_SIZE(aes128_ctrle_set_key_avx2)
 /* EXPORT void aes128_ctrle_encrypt_nblocks_avx2(void* out, void* out_last128, void* in_out_ctr128,  //
                                                  const void* round_keys, uint64_t nblocks); */
 
@@ -388,7 +386,7 @@ aes128_ctrle_encrypt_nblocks_avx2XXXX:
  p_two_one: .quad 2,0,1,0
  p_one_two: .quad 1,0,2,0
  p_three: .quad 3,0,0,0
-.size	aes128_ctrle_encrypt_nblocks_avx2XXXX, .-aes128_ctrle_encrypt_nblocks_avx2XXXX
+SDITH_ASM_SIZE(aes128_ctrle_encrypt_nblocks_avx2XXXX)
 */
 
 /* EXPORT void aes128_ctrle_oneshot_encrypt_2blocks_avx2(void* out256, const void* aes128key, const void* ctr128); */
@@ -461,9 +459,7 @@ aes128_ctrle_oneshot_encrypt_2blocks_avx2:
   movdqu %xmm2,(%rdi)
   movdqu %xmm3,0x10(%rdi)
   ret
-.size	aes128_ctrle_oneshot_encrypt_2blocks_avx2, .-aes128_ctrle_oneshot_encrypt_2blocks_avx2
-
-
+SDITH_ASM_SIZE(aes128_ctrle_oneshot_encrypt_2blocks_avx2)
 .globl aes128_encrypt_1block_avx2
 aes128_encrypt_1block_avx2:
    # encrypt 1 blocks
@@ -493,8 +489,7 @@ aes128_encrypt_1block_avx2:
    #save
    movupd %xmm7, (%rdi)
    ret
-.size	aes128_encrypt_1block_avx2, .-aes128_encrypt_1block_avx2
-
+SDITH_ASM_SIZE(aes128_encrypt_1block_avx2)
 .globl aes128_encrypt_2blocks_avx2
 aes128_encrypt_2blocks_avx2:
    movupd (%rsi), %xmm7
@@ -537,8 +532,7 @@ aes128_encrypt_2blocks_avx2:
    movupd %xmm7, (%rdi)
    movupd %xmm3, 0x10(%rdi)
    ret
-.size	aes128_encrypt_2blocks_avx2, .-aes128_encrypt_2blocks_avx2
-
+SDITH_ASM_SIZE(aes128_encrypt_2blocks_avx2)
 .globl aes128_encrypt_4blocks_avx2
 aes128_encrypt_4blocks_avx2:
    movupd (%rsi), %xmm7
@@ -607,5 +601,7 @@ aes128_encrypt_4blocks_avx2:
    movupd %xmm4, 0x20(%rdi)
    movupd %xmm5, 0x30(%rdi)
    ret
-.size	aes128_encrypt_4blocks_avx2, .-aes128_encrypt_4blocks_avx2
+SDITH_ASM_SIZE(aes128_encrypt_4blocks_avx2)
+#if defined(__linux__) && defined(__ELF__)
 .section .note.GNU-stack,"",@progbits
+#endif

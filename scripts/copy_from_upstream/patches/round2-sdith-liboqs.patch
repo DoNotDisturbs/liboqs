@@ -1,11 +1,93 @@
 diff --git a/Optimized_Implementation/sdith_cat1_fast/lib/aes/aes128_ctrle_special_avx2_unix.s b/Optimized_Implementation/sdith_cat1_fast/lib/aes/aes128_ctrle_special_avx2_unix.s.inc
-similarity index 100%
+similarity index 96%
 rename from Optimized_Implementation/sdith_cat1_fast/lib/aes/aes128_ctrle_special_avx2_unix.s
 rename to Optimized_Implementation/sdith_cat1_fast/lib/aes/aes128_ctrle_special_avx2_unix.s.inc
+index 7405a92..e5a4e01 100644
+--- a/Optimized_Implementation/sdith_cat1_fast/lib/aes/aes128_ctrle_special_avx2_unix.s
++++ b/Optimized_Implementation/sdith_cat1_fast/lib/aes/aes128_ctrle_special_avx2_unix.s.inc
+@@ -10,8 +10,7 @@ aes128_ctrle_keygenassist_aux_xmm0_xmm1:
+   pslldq $4, %xmm0
+   pxor %xmm1, %xmm0               # update xmm0 for next time!
+   ret
+-.size	aes128_ctrle_keygenassist_aux_xmm0_xmm1, .-aes128_ctrle_keygenassist_aux_xmm0_xmm1
+-
++SDITH_ASM_SIZE(aes128_ctrle_keygenassist_aux_xmm0_xmm1)
+ .globl aes128_ctrle_set_key_avx2
+ aes128_ctrle_set_key_avx2:
+   movdqu (%rsi), %xmm0      /* copy the original key */
+@@ -47,8 +46,7 @@ aes128_ctrle_set_key_avx2:
+   call aes128_ctrle_keygenassist_aux_xmm0_xmm1
+   movdqu %xmm0, 0xa0(%rdi)
+   ret
+-.size	aes128_ctrle_set_key_avx2, .-aes128_ctrle_set_key_avx2
+-
++SDITH_ASM_SIZE(aes128_ctrle_set_key_avx2)
+ /* EXPORT void aes128_ctrle_encrypt_nblocks_avx2(void* out, void* out_last128, void* in_out_ctr128,  //
+                                                  const void* round_keys, uint64_t nblocks); */
+ 
+@@ -388,7 +386,7 @@ aes128_ctrle_encrypt_nblocks_avx2XXXX:
+  p_two_one: .quad 2,0,1,0
+  p_one_two: .quad 1,0,2,0
+  p_three: .quad 3,0,0,0
+-.size	aes128_ctrle_encrypt_nblocks_avx2XXXX, .-aes128_ctrle_encrypt_nblocks_avx2XXXX
++SDITH_ASM_SIZE(aes128_ctrle_encrypt_nblocks_avx2XXXX)
+ */
+ 
+ /* EXPORT void aes128_ctrle_oneshot_encrypt_2blocks_avx2(void* out256, const void* aes128key, const void* ctr128); */
+@@ -461,9 +459,7 @@ aes128_ctrle_oneshot_encrypt_2blocks_avx2:
+   movdqu %xmm2,(%rdi)
+   movdqu %xmm3,0x10(%rdi)
+   ret
+-.size	aes128_ctrle_oneshot_encrypt_2blocks_avx2, .-aes128_ctrle_oneshot_encrypt_2blocks_avx2
+-
+-
++SDITH_ASM_SIZE(aes128_ctrle_oneshot_encrypt_2blocks_avx2)
+ .globl aes128_encrypt_1block_avx2
+ aes128_encrypt_1block_avx2:
+    # encrypt 1 blocks
+@@ -493,8 +489,7 @@ aes128_encrypt_1block_avx2:
+    #save
+    movupd %xmm7, (%rdi)
+    ret
+-.size	aes128_encrypt_1block_avx2, .-aes128_encrypt_1block_avx2
+-
++SDITH_ASM_SIZE(aes128_encrypt_1block_avx2)
+ .globl aes128_encrypt_2blocks_avx2
+ aes128_encrypt_2blocks_avx2:
+    movupd (%rsi), %xmm7
+@@ -537,8 +532,7 @@ aes128_encrypt_2blocks_avx2:
+    movupd %xmm7, (%rdi)
+    movupd %xmm3, 0x10(%rdi)
+    ret
+-.size	aes128_encrypt_2blocks_avx2, .-aes128_encrypt_2blocks_avx2
+-
++SDITH_ASM_SIZE(aes128_encrypt_2blocks_avx2)
+ .globl aes128_encrypt_4blocks_avx2
+ aes128_encrypt_4blocks_avx2:
+    movupd (%rsi), %xmm7
+@@ -607,5 +601,7 @@ aes128_encrypt_4blocks_avx2:
+    movupd %xmm4, 0x20(%rdi)
+    movupd %xmm5, 0x30(%rdi)
+    ret
+-.size	aes128_encrypt_4blocks_avx2, .-aes128_encrypt_4blocks_avx2
++SDITH_ASM_SIZE(aes128_encrypt_4blocks_avx2)
++#if defined(__linux__) && defined(__ELF__)
+ .section .note.GNU-stack,"",@progbits
++#endif
 diff --git a/Optimized_Implementation/sdith_cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s b/Optimized_Implementation/sdith_cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
-similarity index 100%
+similarity index 99%
 rename from Optimized_Implementation/sdith_cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s
 rename to Optimized_Implementation/sdith_cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
+index 349d1b1..71f80b0 100644
+--- a/Optimized_Implementation/sdith_cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s
++++ b/Optimized_Implementation/sdith_cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
+@@ -1141,4 +1141,6 @@ mask6_17:
+     .quad    ALLON, ALLON,     0,     0
+ 
+ .asciz  "Keccak-1600 for AVX2, CRYPTOGAMS by <appro@openssl.org>"
++#if defined(__linux__) && defined(__ELF__)
+ .section .note.GNU-stack,"",@progbits
++#endif
 diff --git a/Optimized_Implementation/sdith_cat1_fast/lib/sha3/macros.h b/Optimized_Implementation/sdith_cat1_fast/lib/sha3/macros.h
 index 350f234..96782d3 100644
 --- a/Optimized_Implementation/sdith_cat1_fast/lib/sha3/macros.h
@@ -59,10 +141,10 @@ rename from Reference_Implementation/sdith_cat1_fast/src/vole_parameters.cpp
 rename to Reference_Implementation/sdith_cat1_fast/src/vole_parameters.c
 diff --git a/integration/liboqs/META_Common.yml b/integration/liboqs/META_Common.yml
 new file mode 100644
-index 0000000..5af9c90
+index 0000000..bb6acec
 --- /dev/null
 +++ b/integration/liboqs/META_Common.yml
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,20 @@
 +commons:
 +  - name: sdith_common_ref
 +    folder_name: Reference_Implementation/sdith_cat1_fast
@@ -78,16 +160,17 @@ index 0000000..5af9c90
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT1-FAST_META.yml b/integration/liboqs/SDitH-CAT1-FAST_META.yml
 new file mode 100644
-index 0000000..001c30c
+index 0000000..a2d267b
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT1-FAST_META.yml
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,52 @@
 +name: SDitH-CAT1-FAST
 +type: signature
 +claimed-nist-level: 1
@@ -135,16 +218,17 @@ index 0000000..001c30c
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT1-SHORT_META.yml b/integration/liboqs/SDitH-CAT1-SHORT_META.yml
 new file mode 100644
-index 0000000..3125567
+index 0000000..7e0c42c
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT1-SHORT_META.yml
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,52 @@
 +name: SDitH-CAT1-SHORT
 +type: signature
 +claimed-nist-level: 1
@@ -192,16 +276,17 @@ index 0000000..3125567
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT3-FAST_META.yml b/integration/liboqs/SDitH-CAT3-FAST_META.yml
 new file mode 100644
-index 0000000..5459c6e
+index 0000000..3c6a219
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT3-FAST_META.yml
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,52 @@
 +name: SDitH-CAT3-FAST
 +type: signature
 +claimed-nist-level: 3
@@ -249,16 +334,17 @@ index 0000000..5459c6e
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT3-SHORT_META.yml b/integration/liboqs/SDitH-CAT3-SHORT_META.yml
 new file mode 100644
-index 0000000..1fd62d9
+index 0000000..743ff29
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT3-SHORT_META.yml
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,52 @@
 +name: SDitH-CAT3-SHORT
 +type: signature
 +claimed-nist-level: 3
@@ -306,16 +392,17 @@ index 0000000..1fd62d9
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT5-FAST_META.yml b/integration/liboqs/SDitH-CAT5-FAST_META.yml
 new file mode 100644
-index 0000000..6f3f2ff
+index 0000000..402c584
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT5-FAST_META.yml
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,52 @@
 +name: SDitH-CAT5-FAST
 +type: signature
 +claimed-nist-level: 5
@@ -363,16 +450,17 @@ index 0000000..6f3f2ff
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT5-SHORT_META.yml b/integration/liboqs/SDitH-CAT5-SHORT_META.yml
 new file mode 100644
-index 0000000..b723792
+index 0000000..faf1c6a
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT5-SHORT_META.yml
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,52 @@
 +name: SDitH-CAT5-SHORT
 +type: signature
 +claimed-nist-level: 5
@@ -420,16 +508,17 @@ index 0000000..b723792
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/sdith_aes128_avx2.S b/integration/liboqs/sdith_aes128_avx2.S
 new file mode 100644
-index 0000000..28d9646
+index 0000000..6cba0e9
 --- /dev/null
 +++ b/integration/liboqs/sdith_aes128_avx2.S
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,27 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs wrapper around the AES-128 CTR AVX2/AES-NI assembly shipped in the SDitH
@@ -438,13 +527,31 @@ index 0000000..28d9646
 +// only assembled through this file). Assembling it through the C preprocessor lets the
 +// symbol prefixes of sdith_oqs_config.h (force-included) apply to the assembly as well.
 +
++#ifdef __APPLE__
++// Mach-O: C symbols carry a leading underscore, and there is no ELF .size directive.
++#define SDITH_OQS_US(s) SDITH_OQS_XPASTE3(_sdith_, SDITH_OQS_IMPL, _##s)
++#undef aes128_ctrle_set_key_avx2
++#undef aes128_ctrle_oneshot_encrypt_2blocks_avx2
++#undef aes128_encrypt_1block_avx2
++#undef aes128_encrypt_2blocks_avx2
++#undef aes128_encrypt_4blocks_avx2
++#define aes128_ctrle_set_key_avx2                 SDITH_OQS_US(aes128_ctrle_set_key_avx2)
++#define aes128_ctrle_oneshot_encrypt_2blocks_avx2 SDITH_OQS_US(aes128_ctrle_oneshot_encrypt_2blocks_avx2)
++#define aes128_encrypt_1block_avx2                SDITH_OQS_US(aes128_encrypt_1block_avx2)
++#define aes128_encrypt_2blocks_avx2               SDITH_OQS_US(aes128_encrypt_2blocks_avx2)
++#define aes128_encrypt_4blocks_avx2               SDITH_OQS_US(aes128_encrypt_4blocks_avx2)
++#define SDITH_ASM_SIZE(s)
++#else
++#define SDITH_ASM_SIZE(s) .size s, .-s
++#endif
++
 +#include "aes128_ctrle_special_avx2_unix.s.inc"
 diff --git a/integration/liboqs/sdith_keccak_avx2.S b/integration/liboqs/sdith_keccak_avx2.S
 new file mode 100644
-index 0000000..e1330b0
+index 0000000..94b6075
 --- /dev/null
 +++ b/integration/liboqs/sdith_keccak_avx2.S
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,29 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs wrapper around the XKCP AVX2 Keccak-p[1600] assembly shipped in the SDitH
@@ -452,6 +559,26 @@ index 0000000..e1330b0
 +// KeccakP-1600-AVX2.s.inc by the liboqs integration patch so that it is only
 +// assembled through this file). Assembling it through the C preprocessor lets the
 +// symbol prefixes of sdith_oqs_config.h (force-included) apply to the assembly as well.
++
++#ifdef __APPLE__
++#define SDITH_OQS_US(s) SDITH_OQS_XPASTE3(_sdith_, SDITH_OQS_IMPL, _##s)
++#define _KeccakP1600_Initialize               SDITH_OQS_US(KeccakP1600_Initialize)
++#define _KeccakP1600_AddByte                  SDITH_OQS_US(KeccakP1600_AddByte)
++#define _KeccakP1600_AddBytes                 SDITH_OQS_US(KeccakP1600_AddBytes)
++#define _KeccakP1600_OverwriteBytes           SDITH_OQS_US(KeccakP1600_OverwriteBytes)
++#define _KeccakP1600_OverwriteWithZeroes      SDITH_OQS_US(KeccakP1600_OverwriteWithZeroes)
++#define _KeccakP1600_ExtractBytes             SDITH_OQS_US(KeccakP1600_ExtractBytes)
++#define _KeccakP1600_ExtractAndAddBytes       SDITH_OQS_US(KeccakP1600_ExtractAndAddBytes)
++#define _KeccakP1600_Permute_24rounds         SDITH_OQS_US(KeccakP1600_Permute_24rounds)
++#define _KeccakP1600_Permute_12rounds         SDITH_OQS_US(KeccakP1600_Permute_12rounds)
++#define _KeccakP1600_Permute_Nrounds          SDITH_OQS_US(KeccakP1600_Permute_Nrounds)
++#define _KeccakF1600_FastLoop_Absorb          SDITH_OQS_US(KeccakF1600_FastLoop_Absorb)
++#define _KeccakP1600_12rounds_FastLoop_Absorb SDITH_OQS_US(KeccakP1600_12rounds_FastLoop_Absorb)
++.set add_underscore, 1
++.set no_type, 1
++.set no_size, 1
++.set no_plt, 1
++#endif
 +
 +#include "KeccakP-1600-AVX2.s.inc"
 diff --git a/integration/liboqs/sdith_oqs.c b/integration/liboqs/sdith_oqs.c
@@ -532,10 +659,10 @@ index 0000000..5c881dc
 +}
 diff --git a/integration/liboqs/sdith_oqs_config.h b/integration/liboqs/sdith_oqs_config.h
 new file mode 100644
-index 0000000..63f4075
+index 0000000..c407b78
 --- /dev/null
 +++ b/integration/liboqs/sdith_oqs_config.h
-@@ -0,0 +1,727 @@
+@@ -0,0 +1,731 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs integration of the SDitH Round-2 (v2) implementations.
@@ -548,6 +675,10 @@ index 0000000..63f4075
 +
 +#ifndef SDITH_OQS_CONFIG_H
 +#define SDITH_OQS_CONFIG_H
++
++#if defined(__APPLE__) && !defined(__ASSEMBLER__) && !defined(__always_inline)
++#define __always_inline inline __attribute((always_inline))
++#endif
 +
 +#if !defined(SDITH_OQS_IMPL)
 +#error "SDITH_OQS_IMPL must be defined (ref or avx2)"

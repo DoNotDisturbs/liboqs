@@ -22,6 +22,10 @@
 #define QRUOV_OQS_PUBLICKEYBYTES (QRUOV_SEED_LEN + BITS2BYTES(QRUOV_ceil_log_2_q * QRUOV_L * ((QRUOV_M * (QRUOV_M + 1)) / 2) * QRUOV_m))
 #define QRUOV_OQS_BYTES (QRUOV_SALT_LEN + BITS2BYTES(QRUOV_ceil_log_2_q * QRUOV_n))
 
+/* OQS_MEM_aligned_alloc needs a size that is a multiple of the alignment
+ * (C11 aligned_alloc; macOS returns NULL otherwise). */
+#define QRUOV_OQS_P3_ALLOC_SIZE ((sizeof(QRUOV_P3) + 63) & ~(size_t)63)
+
 int QRUOV_OQS_API(keypair)(uint8_t *pk, uint8_t *sk);
 int QRUOV_OQS_API(signature)(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
 int QRUOV_OQS_API(verify)(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
@@ -29,7 +33,7 @@ int QRUOV_OQS_API(verify)(const uint8_t *sig, size_t siglen, const uint8_t *m, s
 int QRUOV_OQS_API(keypair)(uint8_t *pk, uint8_t *sk) {
 	QRUOV_SEED seed_sk;
 	QRUOV_SEED seed_pk;
-	QRUOV_P3 *P3 = OQS_MEM_aligned_alloc(64, sizeof(QRUOV_P3));
+	QRUOV_P3 *P3 = OQS_MEM_aligned_alloc(64, QRUOV_OQS_P3_ALLOC_SIZE);
 	if (P3 == NULL) {
 		return OQS_ERROR;
 	}
@@ -82,7 +86,7 @@ int QRUOV_OQS_API(verify)(const uint8_t *sig, size_t siglen, const uint8_t *m, s
 	if (siglen != QRUOV_OQS_BYTES) {
 		return OQS_ERROR;
 	}
-	QRUOV_P3 *P3 = OQS_MEM_aligned_alloc(64, sizeof(QRUOV_P3));
+	QRUOV_P3 *P3 = OQS_MEM_aligned_alloc(64, QRUOV_OQS_P3_ALLOC_SIZE);
 	if (P3 == NULL) {
 		return OQS_ERROR;
 	}

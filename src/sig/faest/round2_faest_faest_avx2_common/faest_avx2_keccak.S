@@ -6,4 +6,11 @@
 // through this file). Assembling it through the C preprocessor lets the symbol renames
 // of faest_avx2_oqs_config.h (force-included) apply to the assembly as well.
 
+#ifdef __APPLE__
+// Mach-O has no ELF .type/.size directives and no PLT.
+.set no_type, 1
+.set no_size, 1
+.set no_plt, 1
+#endif
+
 #include "sha3/KeccakP-1600-AVX2.s.inc"

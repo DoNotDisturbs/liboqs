@@ -9,8 +9,12 @@
 #undef fp2_mul_c1
 #undef fp2_sq_c0
 #undef fp2_sq_c1
-#define p2 CAT(_, p2)
-#define p CAT(_, p)
+// p and p2 are renamed to sqisign_oqs_<lvl>_<impl>_p{,2} by sqisign_oqs_config.h;
+// keep that namespace and only add the Mach-O leading underscore.
+#undef p
+#undef p2
+#define p2 CAT(_, SQISIGN_OQS_NS(p2))
+#define p CAT(_, SQISIGN_OQS_NS(p))
 #define fp_add CAT(_, SQISIGN_NAMESPACE(fp_add))
 #define fp_sub CAT(_, SQISIGN_NAMESPACE(fp_sub))
 #define fp_mul CAT(_, SQISIGN_NAMESPACE(fp_mul))
