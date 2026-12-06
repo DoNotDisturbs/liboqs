@@ -93,4 +93,6 @@ To change an integration:
   - the MAYO spec's Table 2.2 "additional parameter sets";
   - the SDitH spec's Section 6 variants (F256 and TCitH);
   - the MQOM spec's Table 19 comparison variant.
-- **Untested here.** The AVX-512 implementations (MQOM and QR-UOV `avx512`) and the ARM implementations (`neon`) only compile on the development machine. They still need a KAT run on hardware that supports them.
+- **ARM64 (`neon`).** Tested on an Apple M4 (macOS, `--opt native`) and in an arm64 Ubuntu 24.04 container on the same machine: all 141 instances pass `test_sig`, and on the M4 all 141 match all 100 KAT records (`kat_sig --all` against `kats.json`), including the MAYO, SNOVA and UOV `neon` implementations.
+- **FAEST on non-x86.** The `avx2` implementation is x86-only, so ARM builds use `ref`. There, `faest_oqs_config.h` enables the package's own optional OpenSSL AES backend (`HAVE_OPENSSL` in `aes.c` and `owf.c`) when liboqs uses OpenSSL for AES and does not dlopen it. All 100 KATs match for all 12 instances; x86 builds are unchanged.
+- **Untested here.** The AVX-512 implementations (MQOM and QR-UOV `avx512`) only compile on the development machine. They still need a KAT run on hardware that supports them.

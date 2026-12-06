@@ -898,7 +898,7 @@ index 9ec7c9d..8c9d7ca 100644
  }
 diff --git a/integration/liboqs/FAEST-128f_META.yml b/integration/liboqs/FAEST-128f_META.yml
 new file mode 100644
-index 0000000..dff19ea
+index 0000000..d3fa5cc
 --- /dev/null
 +++ b/integration/liboqs/FAEST-128f_META.yml
 @@ -0,0 +1,50 @@
@@ -926,7 +926,7 @@ index 0000000..dff19ea
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_128f
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_128f_oqs_keypair
 +    signature_signature: faest_128f_oqs_signature
 +    signature_verify: faest_128f_oqs_verify
@@ -954,7 +954,7 @@ index 0000000..dff19ea
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-128s_META.yml b/integration/liboqs/FAEST-128s_META.yml
 new file mode 100644
-index 0000000..bbc27b4
+index 0000000..35d8c2d
 --- /dev/null
 +++ b/integration/liboqs/FAEST-128s_META.yml
 @@ -0,0 +1,50 @@
@@ -982,7 +982,7 @@ index 0000000..bbc27b4
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_128s
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_128s_oqs_keypair
 +    signature_signature: faest_128s_oqs_signature
 +    signature_verify: faest_128s_oqs_verify
@@ -1010,7 +1010,7 @@ index 0000000..bbc27b4
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-192f_META.yml b/integration/liboqs/FAEST-192f_META.yml
 new file mode 100644
-index 0000000..4412c9a
+index 0000000..3752c93
 --- /dev/null
 +++ b/integration/liboqs/FAEST-192f_META.yml
 @@ -0,0 +1,50 @@
@@ -1038,7 +1038,7 @@ index 0000000..4412c9a
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_192f
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_192f_oqs_keypair
 +    signature_signature: faest_192f_oqs_signature
 +    signature_verify: faest_192f_oqs_verify
@@ -1066,7 +1066,7 @@ index 0000000..4412c9a
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-192s_META.yml b/integration/liboqs/FAEST-192s_META.yml
 new file mode 100644
-index 0000000..7503f6c
+index 0000000..6f06081
 --- /dev/null
 +++ b/integration/liboqs/FAEST-192s_META.yml
 @@ -0,0 +1,50 @@
@@ -1094,7 +1094,7 @@ index 0000000..7503f6c
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_192s
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_192s_oqs_keypair
 +    signature_signature: faest_192s_oqs_signature
 +    signature_verify: faest_192s_oqs_verify
@@ -1122,7 +1122,7 @@ index 0000000..7503f6c
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-256f_META.yml b/integration/liboqs/FAEST-256f_META.yml
 new file mode 100644
-index 0000000..595a570
+index 0000000..827ff34
 --- /dev/null
 +++ b/integration/liboqs/FAEST-256f_META.yml
 @@ -0,0 +1,50 @@
@@ -1150,7 +1150,7 @@ index 0000000..595a570
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_256f
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_256f_oqs_keypair
 +    signature_signature: faest_256f_oqs_signature
 +    signature_verify: faest_256f_oqs_verify
@@ -1178,7 +1178,7 @@ index 0000000..595a570
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-256s_META.yml b/integration/liboqs/FAEST-256s_META.yml
 new file mode 100644
-index 0000000..5afda11
+index 0000000..a36b91f
 --- /dev/null
 +++ b/integration/liboqs/FAEST-256s_META.yml
 @@ -0,0 +1,50 @@
@@ -1206,7 +1206,7 @@ index 0000000..5afda11
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_256s
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_256s_oqs_keypair
 +    signature_signature: faest_256s_oqs_signature
 +    signature_verify: faest_256s_oqs_verify
@@ -1234,7 +1234,7 @@ index 0000000..5afda11
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-128f_META.yml b/integration/liboqs/FAEST-EM-128f_META.yml
 new file mode 100644
-index 0000000..cc1c92e
+index 0000000..cdef41a
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-128f_META.yml
 @@ -0,0 +1,50 @@
@@ -1262,7 +1262,7 @@ index 0000000..cc1c92e
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_em_128f
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_em_128f_oqs_keypair
 +    signature_signature: faest_em_128f_oqs_signature
 +    signature_verify: faest_em_128f_oqs_verify
@@ -1290,7 +1290,7 @@ index 0000000..cc1c92e
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-128s_META.yml b/integration/liboqs/FAEST-EM-128s_META.yml
 new file mode 100644
-index 0000000..67f9716
+index 0000000..074599e
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-128s_META.yml
 @@ -0,0 +1,50 @@
@@ -1318,7 +1318,7 @@ index 0000000..67f9716
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_em_128s
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_em_128s_oqs_keypair
 +    signature_signature: faest_em_128s_oqs_signature
 +    signature_verify: faest_em_128s_oqs_verify
@@ -1346,7 +1346,7 @@ index 0000000..67f9716
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-192f_META.yml b/integration/liboqs/FAEST-EM-192f_META.yml
 new file mode 100644
-index 0000000..4f9972e
+index 0000000..ef25225
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-192f_META.yml
 @@ -0,0 +1,50 @@
@@ -1374,7 +1374,7 @@ index 0000000..4f9972e
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_em_192f
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_em_192f_oqs_keypair
 +    signature_signature: faest_em_192f_oqs_signature
 +    signature_verify: faest_em_192f_oqs_verify
@@ -1402,7 +1402,7 @@ index 0000000..4f9972e
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-192s_META.yml b/integration/liboqs/FAEST-EM-192s_META.yml
 new file mode 100644
-index 0000000..c8fbc5a
+index 0000000..aa16b03
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-192s_META.yml
 @@ -0,0 +1,50 @@
@@ -1430,7 +1430,7 @@ index 0000000..c8fbc5a
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_em_192s
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_em_192s_oqs_keypair
 +    signature_signature: faest_em_192s_oqs_signature
 +    signature_verify: faest_em_192s_oqs_verify
@@ -1458,7 +1458,7 @@ index 0000000..c8fbc5a
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-256f_META.yml b/integration/liboqs/FAEST-EM-256f_META.yml
 new file mode 100644
-index 0000000..d8dbd33
+index 0000000..bc05952
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-256f_META.yml
 @@ -0,0 +1,50 @@
@@ -1486,7 +1486,7 @@ index 0000000..d8dbd33
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_em_256f
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_em_256f_oqs_keypair
 +    signature_signature: faest_em_256f_oqs_signature
 +    signature_verify: faest_em_256f_oqs_verify
@@ -1514,7 +1514,7 @@ index 0000000..d8dbd33
 +          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-256s_META.yml b/integration/liboqs/FAEST-EM-256s_META.yml
 new file mode 100644
-index 0000000..728952d
+index 0000000..8d6ffb9
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-256s_META.yml
 @@ -0,0 +1,50 @@
@@ -1542,7 +1542,7 @@ index 0000000..728952d
 +  - name: ref
 +    version: round2
 +    folder_name: Reference_Implementation/faest_em_256s
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h -iquote${CMAKE_CURRENT_LIST_DIR}/round2_faest_faest_common $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    signature_keypair: faest_em_256s_oqs_keypair
 +    signature_signature: faest_em_256s_oqs_signature
 +    signature_verify: faest_em_256s_oqs_verify
@@ -1570,7 +1570,7 @@ index 0000000..728952d
 +          - bmi2
 diff --git a/integration/liboqs/META_Common.yml b/integration/liboqs/META_Common.yml
 new file mode 100644
-index 0000000..7439b41
+index 0000000..fe465a8
 --- /dev/null
 +++ b/integration/liboqs/META_Common.yml
 @@ -0,0 +1,22 @@
@@ -1578,7 +1578,7 @@ index 0000000..7439b41
 +  - name: faest_common
 +    folder_name: Reference_Implementation/faest_128f
 +    preserve_folder_structure: true
-+    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h
++    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -Wno-unused-function -include faest_oqs_config.h $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
 +    sources: aes.c aes.h bavc.c bavc.h compat.h endian_compat.h faest.c faest.h faest_aes.c faest_aes.h faest_defines.h fields.c fields.h hash_shake.h instances.c instances.h macros.h owf.c owf.h parameters.h random_oracle.c random_oracle.h randomness.c randomness.h universal_hashing.c universal_hashing.h utils.c utils.h vole.c vole.h ../../integration/liboqs/faest_oqs_config.h
 +  - name: faest_avx2_common
 +    folder_name: Additional_Implementations/avx2/faest_128f
@@ -2972,10 +2972,10 @@ index 0000000..424954e
 +}
 diff --git a/integration/liboqs/faest_oqs_config.h b/integration/liboqs/faest_oqs_config.h
 new file mode 100644
-index 0000000..11ab7f9
+index 0000000..257aa41
 --- /dev/null
 +++ b/integration/liboqs/faest_oqs_config.h
-@@ -0,0 +1,144 @@
+@@ -0,0 +1,157 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs integration of the FAEST Round-2 reference implementation.
@@ -2983,7 +2983,12 @@ index 0000000..11ab7f9
 +// translation unit built inside liboqs. It
 +//  1. makes OQS_MEM_* available (the package's malloc/calloc/free calls are mapped
 +//     to them by the integration patch; with -DOQS the package itself maps its
-+//     aligned-allocation helpers to OQS_MEM_aligned_*), and
++//     aligned-allocation helpers to OQS_MEM_aligned_*);
++//  1b. on non-x86 targets (e.g. ARM64), where the authors' AVX2/AES-NI implementation
++//     cannot run, enables the package's own optional OpenSSL backend for AES
++//     (HAVE_OPENSSL in aes.c and owf.c: the PRG and the one-way function), so
++//     OpenSSL's hardware AES (e.g. ARMv8 Crypto Extensions) replaces the
++//     constant-time software AES. Output is identical (KAT-verified); and
 +//  2. prefixes every global FAEST symbol that does not already start with "faest_"
 +//     so that the library only exports namespaced symbols.
 +
@@ -2991,6 +2996,14 @@ index 0000000..11ab7f9
 +#define FAEST_OQS_CONFIG_H
 +
 +#include <oqs/common.h>
++
++/* Non-x86: use the package's OpenSSL AES backend whenever liboqs itself uses
++ * OpenSSL for AES. Not with OQS_DLOPEN_OPENSSL, where libcrypto is not linked.
++ * x86 builds are unchanged. */
++#if !(defined(__x86_64__) || defined(__i386__) || defined(_M_IX86) || defined(_M_AMD64)) && \
++    defined(OQS_USE_OPENSSL) && defined(OQS_USE_AES_OPENSSL) && !defined(OQS_DLOPEN_OPENSSL)
++#define HAVE_OPENSSL
++#endif
 +
 +/* namespacing (generated from the global symbols of the FAEST objects) */
 +#define H0_clear faest_oqs_H0_clear

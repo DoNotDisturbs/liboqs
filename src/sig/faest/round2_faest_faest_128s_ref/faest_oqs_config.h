@@ -5,7 +5,12 @@
 // translation unit built inside liboqs. It
 //  1. makes OQS_MEM_* available (the package's malloc/calloc/free calls are mapped
 //     to them by the integration patch; with -DOQS the package itself maps its
-//     aligned-allocation helpers to OQS_MEM_aligned_*), and
+//     aligned-allocation helpers to OQS_MEM_aligned_*);
+//  1b. on non-x86 targets (e.g. ARM64), where the authors' AVX2/AES-NI implementation
+//     cannot run, enables the package's own optional OpenSSL backend for AES
+//     (HAVE_OPENSSL in aes.c and owf.c: the PRG and the one-way function), so
+//     OpenSSL's hardware AES (e.g. ARMv8 Crypto Extensions) replaces the
+//     constant-time software AES. Output is identical (KAT-verified); and
 //  2. prefixes every global FAEST symbol that does not already start with "faest_"
 //     so that the library only exports namespaced symbols.
 
@@ -13,6 +18,14 @@
 #define FAEST_OQS_CONFIG_H
 
 #include <oqs/common.h>
+
+/* Non-x86: use the package's OpenSSL AES backend whenever liboqs itself uses
+ * OpenSSL for AES. Not with OQS_DLOPEN_OPENSSL, where libcrypto is not linked.
+ * x86 builds are unchanged. */
+#if !(defined(__x86_64__) || defined(__i386__) || defined(_M_IX86) || defined(_M_AMD64)) && \
+    defined(OQS_USE_OPENSSL) && defined(OQS_USE_AES_OPENSSL) && !defined(OQS_DLOPEN_OPENSSL)
+#define HAVE_OPENSSL
+#endif
 
 /* namespacing (generated from the global symbols of the FAEST objects) */
 #define H0_clear faest_oqs_H0_clear
