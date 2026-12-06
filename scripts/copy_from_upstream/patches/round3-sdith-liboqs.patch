@@ -693,7 +693,7 @@ index 0000000..5c881dc
 +}
 diff --git a/integration/liboqs/sdith_oqs_config.h b/integration/liboqs/sdith_oqs_config.h
 new file mode 100644
-index 0000000..ae9bd1d
+index 0000000..e7da81c
 --- /dev/null
 +++ b/integration/liboqs/sdith_oqs_config.h
 @@ -0,0 +1,989 @@
@@ -711,7 +711,7 @@ index 0000000..ae9bd1d
 +#define SDITH_OQS_CONFIG_H
 +
 +#if defined(__APPLE__) && !defined(__ASSEMBLER__) && !defined(__always_inline)
-+#define __always_inline inline __attribute__((always_inline))
++#define __always_inline inline __attribute((always_inline))
 +#endif
 +
 +#if !defined(SDITH_OQS_IMPL)
