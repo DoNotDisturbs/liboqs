@@ -6,4 +6,24 @@
 // assembled through this file). Assembling it through the C preprocessor lets the
 // symbol prefixes of sdith_oqs_config.h (force-included) apply to the assembly as well.
 
+#ifdef __APPLE__
+#define SDITH_OQS_US(s) SDITH_OQS_XPASTE3(_sdith_, SDITH_OQS_IMPL, _##s)
+#define _KeccakP1600_Initialize               SDITH_OQS_US(KeccakP1600_Initialize)
+#define _KeccakP1600_AddByte                  SDITH_OQS_US(KeccakP1600_AddByte)
+#define _KeccakP1600_AddBytes                 SDITH_OQS_US(KeccakP1600_AddBytes)
+#define _KeccakP1600_OverwriteBytes           SDITH_OQS_US(KeccakP1600_OverwriteBytes)
+#define _KeccakP1600_OverwriteWithZeroes      SDITH_OQS_US(KeccakP1600_OverwriteWithZeroes)
+#define _KeccakP1600_ExtractBytes             SDITH_OQS_US(KeccakP1600_ExtractBytes)
+#define _KeccakP1600_ExtractAndAddBytes       SDITH_OQS_US(KeccakP1600_ExtractAndAddBytes)
+#define _KeccakP1600_Permute_24rounds         SDITH_OQS_US(KeccakP1600_Permute_24rounds)
+#define _KeccakP1600_Permute_12rounds         SDITH_OQS_US(KeccakP1600_Permute_12rounds)
+#define _KeccakP1600_Permute_Nrounds          SDITH_OQS_US(KeccakP1600_Permute_Nrounds)
+#define _KeccakF1600_FastLoop_Absorb          SDITH_OQS_US(KeccakF1600_FastLoop_Absorb)
+#define _KeccakP1600_12rounds_FastLoop_Absorb SDITH_OQS_US(KeccakP1600_12rounds_FastLoop_Absorb)
+.set add_underscore, 1
+.set no_type, 1
+.set no_size, 1
+.set no_plt, 1
+#endif
+
 #include "KeccakP-1600-AVX2.s.inc"

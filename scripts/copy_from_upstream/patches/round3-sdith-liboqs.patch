@@ -1,7 +1,17 @@
 diff --git a/Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s b/Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
-similarity index 100%
+similarity index 99%
 rename from Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s
 rename to Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
+index 349d1b1..71f80b0 100644
+--- a/Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s
++++ b/Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
+@@ -1141,4 +1141,6 @@ mask6_17:
+     .quad    ALLON, ALLON,     0,     0
+ 
+ .asciz  "Keccak-1600 for AVX2, CRYPTOGAMS by <appro@openssl.org>"
++#if defined(__linux__) && defined(__ELF__)
+ .section .note.GNU-stack,"",@progbits
++#endif
 diff --git a/Optimized_Implementation/cat1_fast/lib/sha3/macros.h b/Optimized_Implementation/cat1_fast/lib/sha3/macros.h
 index 350f234..96782d3 100644
 --- a/Optimized_Implementation/cat1_fast/lib/sha3/macros.h
@@ -30,10 +40,10 @@ index 350f234..96782d3 100644
  #else
 diff --git a/integration/liboqs/META_Common.yml b/integration/liboqs/META_Common.yml
 new file mode 100644
-index 0000000..905e23a
+index 0000000..b9cda7b
 --- /dev/null
 +++ b/integration/liboqs/META_Common.yml
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,20 @@
 +commons:
 +  - name: sdith_common_ref
 +    folder_name: Reference_Implementation/cat1_fast
@@ -49,16 +59,17 @@ index 0000000..905e23a
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT1-FAST-CIPHERPOW_META.yml b/integration/liboqs/SDitH-CAT1-FAST-CIPHERPOW_META.yml
 new file mode 100644
-index 0000000..2c87cce
+index 0000000..329af6b
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT1-FAST-CIPHERPOW_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT1-FAST-CIPHERPOW
 +type: signature
 +claimed-nist-level: 1
@@ -91,16 +102,17 @@ index 0000000..2c87cce
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT1-FAST_META.yml b/integration/liboqs/SDitH-CAT1-FAST_META.yml
 new file mode 100644
-index 0000000..95527f6
+index 0000000..598c7f8
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT1-FAST_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT1-FAST
 +type: signature
 +claimed-nist-level: 1
@@ -133,16 +145,17 @@ index 0000000..95527f6
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT1-SHORT-CIPHERPOW_META.yml b/integration/liboqs/SDitH-CAT1-SHORT-CIPHERPOW_META.yml
 new file mode 100644
-index 0000000..c8123c8
+index 0000000..b11a9d6
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT1-SHORT-CIPHERPOW_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT1-SHORT-CIPHERPOW
 +type: signature
 +claimed-nist-level: 1
@@ -175,16 +188,17 @@ index 0000000..c8123c8
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT1-SHORT_META.yml b/integration/liboqs/SDitH-CAT1-SHORT_META.yml
 new file mode 100644
-index 0000000..febbc2f
+index 0000000..adb5e6a
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT1-SHORT_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT1-SHORT
 +type: signature
 +claimed-nist-level: 1
@@ -217,16 +231,17 @@ index 0000000..febbc2f
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT3-FAST-CIPHERPOW_META.yml b/integration/liboqs/SDitH-CAT3-FAST-CIPHERPOW_META.yml
 new file mode 100644
-index 0000000..259f961
+index 0000000..76e6c58
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT3-FAST-CIPHERPOW_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT3-FAST-CIPHERPOW
 +type: signature
 +claimed-nist-level: 3
@@ -259,16 +274,17 @@ index 0000000..259f961
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT3-FAST_META.yml b/integration/liboqs/SDitH-CAT3-FAST_META.yml
 new file mode 100644
-index 0000000..e05ac10
+index 0000000..6d2af02
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT3-FAST_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT3-FAST
 +type: signature
 +claimed-nist-level: 3
@@ -301,16 +317,17 @@ index 0000000..e05ac10
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT3-SHORT-CIPHERPOW_META.yml b/integration/liboqs/SDitH-CAT3-SHORT-CIPHERPOW_META.yml
 new file mode 100644
-index 0000000..1899985
+index 0000000..fd352d8
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT3-SHORT-CIPHERPOW_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT3-SHORT-CIPHERPOW
 +type: signature
 +claimed-nist-level: 3
@@ -343,16 +360,17 @@ index 0000000..1899985
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT3-SHORT_META.yml b/integration/liboqs/SDitH-CAT3-SHORT_META.yml
 new file mode 100644
-index 0000000..8cb73ee
+index 0000000..e4992e7
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT3-SHORT_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT3-SHORT
 +type: signature
 +claimed-nist-level: 3
@@ -385,16 +403,17 @@ index 0000000..8cb73ee
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT5-FAST-CIPHERPOW_META.yml b/integration/liboqs/SDitH-CAT5-FAST-CIPHERPOW_META.yml
 new file mode 100644
-index 0000000..fa88a1e
+index 0000000..c6d56a8
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT5-FAST-CIPHERPOW_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT5-FAST-CIPHERPOW
 +type: signature
 +claimed-nist-level: 5
@@ -427,16 +446,17 @@ index 0000000..fa88a1e
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT5-FAST_META.yml b/integration/liboqs/SDitH-CAT5-FAST_META.yml
 new file mode 100644
-index 0000000..aeadeac
+index 0000000..30d69d4
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT5-FAST_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT5-FAST
 +type: signature
 +claimed-nist-level: 5
@@ -469,16 +489,17 @@ index 0000000..aeadeac
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT5-SHORT-CIPHERPOW_META.yml b/integration/liboqs/SDitH-CAT5-SHORT-CIPHERPOW_META.yml
 new file mode 100644
-index 0000000..879c3aa
+index 0000000..84150e0
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT5-SHORT-CIPHERPOW_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT5-SHORT-CIPHERPOW
 +type: signature
 +claimed-nist-level: 5
@@ -511,16 +532,17 @@ index 0000000..879c3aa
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/SDitH-CAT5-SHORT_META.yml b/integration/liboqs/SDitH-CAT5-SHORT_META.yml
 new file mode 100644
-index 0000000..3b73d5b
+index 0000000..b49f3bf
 --- /dev/null
 +++ b/integration/liboqs/SDitH-CAT5-SHORT_META.yml
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,37 @@
 +name: SDitH-CAT5-SHORT
 +type: signature
 +claimed-nist-level: 5
@@ -553,16 +575,17 @@ index 0000000..3b73d5b
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - aes
 +          - pclmulqdq
 diff --git a/integration/liboqs/sdith_keccak_avx2.S b/integration/liboqs/sdith_keccak_avx2.S
 new file mode 100644
-index 0000000..e1330b0
+index 0000000..94b6075
 --- /dev/null
 +++ b/integration/liboqs/sdith_keccak_avx2.S
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,29 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs wrapper around the XKCP AVX2 Keccak-p[1600] assembly shipped in the SDitH
@@ -570,6 +593,26 @@ index 0000000..e1330b0
 +// KeccakP-1600-AVX2.s.inc by the liboqs integration patch so that it is only
 +// assembled through this file). Assembling it through the C preprocessor lets the
 +// symbol prefixes of sdith_oqs_config.h (force-included) apply to the assembly as well.
++
++#ifdef __APPLE__
++#define SDITH_OQS_US(s) SDITH_OQS_XPASTE3(_sdith_, SDITH_OQS_IMPL, _##s)
++#define _KeccakP1600_Initialize               SDITH_OQS_US(KeccakP1600_Initialize)
++#define _KeccakP1600_AddByte                  SDITH_OQS_US(KeccakP1600_AddByte)
++#define _KeccakP1600_AddBytes                 SDITH_OQS_US(KeccakP1600_AddBytes)
++#define _KeccakP1600_OverwriteBytes           SDITH_OQS_US(KeccakP1600_OverwriteBytes)
++#define _KeccakP1600_OverwriteWithZeroes      SDITH_OQS_US(KeccakP1600_OverwriteWithZeroes)
++#define _KeccakP1600_ExtractBytes             SDITH_OQS_US(KeccakP1600_ExtractBytes)
++#define _KeccakP1600_ExtractAndAddBytes       SDITH_OQS_US(KeccakP1600_ExtractAndAddBytes)
++#define _KeccakP1600_Permute_24rounds         SDITH_OQS_US(KeccakP1600_Permute_24rounds)
++#define _KeccakP1600_Permute_12rounds         SDITH_OQS_US(KeccakP1600_Permute_12rounds)
++#define _KeccakP1600_Permute_Nrounds          SDITH_OQS_US(KeccakP1600_Permute_Nrounds)
++#define _KeccakF1600_FastLoop_Absorb          SDITH_OQS_US(KeccakF1600_FastLoop_Absorb)
++#define _KeccakP1600_12rounds_FastLoop_Absorb SDITH_OQS_US(KeccakP1600_12rounds_FastLoop_Absorb)
++.set add_underscore, 1
++.set no_type, 1
++.set no_size, 1
++.set no_plt, 1
++#endif
 +
 +#include "KeccakP-1600-AVX2.s.inc"
 diff --git a/integration/liboqs/sdith_oqs.c b/integration/liboqs/sdith_oqs.c
@@ -650,10 +693,10 @@ index 0000000..5c881dc
 +}
 diff --git a/integration/liboqs/sdith_oqs_config.h b/integration/liboqs/sdith_oqs_config.h
 new file mode 100644
-index 0000000..5532e12
+index 0000000..ae9bd1d
 --- /dev/null
 +++ b/integration/liboqs/sdith_oqs_config.h
-@@ -0,0 +1,985 @@
+@@ -0,0 +1,989 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs integration of the SDitH Round-3 implementations.
@@ -666,6 +709,10 @@ index 0000000..5532e12
 +
 +#ifndef SDITH_OQS_CONFIG_H
 +#define SDITH_OQS_CONFIG_H
++
++#if defined(__APPLE__) && !defined(__ASSEMBLER__) && !defined(__always_inline)
++#define __always_inline inline __attribute__((always_inline))
++#endif
 +
 +#if !defined(SDITH_OQS_IMPL)
 +#error "SDITH_OQS_IMPL must be defined (ref or avx2)"

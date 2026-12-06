@@ -1,8 +1,8 @@
 diff --git a/liboqs/META/SNOVA_III_B_AES_META.yml b/liboqs/META/SNOVA_III_B_AES_META.yml
-index f18b7c4..6d43d4d 100644
+index f18b7c4..4aba6f4 100644
 --- a/liboqs/META/SNOVA_III_B_AES_META.yml
 +++ b/liboqs/META/SNOVA_III_B_AES_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -31,17 +31,26 @@ index f18b7c4..6d43d4d 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_III_B_META.yml b/liboqs/META/SNOVA_III_B_META.yml
-index 87adbab..925e7b1 100644
+index 87adbab..2067365 100644
 --- a/liboqs/META/SNOVA_III_B_META.yml
 +++ b/liboqs/META/SNOVA_III_B_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -70,17 +79,26 @@ index 87adbab..925e7b1 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_III_K_AES_META.yml b/liboqs/META/SNOVA_III_K_AES_META.yml
-index 6714d8d..33d156f 100644
+index 6714d8d..0024342 100644
 --- a/liboqs/META/SNOVA_III_K_AES_META.yml
 +++ b/liboqs/META/SNOVA_III_K_AES_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -109,17 +127,26 @@ index 6714d8d..33d156f 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_III_K_META.yml b/liboqs/META/SNOVA_III_K_META.yml
-index b2a87af..ba16c4a 100644
+index b2a87af..153d2a4 100644
 --- a/liboqs/META/SNOVA_III_K_META.yml
 +++ b/liboqs/META/SNOVA_III_K_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -148,17 +175,26 @@ index b2a87af..ba16c4a 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_III_S_AES_META.yml b/liboqs/META/SNOVA_III_S_AES_META.yml
-index b289f32..5207045 100644
+index b289f32..d421a79 100644
 --- a/liboqs/META/SNOVA_III_S_AES_META.yml
 +++ b/liboqs/META/SNOVA_III_S_AES_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -187,17 +223,26 @@ index b289f32..5207045 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_III_S_META.yml b/liboqs/META/SNOVA_III_S_META.yml
-index 18ec200..84475db 100644
+index 18ec200..daa06b3 100644
 --- a/liboqs/META/SNOVA_III_S_META.yml
 +++ b/liboqs/META/SNOVA_III_S_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -226,17 +271,26 @@ index 18ec200..84475db 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_I_B_AES_META.yml b/liboqs/META/SNOVA_I_B_AES_META.yml
-index ee0b163..46637d5 100644
+index ee0b163..2b6d7bd 100644
 --- a/liboqs/META/SNOVA_I_B_AES_META.yml
 +++ b/liboqs/META/SNOVA_I_B_AES_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      sources: LICENSE
      large-stack-usage: false
      supported-platforms: all
@@ -265,17 +319,26 @@ index ee0b163..46637d5 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_I_B_META.yml b/liboqs/META/SNOVA_I_B_META.yml
-index a0d0306..e24e198 100644
+index a0d0306..a7bcf0d 100644
 --- a/liboqs/META/SNOVA_I_B_META.yml
 +++ b/liboqs/META/SNOVA_I_B_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: false
      supported-platforms: all
@@ -304,17 +367,26 @@ index a0d0306..e24e198 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_I_K_AES_META.yml b/liboqs/META/SNOVA_I_K_AES_META.yml
-index 1f89013..d425fa7 100644
+index 1f89013..cb3994b 100644
 --- a/liboqs/META/SNOVA_I_K_AES_META.yml
 +++ b/liboqs/META/SNOVA_I_K_AES_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: false
      supported-platforms: all
@@ -343,17 +415,26 @@ index 1f89013..d425fa7 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_I_K_META.yml b/liboqs/META/SNOVA_I_K_META.yml
-index 2fa2bb8..12d168c 100644
+index 2fa2bb8..dda6121 100644
 --- a/liboqs/META/SNOVA_I_K_META.yml
 +++ b/liboqs/META/SNOVA_I_K_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: false
      supported-platforms: all
@@ -382,17 +463,26 @@ index 2fa2bb8..12d168c 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_I_S_AES_META.yml b/liboqs/META/SNOVA_I_S_AES_META.yml
-index f841e84..8c07d51 100644
+index f841e84..c2ca755 100644
 --- a/liboqs/META/SNOVA_I_S_AES_META.yml
 +++ b/liboqs/META/SNOVA_I_S_AES_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: false
      supported-platforms: all
@@ -421,17 +511,26 @@ index f841e84..8c07d51 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_I_S_META.yml b/liboqs/META/SNOVA_I_S_META.yml
-index 3641223..7d24e3f 100644
+index 3641223..911d9c2 100644
 --- a/liboqs/META/SNOVA_I_S_META.yml
 +++ b/liboqs/META/SNOVA_I_S_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: false
      supported-platforms: all
@@ -460,17 +559,26 @@ index 3641223..7d24e3f 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_V_B_AES_META.yml b/liboqs/META/SNOVA_V_B_AES_META.yml
-index 144ee8a..337f10a 100644
+index 144ee8a..b586cdd 100644
 --- a/liboqs/META/SNOVA_V_B_AES_META.yml
 +++ b/liboqs/META/SNOVA_V_B_AES_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -499,17 +607,26 @@ index 144ee8a..337f10a 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_V_B_META.yml b/liboqs/META/SNOVA_V_B_META.yml
-index d7de57a..56ec563 100644
+index d7de57a..49e1828 100644
 --- a/liboqs/META/SNOVA_V_B_META.yml
 +++ b/liboqs/META/SNOVA_V_B_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -538,17 +655,26 @@ index d7de57a..56ec563 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_V_K_AES_META.yml b/liboqs/META/SNOVA_V_K_AES_META.yml
-index 5b751c8..3f547b5 100644
+index 5b751c8..41d994f 100644
 --- a/liboqs/META/SNOVA_V_K_AES_META.yml
 +++ b/liboqs/META/SNOVA_V_K_AES_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -577,17 +703,26 @@ index 5b751c8..3f547b5 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_V_K_META.yml b/liboqs/META/SNOVA_V_K_META.yml
-index 42ecd3e..aedd549 100644
+index 42ecd3e..395c0ca 100644
 --- a/liboqs/META/SNOVA_V_K_META.yml
 +++ b/liboqs/META/SNOVA_V_K_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -616,17 +751,26 @@ index 42ecd3e..aedd549 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_V_S_AES_META.yml b/liboqs/META/SNOVA_V_S_AES_META.yml
-index b68aaad..959d46b 100644
+index b68aaad..bfa03bf 100644
 --- a/liboqs/META/SNOVA_V_S_AES_META.yml
 +++ b/liboqs/META/SNOVA_V_S_AES_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -655,17 +799,26 @@ index b68aaad..959d46b 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/SNOVA_V_S_META.yml b/liboqs/META/SNOVA_V_S_META.yml
-index e0aff06..facd6d1 100644
+index e0aff06..f098b58 100644
 --- a/liboqs/META/SNOVA_V_S_META.yml
 +++ b/liboqs/META/SNOVA_V_S_META.yml
-@@ -29,6 +29,34 @@ implementations:
+@@ -29,6 +29,35 @@ implementations:
      common_dep: snova_opt_16
      large-stack-usage: true
      supported-platforms: all
@@ -694,12 +847,21 @@ index e0aff06..facd6d1 100644
 +      - architecture: x86_64
 +        operating_systems:
 +          - Linux
++          - Darwin
 +        required_flags:
 +          - avx2
 +          - gfni
    - name: avx2
      version: 3.0
      folder_name: .
+@@ -43,6 +72,7 @@ implementations:
+       - architecture: x86_64
+         operating_systems:
+           - Linux
++          - Darwin
+         required_flags:
+           - avx2
+   - name: neon
 diff --git a/liboqs/META/snova_common_META.yml b/liboqs/META/snova_common_META.yml
 index 7275f49..a89c97a 100644
 --- a/liboqs/META/snova_common_META.yml
