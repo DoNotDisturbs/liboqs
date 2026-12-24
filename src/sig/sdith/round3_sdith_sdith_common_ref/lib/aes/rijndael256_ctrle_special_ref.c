@@ -1,3 +1,35 @@
+/* liboqs integration: OQS_ACCEL_SYMMETRIC accelerates only the block cipher of the reference
+ * implementation, by forwarding to the package's own AES-NI code. The PRNG logic built on top of
+ * these functions, and everything else, stays the reference code. */
+#include "sdith_oqs_config.h"
+#if defined(SDITH_OQS_REF_ACCEL)
+#include "rijndael256_ctrle.h"
+
+EXPORT void rijndael256_key_schedule_x1_ref(void* rk0, const void* k0) {
+  rijndael256_key_schedule_x1_avx2(rk0, k0);
+}
+EXPORT void rijndael256_key_schedule_x2_ref(void* rk0, void* rk1, const void* k0, const void* k1) {
+  rijndael256_key_schedule_x2_avx2(rk0, rk1, k0, k1);
+}
+EXPORT void rijndael256_key_schedule_x3_ref(void* rk0, void* rk1, void* rk2, const void* k0, const void* k1,
+                                            const void* k2) {
+  rijndael256_key_schedule_x3_avx2(rk0, rk1, rk2, k0, k1, k2);
+}
+EXPORT void rijndael256_key_schedule_x4_ref(void* rk0, void* rk1, void* rk2, void* rk3, const void* k0,
+                                            const void* k1, const void* k2, const void* k3) {
+  rijndael256_key_schedule_x4_avx2(rk0, rk1, rk2, rk3, k0, k1, k2, k3);
+}
+EXPORT void rijndael256_ctrle_nocarry_1block_ref(void* out, const void* round_keys, const void* ctr_block) {
+  rijndael256_ctrle_nocarry_1block_avx2(out, round_keys, ctr_block);
+}
+EXPORT void rijndael256_ctrle_nocarry_2block_ref(void* out, const void* round_keys, const void* ctr_block) {
+  rijndael256_ctrle_nocarry_2block_avx2(out, round_keys, ctr_block);
+}
+EXPORT void rijndael256_ctrle_nocarry_nblocks_ref(void* out, const void* round_keys, const void* ctr_block,
+                                                  uint64_t nblocks) {
+  rijndael256_ctrle_nocarry_nblocks_avx2(out, round_keys, ctr_block, nblocks);
+}
+#else
 #include <string.h>
 
 #include "rijndael256.h"
@@ -50,3 +82,4 @@ EXPORT void rijndael256_ctrle_nocarry_nblocks_ref(void* out, const void* round_k
                                                   uint64_t nblocks) {
   rijndael256_nocarry_ref_impl(out, round_keys, ctr_block, nblocks);
 }
+#endif /* SDITH_OQS_REF_ACCEL */

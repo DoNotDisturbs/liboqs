@@ -25,6 +25,224 @@ index 350f234..96782d3 100644
  #elif GNUC_CHECK(2, 96) || __has_attribute(malloc)
  #define ATTR_MALLOC(arg) __attribute__((malloc))
  #else
+diff --git a/Optimized_Implementation/cat1_fast/lib/aes/aes128_ctrle_special_avx2.c b/Reference_Implementation/cat1_fast/lib/aes/aes128_ctrle_special_avx2.c
+similarity index 98%
+copy from Optimized_Implementation/cat1_fast/lib/aes/aes128_ctrle_special_avx2.c
+copy to Reference_Implementation/cat1_fast/lib/aes/aes128_ctrle_special_avx2.c
+index 54c6e3f..3bed247 100644
+--- a/Optimized_Implementation/cat1_fast/lib/aes/aes128_ctrle_special_avx2.c
++++ b/Reference_Implementation/cat1_fast/lib/aes/aes128_ctrle_special_avx2.c
+@@ -1,3 +1,6 @@
++/* liboqs integration: only used by the reference build when OQS_ACCEL_SYMMETRIC is on. */
++#include "sdith_oqs_config.h"
++#if defined(SDITH_OQS_REF_ACCEL)
+ /* Batched AES-128 key schedule for SDitH — lossless drop-in for aes128_ctrle_set_key_avx2.
+  *
+  * Produces round keys BIT-IDENTICAL to aes128_ctrle_set_key_avx2 (verified 0/4096 random keys),
+@@ -272,3 +275,7 @@ int aes128_proofow_grind_avx2(  //
+   *in_out_counter = CTR_MAX;  // no good counter within [initial, 2^32)
+   return 0;
+ }
++
++#else
++typedef int sdith_oqs_ref_accel_disabled;
++#endif /* SDITH_OQS_REF_ACCEL */
+diff --git a/Reference_Implementation/cat1_fast/lib/aes/aes128_ctrle_special_ref.c b/Reference_Implementation/cat1_fast/lib/aes/aes128_ctrle_special_ref.c
+index e74c628..a9c2e4d 100644
+--- a/Reference_Implementation/cat1_fast/lib/aes/aes128_ctrle_special_ref.c
++++ b/Reference_Implementation/cat1_fast/lib/aes/aes128_ctrle_special_ref.c
+@@ -1,3 +1,41 @@
++/* liboqs integration: OQS_ACCEL_SYMMETRIC accelerates only the block cipher of the reference
++ * implementation, by forwarding to the package's own AES-NI code. The PRNG logic built on top of
++ * these functions, and everything else, stays the reference code. */
++#include "sdith_oqs_config.h"
++#if defined(SDITH_OQS_REF_ACCEL)
++#include "aes128_ctrle.h"
++
++EXPORT void aes128_key_schedule_x1_ref(void* rk0, const void* k0) {
++  aes128_key_schedule_x1_avx2(rk0, k0);
++}
++EXPORT void aes128_key_schedule_x2_ref(void* rk0, void* rk1, const void* k0, const void* k1) {
++  aes128_key_schedule_x2_avx2(rk0, rk1, k0, k1);
++}
++EXPORT void aes128_key_schedule_x3_ref(void* rk0, void* rk1, void* rk2, const void* k0, const void* k1,
++                                       const void* k2) {
++  aes128_key_schedule_x3_avx2(rk0, rk1, rk2, k0, k1, k2);
++}
++EXPORT void aes128_key_schedule_x4_ref(void* rk0, void* rk1, void* rk2, void* rk3, const void* k0, const void* k1,
++                                       const void* k2, const void* k3) {
++  aes128_key_schedule_x4_avx2(rk0, rk1, rk2, rk3, k0, k1, k2, k3);
++}
++EXPORT void aes128_ctrle_nocarry_1block_ref(void* out, const void* round_keys, const void* ctr_block) {
++  aes128_ctrle_nocarry_1block_avx2(out, round_keys, ctr_block);
++}
++EXPORT void aes128_ctrle_nocarry_2block_ref(void* out, const void* round_keys, const void* ctr_block) {
++  aes128_ctrle_nocarry_2block_avx2(out, round_keys, ctr_block);
++}
++EXPORT void aes128_ctrle_nocarry_3blocks_ref(void* out, const void* round_keys, const void* ctr_block) {
++  aes128_ctrle_nocarry_3blocks_avx2(out, round_keys, ctr_block);
++}
++EXPORT void aes128_ctrle_nocarry_4blocks_ref(void* out, const void* round_keys, const void* ctr_block) {
++  aes128_ctrle_nocarry_4blocks_avx2(out, round_keys, ctr_block);
++}
++EXPORT void aes128_ctrle_nocarry_nblocks_ref(void* out, const void* round_keys, const void* ctr_block,
++                                             uint64_t nblocks) {
++  aes128_ctrle_nocarry_nblocks_avx2(out, round_keys, ctr_block, nblocks);
++}
++#else
+ #include <string.h>
+ 
+ #include "aes128_ctrle.h"
+@@ -52,3 +90,4 @@ EXPORT void aes128_ctrle_nocarry_nblocks_ref(void* out, const void* round_keys,
+                                              uint64_t nblocks) {
+   aes128_nocarry_ref_impl(out, round_keys, ctr_block, nblocks);
+ }
++#endif /* SDITH_OQS_REF_ACCEL */
+diff --git a/Optimized_Implementation/cat1_fast/lib/aes/rijndael256_avx.c b/Reference_Implementation/cat1_fast/lib/aes/rijndael256_avx.c
+similarity index 96%
+copy from Optimized_Implementation/cat1_fast/lib/aes/rijndael256_avx.c
+copy to Reference_Implementation/cat1_fast/lib/aes/rijndael256_avx.c
+index 88c0bb9..2fa8480 100644
+--- a/Optimized_Implementation/cat1_fast/lib/aes/rijndael256_avx.c
++++ b/Reference_Implementation/cat1_fast/lib/aes/rijndael256_avx.c
+@@ -1,3 +1,6 @@
++/* liboqs integration: only used by the reference build when OQS_ACCEL_SYMMETRIC is on. */
++#include "sdith_oqs_config.h"
++#if defined(SDITH_OQS_REF_ACCEL)
+ #include "rijndael256_avx.h"
+ 
+ // The following part is adapted from a work by Nir Drucker and Shay Gueron:
+@@ -146,3 +149,7 @@ void rijndael256_keyexp_x4_enclast(void* rk0, void* rk1, void* rk2, void* rk3,
+ EXPORT void rijndael256_key_schedule_avx(rijndael256_avx_rk_t* roundkeys, const uint8_t key[32]) {
+   rijndael256_keyexp_x1_enclast(roundkeys, key);
+ }
++
++#else
++typedef int sdith_oqs_ref_accel_disabled;
++#endif /* SDITH_OQS_REF_ACCEL */
+diff --git a/Optimized_Implementation/cat1_fast/lib/aes/rijndael256_avx.h b/Reference_Implementation/cat1_fast/lib/aes/rijndael256_avx.h
+similarity index 100%
+copy from Optimized_Implementation/cat1_fast/lib/aes/rijndael256_avx.h
+copy to Reference_Implementation/cat1_fast/lib/aes/rijndael256_avx.h
+diff --git a/Optimized_Implementation/cat1_fast/lib/aes/rijndael256_ctrle_special_avx2.c b/Reference_Implementation/cat1_fast/lib/aes/rijndael256_ctrle_special_avx2.c
+similarity index 97%
+copy from Optimized_Implementation/cat1_fast/lib/aes/rijndael256_ctrle_special_avx2.c
+copy to Reference_Implementation/cat1_fast/lib/aes/rijndael256_ctrle_special_avx2.c
+index 44632ab..19ce13b 100644
+--- a/Optimized_Implementation/cat1_fast/lib/aes/rijndael256_ctrle_special_avx2.c
++++ b/Reference_Implementation/cat1_fast/lib/aes/rijndael256_ctrle_special_avx2.c
+@@ -1,3 +1,6 @@
++/* liboqs integration: only used by the reference build when OQS_ACCEL_SYMMETRIC is on. */
++#include "sdith_oqs_config.h"
++#if defined(SDITH_OQS_REF_ACCEL)
+ /* Batched key schedule + no-carry CTR encryption for Rijndael-256 (AVX/AES-NI).
+  *
+  * Round-key layout matches rijndael256_ctrle_set_key_avx2 (i.e. rijndael256_avx_rk_t),
+@@ -166,3 +169,7 @@ int rijndael256_proofow_grind_avx2(  //
+   *in_out_counter = CTR_MAX;  // no good counter within [initial, 2^32)
+   return 0;
+ }
++
++#else
++typedef int sdith_oqs_ref_accel_disabled;
++#endif /* SDITH_OQS_REF_ACCEL */
+diff --git a/Reference_Implementation/cat1_fast/lib/aes/rijndael256_ctrle_special_ref.c b/Reference_Implementation/cat1_fast/lib/aes/rijndael256_ctrle_special_ref.c
+index 15130ab..0674f0f 100644
+--- a/Reference_Implementation/cat1_fast/lib/aes/rijndael256_ctrle_special_ref.c
++++ b/Reference_Implementation/cat1_fast/lib/aes/rijndael256_ctrle_special_ref.c
+@@ -1,3 +1,35 @@
++/* liboqs integration: OQS_ACCEL_SYMMETRIC accelerates only the block cipher of the reference
++ * implementation, by forwarding to the package's own AES-NI code. The PRNG logic built on top of
++ * these functions, and everything else, stays the reference code. */
++#include "sdith_oqs_config.h"
++#if defined(SDITH_OQS_REF_ACCEL)
++#include "rijndael256_ctrle.h"
++
++EXPORT void rijndael256_key_schedule_x1_ref(void* rk0, const void* k0) {
++  rijndael256_key_schedule_x1_avx2(rk0, k0);
++}
++EXPORT void rijndael256_key_schedule_x2_ref(void* rk0, void* rk1, const void* k0, const void* k1) {
++  rijndael256_key_schedule_x2_avx2(rk0, rk1, k0, k1);
++}
++EXPORT void rijndael256_key_schedule_x3_ref(void* rk0, void* rk1, void* rk2, const void* k0, const void* k1,
++                                            const void* k2) {
++  rijndael256_key_schedule_x3_avx2(rk0, rk1, rk2, k0, k1, k2);
++}
++EXPORT void rijndael256_key_schedule_x4_ref(void* rk0, void* rk1, void* rk2, void* rk3, const void* k0,
++                                            const void* k1, const void* k2, const void* k3) {
++  rijndael256_key_schedule_x4_avx2(rk0, rk1, rk2, rk3, k0, k1, k2, k3);
++}
++EXPORT void rijndael256_ctrle_nocarry_1block_ref(void* out, const void* round_keys, const void* ctr_block) {
++  rijndael256_ctrle_nocarry_1block_avx2(out, round_keys, ctr_block);
++}
++EXPORT void rijndael256_ctrle_nocarry_2block_ref(void* out, const void* round_keys, const void* ctr_block) {
++  rijndael256_ctrle_nocarry_2block_avx2(out, round_keys, ctr_block);
++}
++EXPORT void rijndael256_ctrle_nocarry_nblocks_ref(void* out, const void* round_keys, const void* ctr_block,
++                                                  uint64_t nblocks) {
++  rijndael256_ctrle_nocarry_nblocks_avx2(out, round_keys, ctr_block, nblocks);
++}
++#else
+ #include <string.h>
+ 
+ #include "rijndael256.h"
+@@ -50,3 +82,4 @@ EXPORT void rijndael256_ctrle_nocarry_nblocks_ref(void* out, const void* round_k
+                                                   uint64_t nblocks) {
+   rijndael256_nocarry_ref_impl(out, round_keys, ctr_block, nblocks);
+ }
++#endif /* SDITH_OQS_REF_ACCEL */
+diff --git a/Optimized_Implementation/cat1_short/lib/sha3/avx2/KeccakP-1600-AVX2.s b/Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
+similarity index 99%
+copy from Optimized_Implementation/cat1_short/lib/sha3/avx2/KeccakP-1600-AVX2.s
+copy to Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
+index 349d1b1..71f80b0 100644
+--- a/Optimized_Implementation/cat1_short/lib/sha3/avx2/KeccakP-1600-AVX2.s
++++ b/Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-AVX2.s.inc
+@@ -1141,4 +1141,6 @@ mask6_17:
+     .quad    ALLON, ALLON,     0,     0
+ 
+ .asciz  "Keccak-1600 for AVX2, CRYPTOGAMS by <appro@openssl.org>"
++#if defined(__linux__) && defined(__ELF__)
+ .section .note.GNU-stack,"",@progbits
++#endif
+diff --git a/Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-SnP.h b/Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-SnP.h
+similarity index 100%
+copy from Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-SnP.h
+copy to Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-SnP.h
+diff --git a/Optimized_Implementation/cat1_fast_cipherpow/lib/sha3/avx2/KeccakP-1600-times4-SIMD256.c b/Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-times4-SIMD256.c
+similarity index 99%
+copy from Optimized_Implementation/cat1_fast_cipherpow/lib/sha3/avx2/KeccakP-1600-times4-SIMD256.c
+copy to Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-times4-SIMD256.c
+index 4b06e4f..45a9f61 100644
+--- a/Optimized_Implementation/cat1_fast_cipherpow/lib/sha3/avx2/KeccakP-1600-times4-SIMD256.c
++++ b/Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-times4-SIMD256.c
+@@ -1,3 +1,6 @@
++/* liboqs integration: only used by the reference build when OQS_ACCEL_SYMMETRIC is on. */
++#include "sdith_oqs_config.h"
++#if defined(SDITH_OQS_REF_ACCEL)
+ /*
+ The Keccak-p permutations, designed by Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche.
+ 
+@@ -1332,3 +1335,7 @@ size_t KeccakP1600times4_KravatteExpand(uint64_t *yAccu, const uint64_t *kRoll,
+ #undef Kravatte_Roll
+ #undef UNINTLEAVEa
+ #undef INTLEAVEa
++
++#else
++typedef int sdith_oqs_ref_accel_disabled;
++#endif /* SDITH_OQS_REF_ACCEL */
+diff --git a/Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-times4-SnP.h b/Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-times4-SnP.h
+similarity index 100%
+copy from Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-times4-SnP.h
+copy to Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-times4-SnP.h
+diff --git a/Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-unrolling.macros b/Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-unrolling.macros
+similarity index 100%
+copy from Optimized_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-unrolling.macros
+copy to Reference_Implementation/cat1_fast/lib/sha3/avx2/KeccakP-1600-unrolling.macros
+diff --git a/Optimized_Implementation/cat1_fast/lib/sha3/avx2/SIMD256-config.h b/Reference_Implementation/cat1_fast/lib/sha3/avx2/SIMD256-config.h
+similarity index 100%
+copy from Optimized_Implementation/cat1_fast/lib/sha3/avx2/SIMD256-config.h
+copy to Reference_Implementation/cat1_fast/lib/sha3/avx2/SIMD256-config.h
 diff --git a/Reference_Implementation/cat1_fast/lib/sha3/macros.h b/Reference_Implementation/cat1_fast/lib/sha3/macros.h
 index 350f234..96782d3 100644
 --- a/Reference_Implementation/cat1_fast/lib/sha3/macros.h
@@ -38,9 +256,79 @@ index 350f234..96782d3 100644
  #elif GNUC_CHECK(2, 96) || __has_attribute(malloc)
  #define ATTR_MALLOC(arg) __attribute__((malloc))
  #else
+diff --git a/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-SnP.h b/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-SnP.h
+index 1f811b0..bfa8978 100644
+--- a/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-SnP.h
++++ b/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-SnP.h
+@@ -1,3 +1,7 @@
++/* liboqs integration: OQS_ACCEL_SYMMETRIC selects the package's AVX2 Keccak-p[1600]. */
++#if defined(SDITH_OQS_REF_ACCEL)
++#include "../avx2/KeccakP-1600-SnP.h"
++#else
+ /*
+ The eXtended Keccak Code Package (XKCP)
+ https://github.com/XKCP/XKCP
+@@ -52,3 +56,4 @@ size_t KeccakF1600_FastLoop_Absorb(void *state, unsigned int laneCount, const un
+ size_t KeccakP1600_12rounds_FastLoop_Absorb(void *state, unsigned int laneCount, const unsigned char *data, size_t dataByteLen);
+ 
+ #endif
++#endif /* SDITH_OQS_REF_ACCEL */
+diff --git a/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-opt64.c b/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-opt64.c
+index 617069e..475432f 100644
+--- a/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-opt64.c
++++ b/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-opt64.c
+@@ -1,3 +1,6 @@
++/* liboqs integration: replaced by ../avx2 when OQS_ACCEL_SYMMETRIC is on. */
++#include "sdith_oqs_config.h"
++#if !defined(SDITH_OQS_REF_ACCEL)
+ /*
+ The eXtended Keccak Code Package (XKCP)
+ https://github.com/XKCP/XKCP
+@@ -563,3 +566,6 @@ size_t KeccakP1600_12rounds_FastLoop_Absorb(void *state, unsigned int laneCount,
+     copyToState(stateAsLanes, A)
+     return originalDataByteLen - dataByteLen;
+ }
++#else
++typedef int sdith_oqs_ref_accel_enabled;
++#endif /* !SDITH_OQS_REF_ACCEL */
+diff --git a/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-times4-SnP.h b/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-times4-SnP.h
+index dec0c59..879e5bf 100644
+--- a/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-times4-SnP.h
++++ b/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-times4-SnP.h
+@@ -1,3 +1,7 @@
++/* liboqs integration: OQS_ACCEL_SYMMETRIC selects the package's AVX2 Keccak-p[1600]. */
++#if defined(SDITH_OQS_REF_ACCEL)
++#include "../avx2/KeccakP-1600-times4-SnP.h"
++#else
+ /*
+ The Keccak-p permutations, designed by Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche.
+ 
+@@ -43,3 +47,4 @@ void KeccakP1600times4_ExtractAndAddBytes(const void *states, unsigned int insta
+ void KeccakP1600times4_ExtractAndAddLanesAll(const void *states, const unsigned char *input, unsigned char *output, unsigned int laneCount, unsigned int laneOffset);
+ 
+ #endif
++#endif /* SDITH_OQS_REF_ACCEL */
+diff --git a/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-times4-on1.c b/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-times4-on1.c
+index fb3888c..82048c3 100644
+--- a/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-times4-on1.c
++++ b/Reference_Implementation/cat1_fast/lib/sha3/opt64/KeccakP-1600-times4-on1.c
+@@ -1,3 +1,6 @@
++/* liboqs integration: replaced by ../avx2 when OQS_ACCEL_SYMMETRIC is on. */
++#include "sdith_oqs_config.h"
++#if !defined(SDITH_OQS_REF_ACCEL)
+ /*
+ The Keccak-p permutations, designed by Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche.
+ 
+@@ -35,3 +38,6 @@ Please refer to LowLevel.build for the exact list of other files it must be comb
+ #define PlSnP_PermuteAll_4rounds        KeccakP1600times4_PermuteAll_4rounds
+ 
+ #include "PlSnP-Fallback.inc"
++#else
++typedef int sdith_oqs_ref_accel_enabled;
++#endif /* !SDITH_OQS_REF_ACCEL */
 diff --git a/integration/liboqs/META_Common.yml b/integration/liboqs/META_Common.yml
 new file mode 100644
-index 0000000..b9cda7b
+index 0000000..3575384
 --- /dev/null
 +++ b/integration/liboqs/META_Common.yml
 @@ -0,0 +1,20 @@
@@ -49,7 +337,7 @@ index 0000000..b9cda7b
 +    folder_name: Reference_Implementation/cat1_fast
 +    preserve_folder_structure: true
 +    compile_opts: -DONLY_REF_IMPLEMENTATION -DSDITH_OQS_IMPL=ref -include sdith_oqs_config.h -I${CMAKE_CURRENT_LIST_DIR}/round3_sdith_sdith_common_ref/src -I${CMAKE_CURRENT_LIST_DIR}/round3_sdith_sdith_common_ref/lib/aes -I${CMAKE_CURRENT_LIST_DIR}/round3_sdith_sdith_common_ref/lib/sha3 -I${CMAKE_CURRENT_LIST_DIR}/round3_sdith_sdith_common_ref/lib/sha3/opt64
-+    sources: src/commons.c src/commons.h src/ct_utils.c src/gf128.c src/gf192.c src/gf256.c src/ggm.c src/ggm.h src/matrix_transpose_f2.c src/matrix_vector_products_f2.c src/piop_circuit.c src/rsd.c src/sdith_algebra.h src/sdith_arithmetic.h src/sdith_ct_utils.h src/sdith_piop_circuits.h src/sdith_prng.c src/sdith_prng.h src/sdith_prng_private.h src/sdith_rsd.h src/sdith_signature.c src/sdith_signature.h src/sdith_signature_parameters.c src/sdith_vole_to_piop.h src/vole_expansion.c src/vole_generation.h src/vole_parameters.c src/vole_parameters.h src/vole_private.h src/vole_to_piop.c lib/aes/rijndael256.c lib/aes/rijndael256.h lib/aes/aes_ansi_littleendian_ref.c lib/aes/aes_ansi_ref.h lib/aes/aes128_ctrle.h lib/aes/aes128_ctrle_special_ref.c lib/aes/rijndael256_ctrle.h lib/aes/rijndael256_ctrle_special_ref.c lib/sha3/KeccakHash.c lib/sha3/KeccakHash.h lib/sha3/KeccakSponge.c lib/sha3/KeccakSponge.h lib/sha3/KeccakSponge.inc lib/sha3/KeccakSpongetimes4.c lib/sha3/KeccakSpongetimes4.h lib/sha3/KeccakSpongetimes4.inc lib/sha3/KeccakHashtimes4.c lib/sha3/KeccakHashtimes4.h lib/sha3/align.h lib/sha3/brg_endian.h lib/sha3/config.h lib/sha3/endian_compat.h lib/sha3/macros.h lib/sha3/s390_cpacf.h lib/sha3/SnP-Relaned.h lib/sha3/opt64/KeccakP-1600-64.macros lib/sha3/opt64/KeccakP-1600-SnP.h lib/sha3/opt64/KeccakP-1600-opt64-config.h lib/sha3/opt64/KeccakP-1600-opt64.c lib/sha3/opt64/KeccakP-1600-times4-SnP.h lib/sha3/opt64/KeccakP-1600-times4-on1.c lib/sha3/opt64/KeccakP-1600-unrolling.macros lib/sha3/opt64/PlSnP-Fallback.inc ../../integration/liboqs/sdith_oqs_config.h
++    sources: src/commons.c src/commons.h src/ct_utils.c src/gf128.c src/gf192.c src/gf256.c src/ggm.c src/ggm.h src/matrix_transpose_f2.c src/matrix_vector_products_f2.c src/piop_circuit.c src/rsd.c src/sdith_algebra.h src/sdith_arithmetic.h src/sdith_ct_utils.h src/sdith_piop_circuits.h src/sdith_prng.c src/sdith_prng.h src/sdith_prng_private.h src/sdith_rsd.h src/sdith_signature.c src/sdith_signature.h src/sdith_signature_parameters.c src/sdith_vole_to_piop.h src/vole_expansion.c src/vole_generation.h src/vole_parameters.c src/vole_parameters.h src/vole_private.h src/vole_to_piop.c lib/aes/rijndael256.c lib/aes/rijndael256.h lib/aes/aes_ansi_littleendian_ref.c lib/aes/aes_ansi_ref.h lib/aes/aes128_ctrle.h lib/aes/aes128_ctrle_special_ref.c lib/aes/rijndael256_ctrle.h lib/aes/rijndael256_ctrle_special_ref.c lib/sha3/KeccakHash.c lib/sha3/KeccakHash.h lib/sha3/KeccakSponge.c lib/sha3/KeccakSponge.h lib/sha3/KeccakSponge.inc lib/sha3/KeccakSpongetimes4.c lib/sha3/KeccakSpongetimes4.h lib/sha3/KeccakSpongetimes4.inc lib/sha3/KeccakHashtimes4.c lib/sha3/KeccakHashtimes4.h lib/sha3/align.h lib/sha3/brg_endian.h lib/sha3/config.h lib/sha3/endian_compat.h lib/sha3/macros.h lib/sha3/s390_cpacf.h lib/sha3/SnP-Relaned.h lib/sha3/opt64/KeccakP-1600-64.macros lib/sha3/opt64/KeccakP-1600-SnP.h lib/sha3/opt64/KeccakP-1600-opt64-config.h lib/sha3/opt64/KeccakP-1600-opt64.c lib/sha3/opt64/KeccakP-1600-times4-SnP.h lib/sha3/opt64/KeccakP-1600-times4-on1.c lib/sha3/opt64/KeccakP-1600-unrolling.macros lib/sha3/opt64/PlSnP-Fallback.inc ../../integration/liboqs/sdith_oqs_config.h lib/aes/aes128_ctrle_special_avx2.c lib/aes/rijndael256_avx.c lib/aes/rijndael256_ctrle_special_avx2.c lib/aes/rijndael256_avx.h lib/sha3/avx2/KeccakP-1600-AVX2.s.inc lib/sha3/avx2/KeccakP-1600-SnP.h lib/sha3/avx2/KeccakP-1600-times4-SIMD256.c lib/sha3/avx2/KeccakP-1600-times4-SnP.h lib/sha3/avx2/KeccakP-1600-unrolling.macros lib/sha3/avx2/SIMD256-config.h ../../integration/liboqs/sdith_keccak_avx2.S
 +  - name: sdith_common_avx2
 +    folder_name: Optimized_Implementation/cat1_fast
 +    preserve_folder_structure: true
@@ -582,10 +870,10 @@ index 0000000..b49f3bf
 +          - pclmulqdq
 diff --git a/integration/liboqs/sdith_keccak_avx2.S b/integration/liboqs/sdith_keccak_avx2.S
 new file mode 100644
-index 0000000..94b6075
+index 0000000..9acece4
 --- /dev/null
 +++ b/integration/liboqs/sdith_keccak_avx2.S
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,37 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs wrapper around the XKCP AVX2 Keccak-p[1600] assembly shipped in the SDitH
@@ -593,6 +881,10 @@ index 0000000..94b6075
 +// KeccakP-1600-AVX2.s.inc by the liboqs integration patch so that it is only
 +// assembled through this file). Assembling it through the C preprocessor lets the
 +// symbol prefixes of sdith_oqs_config.h (force-included) apply to the assembly as well.
++//
++// The reference build assembles it only when OQS_ACCEL_SYMMETRIC is on.
++
++#if !defined(ONLY_REF_IMPLEMENTATION) || defined(SDITH_OQS_REF_ACCEL)
 +
 +#ifdef __APPLE__
 +#define SDITH_OQS_US(s) SDITH_OQS_XPASTE3(_sdith_, SDITH_OQS_IMPL, _##s)
@@ -614,7 +906,11 @@ index 0000000..94b6075
 +.set no_plt, 1
 +#endif
 +
-+#include "KeccakP-1600-AVX2.s.inc"
++#include "lib/sha3/avx2/KeccakP-1600-AVX2.s.inc"
++
++#elif defined(__ELF__)
++.section .note.GNU-stack,"",%progbits
++#endif
 diff --git a/integration/liboqs/sdith_oqs.c b/integration/liboqs/sdith_oqs.c
 new file mode 100644
 index 0000000..5c881dc
@@ -693,10 +989,10 @@ index 0000000..5c881dc
 +}
 diff --git a/integration/liboqs/sdith_oqs_config.h b/integration/liboqs/sdith_oqs_config.h
 new file mode 100644
-index 0000000..e7da81c
+index 0000000..2316fab
 --- /dev/null
 +++ b/integration/liboqs/sdith_oqs_config.h
-@@ -0,0 +1,989 @@
+@@ -0,0 +1,1029 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs integration of the SDitH Round-3 implementations.
@@ -1139,6 +1435,46 @@ index 0000000..e7da81c
 +#define xof_vector_seed_shake128 SDITH_OQS_NS(xof_vector_seed_shake128)
 +#define xof_vector_seed_shake256 SDITH_OQS_NS(xof_vector_seed_shake256)
 +#define xorto_kappabit_uint SDITH_OQS_NS(xorto_kappabit_uint)
++/* OQS_ACCEL_SYMMETRIC (see CONFIGURE.md): the reference implementation keeps its own code, except
++ * that its bundled AES, Rijndael-256 and Keccak come from the package's accelerated versions. */
++#include <oqs/oqsconfig.h>
++#if defined(OQS_ACCEL_SYMMETRIC) && defined(__x86_64__)
++#define SDITH_OQS_REF_ACCEL
++/* macros, not functions, in the AVX2 Keccak headers */
++#undef KeccakP1600times4_AddByte
++#undef KeccakP1600times4_StaticInitialize
++#define KeccakF1600times4_FastLoop_Absorb SDITH_OQS_NS(KeccakF1600times4_FastLoop_Absorb)
++#define KeccakP1600_AddByte SDITH_OQS_NS(KeccakP1600_AddByte)
++#define KeccakP1600times4_12rounds_FastLoop_Absorb SDITH_OQS_NS(KeccakP1600times4_12rounds_FastLoop_Absorb)
++#define KeccakP1600times4_KravatteCompress SDITH_OQS_NS(KeccakP1600times4_KravatteCompress)
++#define KeccakP1600times4_KravatteExpand SDITH_OQS_NS(KeccakP1600times4_KravatteExpand)
++#define aes128_ctrle_nocarry_1block_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_1block_avx2)
++#define aes128_ctrle_nocarry_2blk_x4keys_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_2blk_x4keys_avx2)
++#define aes128_ctrle_nocarry_2block_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_2block_avx2)
++#define aes128_ctrle_nocarry_3blocks_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_3blocks_avx2)
++#define aes128_ctrle_nocarry_4blocks_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_4blocks_avx2)
++#define aes128_ctrle_nocarry_nblocks_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_nblocks_avx2)
++#define aes128_ctrle_set_key_avx2 SDITH_OQS_NS(aes128_ctrle_set_key_avx2)
++#define aes128_key_schedule_x1_avx2 SDITH_OQS_NS(aes128_key_schedule_x1_avx2)
++#define aes128_key_schedule_x2_avx2 SDITH_OQS_NS(aes128_key_schedule_x2_avx2)
++#define aes128_key_schedule_x3_avx2 SDITH_OQS_NS(aes128_key_schedule_x3_avx2)
++#define aes128_key_schedule_x4_avx2 SDITH_OQS_NS(aes128_key_schedule_x4_avx2)
++#define aes128_keyexp_x4_enclast SDITH_OQS_NS(aes128_keyexp_x4_enclast)
++#define aes128_proofow_grind_avx2 SDITH_OQS_NS(aes128_proofow_grind_avx2)
++#define rijndael256_ctrle_nocarry_1block_avx2 SDITH_OQS_NS(rijndael256_ctrle_nocarry_1block_avx2)
++#define rijndael256_ctrle_nocarry_2block_avx2 SDITH_OQS_NS(rijndael256_ctrle_nocarry_2block_avx2)
++#define rijndael256_ctrle_nocarry_nblocks_avx2 SDITH_OQS_NS(rijndael256_ctrle_nocarry_nblocks_avx2)
++#define rijndael256_key_schedule_avx SDITH_OQS_NS(rijndael256_key_schedule_avx)
++#define rijndael256_key_schedule_x1_avx2 SDITH_OQS_NS(rijndael256_key_schedule_x1_avx2)
++#define rijndael256_key_schedule_x2_avx2 SDITH_OQS_NS(rijndael256_key_schedule_x2_avx2)
++#define rijndael256_key_schedule_x3_avx2 SDITH_OQS_NS(rijndael256_key_schedule_x3_avx2)
++#define rijndael256_key_schedule_x4_avx2 SDITH_OQS_NS(rijndael256_key_schedule_x4_avx2)
++#define rijndael256_keyexp_x1_enclast SDITH_OQS_NS(rijndael256_keyexp_x1_enclast)
++#define rijndael256_keyexp_x2_enclast SDITH_OQS_NS(rijndael256_keyexp_x2_enclast)
++#define rijndael256_keyexp_x3_enclast SDITH_OQS_NS(rijndael256_keyexp_x3_enclast)
++#define rijndael256_keyexp_x4_enclast SDITH_OQS_NS(rijndael256_keyexp_x4_enclast)
++#define rijndael256_proofow_grind_avx2 SDITH_OQS_NS(rijndael256_proofow_grind_avx2)
++#endif
 +#else
 +/* global symbols of the optimized build (Optimized_Implementation) */
 +#define CAT1_FAST_CIPHERPOW_PARAMETERS SDITH_OQS_NS(CAT1_FAST_CIPHERPOW_PARAMETERS)

@@ -1,3 +1,7 @@
+/* liboqs integration: OQS_ACCEL_SYMMETRIC selects the package's AVX2 Keccak-p[1600]. */
+#if defined(SDITH_OQS_REF_ACCEL)
+#include "../avx2/KeccakP-1600-SnP.h"
+#else
 /*
 The eXtended Keccak Code Package (XKCP)
 https://github.com/XKCP/XKCP
@@ -52,3 +56,4 @@ size_t KeccakF1600_FastLoop_Absorb(void *state, unsigned int laneCount, const un
 size_t KeccakP1600_12rounds_FastLoop_Absorb(void *state, unsigned int laneCount, const unsigned char *data, size_t dataByteLen);
 
 #endif
+#endif /* SDITH_OQS_REF_ACCEL */

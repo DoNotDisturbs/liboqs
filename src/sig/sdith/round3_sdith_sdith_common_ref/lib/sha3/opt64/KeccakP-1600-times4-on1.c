@@ -1,3 +1,6 @@
+/* liboqs integration: replaced by ../avx2 when OQS_ACCEL_SYMMETRIC is on. */
+#include "sdith_oqs_config.h"
+#if !defined(SDITH_OQS_REF_ACCEL)
 /*
 The Keccak-p permutations, designed by Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche.
 
@@ -35,3 +38,6 @@ Please refer to LowLevel.build for the exact list of other files it must be comb
 #define PlSnP_PermuteAll_4rounds        KeccakP1600times4_PermuteAll_4rounds
 
 #include "PlSnP-Fallback.inc"
+#else
+typedef int sdith_oqs_ref_accel_enabled;
+#endif /* !SDITH_OQS_REF_ACCEL */

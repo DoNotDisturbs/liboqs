@@ -1,3 +1,7 @@
+/* liboqs integration: OQS_ACCEL_SYMMETRIC selects the package's AVX2 Keccak-p[1600]. */
+#if defined(SDITH_OQS_REF_ACCEL)
+#include "../avx2/KeccakP-1600-times4-SnP.h"
+#else
 /*
 The Keccak-p permutations, designed by Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche.
 
@@ -43,3 +47,4 @@ void KeccakP1600times4_ExtractAndAddBytes(const void *states, unsigned int insta
 void KeccakP1600times4_ExtractAndAddLanesAll(const void *states, const unsigned char *input, unsigned char *output, unsigned int laneCount, unsigned int laneOffset);
 
 #endif
+#endif /* SDITH_OQS_REF_ACCEL */

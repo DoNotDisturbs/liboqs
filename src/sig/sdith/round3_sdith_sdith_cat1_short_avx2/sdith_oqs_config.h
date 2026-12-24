@@ -440,6 +440,46 @@
 #define xof_vector_seed_shake128 SDITH_OQS_NS(xof_vector_seed_shake128)
 #define xof_vector_seed_shake256 SDITH_OQS_NS(xof_vector_seed_shake256)
 #define xorto_kappabit_uint SDITH_OQS_NS(xorto_kappabit_uint)
+/* OQS_ACCEL_SYMMETRIC (see CONFIGURE.md): the reference implementation keeps its own code, except
+ * that its bundled AES, Rijndael-256 and Keccak come from the package's accelerated versions. */
+#include <oqs/oqsconfig.h>
+#if defined(OQS_ACCEL_SYMMETRIC) && defined(__x86_64__)
+#define SDITH_OQS_REF_ACCEL
+/* macros, not functions, in the AVX2 Keccak headers */
+#undef KeccakP1600times4_AddByte
+#undef KeccakP1600times4_StaticInitialize
+#define KeccakF1600times4_FastLoop_Absorb SDITH_OQS_NS(KeccakF1600times4_FastLoop_Absorb)
+#define KeccakP1600_AddByte SDITH_OQS_NS(KeccakP1600_AddByte)
+#define KeccakP1600times4_12rounds_FastLoop_Absorb SDITH_OQS_NS(KeccakP1600times4_12rounds_FastLoop_Absorb)
+#define KeccakP1600times4_KravatteCompress SDITH_OQS_NS(KeccakP1600times4_KravatteCompress)
+#define KeccakP1600times4_KravatteExpand SDITH_OQS_NS(KeccakP1600times4_KravatteExpand)
+#define aes128_ctrle_nocarry_1block_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_1block_avx2)
+#define aes128_ctrle_nocarry_2blk_x4keys_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_2blk_x4keys_avx2)
+#define aes128_ctrle_nocarry_2block_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_2block_avx2)
+#define aes128_ctrle_nocarry_3blocks_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_3blocks_avx2)
+#define aes128_ctrle_nocarry_4blocks_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_4blocks_avx2)
+#define aes128_ctrle_nocarry_nblocks_avx2 SDITH_OQS_NS(aes128_ctrle_nocarry_nblocks_avx2)
+#define aes128_ctrle_set_key_avx2 SDITH_OQS_NS(aes128_ctrle_set_key_avx2)
+#define aes128_key_schedule_x1_avx2 SDITH_OQS_NS(aes128_key_schedule_x1_avx2)
+#define aes128_key_schedule_x2_avx2 SDITH_OQS_NS(aes128_key_schedule_x2_avx2)
+#define aes128_key_schedule_x3_avx2 SDITH_OQS_NS(aes128_key_schedule_x3_avx2)
+#define aes128_key_schedule_x4_avx2 SDITH_OQS_NS(aes128_key_schedule_x4_avx2)
+#define aes128_keyexp_x4_enclast SDITH_OQS_NS(aes128_keyexp_x4_enclast)
+#define aes128_proofow_grind_avx2 SDITH_OQS_NS(aes128_proofow_grind_avx2)
+#define rijndael256_ctrle_nocarry_1block_avx2 SDITH_OQS_NS(rijndael256_ctrle_nocarry_1block_avx2)
+#define rijndael256_ctrle_nocarry_2block_avx2 SDITH_OQS_NS(rijndael256_ctrle_nocarry_2block_avx2)
+#define rijndael256_ctrle_nocarry_nblocks_avx2 SDITH_OQS_NS(rijndael256_ctrle_nocarry_nblocks_avx2)
+#define rijndael256_key_schedule_avx SDITH_OQS_NS(rijndael256_key_schedule_avx)
+#define rijndael256_key_schedule_x1_avx2 SDITH_OQS_NS(rijndael256_key_schedule_x1_avx2)
+#define rijndael256_key_schedule_x2_avx2 SDITH_OQS_NS(rijndael256_key_schedule_x2_avx2)
+#define rijndael256_key_schedule_x3_avx2 SDITH_OQS_NS(rijndael256_key_schedule_x3_avx2)
+#define rijndael256_key_schedule_x4_avx2 SDITH_OQS_NS(rijndael256_key_schedule_x4_avx2)
+#define rijndael256_keyexp_x1_enclast SDITH_OQS_NS(rijndael256_keyexp_x1_enclast)
+#define rijndael256_keyexp_x2_enclast SDITH_OQS_NS(rijndael256_keyexp_x2_enclast)
+#define rijndael256_keyexp_x3_enclast SDITH_OQS_NS(rijndael256_keyexp_x3_enclast)
+#define rijndael256_keyexp_x4_enclast SDITH_OQS_NS(rijndael256_keyexp_x4_enclast)
+#define rijndael256_proofow_grind_avx2 SDITH_OQS_NS(rijndael256_proofow_grind_avx2)
+#endif
 #else
 /* global symbols of the optimized build (Optimized_Implementation) */
 #define CAT1_FAST_CIPHERPOW_PARAMETERS SDITH_OQS_NS(CAT1_FAST_CIPHERPOW_PARAMETERS)
