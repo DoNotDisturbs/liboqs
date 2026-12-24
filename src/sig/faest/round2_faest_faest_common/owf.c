@@ -17,8 +17,15 @@
 #include <assert.h>
 #endif
 
+#if defined(FAEST_OQS_AESNI)
+#define FAEST_OQS_AESNI_OWF
+#include "faest_oqs_aesni.h"
+#endif
+
 void owf_128(const uint8_t* key, const uint8_t* input, uint8_t* output) {
-#if defined(HAVE_OPENSSL)
+#if defined(FAEST_OQS_AESNI)
+  owf_128_aesni(key, input, output);
+#elif defined(HAVE_OPENSSL)
   const EVP_CIPHER* cipher = EVP_aes_128_ecb();
   assert(cipher);
   EVP_CIPHER_CTX* ctx = EVP_CIPHER_CTX_new();
@@ -38,7 +45,9 @@ void owf_128(const uint8_t* key, const uint8_t* input, uint8_t* output) {
 }
 
 void owf_192(const uint8_t* key, const uint8_t* input, uint8_t* output) {
-#if defined(HAVE_OPENSSL)
+#if defined(FAEST_OQS_AESNI)
+  owf_192_aesni(key, input, output);
+#elif defined(HAVE_OPENSSL)
   const EVP_CIPHER* cipher = EVP_aes_192_ecb();
   assert(cipher);
   EVP_CIPHER_CTX* ctx = EVP_CIPHER_CTX_new();
@@ -67,7 +76,9 @@ void owf_192(const uint8_t* key, const uint8_t* input, uint8_t* output) {
 }
 
 void owf_256(const uint8_t* key, const uint8_t* input, uint8_t* output) {
-#if defined(HAVE_OPENSSL)
+#if defined(FAEST_OQS_AESNI)
+  owf_256_aesni(key, input, output);
+#elif defined(HAVE_OPENSSL)
   const EVP_CIPHER* cipher = EVP_aes_256_ecb();
   assert(cipher);
   EVP_CIPHER_CTX* ctx = EVP_CIPHER_CTX_new();
@@ -96,7 +107,9 @@ void owf_256(const uint8_t* key, const uint8_t* input, uint8_t* output) {
 }
 
 void owf_em_128(const uint8_t* key, const uint8_t* input, uint8_t* output) {
-#if defined(HAVE_OPENSSL)
+#if defined(FAEST_OQS_AESNI)
+  owf_em_128_aesni(key, input, output);
+#elif defined(HAVE_OPENSSL)
   const EVP_CIPHER* cipher = EVP_aes_128_ecb();
   assert(cipher);
   EVP_CIPHER_CTX* ctx = EVP_CIPHER_CTX_new();

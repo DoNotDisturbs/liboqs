@@ -304,13 +304,29 @@ static void add_to_upper_word(uint8_t* iv, uint32_t tweak) {
   memcpy(iv + IV_SIZE - sizeof(uint32_t), &iv3, sizeof(uint32_t));
 }
 
+#if defined(FAEST_OQS_AESNI)
+#include "faest_oqs_aesni.h"
+#endif
+
 void prg(const uint8_t* key, const uint8_t* iv, uint32_t tweak, uint8_t* out, unsigned int seclvl,
          size_t outlen) {
   uint8_t internal_iv[IV_SIZE];
   memcpy(internal_iv, iv, IV_SIZE);
   add_to_upper_word(internal_iv, tweak);
 
-#if !defined(HAVE_OPENSSL)
+#if defined(FAEST_OQS_AESNI)
+  switch (seclvl) {
+  case 256:
+    prg_aesni_256(key, internal_iv, out, outlen);
+    return;
+  case 192:
+    prg_aesni_192(key, internal_iv, out, outlen);
+    return;
+  default:
+    prg_aesni_128(key, internal_iv, out, outlen);
+    return;
+  }
+#elif !defined(HAVE_OPENSSL)
   aes_round_keys_t round_key;
 
   switch (seclvl) {
