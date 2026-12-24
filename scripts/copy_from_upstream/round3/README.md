@@ -22,6 +22,7 @@ These CMake options decide which implementation a build uses (see `CONFIGURE.md`
 - **`OQS_DIST_BUILD=ON`**: compiles every implementation for the target architecture. Families marked `cascade_dispatch: true` in `copy_from_upstream.yml` try each one at run time, in priority order (for example gfni, then avx2, then portable).
 - **`OQS_OPT_TARGET=<cpu>` with `OQS_DIST_BUILD=OFF`**: enables the implementations whose instruction-set requirements the target meets. The first one in priority order is used.
 - **`OQS_REFERENCE_BUILD=ON`**: new option. It selects implementations marked `reference_implementation: true` and disables those marked `exclude_from_reference_build: true`.
+- **`OQS_ACCEL_SYMMETRIC=ON`**: new option. It accelerates AES and SHA-3 without selecting AVX2 algorithm code. `scripts/build_round3.sh --opt ref` uses it on x86-64 Linux.
 - **`OQS_MEMOPT_BUILD=ON`**: selects the memory-optimized implementations.
 
 `scripts/build_round3.sh --opt {ref,portable,avx2,avx2-gfni,avx512,neon,native,dist}` wraps these options.
@@ -50,7 +51,7 @@ To change an integration:
 
 1. Clone the local upstream and apply its current patch with `git apply --index <patch>`.
 2. Edit the files under `integration/liboqs/` (or `liboqs/META/` for SNOVA). Fixes to submitter code (for example `src/util.h` in QR-UOV) also go here, not into `src/round3bin/`.
-3. Write the patch with `git add -A && git diff --cached HEAD -M > scripts/copy_from_upstream/patches/<patch>`. The `--index` and `git add -A` steps make sure files the patch creates are included. Unchanged, this round-trips the existing patches byte for byte.
+3. Write the patch with `git add -A && git diff --cached HEAD -M > scripts/copy_from_upstream/patches/<patch>`. The `--index` and `git add -A` steps make sure files the patch creates are included. For SDitH, add `-C --find-copies-harder`: the patch copies files within the package. Unchanged, this round-trips the existing patches byte for byte.
 4. Regenerate as above.
 
 ## How it was verified
@@ -69,4 +70,5 @@ Every parameter set also ran its KAT under AddressSanitizer and UndefinedBehavio
 ## Notes for benchmarking
 
 - **FAEST and AES-NI.** FAEST picks its AES-NI/AVX2 code through `OQS_CPU_has_extension`. In a non-dist build, that reports only the extensions the compiler targets. Recent GCC versions do not include AES in `-march=haswell`, so `OQS_OPT_TARGET=haswell` builds run FAEST's portable constant-time AES, which is about 20 to 30 times slower. That is the same reason liboqs' own AES falls back to OpenSSL on that target. Use `OQS_DIST_BUILD=ON` (run-time detection) or `OQS_OPT_TARGET=native` for representative FAEST numbers.
+- **SDitH `ref` with `OQS_ACCEL_SYMMETRIC`.** The patch copies the package's AES-NI and AVX2 Keccak files from `Optimized_Implementation` into the reference tree, unchanged except for an `#if` around them, and makes the `_ref` block-cipher functions forward to them. Nothing in `src/` changes. Without the option the files compile to nothing.
 - **Untested here.** The AVX-512 implementations (MAYO `gfni`, MQOM `avx512`) and the ARM implementations (`neon`, SQIsign `arm64`) only compile on the development machine. They still need a KAT run on hardware that supports them.

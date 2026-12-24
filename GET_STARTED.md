@@ -84,7 +84,8 @@ pip install -r scripts/copy_from_upstream/requirements.txt
 | Preset | CMake Flags | What Gets Built | Build Dir |
 |---|---|---|---|
 | `native` *(default)* | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=auto` (`-march=native`) | Best implementations supported by this machine | `build-native/` |
-| `ref` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=generic`, `OQS_REFERENCE_BUILD=ON` | Submitters' portable C reference implementations only | `build-ref/` |
+| `ref` (x86-64 Linux) | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=x86-64-v2`, `OQS_REFERENCE_BUILD=ON`, `OQS_ACCEL_SYMMETRIC=ON`, `OQS_USE_SSSE3_INSTRUCTIONS=OFF` | Submitters' reference implementations, with AES and SHA-3 accelerated | `build-ref/` |
+| `ref` (elsewhere) | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=generic`, `OQS_REFERENCE_BUILD=ON` | Submitters' portable C reference implementations only | `build-ref/` |
 | `portable` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=generic` | Portable optimized C only (no AVX2/AVX-512/NEON) | `build-portable/` |
 | `avx2` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=haswell` | x86-64 AVX2/BMI2/AES-NI/PCLMUL/POPCNT (no GFNI/AVX-512) | `build-avx2/` |
 | `avx2-gfni` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=alderlake` | AVX2 + GFNI (enables UOV/SNOVA `gfni`) | `build-avx2-gfni/` |
