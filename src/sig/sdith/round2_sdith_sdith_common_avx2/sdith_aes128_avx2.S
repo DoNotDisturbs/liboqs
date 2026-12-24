@@ -5,6 +5,10 @@
 // aes128_ctrle_special_avx2_unix.s.inc by the liboqs integration patch so that it is
 // only assembled through this file). Assembling it through the C preprocessor lets the
 // symbol prefixes of sdith_oqs_config.h (force-included) apply to the assembly as well.
+//
+// The reference build assembles it only when OQS_ACCEL_SYMMETRIC is on.
+
+#if !defined(ONLY_REF_IMPLEMENTATION) || defined(SDITH_OQS_REF_ACCEL)
 
 #ifdef __APPLE__
 // Mach-O: C symbols carry a leading underscore, and there is no ELF .size directive.
@@ -24,4 +28,8 @@
 #define SDITH_ASM_SIZE(s) .size s, .-s
 #endif
 
-#include "aes128_ctrle_special_avx2_unix.s.inc"
+#include "lib/aes/aes128_ctrle_special_avx2_unix.s.inc"
+
+#elif defined(__ELF__)
+.section .note.GNU-stack,"",%progbits
+#endif

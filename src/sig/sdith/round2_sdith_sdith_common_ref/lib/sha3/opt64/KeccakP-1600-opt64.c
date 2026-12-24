@@ -1,3 +1,6 @@
+/* liboqs integration: replaced by ../avx2 when OQS_ACCEL_SYMMETRIC is on. */
+#include "sdith_oqs_config.h"
+#if !defined(SDITH_OQS_REF_ACCEL)
 /*
 The eXtended Keccak Code Package (XKCP)
 https://github.com/XKCP/XKCP
@@ -563,3 +566,6 @@ size_t KeccakP1600_12rounds_FastLoop_Absorb(void *state, unsigned int laneCount,
     copyToState(stateAsLanes, A)
     return originalDataByteLen - dataByteLen;
 }
+#else
+typedef int sdith_oqs_ref_accel_enabled;
+#endif /* !SDITH_OQS_REF_ACCEL */

@@ -346,6 +346,43 @@
 #define xof_seed_shake128 SDITH_OQS_NS(xof_seed_shake128)
 #define xof_seed_shake256 SDITH_OQS_NS(xof_seed_shake256)
 #define xorto_kappabit_uint SDITH_OQS_NS(xorto_kappabit_uint)
+/* OQS_ACCEL_SYMMETRIC (see CONFIGURE.md): the reference implementation keeps its own code, except
+ * that its bundled AES, Rijndael-256 and Keccak come from the package's accelerated versions. */
+#include <oqs/oqsconfig.h>
+#if defined(OQS_ACCEL_SYMMETRIC) && defined(__x86_64__)
+#define SDITH_OQS_REF_ACCEL
+/* macros, not functions, in the AVX2 Keccak headers */
+#undef KeccakP1600times4_AddByte
+#undef KeccakP1600times4_StaticInitialize
+#define KeccakF1600times4_FastLoop_Absorb SDITH_OQS_NS(KeccakF1600times4_FastLoop_Absorb)
+#define KeccakP1600_AddByte SDITH_OQS_NS(KeccakP1600_AddByte)
+#define KeccakP1600times4_12rounds_FastLoop_Absorb SDITH_OQS_NS(KeccakP1600times4_12rounds_FastLoop_Absorb)
+#define KeccakP1600times4_KravatteCompress SDITH_OQS_NS(KeccakP1600times4_KravatteCompress)
+#define KeccakP1600times4_KravatteExpand SDITH_OQS_NS(KeccakP1600times4_KravatteExpand)
+#define aes128_ctrle_encrypt_nblocks_avx2 SDITH_OQS_NS(aes128_ctrle_encrypt_nblocks_avx2)
+#define aes128_ctrle_get_bytes_avx2 SDITH_OQS_NS(aes128_ctrle_get_bytes_avx2)
+#define aes128_ctrle_init_key_iv_avx2 SDITH_OQS_NS(aes128_ctrle_init_key_iv_avx2)
+#define aes128_ctrle_init_key_ivzero_avx2 SDITH_OQS_NS(aes128_ctrle_init_key_ivzero_avx2)
+#define aes128_ctrle_oneshot_encrypt_2blocks_avx2 SDITH_OQS_NS(aes128_ctrle_oneshot_encrypt_2blocks_avx2)
+#define aes128_ctrle_seek_avx2 SDITH_OQS_NS(aes128_ctrle_seek_avx2)
+#define aes128_ctrle_set_key_avx2 SDITH_OQS_NS(aes128_ctrle_set_key_avx2)
+#define aes128_encrypt_1block_avx2 SDITH_OQS_NS(aes128_encrypt_1block_avx2)
+#define aes128_encrypt_2blocks_avx2 SDITH_OQS_NS(aes128_encrypt_2blocks_avx2)
+#define aes128_encrypt_4blocks_avx2 SDITH_OQS_NS(aes128_encrypt_4blocks_avx2)
+#define rijndael256_ctr_encrypt_2blocks_avx SDITH_OQS_NS(rijndael256_ctr_encrypt_2blocks_avx)
+#define rijndael256_ctrle_encrypt_nblocks_avx2 SDITH_OQS_NS(rijndael256_ctrle_encrypt_nblocks_avx2)
+#define rijndael256_ctrle_get_bytes_avx2 SDITH_OQS_NS(rijndael256_ctrle_get_bytes_avx2)
+#define rijndael256_ctrle_init_key_iv_avx2 SDITH_OQS_NS(rijndael256_ctrle_init_key_iv_avx2)
+#define rijndael256_ctrle_init_key_ivzero_avx2 SDITH_OQS_NS(rijndael256_ctrle_init_key_ivzero_avx2)
+#define rijndael256_ctrle_oneshot_encrypt_2blocks_avx2 SDITH_OQS_NS(rijndael256_ctrle_oneshot_encrypt_2blocks_avx2)
+#define rijndael256_ctrle_seek_avx2 SDITH_OQS_NS(rijndael256_ctrle_seek_avx2)
+#define rijndael256_ctrle_set_key_avx2 SDITH_OQS_NS(rijndael256_ctrle_set_key_avx2)
+#define rijndael256_ecb_encrypt_1block_avx SDITH_OQS_NS(rijndael256_ecb_encrypt_1block_avx)
+#define rijndael256_ecb_encrypt_2blocks_avx SDITH_OQS_NS(rijndael256_ecb_encrypt_2blocks_avx)
+#define rijndael256_ecb_encrypt_4blocks_avx SDITH_OQS_NS(rijndael256_ecb_encrypt_4blocks_avx)
+#define rijndael256_key_expansion SDITH_OQS_NS(rijndael256_key_expansion)
+#define rijndael256_key_schedule_avx SDITH_OQS_NS(rijndael256_key_schedule_avx)
+#endif
 #else
 /* global symbols of the optimized build (Optimized_Implementation) */
 #define CAT1_FAST_PARAMETERS SDITH_OQS_NS(CAT1_FAST_PARAMETERS)
