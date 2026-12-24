@@ -84,7 +84,8 @@ pip install -r scripts/copy_from_upstream/requirements.txt
 | Preset | CMake Flags | What Gets Built | Build Dir |
 |---|---|---|---|
 | `native` *(default)* | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=auto` (`-march=native`) | Best implementations supported by this machine | `build-native/` |
-| `ref` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=generic`, `OQS_REFERENCE_BUILD=ON` | Submitters' portable C reference implementations only | `build-ref/` |
+| `ref` (x86-64 Linux) | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=x86-64-v2`, `OQS_REFERENCE_BUILD=ON`, `OQS_ACCEL_SYMMETRIC=ON`, `OQS_USE_SSSE3_INSTRUCTIONS=OFF` | Submitters' reference implementations, with AES and SHA-3 accelerated | `build-ref/` |
+| `ref` (elsewhere) | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=generic`, `OQS_REFERENCE_BUILD=ON` | Submitters' portable C reference implementations only | `build-ref/` |
 | `portable` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=generic` | Portable optimized C only (no AVX2/AVX-512/NEON) | `build-portable/` |
 | `avx2` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=haswell` | x86-64 AVX2/BMI2/PCLMUL/POPCNT (no AES-NI/ADX with GCC, no GFNI/AVX-512) | `build-avx2/` |
 | `avx2-gfni` | `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=alderlake` | AVX2 + AES-NI + ADX + GFNI (enables UOV `gfni`) | `build-avx2-gfni/` |
@@ -95,7 +96,7 @@ pip install -r scripts/copy_from_upstream/requirements.txt
 > [!NOTE]
 > **`--opt avx2` caveat:** GCC's `-march=haswell` enables neither AES-NI nor ADX, so the SDitH and FAEST `avx2` implementations (AES-NI) and the SQIsign `broadwell` implementation (ADX) are not built by `--opt avx2`. Use `--opt avx2-gfni`, `--opt native` or `--opt dist` for them.
 >
-> **FAEST:** the reference implementation is portable C (constant-time software AES); the authors' optimized code is the C++23 AVX2 implementation (`avx2`, needs a C++23 compiler, e.g. GCC ≥ 13 / Clang ≥ 17). It is about two orders of magnitude faster, so benchmark FAEST with a build that includes it.
+> **FAEST:** the reference implementation is portable C. Its PRG and one-way function use AES-NI when the build targets it (`--opt ref` on x86-64 Linux does), through the code from the authors' own Round-3 package, and constant-time software AES otherwise. The authors' optimized code is the C++23 AVX2 implementation (`avx2`, needs a C++23 compiler, e.g. GCC ≥ 13 / Clang ≥ 17). It is much faster, and with software AES the gap is about two orders of magnitude.
 >
 > **FAEST on non-x86 (ARM64 / Apple Silicon):** the `avx2` implementation is x86-only, so ARM builds use the reference implementation. There, the integration turns on the submitters' own optional OpenSSL backend for AES (`HAVE_OPENSSL` in the reference `aes.c` and `owf.c`), so the PRG and the one-way function run on OpenSSL's hardware AES (ARMv8 Crypto Extensions) instead of constant-time software AES. This happens only when liboqs uses OpenSSL for AES (`OQS_USE_OPENSSL` + `OQS_USE_AES_OPENSSL`, the defaults) and not with `OQS_DLOPEN_OPENSSL`. Output is unchanged (KAT-verified), and x86 builds are unaffected. When reporting ARM numbers, describe the implementation as "FAEST reference + OpenSSL AES" and give the OpenSSL version.
 

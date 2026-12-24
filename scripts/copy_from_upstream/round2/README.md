@@ -26,6 +26,7 @@ These CMake options decide which implementation a build uses (see `CONFIGURE.md`
 
 - **`OQS_DIST_BUILD=ON`**: compiles every implementation for the target architecture and picks one at run time from the CPU features.
 - **`OQS_OPT_TARGET=<cpu>` with `OQS_DIST_BUILD=OFF`**: enables the implementations whose instruction-set requirements the target meets.
+- **`OQS_ACCEL_SYMMETRIC=ON`**: accelerates AES and SHA-3 without selecting AVX2 algorithm code. `scripts/build_round2.sh --opt ref` uses it on x86-64 Linux.
 - **`OQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic`**: portable code only. For families whose default is `ref`, this is how to test the reference implementation.
 
 `scripts/build_round2.sh --opt {ref,portable,avx2,avx2-gfni,avx512,neon,native,dist}` wraps these options. See [`GET_STARTED.md`](../../../GET_STARTED.md).
@@ -65,7 +66,7 @@ To change an integration:
 1. Clone the local upstream at its pinned commit.
 2. Apply the patch.
 3. Edit the files under `integration/liboqs/` (or `liboqs/META/` for SNOVA).
-4. Write the patch with `git add -A && git diff --cached HEAD -M > scripts/copy_from_upstream/patches/<patch>`.
+4. Write the patch with `git add -A && git diff --cached HEAD -M > scripts/copy_from_upstream/patches/<patch>`. For SDitH, add `-C --find-copies-harder`: the patch copies files within the package.
 5. Regenerate as above.
 
 ## How it was verified
@@ -95,4 +96,7 @@ To change an integration:
   - the MQOM spec's Table 19 comparison variant.
 - **ARM64 (`neon`).** Tested on an Apple M4 (macOS, `--opt native`) and in an arm64 Ubuntu 24.04 container on the same machine: all 141 instances pass `test_sig`, and on the M4 all 141 match all 100 KAT records (`kat_sig --all` against `kats.json`), including the MAYO, SNOVA and UOV `neon` implementations.
 - **FAEST on non-x86.** The `avx2` implementation is x86-only, so ARM builds use `ref`. There, `faest_oqs_config.h` enables the package's own optional OpenSSL AES backend (`HAVE_OPENSSL` in `aes.c` and `owf.c`) when liboqs uses OpenSSL for AES and does not dlopen it. All 100 KATs match for all 12 instances; x86 builds are unchanged.
+- **FAEST `ref` and AES-NI.** When the compiler targets AES-NI (`__AES__`), the PRG (`aes.c`) and the one-way function (`owf.c`) of the reference code use `faest_oqs_aesni.h`: the AES-NI versions from the authors' Round 3 package. As there, the EM-192 and EM-256 one-way functions stay in software. The Round 2 reference code only has software AES and an OpenSSL backend that creates a cipher context for every PRG call.
+- **QR-UOV and AES-192.** liboqs has no AES-192, so `qruov_oqs_evp.c` brings its own: AES-NI when the compiler targets it, bitsliced C otherwise. AES-128 and AES-256 come from liboqs.
+- **SDitH `ref` with `OQS_ACCEL_SYMMETRIC`.** The patch copies the package's AES-NI and AVX2 Keccak files from `Optimized_Implementation` into the reference tree, unchanged except for an `#if` around them, and makes the `_ref` block-cipher functions forward to them. Nothing in `src/` changes. Without the option the files compile to nothing.
 - **Untested here.** The AVX-512 implementations (MQOM and QR-UOV `avx512`) only compile on the development machine. They still need a KAT run on hardware that supports them.
