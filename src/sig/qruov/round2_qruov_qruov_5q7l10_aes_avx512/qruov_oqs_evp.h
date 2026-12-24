@@ -8,7 +8,8 @@
 //    semantics: 128-bit big-endian counter, unused key-stream bytes of the last
 //    block are kept for the next EVP_EncryptUpdate() call, re-initialising the IV
 //    restarts the stream.  AES-128/256 use liboqs' AES (OQS_AES*_ECB_*), AES-192
-//    (not provided by liboqs) uses the same bitsliced constant-time core.
+//    (not provided by liboqs) uses AES-NI when the compiler targets it (__AES__), and
+//    otherwise the bitsliced constant-time core that liboqs has for AES-128/256.
 //  * SHAKE128/256 (EVP_shake128/EVP_shake256) on top of liboqs' incremental SHAKE,
 //    including EVP_DigestSqueeze()-style sequential squeezing, which is what the
 //    package's MGF obtains through OpenSSL internals.
@@ -40,7 +41,7 @@ typedef struct {
 typedef struct {
 	unsigned int key_len;
 	void *schedule;          /* liboqs AES-128/256 key schedule */
-	uint64_t sk192[8 * 13];  /* expanded bitsliced AES-192 key schedule */
+	uint64_t sk192[8 * 13];  /* AES-192 key schedule: 13 AES-NI round keys, or expanded bitsliced */
 	uint8_t key[32];
 	uint8_t ctr[16];         /* next counter block */
 	uint8_t ks[16];          /* key stream of the current block */

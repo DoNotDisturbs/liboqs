@@ -9,10 +9,92 @@
 
 #include "qruov_oqs_evp.h"
 
+/* Use the AES-NI instructions for AES-192 when the compiler targets a CPU that has them. */
+#if defined(__AES__) && (defined(__x86_64__) || defined(__i386__))
+#define QRUOV_OQS_AES192_NI
+#endif
+
 #if QRUOV_security_strength_category == 3
 /* ---------------------------------------------------------------------------
  * AES-192 (liboqs only provides AES-128 and AES-256)
  * ------------------------------------------------------------------------- */
+#if defined(QRUOV_OQS_AES192_NI)
+/* AES-192 with the AES-NI instructions, in the style of liboqs
+ * src/common/aes/aes{128,256}_ni.c (4 interleaved blocks), so that the category 3
+ * parameter sets get the same kind of AES as categories 1 and 5. */
+#include <emmintrin.h>
+#include <wmmintrin.h>
+
+/* Six more key-schedule words (FIPS 197, Nk = 6); a holds words 0-3, b words 4-5. */
+#define AES192_KEYROUND(i, rcon) do { \
+		t = _mm_shuffle_epi32(_mm_aeskeygenassist_si128(b, rcon), 0x55); \
+		a = _mm_xor_si128(a, _mm_slli_si128(a, 4)); \
+		a = _mm_xor_si128(a, _mm_slli_si128(a, 8)); \
+		a = _mm_xor_si128(a, t); \
+		b = _mm_xor_si128(b, _mm_slli_si128(b, 4)); \
+		b = _mm_xor_si128(b, _mm_shuffle_epi32(a, 0xff)); \
+		_mm_storeu_si128((__m128i *)(w + 24 * (i)), a); \
+		_mm_storel_epi64((__m128i *)(w + 24 * (i) + 16), b); \
+	} while (0)
+
+/* The 13 round keys (208 bytes, plus 8 bytes of overrun) go to the start of sk_exp. */
+static void qruov_oqs_aes192_keysched(uint64_t sk_exp[8 * 13], const uint8_t key[24]) {
+	unsigned char *w = (unsigned char *)sk_exp;
+	__m128i a = _mm_loadu_si128((const __m128i *)key);
+	__m128i b = _mm_loadl_epi64((const __m128i *)(key + 16));
+	__m128i t;
+
+	_mm_storeu_si128((__m128i *)w, a);
+	_mm_storel_epi64((__m128i *)(w + 16), b);
+	AES192_KEYROUND(1, 0x01);
+	AES192_KEYROUND(2, 0x02);
+	AES192_KEYROUND(3, 0x04);
+	AES192_KEYROUND(4, 0x08);
+	AES192_KEYROUND(5, 0x10);
+	AES192_KEYROUND(6, 0x20);
+	AES192_KEYROUND(7, 0x40);
+	AES192_KEYROUND(8, 0x80);
+}
+
+static void qruov_oqs_aes192_ecb(unsigned char *out, const unsigned char *in, size_t nblocks, const uint64_t sk_exp[8 * 13]) {
+	__m128i rk[13];
+	int i;
+
+	for (i = 0; i < 13; i++) {
+		rk[i] = _mm_loadu_si128((const __m128i *)sk_exp + i);
+	}
+	while (nblocks >= 4) {
+		__m128i b0 = _mm_xor_si128(_mm_loadu_si128((const __m128i *)in + 0), rk[0]);
+		__m128i b1 = _mm_xor_si128(_mm_loadu_si128((const __m128i *)in + 1), rk[0]);
+		__m128i b2 = _mm_xor_si128(_mm_loadu_si128((const __m128i *)in + 2), rk[0]);
+		__m128i b3 = _mm_xor_si128(_mm_loadu_si128((const __m128i *)in + 3), rk[0]);
+		for (i = 1; i < 12; i++) {
+			b0 = _mm_aesenc_si128(b0, rk[i]);
+			b1 = _mm_aesenc_si128(b1, rk[i]);
+			b2 = _mm_aesenc_si128(b2, rk[i]);
+			b3 = _mm_aesenc_si128(b3, rk[i]);
+		}
+		_mm_storeu_si128((__m128i *)out + 0, _mm_aesenclast_si128(b0, rk[12]));
+		_mm_storeu_si128((__m128i *)out + 1, _mm_aesenclast_si128(b1, rk[12]));
+		_mm_storeu_si128((__m128i *)out + 2, _mm_aesenclast_si128(b2, rk[12]));
+		_mm_storeu_si128((__m128i *)out + 3, _mm_aesenclast_si128(b3, rk[12]));
+		nblocks -= 4;
+		in += 64;
+		out += 64;
+	}
+	while (nblocks > 0) {
+		__m128i b0 = _mm_xor_si128(_mm_loadu_si128((const __m128i *)in), rk[0]);
+		for (i = 1; i < 12; i++) {
+			b0 = _mm_aesenc_si128(b0, rk[i]);
+		}
+		_mm_storeu_si128((__m128i *)out, _mm_aesenclast_si128(b0, rk[12]));
+		nblocks--;
+		in += 16;
+		out += 16;
+	}
+	OQS_MEM_cleanse(rk, sizeof(rk));
+}
+#else
 // SPDX-License-Identifier: MIT
 /* AES-192 for the liboqs QR-UOV integration: the generic bitsliced (ct64) AES core of
  * liboqs src/common/aes/aes_c.c (adapted for OQS from PQClean), which liboqs only
@@ -543,6 +625,11 @@ static void qruov_oqs_aes192_keysched(uint64_t sk_exp[8 * 13], const uint8_t key
 	br_aes_ct64_skey_expand(sk_exp, skey, 12);
 	OQS_MEM_cleanse(skey, sizeof(skey));
 }
+
+static void qruov_oqs_aes192_ecb(unsigned char *out, const unsigned char *in, size_t nblocks, const uint64_t sk_exp[8 * 13]) {
+	aes_ecb(out, in, nblocks, sk_exp, 12);
+}
+#endif /* QRUOV_OQS_AES192_NI */
 #endif
 
 /* ---------------------------------------------------------------------------
@@ -571,7 +658,7 @@ static void qruov_oqs_ecb(const qruov_oqs_cipher_ctx *ctx, const uint8_t *in, si
 		break;
 #if QRUOV_security_strength_category == 3
 	case 24:
-		aes_ecb(out, in, nblocks, ctx->sk192, 12);
+		qruov_oqs_aes192_ecb(out, in, nblocks, ctx->sk192);
 		break;
 #endif
 	default:
