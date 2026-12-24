@@ -24,6 +24,7 @@ The following options can be passed to CMake before the build file generation pr
 - [OQS_EMBEDDED_BUILD](#OQS_EMBEDDED_BUILD)
 - [OQS_MEMOPT_BUILD](#OQS_MEMOPT_BUILD)
 - [OQS_REFERENCE_BUILD](#OQS_REFERENCE_BUILD)
+- [OQS_ACCEL_SYMMETRIC](#OQS_ACCEL_SYMMETRIC)
 - [OQS_LIBJADE_BUILD](#OQS_LIBJADE_BUILD)
 - [OQS_ENABLE_LIBJADE_KEM_ALG/OQS_ENABLE_LIBJADE_SIG_ALG](#OQS_ENABLE_LIBJADE_KEM_ALG/OQS_ENABLE_LIBJADE_SIG_ALG)
 - [OQS_BUILD_FUZZ_TESTS](#OQS_BUILD_FUZZ_TESTS)
@@ -277,9 +278,23 @@ Upstream projects can provide memory-optimized implementations by adding a separ
 
 Can be `ON` or `OFF`. When `ON`, selects the submitters' *reference* implementations of algorithms where the submission package provides one that differs from the portable implementation liboqs uses by default (for example the `ref` builds of MAYO, SNOVA and QR-UOV, whose liboqs default is the portable optimized `opt` code). Reference implementations take precedence over every other implementation of the same algorithm, including memory-optimized and CPU-specific ones. For algorithms whose default implementation already is the reference implementation, this option has no effect.
 
-To obtain a build that only contains portable reference code, combine it with `-DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic`.
+To obtain a build that only contains portable reference code, combine it with `-DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic`. To keep the reference algorithm code but accelerate AES and SHA-3, see [OQS_ACCEL_SYMMETRIC](#OQS_ACCEL_SYMMETRIC).
 
 Upstream projects can provide reference implementations by adding a separate implementation entry in their META.yml file with `reference_implementation: true`.
+
+**Default**: `OFF`.
+
+## OQS_ACCEL_SYMMETRIC
+
+Can be `ON` or `OFF`. When `ON`, AES and SHA-3 use CPU instructions even though the algorithms themselves are built without AVX2. It is meant for comparing reference with optimized implementations: with fast AES and SHA-3 in both, the difference comes from the algorithms' own code. It
+
+- compiles everything with `-maes -msse4.1`, so liboqs' AES and the AES that schemes bundle use AES-NI where they support it;
+- enables liboqs' AVX2 Keccak without enabling AVX2 algorithm implementations;
+- makes the SDitH reference implementation use its package's own AES-NI and AVX2 Keccak code. Its PRNG logic, field arithmetic, GGM tree and protocol code remain the reference code.
+
+SHA-2 is not affected: by default it comes from OpenSSL, which is already accelerated.
+
+It requires x86-64 Linux and `OQS_DIST_BUILD=OFF`, and the resulting library needs a CPU with AES-NI and AVX2. `scripts/build_round2.sh --opt ref` turns it on, with `OQS_OPT_TARGET=x86-64-v2` and `OQS_USE_SSSE3_INSTRUCTIONS=OFF` (otherwise UOV's `ssse3` implementation is selected). With any `OQS_OPT_TARGET` that has AVX2 it adds nothing.
 
 **Default**: `OFF`.
 

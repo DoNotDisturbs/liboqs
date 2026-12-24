@@ -29,6 +29,7 @@ option(OQS_STRICT_WARNINGS "Enable all compiler warnings." OFF)
 option(OQS_EMBEDDED_BUILD "Compile liboqs for an Embedded environment without a full standard library." OFF)
 option(OQS_MEMOPT_BUILD "Build with memory-optimized implementations where available." OFF)
 option(OQS_REFERENCE_BUILD "Build with the submitters' reference implementations where available." OFF)
+option(OQS_ACCEL_SYMMETRIC "Accelerate AES and SHA-3 (AES-NI, AVX2) without enabling AVX2 algorithm implementations. x86-64 Linux only." OFF)
 option(OQS_USE_CUPQC "Utilize cuPQC as the backend for supported PQC algorithms." OFF)
 option(OQS_USE_ICICLE "Utilize ICICLE as the backend for supported PQC algorithms." OFF)
 # --- Test Configuration ---

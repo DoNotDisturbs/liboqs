@@ -89,6 +89,14 @@ if(CMAKE_C_COMPILER_ID MATCHES "Clang|GNU")
             set(OQS_OPT_FLAG "-march=${OQS_OPT_TARGET}")
         endif()
     endif()
+    if(OQS_ACCEL_SYMMETRIC)
+        if(NOT ARCH_X86_64 OR NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR OQS_DIST_BUILD OR CMAKE_CROSSCOMPILING)
+            message(FATAL_ERROR "OQS_ACCEL_SYMMETRIC needs a native x86-64 Linux build with OQS_DIST_BUILD=OFF.")
+        endif()
+        # AES-NI for all code (Rijndael-256 also needs SSE4.1 blends); the AVX2 Keccak is
+        # compiled with its own flags.
+        list(APPEND OQS_OPT_FLAG "-maes" "-msse4.1")
+    endif()
     add_compile_options(${OQS_OPT_FLAG})
 
     # If this is not a dist build we also need to set the OQS_USE_[EXTENSION] flags
