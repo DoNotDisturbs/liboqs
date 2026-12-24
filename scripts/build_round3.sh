@@ -44,10 +44,15 @@ Usage: $(basename "$0") [options] [-- <extra cmake args>]
 Builds the whole of liboqs with a chosen optimization level.
 
 Optimization levels (-o/--opt):
-  ref      Submitters' reference implementations, portable C only.
-           OQS_DIST_BUILD=OFF, OQS_OPT_TARGET=generic, OQS_REFERENCE_BUILD=ON
-           (selects e.g. the QR-UOV/SNOVA "ref" code instead of their portable
-           "opt" code; no AVX2/AVX-512/NEON code anywhere).
+  ref      Submitters' reference implementations: no AVX2/AVX-512/GFNI/NEON
+           algorithm code. OQS_DIST_BUILD=OFF, OQS_REFERENCE_BUILD=ON (selects
+           e.g. the QR-UOV/SNOVA "ref" code instead of their portable optimized
+           code).
+           x86-64 Linux: AES and SHA-3 are still accelerated, as in "native", so
+           that the two differ only in the algorithms' own code:
+           OQS_ACCEL_SYMMETRIC=ON, OQS_OPT_TARGET=x86-64-v2. For software AES
+           and SHA-3 as well, add --opt-target generic.
+           Elsewhere, and when cross-compiling: OQS_OPT_TARGET=generic.
   portable Portable C only, but with liboqs' default (optimized C)
            implementations. OQS_DIST_BUILD=OFF, OQS_OPT_TARGET=generic.
   avx2     x86-64 AVX2 build. OQS_DIST_BUILD=OFF, OQS_OPT_TARGET=haswell
@@ -176,9 +181,15 @@ fi
 
 cmake_args=()   # arguments for the configure step
 REFERENCE_BUILD=OFF
+ACCEL_SYMMETRIC=OFF
 case "${OPT}" in
     ref)
-        DIST_BUILD=OFF; OPT_TARGET=generic; REFERENCE_BUILD=ON ;;
+        DIST_BUILD=OFF; OPT_TARGET=generic; REFERENCE_BUILD=ON
+        if [[ "$(uname -s)" == "Linux" && "${HOST_ARCH}" =~ ^(x86_64|amd64)$ \
+              && -z "${OPT_TARGET_OVERRIDE}" \
+              && "${EXTRA_CMAKE_ARGS[*]:-}" != *CMAKE_TOOLCHAIN_FILE* ]]; then
+            ACCEL_SYMMETRIC=ON; OPT_TARGET=x86-64-v2
+        fi ;;
     portable)
         DIST_BUILD=OFF; OPT_TARGET=generic ;;
     avx2|avx2-gfni|avx512)
@@ -206,10 +217,20 @@ if [[ -n "${OPT_TARGET_OVERRIDE}" ]]; then
     OPT_TARGET="${OPT_TARGET_OVERRIDE}"
 fi
 
+# These values persist in CMakeCache.txt, so they are set (or removed) every time.
+cmake_args+=("-DOQS_ACCEL_SYMMETRIC=${ACCEL_SYMMETRIC}")
+if [[ "${ACCEL_SYMMETRIC}" == ON ]]; then
+    # x86-64-v2 has SSSE3, which would select UOV's "ssse3" implementation.
+    cmake_args+=("-DOQS_USE_SSSE3_INSTRUCTIONS=OFF")
+else
+    cmake_args+=("-UOQS_USE_SSSE3_INSTRUCTIONS")
+fi
+
 # Warn if the host can't execute the code we are about to build (tests would
 # die with SIGILL, which is confusing).
 required_cpu_flags=""
 case "${OPT}" in
+    ref) [[ "${ACCEL_SYMMETRIC}" == OFF ]] || required_cpu_flags="aes avx2" ;;
     avx2) required_cpu_flags="avx2 bmi2 aes adx" ;;
     avx2-gfni) required_cpu_flags="avx2 bmi2 aes adx gfni" ;;
     avx512) required_cpu_flags="avx512f avx512bw avx512dq avx512vl avx512vbmi avx512_vpopcntdq gfni vaes" ;;
@@ -323,7 +344,7 @@ run() {
 # --------------------------------------------------------------------------
 # Configure + build
 # --------------------------------------------------------------------------
-info "Optimization level : ${OPT}  (OQS_DIST_BUILD=${DIST_BUILD}, OQS_OPT_TARGET=${OPT_TARGET}, OQS_REFERENCE_BUILD=${REFERENCE_BUILD}, OQS_MEMOPT_BUILD=$([[ "${MEMOPT}" -eq 1 ]] && echo ON || echo OFF))"
+info "Optimization level : ${OPT}  (OQS_DIST_BUILD=${DIST_BUILD}, OQS_OPT_TARGET=${OPT_TARGET}, OQS_REFERENCE_BUILD=${REFERENCE_BUILD}, OQS_ACCEL_SYMMETRIC=${ACCEL_SYMMETRIC}, OQS_MEMOPT_BUILD=$([[ "${MEMOPT}" -eq 1 ]] && echo ON || echo OFF))"
 info "Round-3 families   : ${SELECTED_FAMILIES}"
 info "Build directory    : ${BUILD_DIR}"
 info "Build type         : ${BUILD_TYPE}"
