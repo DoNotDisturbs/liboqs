@@ -3,7 +3,7 @@
 This fork is pinned strictly to the official **liboqs `0.16.0`** release (`5a1a854b`) with **only** the 8 NIST Additional Signatures Round-3 families layered on top (**109 Round-3 parameter sets**, **290 signature algorithms total**).
 
 - **Official upstream Round-3 updates:** MAYO, MQOM v3, SNOVA, UOV
-- **Custom Round-3 integrations (`src/round3bin/`):** FAEST, QR-UOV, SDitH, SQIsign (plus extra AVX2/GFNI/AVX-512/SSSE3 implementations)
+- **Custom Round-3 integrations (`src/round3bin/`):** FAEST (incl. the C++23 AVX2 implementation), QR-UOV, SDitH, SQIsign (plus extra AVX2/GFNI/AVX-512/SSSE3 implementations)
 - **More details:** [README.md](README.md) · [scripts/copy_from_upstream/round3/README.md](scripts/copy_from_upstream/round3/README.md) · [docs/round3_spec_size_comparison.md](docs/round3_spec_size_comparison.md)
 
 ---
@@ -94,9 +94,9 @@ pip install -r scripts/copy_from_upstream/requirements.txt
 | `dist` | `OQS_DIST_BUILD=ON`, `OQS_OPT_TARGET=auto` | All arch implementations compiled with runtime CPU dispatch | `build-dist/` |
 
 > [!NOTE]
-> **FAEST benchmarking caveat:** On recent GCC versions, `-march=haswell` (`--opt avx2`) does not enable AES-NI, causing FAEST to fall back to portable constant-time AES (~20–30× slower). Use `--opt native` or `--opt dist` for representative FAEST numbers.
+> **FAEST:** the reference implementation is plain C. AES and Rijndael use the authors' AES-NI code when the build targets it (`--opt ref` on x86-64 Linux does), and constant-time software AES otherwise. The authors' optimized code is the C++23 AVX2 implementation (`avx2`, needs a C++23 compiler, e.g. GCC ≥ 13 / Clang ≥ 17). GCC's `-march=haswell` (`--opt avx2`) does not enable AES-NI, so that build has neither. Use `--opt native` or `--opt dist` for representative FAEST numbers.
 >
-> **FAEST on non-x86 (ARM64 / Apple Silicon):** FAEST's Round-3 submission only ships x86 AES-NI/AVX2 code. On other architectures the integration turns on the submitters' own optional OpenSSL backend for FAEST's PRG AES (`HAVE_OPENSSL` in `aes.c`), so it runs on OpenSSL's hardware AES (ARMv8 Crypto Extensions) instead of constant-time software AES. This happens only when liboqs uses OpenSSL for AES (`OQS_USE_OPENSSL` + `OQS_USE_AES_OPENSSL`, the defaults) and not with `OQS_DLOPEN_OPENSSL`. Output is unchanged (all 100 NIST KATs match for all 12 variants), and x86 builds are unaffected. On an M4 this takes FAEST-128s signing from about 3 s to about 41 ms. When reporting ARM numbers, describe the implementation as "FAEST reference + OpenSSL AES" and give the OpenSSL version.
+> **FAEST on non-x86 (ARM64 / Apple Silicon):** the optimized code in FAEST's Round-3 submission is x86-only. On other architectures the integration turns on the submitters' own optional OpenSSL backend for FAEST's PRG AES (`HAVE_OPENSSL` in `aes.c`), so it runs on OpenSSL's hardware AES (ARMv8 Crypto Extensions) instead of constant-time software AES. This happens only when liboqs uses OpenSSL for AES (`OQS_USE_OPENSSL` + `OQS_USE_AES_OPENSSL`, the defaults) and not with `OQS_DLOPEN_OPENSSL`. Output is unchanged (all 100 NIST KATs match for all 12 variants), and x86 builds are unaffected. On an M4 this takes FAEST-128s signing from about 3 s to about 41 ms. When reporting ARM numbers, describe the implementation as "FAEST reference + OpenSSL AES" and give the OpenSSL version.
 
 ### Useful Build Options
 

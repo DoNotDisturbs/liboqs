@@ -6,7 +6,7 @@ This directory holds the tooling that integrates the Round 3 submission packages
 
 | Family | Source | Parameter sets | Implementations (liboqs name) |
 |---|---|---|---|
-| FAEST | `src/round3bin/faest_round3` | 12 | `ref`, which also dispatches at run time to the authors' AES-NI/AVX2 code |
+| FAEST | `src/round3bin/faest_round3` | 12 | `ref` (default), `avx2` (the authors' C++23 AVX2/AES-NI implementation, `Additional_Implementations/avx2` of the package) |
 | MAYO | upstream MAYO-C (KAT-identical to round3bin) | 4 | `opt` (default), `avx2`, `gfni` (AVX-512+GFNI), `neon` |
 | MQOM | upstream mqom-v3 (KAT-identical to round3bin) | 18 | `default`, `memopt`, `avx2`, `avx512`, `neon` |
 | QR-UOV | `src/round3bin/qruov_v3` | 30 (15 × AES/SHAKE) | `opt` (default), `ref`, `avx2` |
@@ -35,6 +35,7 @@ These CMake options decide which implementation a build uses (see `CONFIGURE.md`
   - `round3-{faest,qruov,sdith,sqisign,snova}-liboqs.patch`
   - `pqmayo-round3-gfni.patch`, `pqov-round3-extra-impls.patch`, `mqom-round3-avx512.patch`
 - **Generator run.** `copy_from_upstream_round3.sh` recreates the local repositories and runs `copy_from_upstream.py`. Git fetches `https://round3bin.local/` from the local repositories, through `GIT_CONFIG_*` set only for that run.
+- **C++ sources.** `copy_from_upstream.py` accepts `.cpp` sources for the FAEST AVX2 implementation. `CMakeLists.txt` enables the CXX language only when such an implementation is ON. It requires a compiler that accepts `-std=c++23`; without one it prints a warning and turns those implementations OFF. The library still links as C, and the C++ code needs no libstdc++.
 - **Docs.** `sync_round3_docs.py` creates or extends `docs/algorithms/sig/<family>.yml`. The generator's `update_upstream_alg_docs.py` only updates documentation files and implementation entries that already exist.
 
 ## Regenerating
@@ -69,6 +70,8 @@ Every parameter set also ran its KAT under AddressSanitizer and UndefinedBehavio
 
 ## Notes for benchmarking
 
-- **FAEST and AES-NI.** FAEST picks its AES-NI/AVX2 code through `OQS_CPU_has_extension`. In a non-dist build, that reports only the extensions the compiler targets. Recent GCC versions do not include AES in `-march=haswell`, so `OQS_OPT_TARGET=haswell` builds run FAEST's portable constant-time AES, which is about 20 to 30 times slower. That is the same reason liboqs' own AES falls back to OpenSSL on that target. Use `OQS_DIST_BUILD=ON` (run-time detection) or `OQS_OPT_TARGET=native` for representative FAEST numbers.
+- **FAEST `ref`.** Only AES and Rijndael are accelerated, with the authors' AES-NI code, and only when the build targets AES-NI (`--opt ref` on x86-64 Linux does). The FAEST-EM-192 and FAEST-EM-256 one-way functions use the authors' AES-NI Rijndael code from faest-ref v3.0.3 (`faest_oqs_em_aesni.h`), because the submitted package has only a software version there. Everything else is plain C: the authors' field code uses GCC generic vector types, which are optimized code on a target with vector registers and which GCC compiles badly without AVX2. On x86 the integration turns them off (`FAEST_OQS_PLAIN_C` in `faest_oqs_config.h`), so `ref` runs the authors' own plain C versions. The SSE2 and AVX2 helpers in `utils.c` are off as well. The output does not change.
+- **FAEST `avx2`** requires AVX2, AES-NI, PCLMULQDQ and BMI1/2. Recent GCC versions do not include AES in `-march=haswell`, so `OQS_OPT_TARGET=haswell` builds leave it out and run `ref` with constant-time software AES. Use `OQS_DIST_BUILD=ON` or `OQS_OPT_TARGET=native` for representative FAEST numbers.
+- **QR-UOV `avx2`** uses the AVX-VNNI instructions when the target has them, through the `simd.h` of the submitted Round-3 package.
 - **SDitH `ref` with `OQS_ACCEL_SYMMETRIC`.** The patch copies the package's AES-NI and AVX2 Keccak files from `Optimized_Implementation` into the reference tree, unchanged except for an `#if` around them, and makes the `_ref` block-cipher functions forward to them. Nothing in `src/` changes. Without the option the files compile to nothing.
 - **Untested here.** The AVX-512 implementations (MAYO `gfni`, MQOM `avx512`) and the ARM implementations (`neon`, SQIsign `arm64`) only compile on the development machine. They still need a KAT run on hardware that supports them.

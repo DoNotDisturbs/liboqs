@@ -36,16 +36,58 @@ extern int faest_128s_oqs_keypair(uint8_t *pk, uint8_t *sk);
 extern int faest_128s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
 extern int faest_128s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
 
+#if defined(OQS_ENABLE_SIG_faest_128s_avx2)
+extern int faest_avx2_128s_oqs_keypair(uint8_t *pk, uint8_t *sk);
+extern int faest_avx2_128s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
+extern int faest_avx2_128s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
+#endif
+
 OQS_API OQS_STATUS OQS_SIG_faest_128s_keypair(uint8_t *public_key, uint8_t *secret_key) {
+#if defined(OQS_ENABLE_SIG_faest_128s_avx2)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_AES) && OQS_CPU_has_extension(OQS_CPU_EXT_PCLMULQDQ) && OQS_CPU_has_extension(OQS_CPU_EXT_BMI1) && OQS_CPU_has_extension(OQS_CPU_EXT_BMI2)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) faest_avx2_128s_oqs_keypair(public_key, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) faest_128s_oqs_keypair(public_key, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#else
 	return (OQS_STATUS) faest_128s_oqs_keypair(public_key, secret_key);
+#endif
 }
 
 OQS_API OQS_STATUS OQS_SIG_faest_128s_sign(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key) {
+#if defined(OQS_ENABLE_SIG_faest_128s_avx2)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_AES) && OQS_CPU_has_extension(OQS_CPU_EXT_PCLMULQDQ) && OQS_CPU_has_extension(OQS_CPU_EXT_BMI1) && OQS_CPU_has_extension(OQS_CPU_EXT_BMI2)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) faest_avx2_128s_oqs_signature(signature, signature_len, message, message_len, secret_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) faest_128s_oqs_signature(signature, signature_len, message, message_len, secret_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#else
 	return (OQS_STATUS) faest_128s_oqs_signature(signature, signature_len, message, message_len, secret_key);
+#endif
 }
 
 OQS_API OQS_STATUS OQS_SIG_faest_128s_verify(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key) {
+#if defined(OQS_ENABLE_SIG_faest_128s_avx2)
+#if defined(OQS_DIST_BUILD)
+	if (OQS_CPU_has_extension(OQS_CPU_EXT_AVX2) && OQS_CPU_has_extension(OQS_CPU_EXT_AES) && OQS_CPU_has_extension(OQS_CPU_EXT_PCLMULQDQ) && OQS_CPU_has_extension(OQS_CPU_EXT_BMI1) && OQS_CPU_has_extension(OQS_CPU_EXT_BMI2)) {
+#endif /* OQS_DIST_BUILD */
+		return (OQS_STATUS) faest_avx2_128s_oqs_verify(signature, signature_len, message, message_len, public_key);
+#if defined(OQS_DIST_BUILD)
+	} else {
+		return (OQS_STATUS) faest_128s_oqs_verify(signature, signature_len, message, message_len, public_key);
+	}
+#endif /* OQS_DIST_BUILD */
+#else
 	return (OQS_STATUS) faest_128s_oqs_verify(signature, signature_len, message, message_len, public_key);
+#endif
 }
 
 OQS_API OQS_STATUS OQS_SIG_faest_128s_sign_with_ctx_str(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx_str, size_t ctx_str_len, const uint8_t *secret_key) {

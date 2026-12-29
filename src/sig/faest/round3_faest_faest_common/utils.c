@@ -8,6 +8,12 @@
 
 #include "utils.h"
 
+#if defined(FAEST_OQS_PLAIN_C)
+/* liboqs: plain C helpers, see faest_oqs_config.h */
+#undef HAVE_AVX2
+#undef HAVE_SSE2
+#endif
+
 #if defined(HAVE_AVX2) || defined(HAVE_SSE2)
 #include "cpu.h"
 #endif

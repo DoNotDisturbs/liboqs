@@ -544,17 +544,29 @@
 
 #cmakedefine OQS_ENABLE_SIG_FAEST 1
 #cmakedefine OQS_ENABLE_SIG_faest_128s 1
+#cmakedefine OQS_ENABLE_SIG_faest_128s_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_128f 1
+#cmakedefine OQS_ENABLE_SIG_faest_128f_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_192s 1
+#cmakedefine OQS_ENABLE_SIG_faest_192s_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_192f 1
+#cmakedefine OQS_ENABLE_SIG_faest_192f_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_256s 1
+#cmakedefine OQS_ENABLE_SIG_faest_256s_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_256f 1
+#cmakedefine OQS_ENABLE_SIG_faest_256f_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_em_128s 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_128s_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_em_128f 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_128f_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_em_192s 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_192s_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_em_192f 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_192f_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_em_256s 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_256s_avx2 1
 #cmakedefine OQS_ENABLE_SIG_faest_em_256f 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_256f_avx2 1
 
 #cmakedefine OQS_ENABLE_SIG_SDITH 1
 #cmakedefine OQS_ENABLE_SIG_sdith_cat1_short 1

@@ -3,9 +3,9 @@
 // liboqs integration of the FAEST Round-3 reference implementation.
 // This header is force-included (-include faest_oqs_config.h) into every FAEST
 // translation unit built inside liboqs. It
-//  1. re-enables the x86 SIMD code paths (AES-NI / SSE2 / AVX2, selected at run time
+//  1. re-enables the x86 AES code paths (AES-NI, SSE2 or AVX2 encoded, selected at run time
 //     through OQS_CPU_has_extension) that compat.h only auto-detects when *not*
-//     building with -DOQS, so liboqs uses exactly the code paths of the NIST package;
+//     building with -DOQS, so liboqs uses the AES code of the NIST package;
 //     on other architectures (e.g. ARM64), where those paths do not exist, it enables
 //     the package's own optional OpenSSL backend for the PRG's AES (HAVE_OPENSSL in
 //     aes.c/aes.h), so OpenSSL's hardware AES (e.g. ARMv8 Crypto Extensions) is used
@@ -36,6 +36,16 @@
 /* Non-x86: use the package's OpenSSL AES backend whenever liboqs itself uses
  * OpenSSL for AES. Not with OQS_DLOPEN_OPENSSL, where libcrypto is not linked. */
 #define HAVE_OPENSSL
+#endif
+
+/* x86: the `ref` implementation runs the package's plain C code, with only the AES
+ * accelerated (Keccak comes from liboqs). This leaves out the GCC vector types in fields.c and the SSE2/AVX2 versions of
+ * the XOR and matrix-transpose helpers in utils.c.
+ * They are the authors' optimizations of the algorithm itself, for which there is the
+ * `avx2` implementation. Without AVX2 the 32-byte vector types are also far slower than
+ * the plain C (FAEST-256f signing: 7 to 12 times with GCC 15). Output is identical (KAT-verified). */
+#if defined(__x86_64__) || defined(__i386__) || defined(_M_IX86) || defined(_M_AMD64)
+#define FAEST_OQS_PLAIN_C
 #endif
 
 /* namespacing (generated from the global symbols of the FAEST objects) */
@@ -77,6 +87,9 @@
 #define bf128_byte_combine_bits faest_oqs_bf128_byte_combine_bits
 #define bf128_byte_combine_sq faest_oqs_bf128_byte_combine_sq
 #define bf128_mul faest_oqs_bf128_mul
+#define bf128_mul_bit faest_oqs_bf128_mul_bit
+#define bf192_mul_bit faest_oqs_bf192_mul_bit
+#define bf256_mul_bit faest_oqs_bf256_mul_bit
 #define bf128_mul_64_inplace faest_oqs_bf128_mul_64_inplace
 #define bf128_mul_inplace faest_oqs_bf128_mul_inplace
 #define bf128_sq_bit faest_oqs_bf128_sq_bit

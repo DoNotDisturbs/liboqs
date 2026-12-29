@@ -520,7 +520,8 @@ def handle_common_deps(common_dep, family, dst_basedir):
                     subprocess.run(['cp', os.path.join(root, f), os.path.join(srcfolder, f)])
 
 
-    extensions = ['.c', '.s']
+    # .cpp: C++ sources of upstream implementations (e.g. FAEST's AVX2 implementation)
+    extensions = ['.c', '.s', '.cpp']
     ffs = []
     for subdir, dirs, files in os.walk(srcfolder):
         for x in files:
@@ -624,7 +625,8 @@ def handle_implementation(impl, family, scheme, dst_basedir):
                                'Makefile.Microsoft_nmake'))
     except FileNotFoundError:
         pass
-    extensions = ['.c', '.s']
+    # .cpp: C++ sources of upstream implementations (e.g. FAEST's AVX2 implementation)
+    extensions = ['.c', '.s', '.cpp']
     ffs = []
     for subdir, dirs, files in os.walk(srcfolder):
         for x in files:
@@ -665,7 +667,7 @@ def process_families(instructions, basedir, with_kat, with_generator, with_libja
                 if DEBUG > 3:
                     print("SRCs found: %s" % (srcs))
                 if (common_dep['sources']):
-                    expected_sources = list(filter(lambda x: x.lower().endswith(".c") or x.lower().endswith(".s"), common_dep['sources']))
+                    expected_sources = list(filter(lambda x: x.lower().endswith(".c") or x.lower().endswith(".s") or x.lower().endswith(".cpp"), common_dep['sources']))
                     assert (len(expected_sources) == len(srcs))
                     common_dep['sources_addl'] = srcs
         for scheme in family['schemes']:

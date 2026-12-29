@@ -24,7 +24,7 @@ oqs-support-tier: 3
 upstream-maintenance: Best effort
 upstream-statement-url: null
 primary-upstream:
-  source: https://round3bin.local/faest/commit/0f3f77a5ec99ab7a6a4e29fb872636e215c3a3ba
+  source: https://round3bin.local/faest/commit/5223946fc78f86ef68840eb6ad5be56810848250
     with copy_from_upstream patches
   spdx-license-identifier: MIT
 parameter-sets:
@@ -44,6 +44,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-128f
   oqs_alg: OQS_SIG_alg_faest_128f
   claimed-nist-level: 1
@@ -60,6 +76,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-192s
   oqs_alg: OQS_SIG_alg_faest_192s
   claimed-nist-level: 3
@@ -76,6 +108,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-192f
   oqs_alg: OQS_SIG_alg_faest_192f
   claimed-nist-level: 3
@@ -92,6 +140,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-256s
   oqs_alg: OQS_SIG_alg_faest_256s
   claimed-nist-level: 5
@@ -108,6 +172,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-256f
   oqs_alg: OQS_SIG_alg_faest_256f
   claimed-nist-level: 5
@@ -124,6 +204,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-EM-128s
   oqs_alg: OQS_SIG_alg_faest_em_128s
   claimed-nist-level: 1
@@ -140,6 +236,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-EM-128f
   oqs_alg: OQS_SIG_alg_faest_em_128f
   claimed-nist-level: 1
@@ -156,6 +268,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-EM-192s
   oqs_alg: OQS_SIG_alg_faest_em_192s
   claimed-nist-level: 3
@@ -172,6 +300,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-EM-192f
   oqs_alg: OQS_SIG_alg_faest_em_192f
   claimed-nist-level: 3
@@ -188,6 +332,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-EM-256s
   oqs_alg: OQS_SIG_alg_faest_em_256s
   claimed-nist-level: 5
@@ -204,6 +364,22 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false
 - name: FAEST-EM-256f
   oqs_alg: OQS_SIG_alg_faest_em_256f
   claimed-nist-level: 5
@@ -220,3 +396,19 @@ parameter-sets:
     no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
     default: true
+  - upstream: primary-upstream
+    upstream-id: avx2
+    supported-platforms:
+    - architecture: x86_64
+      operating_systems:
+      - Linux
+      - Darwin
+      required_flags:
+      - aes
+      - avx2
+      - bmi1
+      - bmi2
+      - pclmulqdq
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
+    large-stack-usage: false

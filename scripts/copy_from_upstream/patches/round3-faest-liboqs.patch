@@ -1,3 +1,35 @@
+diff --git a/Additional_Implementations/avx2/faest_128f/aes.cpp b/Additional_Implementations/avx2/faest_128f/aes.cpp
+index 1e00af5..e48ad61 100644
+--- a/Additional_Implementations/avx2/faest_128f/aes.cpp
++++ b/Additional_Implementations/avx2/faest_128f/aes.cpp
+@@ -1,5 +1,5 @@
+ #ifdef __AVX2__
+-#include "avx2/aes_impl.cpp"
++#include "avx2/aes_impl.cpp.inc"
+ #elifdef __aarch64__
+ #include "aarch64/aes_impl.cpp"
+ #else
+diff --git a/Additional_Implementations/avx2/faest_128f/avx2/aes_impl.cpp b/Additional_Implementations/avx2/faest_128f/avx2/aes_impl.cpp.inc
+similarity index 100%
+rename from Additional_Implementations/avx2/faest_128f/avx2/aes_impl.cpp
+rename to Additional_Implementations/avx2/faest_128f/avx2/aes_impl.cpp.inc
+diff --git a/Additional_Implementations/avx2/faest_128f/sha3/KeccakP-1600-AVX2.s b/Additional_Implementations/avx2/faest_128f/sha3/KeccakP-1600-AVX2.s.inc
+similarity index 100%
+rename from Additional_Implementations/avx2/faest_128f/sha3/KeccakP-1600-AVX2.s
+rename to Additional_Implementations/avx2/faest_128f/sha3/KeccakP-1600-AVX2.s.inc
+diff --git a/Additional_Implementations/avx2/faest_128f/vole_commit.inc b/Additional_Implementations/avx2/faest_128f/vole_commit.inc
+index 2710c29..431e99b 100644
+--- a/Additional_Implementations/avx2/faest_128f/vole_commit.inc
++++ b/Additional_Implementations/avx2/faest_128f/vole_commit.inc
+@@ -16,8 +16,6 @@
+ #include <cstdlib>
+ #include <vector>
+ 
+-#include "debug.hpp"
+-#include <iostream>
+ 
+ namespace faest
+ {
 diff --git a/Reference_Implementation/faest_128f/bavc.c b/Reference_Implementation/faest_128f/bavc.c
 index c58ee6d..cb68731 100644
 --- a/Reference_Implementation/faest_128f/bavc.c
@@ -438,10 +470,22 @@ index cda9754..37bd983 100644
    }
  }
 diff --git a/Reference_Implementation/faest_128f/macros.h b/Reference_Implementation/faest_128f/macros.h
-index adfd82a..29fddc1 100644
+index adfd82a..c5b41ea 100644
 --- a/Reference_Implementation/faest_128f/macros.h
 +++ b/Reference_Implementation/faest_128f/macros.h
-@@ -217,7 +217,7 @@
+@@ -205,7 +205,10 @@
+ #endif
+ 
+ /* vector_size attribute */
+-#if GNUC_CHECK(4, 8) || __has_attribute(vector_size)
++#if defined(FAEST_OQS_PLAIN_C)
++/* liboqs: plain C field arithmetic, see faest_oqs_config.h */
++#define ATTR_VECTOR_SIZE(s)
++#elif GNUC_CHECK(4, 8) || __has_attribute(vector_size)
+ #define HAVE_ATTR_VECTOR_SIZE
+ #define ATTR_VECTOR_SIZE(s) __attribute__((vector_size(s)))
+ #elif __has_attribute(__vector_size__)
+@@ -217,7 +220,7 @@
  
  /* malloc attribute */
  #if GNUC_CHECK(11, 0)
@@ -450,11 +494,67 @@ index adfd82a..29fddc1 100644
  #elif GNUC_CHECK(2, 96) || __has_attribute(malloc)
  #define ATTR_MALLOC(arg) __attribute__((malloc))
  #else
+diff --git a/Reference_Implementation/faest_128f/owf.c b/Reference_Implementation/faest_128f/owf.c
+index c43ec8b..86970a2 100644
+--- a/Reference_Implementation/faest_128f/owf.c
++++ b/Reference_Implementation/faest_128f/owf.c
+@@ -152,6 +152,10 @@ ATTR_TARGET_AESNI_AVX2 static void owf_em_128_aesni_avx2(const uint8_t* key, con
+ #endif
+ #endif
+ 
++#if defined(HAVE_AESNI)
++#include "faest_oqs_em_aesni.h"
++#endif
++
+ void owf_128(const uint8_t* key, const uint8_t* input, uint8_t* output) {
+ #if defined(HAVE_AESNI)
+ #if defined(HAVE_AVX2)
+@@ -260,6 +264,13 @@ void owf_em_128(const uint8_t* key, const uint8_t* input, uint8_t* output) {
+ }
+ 
+ void owf_em_192(const uint8_t* key, const uint8_t* input, uint8_t* output) {
++#if defined(HAVE_AESNI)
++  if (CPU_SUPPORTS_AESNI) {
++    owf_em_192_aesni(key, input, output);
++    return;
++  }
++#endif
++
+   aes_round_keys_t round_keys;
+   rijndael192_init_round_keys(&round_keys, input);
+   rijndael192_encrypt_block(&round_keys, key, output);
+@@ -267,6 +278,13 @@ void owf_em_192(const uint8_t* key, const uint8_t* input, uint8_t* output) {
+ }
+ 
+ void owf_em_256(const uint8_t* key, const uint8_t* input, uint8_t* output) {
++#if defined(HAVE_AESNI)
++  if (CPU_SUPPORTS_AESNI) {
++    owf_em_256_aesni(key, input, output);
++    return;
++  }
++#endif
++
+   aes_round_keys_t round_keys;
+   rijndael256_init_round_keys(&round_keys, input);
+   rijndael256_encrypt_block(&round_keys, key, output);
 diff --git a/Reference_Implementation/faest_128f/utils.c b/Reference_Implementation/faest_128f/utils.c
-index f18f594..1bf6668 100644
+index f18f594..37494a5 100644
 --- a/Reference_Implementation/faest_128f/utils.c
 +++ b/Reference_Implementation/faest_128f/utils.c
-@@ -507,9 +507,9 @@ void transpose_matrix(uint8_t** v, uint8_t** v_row_maj, unsigned int v_row_bits_
+@@ -8,6 +8,12 @@
+ 
+ #include "utils.h"
+ 
++#if defined(FAEST_OQS_PLAIN_C)
++/* liboqs: plain C helpers, see faest_oqs_config.h */
++#undef HAVE_AVX2
++#undef HAVE_SSE2
++#endif
++
+ #if defined(HAVE_AVX2) || defined(HAVE_SSE2)
+ #include "cpu.h"
+ #endif
+@@ -507,9 +513,9 @@ void transpose_matrix(uint8_t** v, uint8_t** v_row_maj, unsigned int v_row_bits_
  }
  
  uint8_t** alloc_pointer_array(size_t rows, size_t columns) {
@@ -466,7 +566,7 @@ index f18f594..1bf6668 100644
    assert(array[0]);
    for (unsigned int i = 1; i < rows; ++i) {
      array[i] = array[0] + i * columns;
-@@ -519,7 +519,7 @@ uint8_t** alloc_pointer_array(size_t rows, size_t columns) {
+@@ -519,7 +525,7 @@ uint8_t** alloc_pointer_array(size_t rows, size_t columns) {
  }
  
  void free_pointer_array(uint8_t*** ptr) {
@@ -817,10 +917,10 @@ index cda9754..37bd983 100644
  }
 diff --git a/integration/liboqs/FAEST-128f_META.yml b/integration/liboqs/FAEST-128f_META.yml
 new file mode 100644
-index 0000000..e3f6243
+index 0000000..5ea834e
 --- /dev/null
 +++ b/integration/liboqs/FAEST-128f_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-128f
 +type: signature
 +claimed-nist-level: 1
@@ -851,12 +951,32 @@ index 0000000..e3f6243
 +    signature_verify: faest_128f_oqs_verify
 +    sources: faest_128f.c faest_128f.h ../../integration/liboqs/faest_128f_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_128f
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_128f_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_128f_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_128f_crypto_sign_open
++    signature_keypair: faest_avx2_128f_oqs_keypair
++    signature_signature: faest_avx2_128f_oqs_signature
++    signature_verify: faest_avx2_128f_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_128f_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-128s_META.yml b/integration/liboqs/FAEST-128s_META.yml
 new file mode 100644
-index 0000000..9358718
+index 0000000..142007e
 --- /dev/null
 +++ b/integration/liboqs/FAEST-128s_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-128s
 +type: signature
 +claimed-nist-level: 1
@@ -887,12 +1007,32 @@ index 0000000..9358718
 +    signature_verify: faest_128s_oqs_verify
 +    sources: faest_128s.c faest_128s.h ../../integration/liboqs/faest_128s_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_128s
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_128s_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_128s_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_128s_crypto_sign_open
++    signature_keypair: faest_avx2_128s_oqs_keypair
++    signature_signature: faest_avx2_128s_oqs_signature
++    signature_verify: faest_avx2_128s_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_128s_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-192f_META.yml b/integration/liboqs/FAEST-192f_META.yml
 new file mode 100644
-index 0000000..bc3bf36
+index 0000000..ceb0115
 --- /dev/null
 +++ b/integration/liboqs/FAEST-192f_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-192f
 +type: signature
 +claimed-nist-level: 3
@@ -923,12 +1063,32 @@ index 0000000..bc3bf36
 +    signature_verify: faest_192f_oqs_verify
 +    sources: faest_192f.c faest_192f.h ../../integration/liboqs/faest_192f_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_192f
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_192f_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_192f_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_192f_crypto_sign_open
++    signature_keypair: faest_avx2_192f_oqs_keypair
++    signature_signature: faest_avx2_192f_oqs_signature
++    signature_verify: faest_avx2_192f_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_192f_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-192s_META.yml b/integration/liboqs/FAEST-192s_META.yml
 new file mode 100644
-index 0000000..dfa2502
+index 0000000..14696d4
 --- /dev/null
 +++ b/integration/liboqs/FAEST-192s_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-192s
 +type: signature
 +claimed-nist-level: 3
@@ -959,12 +1119,32 @@ index 0000000..dfa2502
 +    signature_verify: faest_192s_oqs_verify
 +    sources: faest_192s.c faest_192s.h ../../integration/liboqs/faest_192s_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_192s
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_192s_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_192s_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_192s_crypto_sign_open
++    signature_keypair: faest_avx2_192s_oqs_keypair
++    signature_signature: faest_avx2_192s_oqs_signature
++    signature_verify: faest_avx2_192s_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_192s_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-256f_META.yml b/integration/liboqs/FAEST-256f_META.yml
 new file mode 100644
-index 0000000..f6e89d8
+index 0000000..74752fd
 --- /dev/null
 +++ b/integration/liboqs/FAEST-256f_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-256f
 +type: signature
 +claimed-nist-level: 5
@@ -995,12 +1175,32 @@ index 0000000..f6e89d8
 +    signature_verify: faest_256f_oqs_verify
 +    sources: faest_256f.c faest_256f.h ../../integration/liboqs/faest_256f_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_256f
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_256f_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_256f_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_256f_crypto_sign_open
++    signature_keypair: faest_avx2_256f_oqs_keypair
++    signature_signature: faest_avx2_256f_oqs_signature
++    signature_verify: faest_avx2_256f_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_256f_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-256s_META.yml b/integration/liboqs/FAEST-256s_META.yml
 new file mode 100644
-index 0000000..50e2220
+index 0000000..b340862
 --- /dev/null
 +++ b/integration/liboqs/FAEST-256s_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-256s
 +type: signature
 +claimed-nist-level: 5
@@ -1031,12 +1231,32 @@ index 0000000..50e2220
 +    signature_verify: faest_256s_oqs_verify
 +    sources: faest_256s.c faest_256s.h ../../integration/liboqs/faest_256s_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_256s
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_256s_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_256s_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_256s_crypto_sign_open
++    signature_keypair: faest_avx2_256s_oqs_keypair
++    signature_signature: faest_avx2_256s_oqs_signature
++    signature_verify: faest_avx2_256s_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_256s_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-128f_META.yml b/integration/liboqs/FAEST-EM-128f_META.yml
 new file mode 100644
-index 0000000..8c54000
+index 0000000..9eb987b
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-128f_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-EM-128f
 +type: signature
 +claimed-nist-level: 1
@@ -1067,12 +1287,32 @@ index 0000000..8c54000
 +    signature_verify: faest_em_128f_oqs_verify
 +    sources: faest_em_128f.c faest_em_128f.h ../../integration/liboqs/faest_em_128f_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_em_128f
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_em_128f_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_em_128f_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_em_128f_crypto_sign_open
++    signature_keypair: faest_avx2_em_128f_oqs_keypair
++    signature_signature: faest_avx2_em_128f_oqs_signature
++    signature_verify: faest_avx2_em_128f_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_em_128f_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-128s_META.yml b/integration/liboqs/FAEST-EM-128s_META.yml
 new file mode 100644
-index 0000000..fb2a38e
+index 0000000..b52b711
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-128s_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-EM-128s
 +type: signature
 +claimed-nist-level: 1
@@ -1103,12 +1343,32 @@ index 0000000..fb2a38e
 +    signature_verify: faest_em_128s_oqs_verify
 +    sources: faest_em_128s.c faest_em_128s.h ../../integration/liboqs/faest_em_128s_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_em_128s
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_em_128s_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_em_128s_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_em_128s_crypto_sign_open
++    signature_keypair: faest_avx2_em_128s_oqs_keypair
++    signature_signature: faest_avx2_em_128s_oqs_signature
++    signature_verify: faest_avx2_em_128s_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_em_128s_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-192f_META.yml b/integration/liboqs/FAEST-EM-192f_META.yml
 new file mode 100644
-index 0000000..44a7ca8
+index 0000000..b7b3d0d
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-192f_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-EM-192f
 +type: signature
 +claimed-nist-level: 3
@@ -1139,12 +1399,32 @@ index 0000000..44a7ca8
 +    signature_verify: faest_em_192f_oqs_verify
 +    sources: faest_em_192f.c faest_em_192f.h ../../integration/liboqs/faest_em_192f_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_em_192f
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_em_192f_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_em_192f_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_em_192f_crypto_sign_open
++    signature_keypair: faest_avx2_em_192f_oqs_keypair
++    signature_signature: faest_avx2_em_192f_oqs_signature
++    signature_verify: faest_avx2_em_192f_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_em_192f_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-192s_META.yml b/integration/liboqs/FAEST-EM-192s_META.yml
 new file mode 100644
-index 0000000..35ee722
+index 0000000..97d0c8f
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-192s_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-EM-192s
 +type: signature
 +claimed-nist-level: 3
@@ -1175,12 +1455,32 @@ index 0000000..35ee722
 +    signature_verify: faest_em_192s_oqs_verify
 +    sources: faest_em_192s.c faest_em_192s.h ../../integration/liboqs/faest_em_192s_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_em_192s
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_em_192s_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_em_192s_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_em_192s_crypto_sign_open
++    signature_keypair: faest_avx2_em_192s_oqs_keypair
++    signature_signature: faest_avx2_em_192s_oqs_signature
++    signature_verify: faest_avx2_em_192s_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_em_192s_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-256f_META.yml b/integration/liboqs/FAEST-EM-256f_META.yml
 new file mode 100644
-index 0000000..2208667
+index 0000000..8683c88
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-256f_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-EM-256f
 +type: signature
 +claimed-nist-level: 5
@@ -1211,12 +1511,32 @@ index 0000000..2208667
 +    signature_verify: faest_em_256f_oqs_verify
 +    sources: faest_em_256f.c faest_em_256f.h ../../integration/liboqs/faest_em_256f_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_em_256f
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_em_256f_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_em_256f_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_em_256f_crypto_sign_open
++    signature_keypair: faest_avx2_em_256f_oqs_keypair
++    signature_signature: faest_avx2_em_256f_oqs_signature
++    signature_verify: faest_avx2_em_256f_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_em_256f_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/FAEST-EM-256s_META.yml b/integration/liboqs/FAEST-EM-256s_META.yml
 new file mode 100644
-index 0000000..b4376fc
+index 0000000..7b81423
 --- /dev/null
 +++ b/integration/liboqs/FAEST-EM-256s_META.yml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,50 @@
 +name: FAEST-EM-256s
 +type: signature
 +claimed-nist-level: 5
@@ -1247,18 +1567,54 @@ index 0000000..b4376fc
 +    signature_verify: faest_em_256s_oqs_verify
 +    sources: faest_em_256s.c faest_em_256s.h ../../integration/liboqs/faest_em_256s_oqs.c ../../integration/liboqs/faest_oqs_config.h
 +    common_dep: faest_common
++  - name: avx2
++    version: round3
++    folder_name: Additional_Implementations/avx2/faest_em_256s
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3 -Dcrypto_sign_keypair=faest_avx2_oqs_em_256s_crypto_sign_keypair -Dcrypto_sign=faest_avx2_oqs_em_256s_crypto_sign -Dcrypto_sign_open=faest_avx2_oqs_em_256s_crypto_sign_open
++    signature_keypair: faest_avx2_em_256s_oqs_keypair
++    signature_signature: faest_avx2_em_256s_oqs_signature
++    signature_verify: faest_avx2_em_256s_oqs_verify
++    common_dep: faest_avx2_common
++    sources: api.cpp api.h ../../../integration/liboqs/faest_avx2_em_256s_oqs.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/META_Common.yml b/integration/liboqs/META_Common.yml
 new file mode 100644
-index 0000000..21e1308
+index 0000000..be1c534
 --- /dev/null
 +++ b/integration/liboqs/META_Common.yml
-@@ -0,0 +1,6 @@
+@@ -0,0 +1,22 @@
 +commons:
 +  - name: faest_common
 +    folder_name: Reference_Implementation/faest_128f
 +    preserve_folder_structure: true
 +    compile_opts: -DOQS -DNDEBUG -DFAEST_EXPORT= -Wno-psabi -include faest_oqs_config.h $<$<BOOL:${OQS_USE_OPENSSL}>:-isystem${OPENSSL_INCLUDE_DIR}>
-+    sources: aes.c bavc.c faest_aes_128.c faest_aes_192.c faest_aes_256.c faest_impl.c fields.c instances.c owf.c random_oracle.c randomness.c universal_hashing.c utils.c vole.c aes.h aesni.h bavc.h compat.h cpu.h endian_compat.h faest.h faest_aes.h faest_defines.h faest_impl.h fields.h hash_shake.h instances.h macros.h owf.h parameters.h random_oracle.h randomness.h universal_hashing.h utils.h vole.h tables/tables_128f.h tables/tables_128s.h tables/tables_192f.h tables/tables_192s.h tables/tables_256f.h tables/tables_256s.h tables/tables_em_192f.h tables/tables_em_192s.h ../../integration/liboqs/faest_oqs_config.h
++    sources: aes.c bavc.c faest_aes_128.c faest_aes_192.c faest_aes_256.c faest_impl.c fields.c instances.c owf.c random_oracle.c randomness.c universal_hashing.c utils.c vole.c aes.h aesni.h bavc.h compat.h cpu.h endian_compat.h faest.h faest_aes.h faest_defines.h faest_impl.h fields.h hash_shake.h instances.h macros.h owf.h parameters.h random_oracle.h randomness.h universal_hashing.h utils.h vole.h tables/tables_128f.h tables/tables_128s.h tables/tables_192f.h tables/tables_192s.h tables/tables_256f.h tables/tables_256s.h tables/tables_em_192f.h tables/tables_em_192s.h ../../integration/liboqs/faest_oqs_config.h ../../integration/liboqs/faest_oqs_em_aesni.h
++  - name: faest_avx2_common
++    folder_name: Additional_Implementations/avx2/faest_128f
++    preserve_folder_structure: true
++    compile_opts: -DNDEBUG -include faest_avx2_oqs_config.h $<$<COMPILE_LANGUAGE:CXX>:-std=c++23> $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions> $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti> $<$<COMPILE_LANGUAGE:CXX>:-D_GLIBCXX_NO_ASSERTIONS> -I${CMAKE_CURRENT_LIST_DIR}/round3_faest_faest_avx2_common/sha3
++    sources: aes.cpp aes.hpp aes_defs.hpp all.inc api.hpp avx2/aes_impl.cpp.inc avx2/aes_impl.hpp avx2/block_impl.hpp avx2/constants_impl.hpp avx2/gfsmall_impl.hpp avx2/polynomials_impl.hpp avx2/transpose_impl.hpp avx2/transpose_secpar_impl.hpp block.hpp common/aes_impl.inc common/aes_utils.inc common/block192_impl.inc constants.hpp crt_constants.hpp crt_constants_128f.cpp crt_constants_128f.hpp crt_constants_128s.hpp crt_constants_192f.hpp crt_constants_192f_em.hpp crt_constants_192s.hpp crt_constants_192s_em.hpp crt_constants_256f.hpp crt_constants_256s.hpp crt_vole_helpers.inc debug.hpp faest.cpp faest.hpp faest.inc faest_keys.hpp faest_keys.inc faest_sig.hpp generated_crt_constants.hpp gfsmall.hpp hash.hpp kos_vole_check.hpp owf_proof.hpp owf_proof.inc owf_proof_enc_v1.inc owf_proof_enc_v2.inc owf_proof_enc_v3.cpp owf_proof_enc_v3.inc owf_proof_key_sched.cpp owf_proof_key_sched.inc owf_proof_tools.hpp owf_proof_v3.cpp owf_proof_v3_deg3.cpp owf_proof_v3_em.cpp owf_proof_v3_em_deg3.cpp parameters.hpp poly2d.hpp polynomials.hpp polynomials_constants.cpp polynomials_constants.hpp prgs.hpp quicksilver.hpp randomness.h sha3/KeccakHash-times4.c sha3/KeccakHash-times4.h sha3/KeccakHash.c sha3/KeccakHash.h sha3/KeccakP-1600-64.macros sha3/KeccakP-1600-AVX2.h sha3/KeccakP-1600-AVX2.s.inc sha3/KeccakP-1600-SnP.h sha3/KeccakP-1600-times4-AVX2.c sha3/KeccakP-1600-times4-AVX2.h sha3/KeccakP-1600-times4-SnP.h sha3/KeccakP-1600-unrolling.macros sha3/KeccakSponge-times4.c sha3/KeccakSponge-times4.h sha3/KeccakSponge-times4.inc sha3/KeccakSponge.c sha3/KeccakSponge.h sha3/KeccakSponge.inc sha3/PlSnP-Fallback.inc sha3/PlSnP-common.h sha3/SIMD-types.h sha3/SnP-Relaned.h sha3/SnP-common.h sha3/SnP-implementations.h sha3/align.h sha3/brg_endian.h sha3/config.h sha3/load-store.h small_vole.cpp small_vole.hpp small_vole.inc transpose.hpp transpose_secpar.hpp universal_hash.hpp util.hpp vector_com.cpp vector_com.hpp vector_com.inc vole_check.hpp vole_commit.cpp vole_commit.hpp vole_commit.inc vole_key_index_permutation.hpp ../faest_128s/crt_constants_128s.cpp ../faest_192f/crt_constants_192f.cpp ../faest_192s/crt_constants_192s.cpp ../faest_256f/crt_constants_256f.cpp ../faest_256s/crt_constants_256s.cpp ../faest_em_192f/crt_constants_192f_em.cpp ../faest_em_192s/crt_constants_192s_em.cpp ../../../integration/liboqs/faest_avx2_oqs_config.h ../../../integration/liboqs/faest_avx2_keccak.S ../../../integration/liboqs/faest_avx2_randomness.c
++    supported_platforms:
++      - architecture: x86_64
++        operating_systems:
++          - Linux
++          - Darwin
++        required_flags:
++          - avx2
++          - aes
++          - pclmulqdq
++          - bmi1
++          - bmi2
 diff --git a/integration/liboqs/faest_128f_oqs.c b/integration/liboqs/faest_128f_oqs.c
 new file mode 100644
 index 0000000..ac4724b
@@ -1444,6 +1800,981 @@ index 0000000..7084c78
 +		return -1;
 +	}
 +	return faest_256s_verify(pk, m, mlen, sig, siglen);
++}
+diff --git a/integration/liboqs/faest_avx2_128f_oqs.c b/integration/liboqs/faest_avx2_128f_oqs.c
+new file mode 100644
+index 0000000..2e27bca
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_128f_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-128f: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_128f_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_128f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_128f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_128f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_128f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_128f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_128s_oqs.c b/integration/liboqs/faest_avx2_128s_oqs.c
+new file mode 100644
+index 0000000..1538271
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_128s_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-128s: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_128s_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_128s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_128s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_128s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_128s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_128s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_192f_oqs.c b/integration/liboqs/faest_avx2_192f_oqs.c
+new file mode 100644
+index 0000000..aec0ad1
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_192f_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-192f: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_192f_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_192f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_192f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_192f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_192f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_192f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_192s_oqs.c b/integration/liboqs/faest_avx2_192s_oqs.c
+new file mode 100644
+index 0000000..44f8ef9
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_192s_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-192s: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_192s_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_192s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_192s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_192s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_192s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_192s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_256f_oqs.c b/integration/liboqs/faest_avx2_256f_oqs.c
+new file mode 100644
+index 0000000..18b27ef
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_256f_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-256f: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_256f_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_256f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_256f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_256f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_256f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_256f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_256s_oqs.c b/integration/liboqs/faest_avx2_256s_oqs.c
+new file mode 100644
+index 0000000..4f8af21
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_256s_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-256s: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_256s_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_256s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_256s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_256s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_256s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_256s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_em_128f_oqs.c b/integration/liboqs/faest_avx2_em_128f_oqs.c
+new file mode 100644
+index 0000000..1af7644
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_em_128f_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-EM-128f: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_em_128f_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_em_128f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_em_128f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_em_128f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_em_128f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_em_128f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_em_128s_oqs.c b/integration/liboqs/faest_avx2_em_128s_oqs.c
+new file mode 100644
+index 0000000..afcfc93
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_em_128s_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-EM-128s: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_em_128s_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_em_128s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_em_128s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_em_128s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_em_128s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_em_128s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_em_192f_oqs.c b/integration/liboqs/faest_avx2_em_192f_oqs.c
+new file mode 100644
+index 0000000..7392d5c
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_em_192f_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-EM-192f: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_em_192f_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_em_192f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_em_192f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_em_192f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_em_192f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_em_192f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_em_192s_oqs.c b/integration/liboqs/faest_avx2_em_192s_oqs.c
+new file mode 100644
+index 0000000..80a3a63
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_em_192s_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-EM-192s: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_em_192s_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_em_192s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_em_192s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_em_192s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_em_192s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_em_192s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_em_256f_oqs.c b/integration/liboqs/faest_avx2_em_256f_oqs.c
+new file mode 100644
+index 0000000..335a2bf
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_em_256f_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-EM-256f: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_em_256f_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_em_256f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_em_256f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_em_256f_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_em_256f_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_em_256f_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_em_256s_oqs.c b/integration/liboqs/faest_avx2_em_256s_oqs.c
+new file mode 100644
+index 0000000..1fcb5d7
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_em_256s_oqs.c
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs adapter for the FAEST AVX2 implementation of FAEST-EM-256s: maps the NIST API of
++// api.cpp (crypto_sign*, renamed per parameter set on the command line) to the detached
++// signature API expected by liboqs. The NIST signed message is m || sig.
++
++#include <stddef.h>
++#include <stdint.h>
++#include <string.h>
++
++#include <oqs/common.h>
++
++#include "api.h"
++
++int faest_avx2_em_256s_oqs_keypair(uint8_t *pk, uint8_t *sk);
++int faest_avx2_em_256s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk);
++int faest_avx2_em_256s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk);
++
++int faest_avx2_em_256s_oqs_keypair(uint8_t *pk, uint8_t *sk) {
++	return crypto_sign_keypair(pk, sk);
++}
++
++int faest_avx2_em_256s_oqs_signature(uint8_t *sig, size_t *siglen, const uint8_t *m, size_t mlen, const uint8_t *sk) {
++	unsigned long long smlen = 0;
++	uint8_t *sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	int ret;
++	if (sm == NULL) {
++		return -1;
++	}
++	ret = crypto_sign(sm, &smlen, m, mlen, sk);
++	if (ret == 0 && smlen == (unsigned long long) mlen + CRYPTO_BYTES) {
++		memcpy(sig, sm + mlen, CRYPTO_BYTES);
++		*siglen = CRYPTO_BYTES;
++	} else {
++		ret = -1;
++	}
++	// sm only holds the (public) message and signature
++	OQS_MEM_insecure_free(sm);
++	return ret;
++}
++
++int faest_avx2_em_256s_oqs_verify(const uint8_t *sig, size_t siglen, const uint8_t *m, size_t mlen, const uint8_t *pk) {
++	unsigned long long mlen_out = 0;
++	uint8_t *sm, *mout;
++	int ret;
++	if (siglen != CRYPTO_BYTES) {
++		return -1;
++	}
++	sm = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	mout = OQS_MEM_malloc(mlen + CRYPTO_BYTES);
++	if (sm == NULL || mout == NULL) {
++		OQS_MEM_insecure_free(sm);
++		OQS_MEM_insecure_free(mout);
++		return -1;
++	}
++	memcpy(sm, m, mlen);
++	memcpy(sm + mlen, sig, CRYPTO_BYTES);
++	ret = crypto_sign_open(mout, &mlen_out, sm, (unsigned long long) mlen + CRYPTO_BYTES, pk);
++	if (ret == 0 && mlen_out != (unsigned long long) mlen) {
++		ret = -1;
++	}
++	OQS_MEM_insecure_free(sm);
++	OQS_MEM_insecure_free(mout);
++	return ret;
++}
+diff --git a/integration/liboqs/faest_avx2_keccak.S b/integration/liboqs/faest_avx2_keccak.S
+new file mode 100644
+index 0000000..8e02d17
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_keccak.S
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs wrapper around the XKCP AVX2 Keccak-p[1600] assembly shipped with the FAEST
++// AVX2 additional implementation (sha3/KeccakP-1600-AVX2.s, renamed to
++// KeccakP-1600-AVX2.s.inc by the liboqs integration patch so that it is only assembled
++// through this file). Assembling it through the C preprocessor lets the symbol renames
++// of faest_avx2_oqs_config.h (force-included) apply to the assembly as well.
++
++#ifdef __APPLE__
++// Mach-O has no ELF .type/.size directives and no PLT.
++.set no_type, 1
++.set no_size, 1
++.set no_plt, 1
++#endif
++
++#include "sha3/KeccakP-1600-AVX2.s.inc"
+diff --git a/integration/liboqs/faest_avx2_oqs_config.h b/integration/liboqs/faest_avx2_oqs_config.h
+new file mode 100644
+index 0000000..2cecf01
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_oqs_config.h
+@@ -0,0 +1,76 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs glue for the FAEST Round-3 AVX2 (C++23) additional implementation,
++// force-included into every source file of it (C, C++ and the preprocessed Keccak
++// assembly wrapper), so it contains preprocessor directives only.
++// Renames the C-linkage symbols of the bundled XKCP and rand_bytes (list generated
++// from `nm -g --defined-only` of the package objects); the C++ code lives in
++// namespace faest.
++
++#ifndef FAEST_AVX2_OQS_CONFIG_H
++#define FAEST_AVX2_OQS_CONFIG_H
++
++#define KeccakF1600_AVX2_FastLoop_Absorb faest_avx2_oqs_KeccakF1600_AVX2_FastLoop_Absorb
++#define KeccakF1600times4_AVX2_FastLoop_Absorb faest_avx2_oqs_KeccakF1600times4_AVX2_FastLoop_Absorb
++#define KeccakP1600_12rounds_AVX2_FastLoop_Absorb faest_avx2_oqs_KeccakP1600_12rounds_AVX2_FastLoop_Absorb
++#define KeccakP1600_AVX2_AddByte faest_avx2_oqs_KeccakP1600_AVX2_AddByte
++#define KeccakP1600_AVX2_AddBytes faest_avx2_oqs_KeccakP1600_AVX2_AddBytes
++#define KeccakP1600_AVX2_ExtractAndAddBytes faest_avx2_oqs_KeccakP1600_AVX2_ExtractAndAddBytes
++#define KeccakP1600_AVX2_ExtractBytes faest_avx2_oqs_KeccakP1600_AVX2_ExtractBytes
++#define KeccakP1600_AVX2_Initialize faest_avx2_oqs_KeccakP1600_AVX2_Initialize
++#define KeccakP1600_AVX2_OverwriteBytes faest_avx2_oqs_KeccakP1600_AVX2_OverwriteBytes
++#define KeccakP1600_AVX2_OverwriteWithZeroes faest_avx2_oqs_KeccakP1600_AVX2_OverwriteWithZeroes
++#define KeccakP1600_AVX2_Permute_12rounds faest_avx2_oqs_KeccakP1600_AVX2_Permute_12rounds
++#define KeccakP1600_AVX2_Permute_24rounds faest_avx2_oqs_KeccakP1600_AVX2_Permute_24rounds
++#define KeccakP1600_AVX2_Permute_Nrounds faest_avx2_oqs_KeccakP1600_AVX2_Permute_Nrounds
++#define KeccakP1600times4_12rounds_AVX2_FastLoop_Absorb faest_avx2_oqs_KeccakP1600times4_12rounds_AVX2_FastLoop_Absorb
++#define KeccakP1600times4_AVX2_AddBytes faest_avx2_oqs_KeccakP1600times4_AVX2_AddBytes
++#define KeccakP1600times4_AVX2_AddLanesAll faest_avx2_oqs_KeccakP1600times4_AVX2_AddLanesAll
++#define KeccakP1600times4_AVX2_ExtractAndAddBytes faest_avx2_oqs_KeccakP1600times4_AVX2_ExtractAndAddBytes
++#define KeccakP1600times4_AVX2_ExtractAndAddLanesAll faest_avx2_oqs_KeccakP1600times4_AVX2_ExtractAndAddLanesAll
++#define KeccakP1600times4_AVX2_ExtractBytes faest_avx2_oqs_KeccakP1600times4_AVX2_ExtractBytes
++#define KeccakP1600times4_AVX2_ExtractLanesAll faest_avx2_oqs_KeccakP1600times4_AVX2_ExtractLanesAll
++#define KeccakP1600times4_AVX2_InitializeAll faest_avx2_oqs_KeccakP1600times4_AVX2_InitializeAll
++#define KeccakP1600times4_AVX2_KT128ProcessLeaves faest_avx2_oqs_KeccakP1600times4_AVX2_KT128ProcessLeaves
++#define KeccakP1600times4_AVX2_KT256ProcessLeaves faest_avx2_oqs_KeccakP1600times4_AVX2_KT256ProcessLeaves
++#define KeccakP1600times4_AVX2_KravatteCompress faest_avx2_oqs_KeccakP1600times4_AVX2_KravatteCompress
++#define KeccakP1600times4_AVX2_KravatteExpand faest_avx2_oqs_KeccakP1600times4_AVX2_KravatteExpand
++#define KeccakP1600times4_AVX2_OverwriteBytes faest_avx2_oqs_KeccakP1600times4_AVX2_OverwriteBytes
++#define KeccakP1600times4_AVX2_OverwriteLanesAll faest_avx2_oqs_KeccakP1600times4_AVX2_OverwriteLanesAll
++#define KeccakP1600times4_AVX2_OverwriteWithZeroes faest_avx2_oqs_KeccakP1600times4_AVX2_OverwriteWithZeroes
++#define KeccakP1600times4_AVX2_PermuteAll_12rounds faest_avx2_oqs_KeccakP1600times4_AVX2_PermuteAll_12rounds
++#define KeccakP1600times4_AVX2_PermuteAll_24rounds faest_avx2_oqs_KeccakP1600times4_AVX2_PermuteAll_24rounds
++#define KeccakP1600times4_AVX2_PermuteAll_4rounds faest_avx2_oqs_KeccakP1600times4_AVX2_PermuteAll_4rounds
++#define KeccakP1600times4_AVX2_PermuteAll_6rounds faest_avx2_oqs_KeccakP1600times4_AVX2_PermuteAll_6rounds
++#define KeccakWidth1600_Sponge faest_avx2_oqs_KeccakWidth1600_Sponge
++#define KeccakWidth1600_SpongeAbsorb faest_avx2_oqs_KeccakWidth1600_SpongeAbsorb
++#define KeccakWidth1600_SpongeAbsorbLastFewBits faest_avx2_oqs_KeccakWidth1600_SpongeAbsorbLastFewBits
++#define KeccakWidth1600_SpongeInitialize faest_avx2_oqs_KeccakWidth1600_SpongeInitialize
++#define KeccakWidth1600_SpongeSqueeze faest_avx2_oqs_KeccakWidth1600_SpongeSqueeze
++#define KeccakWidth1600x4_SpongeAbsorb faest_avx2_oqs_KeccakWidth1600x4_SpongeAbsorb
++#define KeccakWidth1600x4_SpongeAbsorbLastFewBits faest_avx2_oqs_KeccakWidth1600x4_SpongeAbsorbLastFewBits
++#define KeccakWidth1600x4_SpongeInitialize faest_avx2_oqs_KeccakWidth1600x4_SpongeInitialize
++#define KeccakWidth1600x4_SpongeSqueeze faest_avx2_oqs_KeccakWidth1600x4_SpongeSqueeze
++#define Keccak_HashFinal faest_avx2_oqs_Keccak_HashFinal
++#define Keccak_HashFinal_x4 faest_avx2_oqs_Keccak_HashFinal_x4
++#define Keccak_HashInitialize faest_avx2_oqs_Keccak_HashInitialize
++#define Keccak_HashInitialize_x4 faest_avx2_oqs_Keccak_HashInitialize_x4
++#define Keccak_HashSqueeze faest_avx2_oqs_Keccak_HashSqueeze
++#define Keccak_HashSqueeze_x4 faest_avx2_oqs_Keccak_HashSqueeze_x4
++#define Keccak_HashUpdate faest_avx2_oqs_Keccak_HashUpdate
++#define Keccak_HashUpdate_x4 faest_avx2_oqs_Keccak_HashUpdate_x4
++#define rand_bytes faest_avx2_oqs_rand_bytes
++#define _KeccakF1600_AVX2_FastLoop_Absorb _faest_avx2_oqs_KeccakF1600_AVX2_FastLoop_Absorb
++#define _KeccakP1600_12rounds_AVX2_FastLoop_Absorb _faest_avx2_oqs_KeccakP1600_12rounds_AVX2_FastLoop_Absorb
++#define _KeccakP1600_AVX2_AddByte _faest_avx2_oqs_KeccakP1600_AVX2_AddByte
++#define _KeccakP1600_AVX2_AddBytes _faest_avx2_oqs_KeccakP1600_AVX2_AddBytes
++#define _KeccakP1600_AVX2_ExtractAndAddBytes _faest_avx2_oqs_KeccakP1600_AVX2_ExtractAndAddBytes
++#define _KeccakP1600_AVX2_ExtractBytes _faest_avx2_oqs_KeccakP1600_AVX2_ExtractBytes
++#define _KeccakP1600_AVX2_Initialize _faest_avx2_oqs_KeccakP1600_AVX2_Initialize
++#define _KeccakP1600_AVX2_OverwriteBytes _faest_avx2_oqs_KeccakP1600_AVX2_OverwriteBytes
++#define _KeccakP1600_AVX2_OverwriteWithZeroes _faest_avx2_oqs_KeccakP1600_AVX2_OverwriteWithZeroes
++#define _KeccakP1600_AVX2_Permute_12rounds _faest_avx2_oqs_KeccakP1600_AVX2_Permute_12rounds
++#define _KeccakP1600_AVX2_Permute_24rounds _faest_avx2_oqs_KeccakP1600_AVX2_Permute_24rounds
++#define _KeccakP1600_AVX2_Permute_Nrounds _faest_avx2_oqs_KeccakP1600_AVX2_Permute_Nrounds
++
++#endif
+diff --git a/integration/liboqs/faest_avx2_randomness.c b/integration/liboqs/faest_avx2_randomness.c
+new file mode 100644
+index 0000000..bb5570d
+--- /dev/null
++++ b/integration/liboqs/faest_avx2_randomness.c
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: MIT
++//
++// liboqs glue for the FAEST AVX2 implementation: rand_bytes (randomness.h) draws from
++// OQS_randombytes (replaces randomness_os.c / randomness_randombytes.c of the package).
++
++#include <oqs/rand.h>
++
++#include "randomness.h"
++
++int rand_bytes(uint8_t *dst, size_t num_bytes) {
++	OQS_randombytes(dst, num_bytes);
++	return 0;
 +}
 diff --git a/integration/liboqs/faest_em_128f_oqs.c b/integration/liboqs/faest_em_128f_oqs.c
 new file mode 100644
@@ -1633,18 +2964,18 @@ index 0000000..424954e
 +}
 diff --git a/integration/liboqs/faest_oqs_config.h b/integration/liboqs/faest_oqs_config.h
 new file mode 100644
-index 0000000..28efbe3
+index 0000000..56c07a9
 --- /dev/null
 +++ b/integration/liboqs/faest_oqs_config.h
-@@ -0,0 +1,171 @@
+@@ -0,0 +1,184 @@
 +// SPDX-License-Identifier: MIT
 +//
 +// liboqs integration of the FAEST Round-3 reference implementation.
 +// This header is force-included (-include faest_oqs_config.h) into every FAEST
 +// translation unit built inside liboqs. It
-+//  1. re-enables the x86 SIMD code paths (AES-NI / SSE2 / AVX2, selected at run time
++//  1. re-enables the x86 AES code paths (AES-NI, SSE2 or AVX2 encoded, selected at run time
 +//     through OQS_CPU_has_extension) that compat.h only auto-detects when *not*
-+//     building with -DOQS, so liboqs uses exactly the code paths of the NIST package;
++//     building with -DOQS, so liboqs uses the AES code of the NIST package;
 +//     on other architectures (e.g. ARM64), where those paths do not exist, it enables
 +//     the package's own optional OpenSSL backend for the PRG's AES (HAVE_OPENSSL in
 +//     aes.c/aes.h), so OpenSSL's hardware AES (e.g. ARMv8 Crypto Extensions) is used
@@ -1675,6 +3006,16 @@ index 0000000..28efbe3
 +/* Non-x86: use the package's OpenSSL AES backend whenever liboqs itself uses
 + * OpenSSL for AES. Not with OQS_DLOPEN_OPENSSL, where libcrypto is not linked. */
 +#define HAVE_OPENSSL
++#endif
++
++/* x86: the `ref` implementation runs the package's plain C code, with only the AES
++ * accelerated (Keccak comes from liboqs). This leaves out the GCC vector types in fields.c and the SSE2/AVX2 versions of
++ * the XOR and matrix-transpose helpers in utils.c.
++ * They are the authors' optimizations of the algorithm itself, for which there is the
++ * `avx2` implementation. Without AVX2 the 32-byte vector types are also far slower than
++ * the plain C (FAEST-256f signing: 7 to 12 times with GCC 15). Output is identical (KAT-verified). */
++#if defined(__x86_64__) || defined(__i386__) || defined(_M_IX86) || defined(_M_AMD64)
++#define FAEST_OQS_PLAIN_C
 +#endif
 +
 +/* namespacing (generated from the global symbols of the FAEST objects) */
@@ -1716,6 +3057,9 @@ index 0000000..28efbe3
 +#define bf128_byte_combine_bits faest_oqs_bf128_byte_combine_bits
 +#define bf128_byte_combine_sq faest_oqs_bf128_byte_combine_sq
 +#define bf128_mul faest_oqs_bf128_mul
++#define bf128_mul_bit faest_oqs_bf128_mul_bit
++#define bf192_mul_bit faest_oqs_bf192_mul_bit
++#define bf256_mul_bit faest_oqs_bf256_mul_bit
 +#define bf128_mul_64_inplace faest_oqs_bf128_mul_64_inplace
 +#define bf128_mul_inplace faest_oqs_bf128_mul_inplace
 +#define bf128_sq_bit faest_oqs_bf128_sq_bit
@@ -1806,5 +3150,157 @@ index 0000000..28efbe3
 +#define zk_hash_256_finalize faest_oqs_zk_hash_256_finalize
 +#define zk_hash_256_init faest_oqs_zk_hash_256_init
 +#define zk_hash_256_update faest_oqs_zk_hash_256_update
++
++#endif
+diff --git a/integration/liboqs/faest_oqs_em_aesni.h b/integration/liboqs/faest_oqs_em_aesni.h
+new file mode 100644
+index 0000000..f187c0e
+--- /dev/null
++++ b/integration/liboqs/faest_oqs_em_aesni.h
+@@ -0,0 +1,146 @@
++/*
++ *  SPDX-License-Identifier: MIT
++ */
++
++/* AES-NI versions of the FAEST-EM-192 and FAEST-EM-256 one-way functions (Rijndael with
++ * 192- and 256-bit blocks).
++ *
++ * The reference code of the NIST package has AES-NI versions of the other one-way functions,
++ * but not of these two. The functions below are the FAEST authors' own code, taken unchanged
++ * from owf.c of https://github.com/faest-sign/faest-ref, tag v3.0.3 (without its AVX2
++ * variants). Included by owf.c after the AES-NI key schedules. */
++
++#ifndef FAEST_OQS_EM_AESNI_H
++#define FAEST_OQS_EM_AESNI_H
++
++#include "aes.h"
++#include "utils.h"
++
++#if !defined(AES_ROUNDS_192)
++#define AES_ROUNDS_192 12
++#define AES_ROUNDS_256 14
++#endif
++
++static const uint8_t aes_round_constants[14] = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40,
++                                                0x80, 0x1b, 0x36, 0x6c, 0xd8, 0xab, 0x4d};
++
++/* Two vectors per round; Rijndael-192 uses only the low half of the second. */
++ATTR_TARGET_AESNI static void rijndael192_init_round_keys_aesni(__m128i* rk, const uint8_t* key) {
++  __m128i first = _mm_loadu_si128((const __m128i_u*)key);
++  __m128i tail  = _mm_loadu_si64(key + 16);
++  rk[0]         = first;
++  rk[1]         = tail;
++  for (unsigned int r = 1; r <= AES_ROUNDS_192; ++r) {
++    const __m128i core = _mm_xor_si128(_mm_shuffle_epi32(_mm_aeskeygenassist_si128(tail, 0), 0x55),
++                                       _mm_set1_epi32(aes_round_constants[r - 1]));
++    first              = _mm_xor_si128(aes128_keyexpand(first), core);
++    tail =
++        _mm_xor_si128(_mm_xor_si128(tail, _mm_slli_si128(tail, 4)), _mm_shuffle_epi32(first, 0xff));
++    rk[2 * r]     = first;
++    rk[2 * r + 1] = tail;
++  }
++}
++
++ATTR_TARGET_AESNI static void rijndael256_init_round_keys_aesni(__m128i* rk, const uint8_t* key) {
++  __m128i first  = _mm_loadu_si128((const __m128i_u*)key);
++  __m128i second = _mm_loadu_si128((const __m128i_u*)(key + 16));
++  rk[0]          = first;
++  rk[1]          = second;
++  for (unsigned int r = 1; r <= AES_ROUNDS_256; ++r) {
++    const __m128i core =
++        _mm_xor_si128(_mm_shuffle_epi32(_mm_aeskeygenassist_si128(second, 0), 0xff),
++                      _mm_set1_epi32(aes_round_constants[r - 1]));
++    first         = _mm_xor_si128(aes128_keyexpand(first), core);
++    second        = _mm_xor_si128(aes128_keyexpand(second),
++                                  _mm_shuffle_epi32(_mm_aeskeygenassist_si128(first, 0), 0xaa));
++    rk[2 * r]     = first;
++    rk[2 * r + 1] = second;
++  }
++}
++
++/* Pre-permute the two registers so AESENC's four-column ShiftRows becomes
++ * Rijndael's six-column ShiftRows. Only the low two columns of second are live.
++ * The first register's rows select columns (0,1,2,3), (4,1,2,3),
++ * (4,5,2,3), and (4,5,0,3), respectively, before AES ShiftRows. */
++ATTR_TARGET_AESNI static inline void rijndael192_permute(__m128i* first, __m128i* second) {
++  const __m128i a    = *first;
++  const __m128i b    = *second;
++  const __m128i high = _mm_slli_si128(a, 8);
++
++  *first = _mm_or_si128(
++      _mm_and_si128(a, _mm_set_epi32(-1, 0x00ffffff, 0x0000ffff, 0x000000ff)),
++      _mm_or_si128(_mm_and_si128(b, _mm_set_epi32(0, 0, (int)0xffff0000u, (int)0xffffff00u)),
++                   _mm_and_si128(high, _mm_set_epi32(0, (int)0xff000000u, 0, 0))));
++  *second = _mm_or_si128(
++      _mm_and_si128(b, _mm_set_epi32(0, 0, 0x0000ffff, 0x000000ff)),
++      _mm_or_si128(_mm_and_si128(high, _mm_set_epi32((int)0xffff0000u, 0x00ffff00, 0, 0)),
++                   _mm_and_si128(_mm_srli_si128(a, 8), _mm_set_epi32(0, 0, 0, (int)0xff000000u))));
++}
++
++/* Rijndael-256 shifts rows by (0, 1, 3, 4). Exchange selected bytes between
++ * halves, then rotate the last two rows by one column before AESENC. */
++ATTR_TARGET_AESNI static inline void rijndael256_permute(__m128i* first, __m128i* second) {
++  const __m128i swap = _mm_and_si128(
++      _mm_xor_si128(*first, *second),
++      _mm_set_epi32((int)0xff000000u, (int)0xffff0000u, (int)0xffff0000u, (int)0xffffff00u));
++  const __m128i a        = _mm_xor_si128(*first, swap);
++  const __m128i b        = _mm_xor_si128(*second, swap);
++  const __m128i low_rows = _mm_set1_epi32(0x0000ffff);
++
++  *first  = _mm_or_si128(_mm_and_si128(a, low_rows),
++                         _mm_andnot_si128(low_rows, _mm_shuffle_epi32(a, 0x39)));
++  *second = _mm_or_si128(_mm_and_si128(b, low_rows),
++                         _mm_andnot_si128(low_rows, _mm_shuffle_epi32(b, 0x39)));
++}
++
++ATTR_TARGET_AESNI static void
++rijndael192_encrypt_block_aesni(const __m128i* rk, const uint8_t* plaintext, uint8_t* ciphertext) {
++  __m128i first  = _mm_xor_si128(_mm_loadu_si128((const __m128i_u*)plaintext), rk[0]);
++  __m128i second = _mm_xor_si128(_mm_loadu_si64(plaintext + 16), rk[1]);
++  for (unsigned int r = 1; r < AES_ROUNDS_192; ++r) {
++    rijndael192_permute(&first, &second);
++    first  = _mm_aesenc_si128(first, rk[2 * r]);
++    second = _mm_aesenc_si128(second, rk[2 * r + 1]);
++  }
++
++  rijndael192_permute(&first, &second);
++  first  = _mm_aesenclast_si128(first, rk[2 * AES_ROUNDS_192]);
++  second = _mm_aesenclast_si128(second, rk[2 * AES_ROUNDS_192 + 1]);
++  _mm_storeu_si128((__m128i_u*)ciphertext, first);
++  _mm_storel_epi64((__m128i*)(ciphertext + 16), second);
++}
++
++ATTR_TARGET_AESNI static void
++rijndael256_encrypt_block_aesni(const __m128i* rk, const uint8_t* plaintext, uint8_t* ciphertext) {
++  __m128i first  = _mm_xor_si128(_mm_loadu_si128((const __m128i_u*)plaintext), rk[0]);
++  __m128i second = _mm_xor_si128(_mm_loadu_si128((const __m128i_u*)(plaintext + 16)), rk[1]);
++  for (unsigned int r = 1; r < AES_ROUNDS_256; ++r) {
++
++    rijndael256_permute(&first, &second);
++    first  = _mm_aesenc_si128(first, rk[2 * r]);
++    second = _mm_aesenc_si128(second, rk[2 * r + 1]);
++  }
++  rijndael256_permute(&first, &second);
++  first  = _mm_aesenclast_si128(first, rk[2 * AES_ROUNDS_256]);
++  second = _mm_aesenclast_si128(second, rk[2 * AES_ROUNDS_256 + 1]);
++  _mm_storeu_si128((__m128i_u*)ciphertext, first);
++  _mm_storeu_si128((__m128i_u*)(ciphertext + 16), second);
++}
++
++ATTR_TARGET_AESNI static void owf_em_192_aesni(const uint8_t* key, const uint8_t* input,
++                                               uint8_t* output) {
++  __m128i round_keys[2 * (AES_ROUNDS_192 + 1)];
++  rijndael192_init_round_keys_aesni(round_keys, input);
++  rijndael192_encrypt_block_aesni(round_keys, key, output);
++  xor_u8_array_inplace(output, key, 24);
++}
++
++ATTR_TARGET_AESNI static void owf_em_256_aesni(const uint8_t* key, const uint8_t* input,
++                                               uint8_t* output) {
++  __m128i round_keys[2 * (AES_ROUNDS_256 + 1)];
++  rijndael256_init_round_keys_aesni(round_keys, input);
++  rijndael256_encrypt_block_aesni(round_keys, key, output);
++  xor_u8_array_inplace(output, key, 32);
++}
 +
 +#endif

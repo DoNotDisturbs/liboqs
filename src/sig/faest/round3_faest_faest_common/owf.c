@@ -152,6 +152,10 @@ ATTR_TARGET_AESNI_AVX2 static void owf_em_128_aesni_avx2(const uint8_t* key, con
 #endif
 #endif
 
+#if defined(HAVE_AESNI)
+#include "faest_oqs_em_aesni.h"
+#endif
+
 void owf_128(const uint8_t* key, const uint8_t* input, uint8_t* output) {
 #if defined(HAVE_AESNI)
 #if defined(HAVE_AVX2)
@@ -260,6 +264,13 @@ void owf_em_128(const uint8_t* key, const uint8_t* input, uint8_t* output) {
 }
 
 void owf_em_192(const uint8_t* key, const uint8_t* input, uint8_t* output) {
+#if defined(HAVE_AESNI)
+  if (CPU_SUPPORTS_AESNI) {
+    owf_em_192_aesni(key, input, output);
+    return;
+  }
+#endif
+
   aes_round_keys_t round_keys;
   rijndael192_init_round_keys(&round_keys, input);
   rijndael192_encrypt_block(&round_keys, key, output);
@@ -267,6 +278,13 @@ void owf_em_192(const uint8_t* key, const uint8_t* input, uint8_t* output) {
 }
 
 void owf_em_256(const uint8_t* key, const uint8_t* input, uint8_t* output) {
+#if defined(HAVE_AESNI)
+  if (CPU_SUPPORTS_AESNI) {
+    owf_em_256_aesni(key, input, output);
+    return;
+  }
+#endif
+
   aes_round_keys_t round_keys;
   rijndael256_init_round_keys(&round_keys, input);
   rijndael256_encrypt_block(&round_keys, key, output);

@@ -172,6 +172,12 @@ set_property(TARGET oqs
     APPEND PROPERTY
     INTERFACE_INCLUDE_DIRECTORIES "$<BUILD_INTERFACE:${PROJECT_BINARY_DIR}/include>")
 
+if(OQS_CXX_IMPLEMENTATIONS)
+    # the C++ implementations need no C++ runtime library (no exceptions, RTTI or
+    # operator new), so liboqs stays a C library for its users
+    set_target_properties(oqs oqs-internal PROPERTIES LINKER_LANGUAGE C)
+endif()
+
 set_target_properties(oqs-internal
     PROPERTIES
     C_VISIBILITY_PRESET default

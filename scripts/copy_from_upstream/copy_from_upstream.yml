@@ -125,7 +125,7 @@ upstreams:
     name: round3_faest
     git_url: https://round3bin.local/faest.git
     git_branch: main
-    git_commit: 0f3f77a5ec99ab7a6a4e29fb872636e215c3a3ba
+    git_commit: 5223946fc78f86ef68840eb6ad5be56810848250
     sig_scheme_path: '.'
     sig_meta_path: 'integration/liboqs/{pretty_name_full}_META.yml'
     common_meta_path: 'integration/liboqs/META_Common.yml'

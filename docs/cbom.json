@@ -2,23 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:51812f7b-14c7-4067-bb22-f8ba29db611e",
+  "serialNumber": "urn:uuid:7139537d-8fba-40b3-9e89-452e59492de0",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-01T12:58:16.471626+00:00",
+    "timestamp": "2026-12-29T02:40:07.420800+00:00",
     "component": {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@e1cbda7243c2cca769d956d1ee5641ee7e16b713",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@115d1614940e350b004b02a993413e44d61dcff4",
       "name": "liboqs",
-      "version": "e1cbda7243c2cca769d956d1ee5641ee7e16b713"
+      "version": "115d1614940e350b004b02a993413e44d61dcff4"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@e1cbda7243c2cca769d956d1ee5641ee7e16b713",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@115d1614940e350b004b02a993413e44d61dcff4",
       "name": "liboqs",
-      "version": "e1cbda7243c2cca769d956d1ee5641ee7e16b713"
+      "version": "115d1614940e350b004b02a993413e44d61dcff4"
     },
     {
       "type": "cryptographic-asset",
@@ -2422,6 +2422,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-128s:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-128s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:FAEST-128f:ref:generic",
       "name": "FAEST",
       "cryptoProperties": {
@@ -2437,6 +2457,26 @@
           ],
           "nistQuantumSecurityLevel": 1,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-128f:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-128f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -2462,6 +2502,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-192s:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-192s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:FAEST-192f:ref:generic",
       "name": "FAEST",
       "cryptoProperties": {
@@ -2477,6 +2537,26 @@
           ],
           "nistQuantumSecurityLevel": 3,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-192f:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-192f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -2502,6 +2582,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-256s:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-256s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:FAEST-256f:ref:generic",
       "name": "FAEST",
       "cryptoProperties": {
@@ -2517,6 +2617,26 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-256f:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-256f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -2542,6 +2662,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-128s:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-128s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:FAEST-EM-128f:ref:generic",
       "name": "FAEST",
       "cryptoProperties": {
@@ -2557,6 +2697,26 @@
           ],
           "nistQuantumSecurityLevel": 1,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-128f:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-128f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -2582,6 +2742,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-192s:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-192s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:FAEST-EM-192f:ref:generic",
       "name": "FAEST",
       "cryptoProperties": {
@@ -2597,6 +2777,26 @@
           ],
           "nistQuantumSecurityLevel": 3,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-192f:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-192f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -2622,6 +2822,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-256s:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-256s",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:FAEST-EM-256f:ref:generic",
       "name": "FAEST",
       "cryptoProperties": {
@@ -2637,6 +2857,26 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-256f:avx2:x86_64",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-256f",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -14387,7 +14627,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/open-quantum-safe/liboqs@e1cbda7243c2cca769d956d1ee5641ee7e16b713",
+      "ref": "pkg:github/open-quantum-safe/liboqs@115d1614940e350b004b02a993413e44d61dcff4",
       "provides": [
         "alg:BIKE-L1:master:x86_64",
         "alg:BIKE-L3:master:x86_64",
@@ -14509,17 +14749,29 @@
         "alg:cross-rsdpg-256-small:clean:generic",
         "alg:cross-rsdpg-256-small:avx2:x86_64",
         "alg:FAEST-128s:ref:generic",
+        "alg:FAEST-128s:avx2:x86_64",
         "alg:FAEST-128f:ref:generic",
+        "alg:FAEST-128f:avx2:x86_64",
         "alg:FAEST-192s:ref:generic",
+        "alg:FAEST-192s:avx2:x86_64",
         "alg:FAEST-192f:ref:generic",
+        "alg:FAEST-192f:avx2:x86_64",
         "alg:FAEST-256s:ref:generic",
+        "alg:FAEST-256s:avx2:x86_64",
         "alg:FAEST-256f:ref:generic",
+        "alg:FAEST-256f:avx2:x86_64",
         "alg:FAEST-EM-128s:ref:generic",
+        "alg:FAEST-EM-128s:avx2:x86_64",
         "alg:FAEST-EM-128f:ref:generic",
+        "alg:FAEST-EM-128f:avx2:x86_64",
         "alg:FAEST-EM-192s:ref:generic",
+        "alg:FAEST-EM-192s:avx2:x86_64",
         "alg:FAEST-EM-192f:ref:generic",
+        "alg:FAEST-EM-192f:avx2:x86_64",
         "alg:FAEST-EM-256s:ref:generic",
+        "alg:FAEST-EM-256s:avx2:x86_64",
         "alg:FAEST-EM-256f:ref:generic",
+        "alg:FAEST-EM-256f:avx2:x86_64",
         "alg:Falcon-512:clean:generic",
         "alg:Falcon-512:avx2:x86_64",
         "alg:Falcon-512:aarch64:armv8-a",
