@@ -8,8 +8,8 @@
  * The Round-2 reference code only has a byte-wise software AES. The key schedules and
  * the prg_aesni_* and owf_*_aesni functions below are the FAEST authors' own code, taken
  * unchanged from aesni.h, aes.c and owf.c of their Round-3 package (only the ROUNDS_*
- * names are adapted), so that both rounds use the same kind of AES. As in Round 3, the
- * EM-192 and EM-256 one-way functions (Rijndael with larger blocks) have no such version.
+ * names are adapted), so that both rounds use the same kind of AES. The
+ * EM-192 and EM-256 one-way functions (Rijndael with larger blocks) are in faest_oqs_em_aesni.h.
  * Included by aes.c, and by owf.c with FAEST_OQS_AESNI_OWF defined. */
 
 #ifndef FAEST_OQS_AESNI_H

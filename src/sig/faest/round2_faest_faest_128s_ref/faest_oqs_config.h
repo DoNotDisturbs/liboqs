@@ -34,6 +34,15 @@
 #define FAEST_OQS_AESNI
 #endif
 
+/* x86: the `ref` implementation runs the package's plain C code, with only the AES
+ * accelerated (Keccak comes from liboqs). This leaves out the GCC vector types in fields.c.
+ * They are the authors' optimizations of the algorithm itself, for which there is the
+ * `avx2` implementation. Without AVX2 the 32-byte vector types are also far slower than
+ * the plain C (FAEST-256f signing: 7 to 12 times with GCC 15). Output is identical (KAT-verified). */
+#if defined(__x86_64__) || defined(__i386__) || defined(_M_IX86) || defined(_M_AMD64)
+#define FAEST_OQS_PLAIN_C
+#endif
+
 /* namespacing (generated from the global symbols of the FAEST objects) */
 #define H0_clear faest_oqs_H0_clear
 #define H0_final faest_oqs_H0_final
@@ -91,6 +100,9 @@
 #define bf128_byte_combine_sq faest_oqs_bf128_byte_combine_sq
 #define bf128_get_alpha faest_oqs_bf128_get_alpha
 #define bf128_mul faest_oqs_bf128_mul
+#define bf128_mul_bit faest_oqs_bf128_mul_bit
+#define bf192_mul_bit faest_oqs_bf192_mul_bit
+#define bf256_mul_bit faest_oqs_bf256_mul_bit
 #define bf128_mul_64 faest_oqs_bf128_mul_64
 #define bf128_rand faest_oqs_bf128_rand
 #define bf128_sq_bit faest_oqs_bf128_sq_bit

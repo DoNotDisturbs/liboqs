@@ -86,6 +86,7 @@ To change an integration:
 
 ## Notes
 
+- **FAEST `ref`.** Only AES and Rijndael are accelerated, and only when the build targets AES-NI (`--opt ref` on x86-64 Linux does). The PRG and the AES one-way function use the AES-NI code of the authors' Round-3 package (`faest_oqs_aesni.h`); the FAEST-EM-192 and FAEST-EM-256 one-way functions use the authors' AES-NI Rijndael code from faest-ref v3.0.3 (`faest_oqs_em_aesni.h`). Everything else is plain C: the authors' field code uses GCC generic vector types, which are optimized code on a target with vector registers and which GCC compiles badly without AVX2. On x86 the integration turns them off (`FAEST_OQS_PLAIN_C` in `faest_oqs_config.h`), so `ref` runs the authors' own plain C versions. The output does not change.
 - **FAEST `avx2` needs a C++23 compiler** (GCC 14+ or a recent Clang). It also requires AVX2, AES-NI, PCLMULQDQ and BMI1/2.
 - **Unoptimised builds.** GCC 15 enables libstdc++ assertions when it does not optimise, which would make the FAEST `avx2` code depend on libstdc++. Its compile options therefore set `-D_GLIBCXX_NO_ASSERTIONS`. In the same kind of build, SDitH's AVX2 RNG tables are left out of reference-only builds (`ONLY_REF_IMPLEMENTATION`).
 - **`-march=haswell` has no AES-NI or ADX in GCC.** `--opt avx2` (`OQS_OPT_TARGET=haswell`) therefore leaves out FAEST `avx2` and SQIsign `broadwell`. Use `dist` or `native` for representative numbers.

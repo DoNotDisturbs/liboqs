@@ -20,6 +20,7 @@
 #if defined(FAEST_OQS_AESNI)
 #define FAEST_OQS_AESNI_OWF
 #include "faest_oqs_aesni.h"
+#include "faest_oqs_em_aesni.h"
 #endif
 
 void owf_128(const uint8_t* key, const uint8_t* input, uint8_t* output) {
@@ -131,15 +132,23 @@ void owf_em_128(const uint8_t* key, const uint8_t* input, uint8_t* output) {
 }
 
 void owf_em_192(const uint8_t* key, const uint8_t* input, uint8_t* output) {
+#if defined(FAEST_OQS_AESNI)
+  owf_em_192_aesni(key, input, output);
+#else
   aes_round_keys_t round_keys;
   rijndael192_init_round_keys(&round_keys, input);
   rijndael192_encrypt_block(&round_keys, key, output);
   xor_u8_array(output, key, output, 24);
+#endif
 }
 
 void owf_em_256(const uint8_t* key, const uint8_t* input, uint8_t* output) {
+#if defined(FAEST_OQS_AESNI)
+  owf_em_256_aesni(key, input, output);
+#else
   aes_round_keys_t round_keys;
   rijndael256_init_round_keys(&round_keys, input);
   rijndael256_encrypt_block(&round_keys, key, output);
   xor_u8_array(output, key, output, 32);
+#endif
 }

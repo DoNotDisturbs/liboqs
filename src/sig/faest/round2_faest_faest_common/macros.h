@@ -193,7 +193,10 @@
 #endif
 
 /* vector_size attribute */
-#if GNUC_CHECK(4, 8) || __has_attribute(vector_size)
+#if defined(FAEST_OQS_PLAIN_C)
+/* liboqs: plain C field arithmetic, see faest_oqs_config.h */
+#define ATTR_VECTOR_SIZE(s)
+#elif GNUC_CHECK(4, 8) || __has_attribute(vector_size)
 #define HAVE_ATTR_VECTOR_SIZE
 #define ATTR_VECTOR_SIZE(s) __attribute__((vector_size(s)))
 #elif __has_attribute(__vector_size__)
