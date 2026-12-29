@@ -143,7 +143,7 @@ upstreams:
     name: round3_qruov
     git_url: https://round3bin.local/qruov.git
     git_branch: main
-    git_commit: 82033f2a4b197b064c42cb36fe746689d14f07ca
+    git_commit: 137fc6e013b17364365257b91078ebeb6140ba1c
     sig_scheme_path: '.'
     sig_meta_path: 'integration/liboqs/{pretty_name_full}_META.yml'
     patches: [round3-qruov-liboqs.patch]

@@ -6,14 +6,14 @@
 - **Authors' website**: None
 - **Specification version**: NIST Additional Digital Signatures Round 3.
 - **Primary Source**<a name="primary-source"></a>:
-  - **Source**: https://round3bin.local/qruov/commit/82033f2a4b197b064c42cb36fe746689d14f07ca with copy_from_upstream patches
+  - **Source**: https://round3bin.local/qruov/commit/137fc6e013b17364365257b91078ebeb6140ba1c with copy_from_upstream patches
   - **Implementation license (SPDX-Identifier)**: 0BSD
 - **Optimized Implementation sources**:
   - **ref**:<a name="ref"></a>
-      - **Source**: https://round3bin.local/qruov/commit/82033f2a4b197b064c42cb36fe746689d14f07ca with copy_from_upstream patches
+      - **Source**: https://round3bin.local/qruov/commit/137fc6e013b17364365257b91078ebeb6140ba1c with copy_from_upstream patches
       - **Implementation license (SPDX-Identifier)**: 0BSD
   - **avx2**:<a name="avx2"></a>
-      - **Source**: https://round3bin.local/qruov/commit/82033f2a4b197b064c42cb36fe746689d14f07ca with copy_from_upstream patches
+      - **Source**: https://round3bin.local/qruov/commit/137fc6e013b17364365257b91078ebeb6140ba1c with copy_from_upstream patches
       - **Implementation license (SPDX-Identifier)**: 0BSD
 
 

@@ -13,7 +13,7 @@ oqs-support-tier: 3
 upstream-maintenance: Best effort
 upstream-statement-url: null
 primary-upstream:
-  source: https://round3bin.local/qruov/commit/82033f2a4b197b064c42cb36fe746689d14f07ca
+  source: https://round3bin.local/qruov/commit/137fc6e013b17364365257b91078ebeb6140ba1c
     with copy_from_upstream patches
   spdx-license-identifier: 0BSD
 parameter-sets:

@@ -18,7 +18,13 @@ static inline void store_u64(void *ptr, uint64_t x) { memcpy(ptr, &x, 8); }
 
 static inline __m256i ymm_dot_u8s8(__m256i acc32, __m256i u8, __m256i s8)
 {
+#if defined(__AVX512VNNI__)
+    return _mm256_dpbusd_epi32(acc32, u8, s8);
+#elif defined(__AVXVNNI__)
+    return _mm256_dpbusd_avx_epi32(acc32, u8, s8);
+#else
     return _mm256_add_epi32(acc32, _mm256_madd_epi16(_mm256_set1_epi16(1), _mm256_maddubs_epi16(u8, s8)));
+#endif
 }
 
 static inline __m256i ymm2_dot_u8s8(__m256i acc32, __m256i u8_0, __m256i s8_0, __m256i u8_1, __m256i s8_1)
@@ -31,8 +37,12 @@ static inline __m256i ymm2_dot_u8s8(__m256i acc32, __m256i u8_0, __m256i s8_0, _
 // signed 16-bit maddubs lane sums cannot overflow.
 static inline __m256i ymm2_dot_u8s8_unsafe(__m256i acc32, __m256i u8_0, __m256i s8_0, __m256i u8_1, __m256i s8_1)
 {
+#if defined(__AVX512VNNI__) || defined(__AVXVNNI__)
+    return ymm2_dot_u8s8(acc32, u8_0, s8_0, u8_1, s8_1);
+#else
     __m256i tmp = _mm256_add_epi16(_mm256_maddubs_epi16(u8_0, s8_0), _mm256_maddubs_epi16(u8_1, s8_1));
     return _mm256_add_epi32(acc32, _mm256_madd_epi16(_mm256_set1_epi16(1), tmp));
+#endif
 }
 
 static inline __m256i ymm4_dot_u8s8(__m256i acc32, __m256i u8_0, __m256i s8_0, __m256i u8_1, __m256i s8_1, __m256i u8_2, __m256i s8_2, __m256i u8_3, __m256i s8_3)
@@ -47,11 +57,19 @@ static inline __m256i ymm4_dot_u8s8(__m256i acc32, __m256i u8_0, __m256i s8_0, _
 // signed 16-bit maddubs lane sums cannot overflow.
 static inline __m256i ymm4_dot_u8s8_unsafe(__m256i acc32, __m256i u8_0, __m256i s8_0, __m256i u8_1, __m256i s8_1, __m256i u8_2, __m256i s8_2, __m256i u8_3, __m256i s8_3)
 {
+#if defined(__AVX512VNNI__) || defined(__AVXVNNI__)
+    return ymm4_dot_u8s8(acc32, u8_0, s8_0, u8_1, s8_1, u8_2, s8_2, u8_3, s8_3);
+#else
     __m256i tmp0 = _mm256_add_epi16(_mm256_maddubs_epi16(u8_0, s8_0), _mm256_maddubs_epi16(u8_1, s8_1));
     __m256i tmp1 = _mm256_add_epi16(_mm256_maddubs_epi16(u8_2, s8_2), _mm256_maddubs_epi16(u8_3, s8_3));
     return _mm256_add_epi32(acc32, _mm256_madd_epi16(_mm256_set1_epi16(1), _mm256_add_epi16(tmp0, tmp1)));
+#endif
 }
 
+#if defined(__AVX512VL__)
+#define ymm_cvtusepi16_epi8 _mm256_cvtusepi16_epi8
+#define ymm_cvtusepi32_epi16 _mm256_cvtusepi32_epi16
+#else
 static inline __m128i ymm_cvtusepi16_epi8(__m256i x)
 {
     __m128i lo = _mm256_castsi256_si128(x);
@@ -64,6 +82,7 @@ static inline __m128i ymm_cvtusepi32_epi16(__m256i x)
     __m128i hi = _mm256_extracti128_si256(x, 1);
     return _mm_packus_epi32(lo, hi);
 }
+#endif // __AVX512VL__
 
 static inline __m256i ymm2_cvtusepi32_epi16(__m256i x0, __m256i x1)
 {
