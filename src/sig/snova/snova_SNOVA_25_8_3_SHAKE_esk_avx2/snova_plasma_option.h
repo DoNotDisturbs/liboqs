@@ -1,7 +1,12 @@
 #ifndef PLASMA_OPTION_H
 #define PLASMA_OPTION_H
 
-#if OPTIMISATION == 2
+#if OPTIMISATION == 2 && defined(__AVX2__)
+// AVX2 code of the NIST Round 2 package (Alternative_Implementation/avx2)
+#include "snova_plasma_avx2.h"
+#include "snova_plasma_avx2_gnl_sign.h"
+#include "snova_plasma_avx2_gnl_verify.h"
+#elif OPTIMISATION == 2
 #include "snova_plasma_vec.h"
 #include "snova_plasma_vec_gnl_sign.h"
 #include "snova_plasma_vec_gnl_verify.h"
@@ -30,7 +35,9 @@ static void snova_plasma_init(void) {
 	static int first_plasma_time = 1;
 	if (first_plasma_time) {
 		first_plasma_time = 0;
-#if OPTIMISATION == 2
+#if OPTIMISATION == 2 && defined(__AVX2__)
+		init_avx_table();
+#elif OPTIMISATION == 2
 		init_vector_table();
 #endif
 	}

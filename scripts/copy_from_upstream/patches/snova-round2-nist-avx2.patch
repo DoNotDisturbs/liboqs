@@ -1,0 +1,1837 @@
+diff --git a/liboqs/META/SNOVA_24_5_4_META.yml b/liboqs/META/SNOVA_24_5_4_META.yml
+index b5ae3ac..44d07c3 100644
+--- a/liboqs/META/SNOVA_24_5_4_META.yml
++++ b/liboqs/META/SNOVA_24_5_4_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_24_5_4_aes_ssk_avx2_keypair
+     signature_signature: _snova_24_5_4_aes_ssk_avx2_sign
+     signature_verify: _snova_24_5_4_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_24_5_4_SHAKE_META.yml b/liboqs/META/SNOVA_24_5_4_SHAKE_META.yml
+index 51c9979..222f641 100644
+--- a/liboqs/META/SNOVA_24_5_4_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_24_5_4_SHAKE_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_24_5_4_shake_ssk_avx2_keypair
+     signature_signature: _snova_24_5_4_shake_ssk_avx2_sign
+     signature_verify: _snova_24_5_4_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_24_5_4_SHAKE_esk_META.yml b/liboqs/META/SNOVA_24_5_4_SHAKE_esk_META.yml
+index dc17d7b..20f074b 100644
+--- a/liboqs/META/SNOVA_24_5_4_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_24_5_4_SHAKE_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_24_5_4_shake_esk_avx2_keypair
+     signature_signature: _snova_24_5_4_shake_esk_avx2_sign
+     signature_verify: _snova_24_5_4_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_24_5_4_esk_META.yml b/liboqs/META/SNOVA_24_5_4_esk_META.yml
+index 5583656..1b83652 100644
+--- a/liboqs/META/SNOVA_24_5_4_esk_META.yml
++++ b/liboqs/META/SNOVA_24_5_4_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_24_5_4_aes_esk_avx2_keypair
+     signature_signature: _snova_24_5_4_aes_esk_avx2_sign
+     signature_verify: _snova_24_5_4_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_24_5_5_META.yml b/liboqs/META/SNOVA_24_5_5_META.yml
+index 80ae980..c34da73 100644
+--- a/liboqs/META/SNOVA_24_5_5_META.yml
++++ b/liboqs/META/SNOVA_24_5_5_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_24_5_5_aes_ssk_avx2_keypair
+     signature_signature: _snova_24_5_5_aes_ssk_avx2_sign
+     signature_verify: _snova_24_5_5_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_24_5_5_SHAKE_META.yml b/liboqs/META/SNOVA_24_5_5_SHAKE_META.yml
+index 0ded8dc..72b72d8 100644
+--- a/liboqs/META/SNOVA_24_5_5_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_24_5_5_SHAKE_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_24_5_5_shake_ssk_avx2_keypair
+     signature_signature: _snova_24_5_5_shake_ssk_avx2_sign
+     signature_verify: _snova_24_5_5_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_24_5_5_SHAKE_esk_META.yml b/liboqs/META/SNOVA_24_5_5_SHAKE_esk_META.yml
+index 8ce94b2..c8312be 100644
+--- a/liboqs/META/SNOVA_24_5_5_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_24_5_5_SHAKE_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_24_5_5_shake_esk_avx2_keypair
+     signature_signature: _snova_24_5_5_shake_esk_avx2_sign
+     signature_verify: _snova_24_5_5_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_24_5_5_esk_META.yml b/liboqs/META/SNOVA_24_5_5_esk_META.yml
+index 1f14dfd..34eb483 100644
+--- a/liboqs/META/SNOVA_24_5_5_esk_META.yml
++++ b/liboqs/META/SNOVA_24_5_5_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_24_5_5_aes_esk_avx2_keypair
+     signature_signature: _snova_24_5_5_aes_esk_avx2_sign
+     signature_verify: _snova_24_5_5_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_25_8_3_META.yml b/liboqs/META/SNOVA_25_8_3_META.yml
+index 16bd7f9..cd975c6 100644
+--- a/liboqs/META/SNOVA_25_8_3_META.yml
++++ b/liboqs/META/SNOVA_25_8_3_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_25_8_3_aes_ssk_avx2_keypair
+     signature_signature: _snova_25_8_3_aes_ssk_avx2_sign
+     signature_verify: _snova_25_8_3_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_25_8_3_SHAKE_META.yml b/liboqs/META/SNOVA_25_8_3_SHAKE_META.yml
+index 7334eb1..c97177f 100644
+--- a/liboqs/META/SNOVA_25_8_3_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_25_8_3_SHAKE_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_25_8_3_shake_ssk_avx2_keypair
+     signature_signature: _snova_25_8_3_shake_ssk_avx2_sign
+     signature_verify: _snova_25_8_3_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_25_8_3_SHAKE_esk_META.yml b/liboqs/META/SNOVA_25_8_3_SHAKE_esk_META.yml
+index 36e1341..89c3101 100644
+--- a/liboqs/META/SNOVA_25_8_3_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_25_8_3_SHAKE_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_25_8_3_shake_esk_avx2_keypair
+     signature_signature: _snova_25_8_3_shake_esk_avx2_sign
+     signature_verify: _snova_25_8_3_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_25_8_3_esk_META.yml b/liboqs/META/SNOVA_25_8_3_esk_META.yml
+index 40447e4..ece7701 100644
+--- a/liboqs/META/SNOVA_25_8_3_esk_META.yml
++++ b/liboqs/META/SNOVA_25_8_3_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_25_8_3_aes_esk_avx2_keypair
+     signature_signature: _snova_25_8_3_aes_esk_avx2_sign
+     signature_verify: _snova_25_8_3_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_29_6_5_META.yml b/liboqs/META/SNOVA_29_6_5_META.yml
+index f94d910..85d3fe9 100644
+--- a/liboqs/META/SNOVA_29_6_5_META.yml
++++ b/liboqs/META/SNOVA_29_6_5_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_29_6_5_aes_ssk_avx2_keypair
+     signature_signature: _snova_29_6_5_aes_ssk_avx2_sign
+     signature_verify: _snova_29_6_5_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_29_6_5_SHAKE_META.yml b/liboqs/META/SNOVA_29_6_5_SHAKE_META.yml
+index 3dd550b..0535294 100644
+--- a/liboqs/META/SNOVA_29_6_5_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_29_6_5_SHAKE_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_29_6_5_shake_ssk_avx2_keypair
+     signature_signature: _snova_29_6_5_shake_ssk_avx2_sign
+     signature_verify: _snova_29_6_5_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_29_6_5_SHAKE_esk_META.yml b/liboqs/META/SNOVA_29_6_5_SHAKE_esk_META.yml
+index 2f2fd73..9eb00d6 100644
+--- a/liboqs/META/SNOVA_29_6_5_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_29_6_5_SHAKE_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_29_6_5_shake_esk_avx2_keypair
+     signature_signature: _snova_29_6_5_shake_esk_avx2_sign
+     signature_verify: _snova_29_6_5_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_29_6_5_esk_META.yml b/liboqs/META/SNOVA_29_6_5_esk_META.yml
+index 5f6b524..aeaace4 100644
+--- a/liboqs/META/SNOVA_29_6_5_esk_META.yml
++++ b/liboqs/META/SNOVA_29_6_5_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_29_6_5_aes_esk_avx2_keypair
+     signature_signature: _snova_29_6_5_aes_esk_avx2_sign
+     signature_verify: _snova_29_6_5_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_37_17_2_META.yml b/liboqs/META/SNOVA_37_17_2_META.yml
+index 068ac8a..4a5d925 100644
+--- a/liboqs/META/SNOVA_37_17_2_META.yml
++++ b/liboqs/META/SNOVA_37_17_2_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_37_17_2_aes_ssk_avx2_keypair
+     signature_signature: _snova_37_17_2_aes_ssk_avx2_sign
+     signature_verify: _snova_37_17_2_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_37_17_2_SHAKE_META.yml b/liboqs/META/SNOVA_37_17_2_SHAKE_META.yml
+index 101265e..910ade6 100644
+--- a/liboqs/META/SNOVA_37_17_2_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_37_17_2_SHAKE_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_37_17_2_shake_ssk_avx2_keypair
+     signature_signature: _snova_37_17_2_shake_ssk_avx2_sign
+     signature_verify: _snova_37_17_2_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_37_17_2_SHAKE_esk_META.yml b/liboqs/META/SNOVA_37_17_2_SHAKE_esk_META.yml
+index f43ad1b..2ce788d 100644
+--- a/liboqs/META/SNOVA_37_17_2_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_37_17_2_SHAKE_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_37_17_2_shake_esk_avx2_keypair
+     signature_signature: _snova_37_17_2_shake_esk_avx2_sign
+     signature_verify: _snova_37_17_2_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_37_17_2_esk_META.yml b/liboqs/META/SNOVA_37_17_2_esk_META.yml
+index 2f6ddff..5822caf 100644
+--- a/liboqs/META/SNOVA_37_17_2_esk_META.yml
++++ b/liboqs/META/SNOVA_37_17_2_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_37_17_2_aes_esk_avx2_keypair
+     signature_signature: _snova_37_17_2_aes_esk_avx2_sign
+     signature_verify: _snova_37_17_2_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: false
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_37_8_4_META.yml b/liboqs/META/SNOVA_37_8_4_META.yml
+index e635ec1..35bc772 100644
+--- a/liboqs/META/SNOVA_37_8_4_META.yml
++++ b/liboqs/META/SNOVA_37_8_4_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_37_8_4_aes_ssk_avx2_keypair
+     signature_signature: _snova_37_8_4_aes_ssk_avx2_sign
+     signature_verify: _snova_37_8_4_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_37_8_4_SHAKE_META.yml b/liboqs/META/SNOVA_37_8_4_SHAKE_META.yml
+index 7b57639..3df9749 100644
+--- a/liboqs/META/SNOVA_37_8_4_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_37_8_4_SHAKE_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_37_8_4_shake_ssk_avx2_keypair
+     signature_signature: _snova_37_8_4_shake_ssk_avx2_sign
+     signature_verify: _snova_37_8_4_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_37_8_4_SHAKE_esk_META.yml b/liboqs/META/SNOVA_37_8_4_SHAKE_esk_META.yml
+index 240b2bc..c182323 100644
+--- a/liboqs/META/SNOVA_37_8_4_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_37_8_4_SHAKE_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_37_8_4_shake_esk_avx2_keypair
+     signature_signature: _snova_37_8_4_shake_esk_avx2_sign
+     signature_verify: _snova_37_8_4_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_37_8_4_esk_META.yml b/liboqs/META/SNOVA_37_8_4_esk_META.yml
+index c48ce12..6f2c9c2 100644
+--- a/liboqs/META/SNOVA_37_8_4_esk_META.yml
++++ b/liboqs/META/SNOVA_37_8_4_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_37_8_4_aes_esk_avx2_keypair
+     signature_signature: _snova_37_8_4_aes_esk_avx2_sign
+     signature_verify: _snova_37_8_4_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_49_11_3_META.yml b/liboqs/META/SNOVA_49_11_3_META.yml
+index 8299394..3e5da7b 100644
+--- a/liboqs/META/SNOVA_49_11_3_META.yml
++++ b/liboqs/META/SNOVA_49_11_3_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_49_11_3_aes_ssk_avx2_keypair
+     signature_signature: _snova_49_11_3_aes_ssk_avx2_sign
+     signature_verify: _snova_49_11_3_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_49_11_3_SHAKE_META.yml b/liboqs/META/SNOVA_49_11_3_SHAKE_META.yml
+index 9317cb4..81fb34b 100644
+--- a/liboqs/META/SNOVA_49_11_3_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_49_11_3_SHAKE_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_49_11_3_shake_ssk_avx2_keypair
+     signature_signature: _snova_49_11_3_shake_ssk_avx2_sign
+     signature_verify: _snova_49_11_3_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_49_11_3_SHAKE_esk_META.yml b/liboqs/META/SNOVA_49_11_3_SHAKE_esk_META.yml
+index 39349f2..ceb1173 100644
+--- a/liboqs/META/SNOVA_49_11_3_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_49_11_3_SHAKE_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_49_11_3_shake_esk_avx2_keypair
+     signature_signature: _snova_49_11_3_shake_esk_avx2_sign
+     signature_verify: _snova_49_11_3_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_49_11_3_esk_META.yml b/liboqs/META/SNOVA_49_11_3_esk_META.yml
+index 697ff13..a0da9d3 100644
+--- a/liboqs/META/SNOVA_49_11_3_esk_META.yml
++++ b/liboqs/META/SNOVA_49_11_3_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_49_11_3_aes_esk_avx2_keypair
+     signature_signature: _snova_49_11_3_aes_esk_avx2_sign
+     signature_verify: _snova_49_11_3_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_56_25_2_META.yml b/liboqs/META/SNOVA_56_25_2_META.yml
+index 228b0cf..2fb2e2f 100644
+--- a/liboqs/META/SNOVA_56_25_2_META.yml
++++ b/liboqs/META/SNOVA_56_25_2_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_56_25_2_aes_ssk_avx2_keypair
+     signature_signature: _snova_56_25_2_aes_ssk_avx2_sign
+     signature_verify: _snova_56_25_2_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_56_25_2_SHAKE_META.yml b/liboqs/META/SNOVA_56_25_2_SHAKE_META.yml
+index f20a235..42bd0e3 100644
+--- a/liboqs/META/SNOVA_56_25_2_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_56_25_2_SHAKE_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_56_25_2_shake_ssk_avx2_keypair
+     signature_signature: _snova_56_25_2_shake_ssk_avx2_sign
+     signature_verify: _snova_56_25_2_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_56_25_2_SHAKE_esk_META.yml b/liboqs/META/SNOVA_56_25_2_SHAKE_esk_META.yml
+index cebd5b9..db96514 100644
+--- a/liboqs/META/SNOVA_56_25_2_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_56_25_2_SHAKE_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_56_25_2_shake_esk_avx2_keypair
+     signature_signature: _snova_56_25_2_shake_esk_avx2_sign
+     signature_verify: _snova_56_25_2_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_56_25_2_esk_META.yml b/liboqs/META/SNOVA_56_25_2_esk_META.yml
+index 74b4518..5811648 100644
+--- a/liboqs/META/SNOVA_56_25_2_esk_META.yml
++++ b/liboqs/META/SNOVA_56_25_2_esk_META.yml
+@@ -44,7 +44,7 @@ implementations:
+     signature_keypair: _snova_56_25_2_aes_esk_avx2_keypair
+     signature_signature: _snova_56_25_2_aes_esk_avx2_sign
+     signature_verify: _snova_56_25_2_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_60_10_4_META.yml b/liboqs/META/SNOVA_60_10_4_META.yml
+index 78a2f20..f5740d9 100644
+--- a/liboqs/META/SNOVA_60_10_4_META.yml
++++ b/liboqs/META/SNOVA_60_10_4_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_60_10_4_aes_ssk_avx2_keypair
+     signature_signature: _snova_60_10_4_aes_ssk_avx2_sign
+     signature_verify: _snova_60_10_4_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_60_10_4_SHAKE_META.yml b/liboqs/META/SNOVA_60_10_4_SHAKE_META.yml
+index 7530055..3f3f157 100644
+--- a/liboqs/META/SNOVA_60_10_4_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_60_10_4_SHAKE_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_60_10_4_shake_ssk_avx2_keypair
+     signature_signature: _snova_60_10_4_shake_ssk_avx2_sign
+     signature_verify: _snova_60_10_4_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_60_10_4_SHAKE_esk_META.yml b/liboqs/META/SNOVA_60_10_4_SHAKE_esk_META.yml
+index f98dcfd..13553ce 100644
+--- a/liboqs/META/SNOVA_60_10_4_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_60_10_4_SHAKE_esk_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_60_10_4_shake_esk_avx2_keypair
+     signature_signature: _snova_60_10_4_shake_esk_avx2_sign
+     signature_verify: _snova_60_10_4_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_60_10_4_esk_META.yml b/liboqs/META/SNOVA_60_10_4_esk_META.yml
+index 8af7a9f..d98ae35 100644
+--- a/liboqs/META/SNOVA_60_10_4_esk_META.yml
++++ b/liboqs/META/SNOVA_60_10_4_esk_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_60_10_4_aes_esk_avx2_keypair
+     signature_signature: _snova_60_10_4_aes_esk_avx2_sign
+     signature_verify: _snova_60_10_4_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_66_15_3_META.yml b/liboqs/META/SNOVA_66_15_3_META.yml
+index 68dcefa..4d09368 100644
+--- a/liboqs/META/SNOVA_66_15_3_META.yml
++++ b/liboqs/META/SNOVA_66_15_3_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_66_15_3_aes_ssk_avx2_keypair
+     signature_signature: _snova_66_15_3_aes_ssk_avx2_sign
+     signature_verify: _snova_66_15_3_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_66_15_3_SHAKE_META.yml b/liboqs/META/SNOVA_66_15_3_SHAKE_META.yml
+index 94aa69c..8d38762 100644
+--- a/liboqs/META/SNOVA_66_15_3_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_66_15_3_SHAKE_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_66_15_3_shake_ssk_avx2_keypair
+     signature_signature: _snova_66_15_3_shake_ssk_avx2_sign
+     signature_verify: _snova_66_15_3_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_66_15_3_SHAKE_esk_META.yml b/liboqs/META/SNOVA_66_15_3_SHAKE_esk_META.yml
+index 4524c51..2db763f 100644
+--- a/liboqs/META/SNOVA_66_15_3_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_66_15_3_SHAKE_esk_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_66_15_3_shake_esk_avx2_keypair
+     signature_signature: _snova_66_15_3_shake_esk_avx2_sign
+     signature_verify: _snova_66_15_3_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_66_15_3_esk_META.yml b/liboqs/META/SNOVA_66_15_3_esk_META.yml
+index 3fdd16e..00564bc 100644
+--- a/liboqs/META/SNOVA_66_15_3_esk_META.yml
++++ b/liboqs/META/SNOVA_66_15_3_esk_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_66_15_3_aes_esk_avx2_keypair
+     signature_signature: _snova_66_15_3_aes_esk_avx2_sign
+     signature_verify: _snova_66_15_3_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_75_33_2_META.yml b/liboqs/META/SNOVA_75_33_2_META.yml
+index 7bf9629..f081aa5 100644
+--- a/liboqs/META/SNOVA_75_33_2_META.yml
++++ b/liboqs/META/SNOVA_75_33_2_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_75_33_2_aes_ssk_avx2_keypair
+     signature_signature: _snova_75_33_2_aes_ssk_avx2_sign
+     signature_verify: _snova_75_33_2_aes_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_75_33_2_SHAKE_META.yml b/liboqs/META/SNOVA_75_33_2_SHAKE_META.yml
+index 93e5016..f538f44 100644
+--- a/liboqs/META/SNOVA_75_33_2_SHAKE_META.yml
++++ b/liboqs/META/SNOVA_75_33_2_SHAKE_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_75_33_2_shake_ssk_avx2_keypair
+     signature_signature: _snova_75_33_2_shake_ssk_avx2_sign
+     signature_verify: _snova_75_33_2_shake_ssk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_75_33_2_SHAKE_esk_META.yml b/liboqs/META/SNOVA_75_33_2_SHAKE_esk_META.yml
+index ee77a35..43648fb 100644
+--- a/liboqs/META/SNOVA_75_33_2_SHAKE_esk_META.yml
++++ b/liboqs/META/SNOVA_75_33_2_SHAKE_esk_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_75_33_2_shake_esk_avx2_keypair
+     signature_signature: _snova_75_33_2_shake_esk_avx2_sign
+     signature_verify: _snova_75_33_2_shake_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/liboqs/META/SNOVA_75_33_2_esk_META.yml b/liboqs/META/SNOVA_75_33_2_esk_META.yml
+index e1db7cb..91ac59b 100644
+--- a/liboqs/META/SNOVA_75_33_2_esk_META.yml
++++ b/liboqs/META/SNOVA_75_33_2_esk_META.yml
+@@ -47,7 +47,7 @@ implementations:
+     signature_keypair: _snova_75_33_2_aes_esk_avx2_keypair
+     signature_signature: _snova_75_33_2_aes_esk_avx2_sign
+     signature_verify: _snova_75_33_2_aes_esk_avx2_verify
+-    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_vec.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_vec_gnl_verify.h
++    sources: LICENSE src/deriv_params.h src/gf16.h src/gf16_init.h src/gf16_matrix.h src/gf16_matrix_inline.h src/namespace.h liboqs/oqs_snova.c src/snova.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/deriv_params.h src/gf16_matrix.h src/params.h src/snova.h src/snova_aes.c src/snova_common.h src/snova_common.c src/snova_kernel.h src/snova_plasma/snova_shake.c src/snova_plasma/snova_opt.h src/snova_plasma/snova_plasma_avx2.h src/snova_plasma/snova_plasma_option.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+     large-stack-usage: true
+     supported_platforms:
+       - architecture: x86_64
+diff --git a/src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h b/src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h
+new file mode 100644
+index 0000000..d9801c7
+--- /dev/null
++++ b/src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_sign.h
+@@ -0,0 +1,571 @@
++/**
++ * VTL version for any l_SNOVA.
++ */
++
++#ifndef PLASMA_GNL_AVX2_SIGN_H
++#define PLASMA_GNL_AVX2_SIGN_H
++
++#include <immintrin.h>
++#include <stdint.h>
++#include "snova.h"
++#include "snova_plasma_avx2.h"
++
++#define GAUSS_ROW (m_SNOVA * lsq_SNOVA + 1)
++#define GAUSS_ROW32 ((GAUSS_ROW + 31) / 32)
++#define GAUSS_ROW_mult32 (GAUSS_ROW32 * 32)
++
++
++void calc_LR_J_vtl(
++    uint8_t L_J_nibble[m_SNOVA][alpha_SNOVA][rank_next2 / 2][vtl_v_len * 32],
++    uint8_t R_tr_J[m_SNOVA][alpha_SNOVA][rank_next2][vtl_v_len * 32], 
++    uint8_t R_tr_J_nibble[m_SNOVA][alpha_SNOVA][rank_next2 / 2][vtl_v_len * 32], 
++    Aalpha_t Aalpha, 
++    Balpha_t Balpha, 
++    Qalpha1_t Qalpha1,
++    Qalpha2_t Qalpha2, 
++    gf16m_t* X_in_GF16Matrix) {
++
++    __m256i X_J[rank][vtl_v_len] = {0};
++    __m256i X_tr_J[rank][vtl_v_len] = {0};
++
++    jogressMatrix_avx2((uint8_t *)X_J, (uint8_t *)X_in_GF16Matrix, 1, v_SNOVA);
++    jogressTrMatrix_avx2((uint8_t *)X_tr_J, (uint8_t *)X_in_GF16Matrix, 1, v_SNOVA);
++
++    // calc LR
++    for (int mi = 0; mi < m_SNOVA; ++mi) {
++        __m256i AxS_tr_256[alpha_SNOVA_next2][rank][vtl_v_len]  = {0};
++        __m256i Q2xS_tr_256[alpha_SNOVA_next2][rank][vtl_v_len] = {0};
++
++        // A and Q2, vtl 2 alpha set end 0
++        gf16m_t Aalpha_vtl[alpha_SNOVA_next2] = {0};
++        gf16m_t Qalpha2_vtl[alpha_SNOVA_next2] = {0};
++        memcpy((uint8_t *)Aalpha_vtl, (uint8_t *)(Aalpha[mi]), sizeof(Aalpha[mi]));
++        memcpy((uint8_t *)Qalpha2_vtl, (uint8_t *)(Qalpha2[mi]), sizeof(Qalpha2[mi]));
++
++        for (int alpha = 0; alpha < alpha_SNOVA; alpha += 2) {
++            __m256i AxS_256[rank][vtl_v_len] = {0};
++            __m256i Q2xS_256[rank][vtl_v_len] = {0};
++            
++            for (int ni = 0; ni < rank; ++ni) {
++                for (int nj = 0; nj < rank; ++nj) {
++                    __m256i k1_lh = mtk2_16[get_gf16m(Aalpha_vtl[alpha], ni, nj) | (get_gf16m(Aalpha_vtl[alpha + 1], ni, nj) << 4)];
++                    __m256i k2_lh = mtk2_16[get_gf16m(Qalpha2_vtl[alpha], ni, nj) | (get_gf16m(Qalpha2_vtl[alpha + 1], ni, nj) << 4)];
++                    for (int nk = 0; nk < vtl_v_len; ++nk) {
++                        AxS_256[ni][nk] ^= _mm256_shuffle_epi8(k1_lh, X_tr_J[nj][nk]);
++                        Q2xS_256[ni][nk] ^= _mm256_shuffle_epi8(k2_lh, X_J[nj][nk]);
++                    }
++                }
++            }
++            jogressMatrixTr_avx2((uint8_t *)AxS_tr_256[alpha], (uint8_t *)AxS_256, 1, v_SNOVA);
++            jogressMatrixTr_avx2((uint8_t *)Q2xS_tr_256[alpha], (uint8_t *)Q2xS_256, 1, v_SNOVA);
++
++            // nibble splite
++            for (int ni = 0; ni < rank; ++ni) {
++                for (int nk = 0; nk < vtl_v_len; ++nk) {
++                    AxS_tr_256[alpha + 1][ni][nk] = _mm256_srli_epi16(AxS_tr_256[alpha][ni][nk], 4) & _mm256_set1_epi8(0x0f);
++                    AxS_tr_256[alpha][ni][nk] &= _mm256_set1_epi8(0x0f);
++
++                    Q2xS_tr_256[alpha + 1][ni][nk] = _mm256_srli_epi16(Q2xS_tr_256[alpha][ni][nk], 4) & _mm256_set1_epi8(0x0f);
++                    Q2xS_tr_256[alpha][ni][nk] &= _mm256_set1_epi8(0x0f);
++                }
++            }
++            SNOVA_CLEAR(AxS_256);
++            SNOVA_CLEAR(Q2xS_256);
++        }
++
++        for (int alpha = 0; alpha < alpha_SNOVA; ++alpha) {
++            int mj = i_prime(mi, alpha);
++            __m256i L_tr_J_256[rank][vtl_v_len] = {0}; 
++            for (int ni = 0; ni < rank_floor2; ni += 2) {
++                __m256i* R_tr_J_256 = (__m256i *)R_tr_J[mj][alpha][ni];
++                for (int nj = 0; nj < rank; ++nj) {
++                    __m256i k1_lh = mtk2_16[get_gf16m(Qalpha1[mi][alpha], ni, nj) ^ (get_gf16m(Qalpha1[mi][alpha], ni + 1, nj) << 4)];
++                    __m256i k2_lh = mtk2_16[get_gf16m(Balpha[mi][alpha], nj, ni) ^ (get_gf16m(Balpha[mi][alpha], nj, ni + 1) << 4)];
++                    for (int nk = 0; nk < vtl_v_len; ++nk) {
++                        L_tr_J_256[ni][nk] ^= _mm256_shuffle_epi8(k1_lh, AxS_tr_256[alpha][nj][nk]);
++                        R_tr_J_256[nk] ^= _mm256_shuffle_epi8(k2_lh, Q2xS_tr_256[alpha][nj][nk]);
++                    }
++                }
++            }
++
++#if rank % 2    //  rank is odd, use vl no vtl(vectorized look-up), 
++            __m256i* R_tr_J_256_last = (__m256i *)R_tr_J[mj][alpha][rank_floor2];
++            for (int nj = 0; nj < rank; ++nj) {
++                __m256i k1_lh = mtk2_16[get_gf16m(Qalpha1[mi][alpha], rank_floor2, nj)];
++                __m256i k2_lh = mtk2_16[get_gf16m(Balpha[mi][alpha], nj, rank_floor2)];
++                for (int nk = 0; nk < vtl_v_len; ++nk) {
++                    L_tr_J_256[rank_floor2][nk] ^= _mm256_shuffle_epi8(k1_lh, AxS_tr_256[alpha][nj][nk]);
++                    R_tr_J_256_last[nk] ^= _mm256_shuffle_epi8(k2_lh, Q2xS_tr_256[alpha][nj][nk]);
++                }
++            }
++#endif
++
++            // nibble splite
++            for (int ni = 0; ni < rank_floor2; ni +=2) {
++                for (int nk = 0; nk < vtl_v_len; ++nk) {
++                    __m256i* R_tr_J_256_l = (__m256i *)R_tr_J[mj][alpha][ni];
++                    __m256i* R_tr_J_256_h = (__m256i *)R_tr_J[mj][alpha][ni + 1];
++                    L_tr_J_256[ni + 1][nk] = _mm256_srli_epi16(L_tr_J_256[ni][nk], 4) & _mm256_set1_epi8(0x0f);
++                    L_tr_J_256[ni][nk] &= _mm256_set1_epi8(0x0f);
++
++                    R_tr_J_256_h[nk] = _mm256_srli_epi16(R_tr_J_256_l[nk], 4) & _mm256_set1_epi8(0x0f);
++                    R_tr_J_256_l[nk] &= _mm256_set1_epi8(0x0f);
++                }
++            }
++
++            uint8_t L_J[rank_next2][vtl_v_len * 32] __attribute__((aligned(32))) = {0};
++            jogressMatrixTr_avx2((uint8_t *)L_J, (uint8_t *)L_tr_J_256, 1, v_SNOVA);
++
++            // nibble L_J.
++            for (int ni = 0; ni < rank; ni += 2) {
++                __m256i* L_J_l_256 = (__m256i *)L_J[ni];
++                __m256i* L_J_h_256 = (__m256i *)L_J[ni + 1];
++                __m256i* L_J_256 = (__m256i *)L_J_nibble[mj][alpha][ni / 2];
++                for (int nk = 0; nk < vtl_v_len; ++nk) {
++                    L_J_256[nk] = L_J_l_256[nk] ^ _mm256_slli_epi16(L_J_h_256[nk], 4);
++                }
++
++                __m256i* R_tr_J_l_256 = (__m256i *)R_tr_J[mj][alpha][ni];
++                __m256i* R_tr_J_h_256 = (__m256i *)R_tr_J[mj][alpha][ni + 1];
++                __m256i* R_tr_J_256 = (__m256i *)R_tr_J_nibble[mj][alpha][ni / 2];
++                for (int nk = 0; nk < vtl_v_len; ++nk) {
++                    R_tr_J_256[nk] = R_tr_J_l_256[nk] ^ _mm256_slli_epi16(R_tr_J_h_256[nk], 4);
++                }
++            }
++            SNOVA_CLEAR(L_tr_J_256);
++            SNOVA_CLEAR(L_J);
++        }
++        SNOVA_CLEAR(AxS_tr_256);
++        SNOVA_CLEAR(Q2xS_tr_256);
++    }
++    SNOVA_CLEAR(X_J);
++    SNOVA_CLEAR(X_tr_J);
++}
++
++/**
++ * Computes signature
++ */
++int sign_digest_core_gnl_vtl(uint8_t *pt_signature, const uint8_t *digest,
++                             uint64_t bytes_digest, uint8_t *array_salt,
++                             Aalpha_t Aalpha, Balpha_t Balpha, Qalpha1_t Qalpha1,
++                             Qalpha2_t Qalpha2, T12_t T12, F11_t F11, F12_t F12,
++                             F21_t F21, const uint8_t pt_public_key_seed[seed_length_public],
++                             const uint8_t pt_private_key_seed[seed_length_private])
++{
++    uint8_t Gauss[m_SNOVA * lsq_SNOVA][GAUSS_ROW_mult32] __attribute__((aligned(32)));
++
++    gf16m_t X_in_GF16Matrix[n_SNOVA] = {0};
++    gf16_t hash_in_GF16[m_SNOVA * lsq_SNOVA];
++    gf16m_t signature_in_GF16Matrix[n_SNOVA];
++    uint8_t signed_hash[bytes_hash];
++    uint8_t vinegar_in_byte[(v_SNOVA * lsq_SNOVA + 1) >> 1];
++
++    int flag_redo = 1;
++    uint8_t num_sign = 0;
++
++    createSignedHash(digest, bytes_digest, pt_public_key_seed, array_salt, signed_hash);
++
++    // put hash value in GF16 array
++    convert_bytes_to_GF16s(signed_hash, hash_in_GF16, GF16s_hash);
++
++    do {
++        gf16m_t Fvv_in_GF16Matrix[m_SNOVA];
++        uint8_t L_J_nibble[m_SNOVA][alpha_SNOVA][rank_next2 / 2][vtl_v_len * 32] __attribute__((aligned(32))) = {0};
++        uint8_t R_tr_J[m_SNOVA][alpha_SNOVA][rank_next2][vtl_v_len * 32] __attribute__((aligned(32))) = {0};
++        uint8_t R_tr_J_nibble[m_SNOVA][alpha_SNOVA][rank_next2 / 2][vtl_v_len * 32] __attribute__((aligned(32))) = {0};
++        gf16m_t F21_vo[v_SNOVA][o_SNOVA];
++        uint8_t Temp1[o_SNOVA * l_SNOVA * lsq_SNOVA * vtl_mainRow_x_rank(o_SNOVA)] __attribute__((aligned(32))) = {0};
++        uint8_t Temp2[o_SNOVA * l_SNOVA * lsq_SNOVA * vtl_mainRow_x_rank(o_SNOVA)] __attribute__((aligned(32))) = {0};
++        __m256i Fvv_256[m_SNOVA][rank][rank] = {0};
++
++        memset(Gauss, 0, sizeof(Gauss));
++        num_sign++;
++        if(num_sign == 255) {
++            // Probability of getting here is about 2^{-1020}
++            memset(pt_signature, 0, bytes_sig_with_salt);
++            return -1;
++        }
++        flag_redo = 0;
++        // put hash value in the last column of Gauss matrix
++        for (int index = 0; index < (m_SNOVA * lsq_SNOVA); index++) {
++            Gauss[index][m_SNOVA * lsq_SNOVA] = hash_in_GF16[index];
++        }
++        // generate the vinegar value
++        Keccak_HashInstance hashInstance;
++        Keccak_HashInitialize_SHAKE256(&hashInstance);
++        Keccak_HashUpdate(&hashInstance, pt_private_key_seed, 8 * seed_length_private);
++        Keccak_HashUpdate(&hashInstance, digest, 8 * bytes_digest);
++        Keccak_HashUpdate(&hashInstance, array_salt, 8 * bytes_salt);
++        Keccak_HashUpdate(&hashInstance, &num_sign, 8);
++        Keccak_HashFinal(&hashInstance, NULL);
++        Keccak_HashSqueeze(&hashInstance, vinegar_in_byte, 8 * ((v_SNOVA * lsq_SNOVA + 1) >> 1));
++
++        convert_bytes_to_GF16s(vinegar_in_byte, (uint8_t *)X_in_GF16Matrix, v_SNOVA * lsq_SNOVA);
++        calc_LR_J_vtl(L_J_nibble, R_tr_J, R_tr_J_nibble, Aalpha, Balpha, Qalpha1, Qalpha2, X_in_GF16Matrix);
++
++        // ------ test END
++        for (int mi = 0; mi < m_SNOVA; ++mi) {
++            gf16m_set_zero(Fvv_in_GF16Matrix[mi]);
++        }
++
++        for (int mi = 0; mi < m_SNOVA; ++mi) {
++
++            __m256i F11_J_256[v_SNOVA * rank][vtl_v_len] = {0};
++            jogressMatrix_avx2((uint8_t *)F11_J_256, (uint8_t *)F11[mi], v_SNOVA, v_SNOVA);
++            for (int alpha = 0; alpha < alpha_SNOVA; ++alpha) {
++                int mi_prime = i_prime_inv(mi, alpha);
++                __m256i LJxF11J_256[rank][vtl_v_len] = {0};
++                __m256i LJxF11J_256_nibble[rank_next2 / 2][vtl_v_len] = {0};
++
++                for (int vi = 0; vi < rank_next2 / 2; ++vi) {
++                    for (int vj = 0; vj < v_SNOVA * rank; ++vj) {
++                        __m256i k_lh = mtk2_16[L_J_nibble[mi][alpha][vi][vj]];
++                        for (int vk = 0; vk < vtl_v_len; ++vk) {
++                            LJxF11J_256_nibble[vi][vk] ^= _mm256_shuffle_epi8(k_lh, F11_J_256[vj][vk]);
++                        }
++                    }
++                }
++
++                for (int ni = 0; ni < rank_floor2; ni +=2) {
++                    __m256i* LJxF11J_256_nibble_l = LJxF11J_256[ni];
++                    __m256i* LJxF11J_256_nibble_h = LJxF11J_256[ni + 1];
++                    for (int nj = 0; nj < vtl_v_len; ++nj) {
++                        LJxF11J_256_nibble_l[nj] = LJxF11J_256_nibble[ni / 2][nj] & _mm256_set1_epi8(0x0f);
++                        LJxF11J_256_nibble_h[nj] = (_mm256_srli_epi16(LJxF11J_256_nibble[ni / 2][nj], 4) & _mm256_set1_epi8(0x0f));
++                    }
++                }
++
++#if rank % 2 // rank is odd
++                for (int nj = 0; nj < vtl_v_len; ++nj) {
++                    LJxF11J_256[rank_floor2][nj] = LJxF11J_256_nibble[rank_floor2 / 2][nj];
++                }
++#endif
++
++                for (int vi = 0; vi < rank; ++vi) {   
++                    for (int vj = 0; vj < rank; ++vj) {
++                        __m256i* R_tr_J_256 = (__m256i *)R_tr_J[mi][alpha][vj];
++                        __m256i tmp_256 = _mm256_setzero_si256();
++                        for (int vk = 0; vk < vtl_v_len; ++vk) {
++                            gf16_32_mul_32_add((uint8_t *)(LJxF11J_256[vi] + vk), (uint8_t *)(R_tr_J_256 + vk), (uint8_t *)(&tmp_256));
++                        }
++
++                        Fvv_256[mi_prime][vi][vj] ^= tmp_256;
++                    }
++                }
++                SNOVA_CLEAR(LJxF11J_256);
++                SNOVA_CLEAR(LJxF11J_256_nibble);
++            }
++            SNOVA_CLEAR(F11_J_256);
++        }
++
++        for (int mi = 0; mi < m_SNOVA; ++mi) {
++            for (int ni = 0; ni < rank; ++ni) {   
++                for (int nj = 0; nj < rank; ++nj) {
++                    set_gf16m(Fvv_in_GF16Matrix[mi], ni, nj, horizontal_xor_256(Fvv_256[mi][ni][nj]));
++                }
++            }
++        }
++
++        // add to the last column of Gauss matrix
++        for (int i = 0; i < m_SNOVA; ++i) {
++            for (int j = 0; j < rank; ++j) {
++                for (int k = 0; k < rank; ++k) {
++                    int index1 = i * lsq_SNOVA + j * rank + k;
++                    int index2 = m_SNOVA * lsq_SNOVA;
++                    Gauss[index1][index2] = gf16_get_add(Gauss[index1][index2], get_gf16m(Fvv_in_GF16Matrix[i], j, k));
++                }
++            }
++        }
++
++        // compute the coefficients of Xo and put into Gauss matrix and compute
++        // the coefficients of Xo^t and add into Gauss matrix
++        for (int mi = 0; mi < m_SNOVA; ++mi) {
++            __m256i F12_J_256[v_SNOVA * rank][vtl_o_len] = {0};
++            __m256i F21_vo_tr_J_256[v_SNOVA * rank][vtl_o_len] = {0};
++            
++            // swap F21  v <-> o
++            for (int oi = 0; oi < o_SNOVA; ++oi) {
++                for (int vi = 0; vi < v_SNOVA; ++vi) {
++                    gf16m_clone(F21_vo[vi][oi], F21[mi][oi][vi]);
++                }
++            }
++
++            jogressMatrix_avx2((uint8_t *)F12_J_256, (uint8_t *)F12[mi], v_SNOVA, o_SNOVA);
++            jogressTrMatrix_avx2((uint8_t *)F21_vo_tr_J_256, (uint8_t *)F21_vo, v_SNOVA, o_SNOVA);
++
++            for (int alpha = 0; alpha < alpha_SNOVA; ++alpha) {
++                int mi_prime_inv = i_prime_inv(mi, alpha);
++
++                __m256i LJxF12J_256[rank][vtl_o_len] = {0};
++                __m256i LJxF12J_256_nibble[rank_next2 / 2][vtl_o_len] = {0};
++
++                for (int vi = 0; vi < rank_next2 / 2; ++vi) {
++                    for (int vj = 0; vj < v_SNOVA * rank; ++vj) {
++                        __m256i k_lh = mtk2_16[L_J_nibble[mi][alpha][vi][vj]];
++                        for (int oi = 0; oi < vtl_o_len; ++oi) {
++                            LJxF12J_256_nibble[vi][oi] ^= _mm256_shuffle_epi8(k_lh, F12_J_256[vj][oi]);
++                        }
++                    }
++                }
++
++                // nibble splite, **PS. If rank is odd, the last value is handled separately.**
++                for (int vi = 0; vi < rank_floor2; vi +=2) {
++                    __m256i* LJxF12J_256_nibble_l = LJxF12J_256[vi];
++                    __m256i* LJxF12J_256_nibble_h = LJxF12J_256[vi + 1];
++                    for (int vj = 0; vj < vtl_o_len; ++vj) {
++                        LJxF12J_256_nibble_l[vj] = LJxF12J_256_nibble[vi / 2][vj] & _mm256_set1_epi8(0x0f);
++                        LJxF12J_256_nibble_h[vj] = (_mm256_srli_epi16(LJxF12J_256_nibble[vi / 2][vj], 4) & _mm256_set1_epi8(0x0f));
++                    }
++                }
++
++#if rank % 2 // rank is odd
++                for (int nj = 0; nj < vtl_o_len; ++nj) {
++                    LJxF12J_256[rank_floor2][nj] = LJxF12J_256_nibble[rank_floor2 / 2][nj];
++                }
++#endif
++
++
++                __m256i LJxF12J_tr_256[rank][vtl_o_len] = {0};
++                __m256i LJxF12JxQJ_tr_256[rank][vtl_o_len] = {0};
++
++                jogressMatrixTr_avx2((uint8_t *)LJxF12J_tr_256, (uint8_t *)LJxF12J_256, 1, o_SNOVA);
++
++                for (int ri = 0; ri < rank; ++ri) {
++                    for (int rj = 0; rj < rank; ++rj) {
++                        __m256i k = mtk2_16[get_gf16m(Qalpha2[mi_prime_inv][alpha], rj, ri)];
++                        for (int oi = 0; oi < vtl_o_len; ++oi) {
++                            LJxF12JxQJ_tr_256[ri][oi] ^= _mm256_shuffle_epi8(k, LJxF12J_tr_256[rj][oi]);
++                        }
++                    }
++                }
++
++                for (int ti2 = 0; ti2 < l_SNOVA; ++ti2)
++                    for (int tj2 = 0; tj2 < l_SNOVA; ++tj2)
++                    {
++                        __m256i k = mtk2_16[Balpha[mi_prime_inv][alpha][tj2 * rank + ti2]];
++                        __m256i *Temp1_256 = (__m256i *)Temp1;
++                        __m256i *AJ_256 = (__m256i *)LJxF12JxQJ_tr_256;
++
++                        for (int tj1 = 0; tj1 < l_SNOVA; tj1++)
++                            for (int toi = 0; toi < vtl_mainRow_x_rank32(o_SNOVA); toi++)
++                                {
++                                    Temp1_256[((mi_prime_inv * lsq_SNOVA + ti2 * rank + tj2) * l_SNOVA + tj1) * vtl_mainRow_x_rank32(o_SNOVA) + toi] ^= 
++                                        _mm256_shuffle_epi8(k, AJ_256[(tj1 * vtl_mainRow_x_rank32(o_SNOVA)) + toi]);
++                                }
++                    }
++
++                // ------- ^^^ F12    F22 vvv -------
++                __m256i F21JxRJ_256[rank][vtl_o_len] = {0};
++
++                __m256i RTRJ_x_F21TRJ_256[rank][vtl_o_len] = {0};
++                __m256i RTRJ_x_F21TRJ_256_nibble[rank_next2 / 2][vtl_o_len] = {0};
++
++                for (int vi = 0; vi < rank_next2 / 2; ++vi) {
++                    for (int vj = 0; vj < v_SNOVA * rank; ++vj) {
++                        __m256i k_lh = mtk2_16[R_tr_J_nibble[mi][alpha][vi][vj]];
++                        for (int oi = 0; oi < vtl_o_len; ++oi) {
++                            RTRJ_x_F21TRJ_256_nibble[vi][oi] ^= _mm256_shuffle_epi8(k_lh, F21_vo_tr_J_256[vj][oi]);
++                        }
++                    }
++                }
++
++                for (int vi = 0; vi < rank_floor2; vi +=2) {
++                    __m256i* RTRJ_x_F21TRJ_256_nibble_l = RTRJ_x_F21TRJ_256[vi];
++                    __m256i* RTRJ_x_F21TRJ_256_nibble_h = RTRJ_x_F21TRJ_256[vi + 1];
++                    for (int vj = 0; vj < vtl_o_len; ++vj) {
++                        RTRJ_x_F21TRJ_256_nibble_l[vj] = RTRJ_x_F21TRJ_256_nibble[vi / 2][vj] & _mm256_set1_epi8(0x0f);
++                        RTRJ_x_F21TRJ_256_nibble_h[vj] = (_mm256_srli_epi16(RTRJ_x_F21TRJ_256_nibble[vi / 2][vj], 4) & _mm256_set1_epi8(0x0f));
++                    }
++                }
++
++#if rank % 2 // rank is odd
++                for (int nj = 0; nj < vtl_o_len; ++nj) {
++                    RTRJ_x_F21TRJ_256[rank_floor2][nj] = RTRJ_x_F21TRJ_256_nibble[rank_floor2 / 2][nj];
++                }
++#endif
++
++                jogressMatrixTr_avx2((uint8_t *)F21JxRJ_256, (uint8_t *)RTRJ_x_F21TRJ_256, 1, o_SNOVA);
++
++                __m256i Q1xF21JxRJ_256[rank][vtl_o_len] = {0};
++                for (int ri = 0; ri < rank; ++ri) {
++                    for (int rj = 0; rj < rank; ++rj) {
++                        __m256i k = mtk2_16[get_gf16m(Qalpha1[mi_prime_inv][alpha], ri, rj)];
++                        for (int oi = 0; oi < vtl_o_len; ++oi) {
++                            Q1xF21JxRJ_256[ri][oi] ^= _mm256_shuffle_epi8(k, F21JxRJ_256[rj][oi]);
++                        }
++                    }
++                }
++
++                for (int ti1 = 0; ti1 < l_SNOVA; ++ti1)
++                    for (int tj2 = 0; tj2 < l_SNOVA; ++tj2)
++                    {
++                        __m256i k = mtk2_16[Aalpha[mi_prime_inv][alpha][ti1 * rank + tj2]];
++                        __m256i *Temp2_256 = (__m256i *)Temp2;
++                        __m256i *AJ_256 = (__m256i *)Q1xF21JxRJ_256;
++
++                        for (int tj1 = 0; tj1 < l_SNOVA; ++tj1)
++                            for (int toi = 0; toi < vtl_mainRow_x_rank32(o_SNOVA); toi++)
++                                {
++                                    Temp2_256[((mi_prime_inv * lsq_SNOVA + ti1 * l_SNOVA + tj2) * l_SNOVA + tj1) * vtl_mainRow_x_rank32(o_SNOVA) + toi] ^= 
++                                        _mm256_shuffle_epi8(k, AJ_256[(tj1 * vtl_mainRow_x_rank32(o_SNOVA)) + toi]);
++                                }
++                    }
++                
++                SNOVA_CLEAR(LJxF12J_256);
++                SNOVA_CLEAR(LJxF12J_256_nibble);
++                SNOVA_CLEAR(LJxF12J_tr_256);
++                SNOVA_CLEAR(LJxF12JxQJ_tr_256);
++
++                SNOVA_CLEAR(F21JxRJ_256);
++                SNOVA_CLEAR(RTRJ_x_F21TRJ_256);
++                SNOVA_CLEAR(RTRJ_x_F21TRJ_256_nibble);
++                SNOVA_CLEAR(Q1xF21JxRJ_256);
++
++            }
++
++            SNOVA_CLEAR(F12_J_256);
++            SNOVA_CLEAR(F21_vo_tr_J_256);
++        }
++
++        for (int mi_prime_inv = 0; mi_prime_inv < o_SNOVA; ++mi_prime_inv)
++            for (int ti1 = 0; ti1 < l_SNOVA; ++ti1)
++                for (int ti2 = 0; ti2 < l_SNOVA; ++ti2)
++                    for (int tj1 = 0; tj1 < l_SNOVA; ++tj1)
++                        for (int oi = 0; oi < o_SNOVA; ++oi)
++                            for (int tj2 = 0; tj2 < l_SNOVA; ++tj2)
++                                Gauss[mi_prime_inv * lsq_SNOVA + ti1 * rank + ti2][oi * lsq_SNOVA + tj1 * rank + tj2] ^= 
++                                    Temp1[((mi_prime_inv * lsq_SNOVA + ti2 * rank + tj2) * l_SNOVA + tj1) * vtl_mainRow_x_rank(o_SNOVA) + (oi * rank + ti1)];
++
++        for (int mi_prime_inv = 0; mi_prime_inv < o_SNOVA; ++mi_prime_inv)
++            for (int oi = 0; oi < o_SNOVA; ++oi)
++                for (int ti1 = 0; ti1 < l_SNOVA; ++ti1)
++                    for (int ti2 = 0; ti2 < l_SNOVA; ++ti2)
++                        for (int tj1 = 0; tj1 < l_SNOVA; ++tj1) 
++                            for (int tj2 = 0; tj2 < l_SNOVA; ++tj2)
++                                Gauss[mi_prime_inv * lsq_SNOVA + ti1 * rank + ti2][oi * lsq_SNOVA + tj1 * rank + tj2] ^= 
++                                    Temp2[((mi_prime_inv * lsq_SNOVA + ti1 * l_SNOVA + tj2) * l_SNOVA + tj1) * vtl_mainRow_x_rank(o_SNOVA) + (oi * rank + ti2)];
++
++        // Gaussian elimination in constant time
++        for (int mi2 = 0; mi2 < m_SNOVA * lsq_SNOVA; ++mi2)
++        {
++            int swap = ct_gf16_is_not_zero(Gauss[mi2][mi2]) - 1;
++            for (int j2 = mi2 + 1; j2 < m_SNOVA * lsq_SNOVA; ++j2)
++            {
++                __m256i swap256 = _mm256_set1_epi32(swap);
++                __m256i *gdest = (__m256i *)&Gauss[mi2][0];
++                __m256i *gsource = (__m256i *)&Gauss[j2][0];
++                for (int k2 = 0; k2 < GAUSS_ROW32; ++k2)
++                    gdest[k2] ^= gsource[k2] & swap256;
++
++                swap = ct_gf16_is_not_zero(Gauss[mi2][mi2]) - 1;
++            }
++            flag_redo |= swap;
++
++            // Constant time GF16 inverse
++            __m256i res256 = _mm256_shuffle_epi8(avx_inv_table, _mm256_set1_epi8(Gauss[mi2][mi2]));
++            uint8_t t_GF16 = _mm256_extract_epi8(res256, 0);
++
++            int kstart = (mi2 / 32) * 32;
++            for (int k = kstart; k < GAUSS_ROW_mult32; k += 32)
++                gf16_32_mul_k(Gauss[mi2] + k, t_GF16, Gauss[mi2] + k);
++
++            for (int j2 = mi2 + 1; j2 < m_SNOVA * lsq_SNOVA; ++j2)
++            {
++                t_GF16 = Gauss[j2][mi2];
++                for (int k2 = kstart; k2 < GAUSS_ROW_mult32; k2 += 32)
++                    gf16_32_mul_k_add(Gauss[mi2] + k2, t_GF16, (Gauss[j2] + k2));
++            }
++        }
++
++        if (!flag_redo) {
++            SNOVA_CLEAR(Fvv_in_GF16Matrix);
++            SNOVA_CLEAR(L_J_nibble);
++            SNOVA_CLEAR(R_tr_J);
++            SNOVA_CLEAR(R_tr_J_nibble);
++            SNOVA_CLEAR(Temp1);
++            SNOVA_CLEAR(Temp2);
++            SNOVA_CLEAR(F21_vo);
++            SNOVA_CLEAR(Fvv_256);
++        }
++    } while (flag_redo);
++
++    uint8_t t_GF16 = 0;
++    uint8_t Gauss_last_col;
++    uint8_t solution[GAUSS_ROW_mult32] = {0};
++
++    for (int mil2 = m_SNOVA * lsq_SNOVA - 1; mil2 >= 0; --mil2)
++    {
++        Gauss_last_col = Gauss[mil2][m_SNOVA * lsq_SNOVA];
++        __m256i t_GF16_256 = _mm256_setzero_si256();
++
++        Gauss[mil2][m_SNOVA * lsq_SNOVA] = 0;
++
++        int kstart = ((mil2 + 1) / 32) * 32;
++        for (int k2 = kstart; k2 < GAUSS_ROW_mult32; k2 += 32)
++            gf16_32_mul_32_add(Gauss[mil2] + k2, solution + k2, (uint8_t *)&t_GF16_256);
++
++        uint8_t *t_GF16_256_8_ptr = (uint8_t *)(&t_GF16_256);
++        for (int k2 = 0; k2 < 32; k2++)
++            t_GF16 ^= t_GF16_256_8_ptr[k2];
++
++        solution[mil2] = Gauss_last_col ^ t_GF16;
++        t_GF16 = 0;
++        Gauss_last_col = 0;
++    }
++
++    uint32_t xSolution[m_SNOVA * lsq_SNOVA] = {0};
++    uint32_t xT12[v_SNOVA][o_SNOVA][lsq_SNOVA] = {0};
++
++    for (int dj = 0; dj < v_SNOVA; ++dj)
++        for (int dk = 0; dk < o_SNOVA; ++dk)
++            for (int idx = 0; idx < lsq_SNOVA; ++idx)
++                xT12[dj][dk][idx] = gf16_from_nibble(T12[dj][dk][idx]);
++
++    for (int index = 0; index < o_SNOVA; ++index)
++        for (int i1 = 0; i1 < l_SNOVA; ++i1)
++            for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                X_in_GF16Matrix[index + v_SNOVA][i1 * l_SNOVA + j1] = solution[index * lsq_SNOVA + i1 * l_SNOVA + j1];
++
++    for (int mi2 = m_SNOVA * lsq_SNOVA - 1; mi2 >= 0; --mi2)
++        xSolution[mi2] = gf16_from_nibble(solution[mi2]);
++
++    // Establish Signature
++    uint32_t xSig[lsq_SNOVA] = {0};
++    for (int dj = 0; dj < v_SNOVA; ++dj)
++    {
++        for (int dk = 0; dk < o_SNOVA; ++dk)
++            for (int i1 = 0; i1 < l_SNOVA; ++i1)
++                for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                    for (int k1 = 0; k1 < l_SNOVA; ++k1)
++                        xSig[i1 * l_SNOVA + j1] ^= xT12[dj][dk][i1 * l_SNOVA + k1] * xSolution[dk * lsq_SNOVA + k1 * l_SNOVA + j1];
++
++        for (int idx = 0; idx < lsq_SNOVA; ++idx)
++            signature_in_GF16Matrix[dj][idx] = X_in_GF16Matrix[dj][idx] ^ gf16_to_nibble(xSig[idx]);
++
++        memset(xSig, 0, sizeof(xSig));
++    }
++
++    for (int index = 0; index < o_SNOVA; ++index)
++        for (int idx = 0; idx < lsq_SNOVA; ++idx)
++            signature_in_GF16Matrix[v_SNOVA + index][idx] = X_in_GF16Matrix[v_SNOVA + index][idx];
++
++    // output signature
++    convert_GF16s_to_bytes(pt_signature, (gf16_t *)signature_in_GF16Matrix, n_SNOVA * lsq_SNOVA);
++    for (int i1 = 0; i1 < bytes_salt; ++i1)
++        pt_signature[bytes_signature + i1] = array_salt[i1];
++    
++    // Cleanup
++    SNOVA_CLEAR(Gauss);
++    SNOVA_CLEAR(X_in_GF16Matrix);
++    SNOVA_CLEAR(hash_in_GF16);
++    SNOVA_CLEAR(signature_in_GF16Matrix);
++    SNOVA_CLEAR(signed_hash);
++    SNOVA_CLEAR(vinegar_in_byte);
++
++    SNOVA_CLEAR(xSolution);
++    SNOVA_CLEAR(xT12);
++    
++    return 0;
++}
++
++#endif
+diff --git a/src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h b/src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+new file mode 100644
+index 0000000..92eb288
+--- /dev/null
++++ b/src/snova_plasma/plasma_general/snova_plasma_avx2_gnl_verify.h
+@@ -0,0 +1,255 @@
++/**
++ * VTL version for any l_SNOVA.
++ */
++
++#ifndef PLASMA_GNL_AVX2_VERIFY_H
++#define PLASMA_GNL_AVX2_VERIFY_H
++
++#include <immintrin.h>
++#include <stdint.h>
++#include "snova.h"
++#include "snova_plasma_avx2.h"
++
++static inline void evaluation_avx2_vtl(
++    gf16m_t* restrict hash_in_GF16Matrix, 
++    const public_key_expand* restrict pkx, 
++    gf16m_t* restrict signature_in_GF16Matrix
++    ) {
++
++    __m256i S_J_256[rank][vtl_len];
++    __m256i S_tr_J_256[rank][vtl_len];
++    uint8_t L_J_nibble[m_SNOVA][alpha_SNOVA][rank_next2 / 2][vtl_len * 32] __attribute__((aligned(32))) = {0};
++    __m256i R_tr_J_256[m_SNOVA][alpha_SNOVA][rank][vtl_len] = {0};
++
++    jogressMatrix_avx2((uint8_t *)S_J_256, (uint8_t *)signature_in_GF16Matrix, 1, n_SNOVA);
++    jogressTrMatrix_avx2((uint8_t *)S_tr_J_256, (uint8_t *)signature_in_GF16Matrix, 1, n_SNOVA);
++
++    // calc LR
++    for (int mi = 0; mi < m_SNOVA; ++mi) {
++        __m256i AxS_tr_256[alpha_SNOVA_next2][rank][vtl_len] = {0};
++        __m256i Q2xS_tr_256[alpha_SNOVA_next2][rank][vtl_len] = {0};
++
++        // A and Q2, vtl 2 alpha set end 0
++        gf16m_t Aalpha[alpha_SNOVA_next2] = {0};
++        gf16m_t Qalpha2[alpha_SNOVA_next2] = {0};
++        memcpy((uint8_t *)Aalpha, (uint8_t *)(pkx->map1.Aalpha[mi]), sizeof(pkx->map1.Aalpha[mi]));
++        memcpy((uint8_t *)Qalpha2, (uint8_t *)(pkx->map1.Qalpha2[mi]), sizeof(pkx->map1.Qalpha2[mi]));
++
++        for (int alpha = 0; alpha < alpha_SNOVA_next2; alpha +=2) {        
++            __m256i AxS_256[rank][vtl_len] = {0};
++            __m256i Q2xS_256[rank][vtl_len] = {0};
++            
++            // use vtl (2 alpha x vtl_len)
++            for (int ni = 0; ni < rank; ++ni) {
++                for (int nj = 0; nj < rank; ++nj) {  
++                    __m256i k1_lh = mtk2_16[get_gf16m(Aalpha[alpha], ni, nj) | (get_gf16m(Aalpha[alpha + 1], ni, nj) << 4)];
++                    __m256i k2_lh = mtk2_16[get_gf16m(Qalpha2[alpha], ni, nj) | (get_gf16m(Qalpha2[alpha + 1], ni, nj) << 4)];
++                    for (int nk = 0; nk < vtl_len; ++nk) {
++                        AxS_256[ni][nk] ^= _mm256_shuffle_epi8(k1_lh, S_tr_J_256[nj][nk]);
++                        Q2xS_256[ni][nk] ^= _mm256_shuffle_epi8(k2_lh, S_J_256[nj][nk]);
++                    }
++                }
++            }
++            
++            jogressMatrixTr_avx2((uint8_t *)AxS_tr_256[alpha], (uint8_t *)AxS_256, 1, n_SNOVA);
++            jogressMatrixTr_avx2((uint8_t *)Q2xS_tr_256[alpha], (uint8_t *)Q2xS_256, 1, n_SNOVA);
++
++            // nibble splite
++            for (int ni = 0; ni < rank; ++ni) {
++                for (int nk = 0; nk < vtl_len; ++nk) {
++                    AxS_tr_256[alpha + 1][ni][nk] = _mm256_srli_epi16(AxS_tr_256[alpha][ni][nk], 4) & _mm256_set1_epi8(0x0f);
++                    AxS_tr_256[alpha][ni][nk] &= _mm256_set1_epi8(0x0f);
++
++                    Q2xS_tr_256[alpha + 1][ni][nk] = _mm256_srli_epi16(Q2xS_tr_256[alpha][ni][nk], 4) & _mm256_set1_epi8(0x0f);
++                    Q2xS_tr_256[alpha][ni][nk] &= _mm256_set1_epi8(0x0f);
++                }
++            }
++        }
++
++        for (int alpha = 0; alpha < alpha_SNOVA; ++alpha) {   
++            int mj = i_prime(mi, alpha);
++            __m256i L_tr_J_256[rank][vtl_len] = {0};
++            // use vtl (2 ni x vtl_len)  **PS. If rank is odd, the last value is handled separately.**
++            for (int ni = 0; ni < rank_floor2; ni += 2) {
++                for (int nj = 0; nj < rank; ++nj) {
++                    __m256i k1_lh = mtk2_16[get_gf16m(pkx->map1.Qalpha1[mi][alpha], ni, nj) ^ (get_gf16m(pkx->map1.Qalpha1[mi][alpha], ni + 1, nj) << 4)];
++                    __m256i k2_lh = mtk2_16[get_gf16m(pkx->map1.Balpha[mi][alpha], nj, ni) ^ (get_gf16m(pkx->map1.Balpha[mi][alpha], nj, ni + 1) << 4)];
++                    for (int nk = 0; nk < vtl_len; ++nk) {
++                        L_tr_J_256[ni][nk] ^= _mm256_shuffle_epi8(k1_lh, AxS_tr_256[alpha][nj][nk]);
++                        R_tr_J_256[mj][alpha][ni][nk] ^= _mm256_shuffle_epi8(k2_lh, Q2xS_tr_256[alpha][nj][nk]);
++                    }
++                }
++            }
++
++#if rank % 2    //  rank is odd, use vl no vtl(vectorized look-up), 
++            for (int nj = 0; nj < rank; ++nj) {
++                __m256i k1_lh = mtk2_16[get_gf16m(pkx->map1.Qalpha1[mi][alpha], rank_floor2, nj)];
++                __m256i k2_lh = mtk2_16[get_gf16m(pkx->map1.Balpha[mi][alpha], nj, rank_floor2)];
++                for (int nk = 0; nk < vtl_len; ++nk) {
++                    L_tr_J_256[rank_floor2][nk] ^= _mm256_shuffle_epi8(k1_lh, AxS_tr_256[alpha][nj][nk]);
++                    R_tr_J_256[mj][alpha][rank_floor2][nk] ^= _mm256_shuffle_epi8(k2_lh, Q2xS_tr_256[alpha][nj][nk]);
++                }
++            }
++#endif
++            
++            // nibble splite
++            for (int ni = 0; ni < rank_floor2; ni +=2) {
++                for (int nk = 0; nk < vtl_len; ++nk) {
++                    L_tr_J_256[ni + 1][nk] = _mm256_srli_epi16(L_tr_J_256[ni][nk], 4) & _mm256_set1_epi8(0x0f);
++                    L_tr_J_256[ni][nk] &= _mm256_set1_epi8(0x0f);
++
++                    R_tr_J_256[mj][alpha][ni + 1][nk] = _mm256_srli_epi16(R_tr_J_256[mj][alpha][ni][nk], 4) & _mm256_set1_epi8(0x0f);
++                    R_tr_J_256[mj][alpha][ni][nk] &= _mm256_set1_epi8(0x0f);
++                }
++            }
++            
++            uint8_t L_J[rank_next2][vtl_len * 32] __attribute__((aligned(32))) = {0};
++            jogressMatrixTr_avx2((uint8_t *)L_J, (uint8_t *)L_tr_J_256, 1, n_SNOVA);
++
++            // nibble L_J
++            for (int ni = 0; ni < rank; ni += 2) {
++                __m256i* L_J_l_256 = (__m256i *)L_J[ni];
++                __m256i* L_J_h_256 = (__m256i *)L_J[ni + 1];
++                __m256i* L_J_256 = (__m256i *)L_J_nibble[mj][alpha][ni / 2];
++                for (int nk = 0; nk < vtl_len; ++nk) {
++                    L_J_256[nk] = L_J_l_256[nk] ^ _mm256_slli_epi16(L_J_h_256[nk], 4);
++                }
++            }
++        }
++    }
++    
++    __m256i h_256[m_SNOVA][rank][rank] = {0};
++    for (int mi = 0; mi < m_SNOVA; ++mi) {
++
++        // clac P
++        gf16m_t P[n_SNOVA][n_SNOVA] = {0};
++        __m256i P_J_256[n_SNOVA * rank][vtl_len] = {0};
++        /*
++                 V        O
++             +--------+--------+
++             |        |        |
++           V |  P11   |  P12   |
++             |        |        |
++             +--------+--------+   = P[n_SNOVA][n_SNOVA]
++             |        |        |
++           O |  P21   |  P22   |
++             |        |        |
++             +--------+--------+
++        */
++        for (int ni = 0; ni < v_SNOVA; ++ni) {
++            memcpy((uint8_t *)P[ni], (uint8_t *)pkx->map1.P11[mi][ni], sizeof(pkx->map1.P11[mi][ni]));
++            memcpy((uint8_t *)(P[ni] + v_SNOVA), (uint8_t *)pkx->map1.P12[mi][ni], sizeof(pkx->map1.P11[mi][ni]));
++            
++        }
++        for (int ni = v_SNOVA; ni < n_SNOVA; ++ni) {
++            memcpy((uint8_t *)P[ni], (uint8_t *)pkx->map1.P21[mi][ni - v_SNOVA], sizeof(pkx->map1.P21[mi][ni - v_SNOVA]));
++            memcpy((uint8_t *)(P[ni] + v_SNOVA), (uint8_t *)pkx->P22[mi][ni - v_SNOVA], sizeof(pkx->P22[mi][ni - v_SNOVA]));
++        }
++        jogressMatrix_avx2((uint8_t *)P_J_256, (uint8_t *)P, n_SNOVA, n_SNOVA);
++
++        // evaluation start!!
++        for (int alpha = 0; alpha < alpha_SNOVA; ++alpha) {
++            int mi_prime = i_prime_inv(mi, alpha);
++            __m256i LJxPJ_256[rank][vtl_len] = {0};
++            __m256i LJxPJ_256_nibble[rank_next2 / 2][vtl_len] = {0};
++
++            // LJ x PJ, Main loop (n_SNOVA^2 * rank^3 times)
++            for (int ni = 0; ni < rank_next2 / 2; ++ni) {
++                for (int nk = 0; nk < n_SNOVA * rank; ++nk) {    
++                    __m256i k_lh = mtk2_16[L_J_nibble[mi][alpha][ni][nk]];
++                    for (int nj = 0; nj < vtl_len; ++nj) {
++                        LJxPJ_256_nibble[ni][nj] ^= _mm256_shuffle_epi8(k_lh, P_J_256[nk][nj]);
++                    }
++                }
++            }
++            
++            // nibble splite, **PS. If rank is odd, the last value is handled separately.**
++            for (int ni = 0; ni < rank_floor2; ni +=2) {
++                __m256i* LJxPJ_256_nibble_l = LJxPJ_256[ni];
++                __m256i* LJxPJ_256_nibble_h = LJxPJ_256[ni + 1];
++                for (int nj = 0; nj < vtl_len; ++nj) {
++                    LJxPJ_256_nibble_l[nj] = LJxPJ_256_nibble[ni / 2][nj] & _mm256_set1_epi8(0x0f);
++                    LJxPJ_256_nibble_h[nj] = (_mm256_srli_epi16(LJxPJ_256_nibble[ni / 2][nj], 4) & _mm256_set1_epi8(0x0f));
++                }
++            }
++
++#if rank % 2 // rank is odd
++            for (int nj = 0; nj < vtl_len; ++nj) {
++                LJxPJ_256[rank_floor2][nj] = LJxPJ_256_nibble[rank_floor2 / 2][nj];
++            }
++#endif
++
++            // (LJ x PJ) x RJ, Secondary loop (n_SNOVA * rank^3 times)
++            for (int ni = 0; ni < rank; ++ni) {   
++                for (int nj = 0; nj < rank; ++nj) {
++                    __m256i tmp_256 = _mm256_setzero_si256();
++                    for (int nk = 0; nk < vtl_len; ++nk) {
++                        gf16_32_mul_32_add((uint8_t *)(LJxPJ_256[ni] + nk), (uint8_t *)(R_tr_J_256[mi][alpha][nj] + nk), (uint8_t *)(&tmp_256));
++                    }
++                    h_256[mi_prime][ni][nj] ^= tmp_256;
++                }
++            }
++        }
++    }
++
++    // set hash_in_GF16Matrix
++    for (int mi = 0; mi < m_SNOVA; ++mi) {
++        for (int ni = 0; ni < rank; ++ni) {   
++            for (int nj = 0; nj < rank; ++nj) {
++                set_gf16m(hash_in_GF16Matrix[mi], ni, nj, horizontal_xor_256(h_256[mi][ni][nj]));
++            }
++        }
++    }
++}
++
++int verify_signture_vtl_core(const uint8_t *pt_digest, uint64_t bytes_digest, const uint8_t *pt_signature, const public_key_expand* pkx) {
++    uint8_t hash_in_bytes[bytes_hash];
++    uint8_t signed_hash[bytes_hash];
++    const uint8_t* pt_salt = pt_signature + bytes_signature;
++
++    gf16m_t hash_in_GF16Matrix[m_SNOVA];
++    gf16m_t signature_in_GF16Matrix[n_SNOVA];
++
++    Keccak_HashInstance hashInstance;
++    Keccak_HashInitialize_SHAKE256(&hashInstance);
++    Keccak_HashUpdate(&hashInstance, pkx->pt_public_key_seed, 8 * seed_length_public);
++    Keccak_HashUpdate(&hashInstance, pt_digest, 8 * bytes_digest);
++    Keccak_HashUpdate(&hashInstance, pt_salt, 8 * bytes_salt);
++    Keccak_HashFinal(&hashInstance, NULL);
++    Keccak_HashSqueeze(&hashInstance, signed_hash, 8 * bytes_hash);
++
++#if (o_SNOVA * l_SNOVA) & 0x1 == 1
++    signed_hash[bytes_hash - 1] &= 0x0f;
++#endif
++
++    convert_bytes_to_GF16s(pt_signature, (gf16_t*)signature_in_GF16Matrix, GF16s_signature);
++    evaluation_avx2_vtl(hash_in_GF16Matrix, pkx, signature_in_GF16Matrix);
++    convert_GF16s_to_bytes(hash_in_bytes, (gf16_t*)hash_in_GF16Matrix, m_SNOVA * lsq_SNOVA);
++
++    int result = 0;
++    for (int i = 0; i < bytes_hash; ++i) {
++        if (hash_in_bytes[i] != signed_hash[i]) {
++            result = -1;
++            break;
++        }
++    }
++
++    return result;
++}
++
++/**
++ * Regular entry point for verification
++ */
++int verify_signture_vtl(const uint8_t *pt_digest, uint64_t bytes_digest, const uint8_t *pt_signature, const uint8_t *pk) {
++    public_key_expand pkx;
++    expand_public_core(&pkx, pk);
++    return verify_signture_vtl_core(pt_digest, bytes_digest, pt_signature, &pkx);
++}
++
++int verify_signture_pkx_vtl(const uint8_t *pt_digest, uint64_t bytes_digest, const uint8_t *pt_signature, const uint8_t *pkx_pck) {
++    public_key_expand pkx_unpck;
++    pkx_unpack(&pkx_unpck, (public_key_expand_pack *)pkx_pck);
++    return verify_signture_vtl_core(pt_digest, bytes_digest, pt_signature, &pkx_unpck);
++}
++
++#endif
+diff --git a/src/snova_plasma/snova_plasma_avx2.h b/src/snova_plasma/snova_plasma_avx2.h
+new file mode 100644
+index 0000000..e928206
+--- /dev/null
++++ b/src/snova_plasma/snova_plasma_avx2.h
+@@ -0,0 +1,392 @@
++#ifndef PLASMA_AVX2_H
++#define PLASMA_AVX2_H
++
++#include <immintrin.h>
++#include "gf16.h"
++
++static uint8_t mt4b2_16[256][32] __attribute__((aligned(512)));
++__m256i* mtk2_16 = (__m256i*)mt4b2_16;
++
++// inverse table, runs in constant time
++static __m256i avx_inv_table = {0};
++
++// Table used by vtl_ct_multtab
++static __m256i vtl_multmask1, vtl_multmask2, vtl_multmask4, vtl_multmask8;
++static __m256i vtl_mult_table1, vtl_mult_table2, vtl_mult_table4, vtl_mult_table8;
++static __m256i zero256 = {0};
++
++static int init_avx_table(void) {
++    static int avx_table_init_flag = 0;
++    if (avx_table_init_flag) return 0;
++    avx_table_init_flag = 1;
++
++    for (int i = 0; i < 16; ++i) {
++        for (int j = 0; j < 16; ++j) {
++            for (int k = 0; k < 16; ++k) {
++                uint8_t temp = (mt(i, k) << 4) ^ mt(j, k);
++                mt4b2_16[i * 16 + j][k] = temp;
++                mt4b2_16[i * 16 + j][k + 16] = temp;
++            }
++        }
++    }
++
++    vtl_multmask1 = _mm256_set1_epi32(1);
++    vtl_multmask2 = _mm256_set1_epi32(2);
++    vtl_multmask4 = _mm256_set1_epi32(4);
++    vtl_multmask8 = _mm256_set1_epi32(8);
++
++    vtl_mult_table1 = mtk2_16[1];
++    vtl_mult_table2 = mtk2_16[2];
++    vtl_mult_table4 = mtk2_16[4];
++    vtl_mult_table8 = mtk2_16[8];
++
++    // GF16 inverse table
++    avx_inv_table = _mm256_setr_epi8(0, 1, 9, 14, 13, 11, 7, 6, 15, 2, 12, 5, 10, 4, 3, 8,
++                                     0, 1, 9, 14, 13, 11, 7, 6, 15, 2, 12, 5, 10, 4, 3, 8);
++
++    return 1;
++}
++
++// Constant time VTL table
++static inline __m256i vtl_ct_multtab(uint8_t val)
++{
++    __m256i val256 = _mm256_set1_epi32(val);
++
++    return (vtl_mult_table1 & _mm256_cmpgt_epi32(val256 & vtl_multmask1, zero256)) ^
++           (vtl_mult_table2 & _mm256_cmpgt_epi32(val256 & vtl_multmask2, zero256)) ^
++           (vtl_mult_table4 & _mm256_cmpgt_epi32(val256 & vtl_multmask4, zero256)) ^
++           (vtl_mult_table8 & _mm256_cmpgt_epi32(val256 & vtl_multmask8, zero256));
++}
++
++static inline void gf16_32_mul_k(gf16_t* a, gf16_t k, gf16_t* ak) {
++    __m256i a_256 = *((__m256i*)a);
++    *((__m256i*)ak) = _mm256_shuffle_epi8(vtl_ct_multtab(k), a_256);
++}
++
++static inline void gf16_32_mul_k_add(gf16_t*  a, gf16_t k, gf16_t*  ak) {
++    __m256i a_256 = *((__m256i*)a);
++    *((__m256i*)ak) ^= _mm256_shuffle_epi8(vtl_ct_multtab(k), a_256);
++}
++
++/**
++ * c[i] = a[i] * b[i]
++ */
++static inline void gf16_32_mul_32(gf16_t*  a, gf16_t*  b, gf16_t*  c) {
++    __m256i a_256 = *((__m256i*)a);
++    __m256i b_256 = *((__m256i*)b);
++    __m256i* sum = ((__m256i*)c);
++    *sum = _mm256_setzero_si256();
++
++    __m256i b4_256[4] = {
++        b_256, // x1
++        _mm256_shuffle_epi8(vtl_mult_table2, b_256), // x2
++        _mm256_shuffle_epi8(vtl_mult_table4, b_256), // x4
++        _mm256_shuffle_epi8(vtl_mult_table8, b_256)};// x8
++
++    __m256i mask[4] = {_mm256_set1_epi64x(0x0101010101010101ull), _mm256_set1_epi64x(0x0202020202020202ull),
++                       _mm256_set1_epi64x(0x0404040404040404ull), _mm256_set1_epi64x(0x0808080808080808ull)};
++
++    for (int i = 0; i < 4; i++) {
++        *sum ^= b4_256[i] &  _mm256_cmpeq_epi8(_mm256_and_si256(a_256, mask[i]), mask[i]);
++    }
++}
++
++/**
++ * c[i] += a[i] * b[i]
++ */
++static inline void gf16_32_mul_32_add(gf16_t* a, gf16_t* b, gf16_t* c) {
++    __m256i a_256 = *((__m256i*)a);
++    __m256i b_256 = *((__m256i*)b);
++    __m256i* sum = ((__m256i*)c);
++
++    __m256i b4_256[4] = {
++        b_256, // x1
++        _mm256_shuffle_epi8(vtl_mult_table2, b_256), // x2
++        _mm256_shuffle_epi8(vtl_mult_table4, b_256), // x4
++        _mm256_shuffle_epi8(vtl_mult_table8, b_256)};// x8
++
++    __m256i mask[4] = {_mm256_set1_epi64x(0x0101010101010101ull), _mm256_set1_epi64x(0x0202020202020202ull),
++                       _mm256_set1_epi64x(0x0404040404040404ull), _mm256_set1_epi64x(0x0808080808080808ull)};
++
++    for (int i = 0; i < 4; i++) {
++        *sum ^= b4_256[i] &  _mm256_cmpeq_epi8(_mm256_and_si256(a_256, mask[i]), mask[i]);
++    }
++}
++
++// use vtl nibble (Incomplete)
++static inline void gf16_64_mul_64_add(gf16_t* a, gf16_t* b, gf16_t* c) {
++    __m256i a_256 = *((__m256i*)a);
++    __m256i b_256 = *((__m256i*)b);
++    __m256i* sum = ((__m256i*)c);
++
++    __m256i b4_256[4] = {b_256, _mm256_shuffle_epi8(mtk2_16[0x22], b_256), _mm256_shuffle_epi8(mtk2_16[0x44], b_256), _mm256_shuffle_epi8(mtk2_16[0x88], b_256)};
++
++    __m256i mask_l[4] = {_mm256_set1_epi64x(0x0101010101010101ull), _mm256_set1_epi64x(0x0202020202020202ull),
++                       _mm256_set1_epi64x(0x0404040404040404ull), _mm256_set1_epi64x(0x0808080808080808ull)};
++
++    __m256i mask_h[4] = {_mm256_set1_epi64x(0x1010101010101010ull), _mm256_set1_epi64x(0x2020202020202020ull),
++                       _mm256_set1_epi64x(0x4040404040404040ull), _mm256_set1_epi64x(0x8080808080808080ull)};
++
++    for (int i = 0; i < 4; i++) {
++        *sum ^= b4_256[i] & 
++            (_mm256_cmpeq_epi8(_mm256_and_si256(a_256, mask_l[i]), mask_l[i]) & _mm256_set1_epi8(0x0f)) & 
++            (_mm256_cmpeq_epi8(_mm256_and_si256(a_256, mask_h[i]), mask_h[i]) & _mm256_set1_epi8((uint8_t)0xf0));
++    }
++}
++
++/**
++ * Establish P22 during keygen
++ */
++#define mol_SNOVA32 ((m_SNOVA * o_SNOVA * l_SNOVA + 31) / 32)
++#define mol_SNOVA (mol_SNOVA32 * 32)
++
++/**
++ * Generate public key (P22 part), use avx2 vtl
++ * @param outP22 - output
++ * @param T12 - input
++ * @param P21 - input
++ * @param F12 - input
++ */
++void gen_P22_vtl(P22_byte_t outP22, T12_t T12, P21_t P21, F12_t F12)
++{
++    P22_t P22 = {0};
++
++    uint8_t temp1_8[mol_SNOVA * o_SNOVA * l_SNOVA] __attribute__((aligned(32))) = {0};
++    uint8_t F12_8[mol_SNOVA * v_SNOVA * l_SNOVA] __attribute__((aligned(32))) = {0};
++
++    __m256i *temp1_256 = (__m256i *)temp1_8;
++    __m256i *F12_256 = (__m256i *)F12_8;
++
++    for (int di = 0; di < v_SNOVA; ++di)
++        for (int k1 = 0; k1 < l_SNOVA; ++k1)
++            for (int mi = 0; mi < m_SNOVA; ++mi)
++                for (int dk = 0; dk < o_SNOVA; ++dk)
++                    for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                        F12_8[(di * l_SNOVA + k1) * mol_SNOVA + mi * o_SNOVA * l_SNOVA + dk * l_SNOVA + j1] =
++                            F12[mi][di][dk][k1 * l_SNOVA + j1];
++
++    for (int di = 0; di < v_SNOVA; ++di)
++        for (int dj = 0; dj < o_SNOVA; ++dj)
++            for (int i1 = 0; i1 < l_SNOVA; ++i1)
++                for (int k1 = 0; k1 < l_SNOVA; ++k1)
++                {
++                    __m256i k_lh = vtl_ct_multtab(T12[di][dj][i1 * l_SNOVA + k1]);
++
++                    for (int mi_dk_j1 = 0; mi_dk_j1 < mol_SNOVA32; mi_dk_j1++)
++                        temp1_256[(dj * l_SNOVA + i1) * mol_SNOVA32 + mi_dk_j1] ^=
++                            _mm256_shuffle_epi8(k_lh, F12_256[(di * l_SNOVA + k1) * mol_SNOVA32 + mi_dk_j1]);
++                }
++
++    for (int mi = 0; mi < m_SNOVA; ++mi)
++        for (int dj = 0; dj < o_SNOVA; ++dj)
++            for (int dk = 0; dk < o_SNOVA; ++dk)
++                for (int i1 = 0; i1 < l_SNOVA; ++i1)
++                    for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                        P22[mi][dj][dk][i1 * l_SNOVA + j1] ^=
++                            temp1_8[(dj * l_SNOVA + i1) * mol_SNOVA + mi * o_SNOVA * l_SNOVA + dk * l_SNOVA + j1];
++
++    uint8_t temp2_8[mol_SNOVA * o_SNOVA * l_SNOVA] __attribute__((aligned(32))) = {0};
++    uint8_t P21_8[mol_SNOVA * v_SNOVA * l_SNOVA] __attribute__((aligned(32))) = {0};
++
++    __m256i *temp2_256 = (__m256i *)temp2_8;
++    __m256i *P21_256 = (__m256i *)P21_8;
++
++    for (int di = 0; di < v_SNOVA; ++di)
++        for (int k1 = 0; k1 < l_SNOVA; ++k1)
++            for (int mi = 0; mi < m_SNOVA; ++mi)
++                for (int dj = 0; dj < o_SNOVA; ++dj)
++                    for (int i1 = 0; i1 < l_SNOVA; ++i1)
++                        P21_8[(di * l_SNOVA + k1) * mol_SNOVA + mi * o_SNOVA * l_SNOVA + dj * l_SNOVA + i1] =
++                            P21[mi][dj][di][i1 * l_SNOVA + k1];
++
++    for (int di = 0; di < v_SNOVA; ++di)
++        for (int dk = 0; dk < o_SNOVA; ++dk)
++            for (int k1 = 0; k1 < l_SNOVA; ++k1)
++                for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                {
++                    __m256i k_lh = vtl_ct_multtab(T12[di][dk][k1 * l_SNOVA + j1]);
++
++                    for (int mi_dj_i1 = 0; mi_dj_i1 < mol_SNOVA32; mi_dj_i1++)
++                        temp2_256[(dk * l_SNOVA + j1) * mol_SNOVA32 + mi_dj_i1] ^=
++                            _mm256_shuffle_epi8(k_lh, P21_256[(di * l_SNOVA + k1) * mol_SNOVA32 + mi_dj_i1]);
++                }
++
++    for (int mi = 0; mi < m_SNOVA; ++mi)
++        for (int dj = 0; dj < o_SNOVA; ++dj)
++            for (int dk = 0; dk < o_SNOVA; ++dk)
++                for (int i1 = 0; i1 < l_SNOVA; ++i1)
++                    for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                        P22[mi][dj][dk][i1 * l_SNOVA + j1] ^=
++                            temp2_8[(dk * l_SNOVA + j1) * mol_SNOVA + mi * o_SNOVA * l_SNOVA + dj * l_SNOVA + i1];
++
++    convert_GF16s_to_bytes(outP22, (uint8_t *)P22, m_SNOVA * o_SNOVA * o_SNOVA * lsq_SNOVA);
++}
++
++/**
++ * Establish F during keygen
++*/
++#define mvl_SNOVA32 ((m_SNOVA * v_SNOVA * l_SNOVA + 31) / 32)
++#define mvl_SNOVA8 (mvl_SNOVA32 * 32)
++#define vl_SNOVA (v_SNOVA * l_SNOVA)
++
++/**
++ * Generate private key (F part), use avx2 vtl
++ * @param map2 - output: F11 F12 F21
++ * @param map1 - input: P11 P12 P21 Aalpha Balpha Qalpha1 Qalpha2
++ * @param T12 - input
++ */
++void gen_F_vtl(map_group2 *map2, map_group1 *map1, T12_t T12)
++{
++    __m256i p11_256[mvl_SNOVA32 * vl_SNOVA] = {0};
++    __m256i t12_256[mvl_SNOVA32 * l_SNOVA] = {0};
++    __m256i res256[mvl_SNOVA32 * o_SNOVA * l_SNOVA] = {0};
++
++    uint8_t *p11_8 = (uint8_t *)p11_256;
++    uint8_t *t12_8 = (uint8_t *)t12_256;
++    uint8_t *res8 = (uint8_t *)res256;
++
++    memcpy(map2->F11, map1->P11, m_SNOVA * v_SNOVA * v_SNOVA * lsq_SNOVA);
++    memcpy(map2->F12, map1->P12, m_SNOVA * v_SNOVA * o_SNOVA * lsq_SNOVA);
++    memcpy(map2->F21, map1->P21, m_SNOVA * o_SNOVA * v_SNOVA * lsq_SNOVA);
++
++    // F12
++
++    for (int k1 = 0; k1 < l_SNOVA; ++k1)
++        for (int dk = 0; dk < v_SNOVA; ++dk)
++            for (int dj = 0; dj < o_SNOVA; ++dj)
++                for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                    t12_8[(dk * l_SNOVA + k1) * o_SNOVA * l_SNOVA + dj * l_SNOVA + j1] = T12[dk][dj][k1 * l_SNOVA + j1];
++
++    for (int dk = 0; dk < v_SNOVA; dk++)
++        for (int di = 0; di < v_SNOVA; di++)
++            for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                for (int mi = 0; mi < m_SNOVA; mi++)
++                    for (int i1 = 0; i1 < l_SNOVA; ++i1)
++                        p11_8[(dk * l_SNOVA + j1) * mvl_SNOVA8 + mi * v_SNOVA * l_SNOVA + di * l_SNOVA + i1] =
++                            map1->P11[mi][di][dk][i1 * l_SNOVA + j1];
++
++    for (int dj_j1 = 0; dj_j1 < o_SNOVA * l_SNOVA; ++dj_j1)
++        for (int dk_k1 = 0; dk_k1 < v_SNOVA * l_SNOVA; ++dk_k1)
++        {
++            __m256i k_lh = vtl_ct_multtab(t12_8[dk_k1 * o_SNOVA * l_SNOVA + dj_j1]);
++            for (int mi_di_i1 = 0; mi_di_i1 < mvl_SNOVA32; mi_di_i1++)
++                res256[dj_j1 * mvl_SNOVA32 + mi_di_i1] ^= _mm256_shuffle_epi8(k_lh, p11_256[dk_k1 * mvl_SNOVA32 + mi_di_i1]);
++        }
++
++    for (int di = 0; di < v_SNOVA; ++di)
++        for (int dj = 0; dj < o_SNOVA; ++dj)
++            for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                for (int i1 = 0; i1 < l_SNOVA; ++i1)
++                    for (int mi = 0; mi < m_SNOVA; ++mi)
++                        map2->F12[mi][di][dj][i1 * l_SNOVA + j1] ^=
++                            res8[dj * l_SNOVA * mvl_SNOVA8 + j1 * mvl_SNOVA8 + mi * v_SNOVA * l_SNOVA + di * l_SNOVA + i1];
++
++    // Same for F21
++    memset(res256, 0, sizeof(res256));
++
++    for (int dj = 0; dj < v_SNOVA; ++dj)
++        for (int dk = 0; dk < o_SNOVA; ++dk)
++            for (int i1 = 0; i1 < l_SNOVA; ++i1)
++                for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                    t12_8[(dj * l_SNOVA + j1) * o_SNOVA * l_SNOVA + dk * l_SNOVA + i1] = T12[dj][dk][i1 * l_SNOVA + j1];
++
++    for (int mi = 0; mi < m_SNOVA; mi++)
++        for (int di = 0; di < v_SNOVA; di++)
++            for (int dk = 0; dk < v_SNOVA; dk++)
++                for (int i1 = 0; i1 < l_SNOVA; ++i1)
++                    for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                        p11_8[(di * l_SNOVA + i1) * mvl_SNOVA8 + mi * v_SNOVA * l_SNOVA + dk * l_SNOVA + j1] =
++                            map1->P11[mi][di][dk][i1 * l_SNOVA + j1];
++
++    for (int dj_j1 = 0; dj_j1 < o_SNOVA * l_SNOVA; ++dj_j1)
++        for (int dk_k1 = 0; dk_k1 < v_SNOVA * l_SNOVA; ++dk_k1)
++        {
++            __m256i k_lh = vtl_ct_multtab(t12_8[dk_k1 * o_SNOVA * l_SNOVA + dj_j1]);
++            for (int mi_di_i1 = 0; mi_di_i1 < mvl_SNOVA32; mi_di_i1++)
++                res256[dj_j1 * mvl_SNOVA32 + mi_di_i1] ^= _mm256_shuffle_epi8(k_lh, p11_256[dk_k1 * mvl_SNOVA32 + mi_di_i1]);
++        }
++
++    // Shuffle back
++    for (int mi = 0; mi < m_SNOVA; ++mi)
++        for (int dj = 0; dj < o_SNOVA; ++dj)
++            for (int di = 0; di < v_SNOVA; ++di)
++                for (int i1 = 0; i1 < l_SNOVA; ++i1)
++                    for (int j1 = 0; j1 < l_SNOVA; ++j1)
++                        map2->F21[mi][dj][di][i1 * l_SNOVA + j1] ^=
++                            res8[dj * l_SNOVA * mvl_SNOVA8 + i1 * mvl_SNOVA8 + mi * v_SNOVA * l_SNOVA + di * l_SNOVA + j1];
++}
++
++static inline uint8_t horizontal_xor_256(__m256i vec) {
++
++    __m128i low = _mm256_castsi256_si128(vec);
++    __m128i high = _mm256_extracti128_si256(vec, 1);
++    __m128i combined = _mm_xor_si128(low, high);
++
++    combined = _mm_xor_si128(combined, _mm_srli_si128(combined, 8));
++    combined = _mm_xor_si128(combined, _mm_srli_si128(combined, 4));
++    combined = _mm_xor_si128(combined, _mm_srli_si128(combined, 2));
++    combined = _mm_xor_si128(combined, _mm_srli_si128(combined, 1));
++
++    return _mm_extract_epi8(combined, 0);
++}
++
++#define vtl_len ((n_SNOVA * rank + 31) / 32)
++#define vtl_v_len ((v_SNOVA * rank + 31) / 32)
++#define vtl_o_len ((o_SNOVA * rank + 31) / 32)
++#define vtl_mainRow_x_rank(mainRow) (((mainRow) * rank + 31) / 32 * 32)
++#define vtl_mainRow_x_rank32(mainRow) (((mainRow) * rank + 31) / 32)
++#define rank_next2 ((rank + 1) / 2 * 2)
++#define rank_floor2 ((rank) / 2 * 2)
++#define alpha_SNOVA_next2 ((alpha_SNOVA + 1) / 2 * 2)
++
++// Optimize AVX2 alignment. Only useful for even rank
++#if rank % 2
++#define MJ_MAX mainRow
++#else
++#define MJ_MAX (vtl_mainRow_x_rank(mainRow)) / rank
++#endif
++
++static inline void jogressMatrix_avx2(uint8_t* AJ, const uint8_t* A, int mainCol, int mainRow) {
++    for (int mi = 0; mi < mainCol; mi++) {
++        for (int mj = 0; mj < mainRow; mj++) {
++            for (int ei = 0; ei < rank; ei++) {
++                for (int ej = 0; ej < rank; ej++) {
++                    // AJ[((mi * rank + ei) * (mainRow * rank)) + (mj * rank + ej)] =
++                    AJ[((mi * rank + ei) * vtl_mainRow_x_rank(mainRow)) + (mj * rank + ej)] =
++                        A[(mi * (mainRow) * (rank * rank)) + (mj * (rank * rank)) + (ei * rank + ej)];
++                }
++            }
++        }
++    }
++}
++
++static inline void jogressTrMatrix_avx2(uint8_t* AJ, const uint8_t* A, int mainCol, int mainRow) {
++    for (int mi = 0; mi < mainCol; mi++) {
++        for (int mj = 0; mj < mainRow; mj++) {
++            for (int ei = 0; ei < rank; ei++) {
++                for (int ej = 0; ej < rank; ej++) {
++                    // AJ[((mi * rank + ei) * (mainRow * rank)) + (mj * rank + ej)] =
++                    AJ[((mi * rank + ei) * vtl_mainRow_x_rank(mainRow)) + (mj * rank + ej)] =
++                        A[(mi * (mainRow) * (rank * rank)) + (mj * (rank * rank)) + (ej * rank + ei)];
++                                                                                  // ei <<---->> ej
++                }
++            }
++        }
++    }
++}
++
++static inline void jogressMatrixTr_avx2(uint8_t* AJ_tr, const uint8_t* AJ, int mainCol, int mainRow) {
++    for (int mi = 0; mi < mainCol; mi++) {
++        for (int mj = 0; mj < MJ_MAX; mj++) {
++            for (int ei = 0; ei < rank; ei++) {
++                for (int ej = 0; ej < rank; ej++) {
++                    AJ_tr[((mi * rank + ei) * vtl_mainRow_x_rank(mainRow)) + (mj * rank + ej)] = 
++                        AJ[((mi * rank + ej) * vtl_mainRow_x_rank(mainRow)) + (mj * rank + ei)];
++                                     //  ei <<------------------------------------------>> ej
++                }
++            }
++        }
++    }
++}
++
++#endif
+diff --git a/src/snova_plasma/snova_plasma_option.h b/src/snova_plasma/snova_plasma_option.h
+index 159b786..26b5b06 100644
+--- a/src/snova_plasma/snova_plasma_option.h
++++ b/src/snova_plasma/snova_plasma_option.h
+@@ -1,7 +1,12 @@
+ #ifndef PLASMA_OPTION_H
+ #define PLASMA_OPTION_H
+ 
+-#if OPTIMISATION == 2
++#if OPTIMISATION == 2 && defined(__AVX2__)
++// AVX2 code of the NIST Round 2 package (Alternative_Implementation/avx2)
++#include "snova_plasma_avx2.h"
++#include "snova_plasma_avx2_gnl_sign.h"
++#include "snova_plasma_avx2_gnl_verify.h"
++#elif OPTIMISATION == 2
+ #include "snova_plasma_vec.h"
+ #include "snova_plasma_vec_gnl_sign.h"
+ #include "snova_plasma_vec_gnl_verify.h"
+@@ -30,7 +35,9 @@ static void snova_plasma_init(void) {
+ 	static int first_plasma_time = 1;
+ 	if (first_plasma_time) {
+ 		first_plasma_time = 0;
+-#if OPTIMISATION == 2
++#if OPTIMISATION == 2 && defined(__AVX2__)
++		init_avx_table();
++#elif OPTIMISATION == 2
+ 		init_vector_table();
+ #endif
+ 	}
