@@ -2,7 +2,7 @@
 
 This fork is pinned strictly to the official **liboqs `0.16.0`** release (`5a1a854b`) with **only** the 8 NIST Additional Signatures Round-2 families layered on top (**141 Round-2 parameter sets**: FAEST 12, MAYO 4, MQOM 36, QR-UOV 24, SDitH 6, SNOVA 44, SQIsign 3, UOV 12).
 
-- **Upstream repositories at their Round-2 versions (KAT-identical to `src/round2bin/`):** MAYO, MQOM v2, SNOVA, UOV, with every Round-2 parameter set and implementation the authors ship
+- **Upstream repositories at their Round-2 versions (KAT-identical to `src/round2bin/`):** MAYO, MQOM v2, SNOVA, UOV, with every Round-2 parameter set and implementation the authors ship. SNOVA's `avx2` code comes from the NIST package itself and is not constant-time ([details](scripts/copy_from_upstream/round2/README.md#notes))
 - **Custom Round-2 integrations (`src/round2bin/`):** FAEST (incl. the C++23 AVX2 implementation), QR-UOV, SDitH, SQIsign
 - **More details:** [README.md](README.md) · [scripts/copy_from_upstream/round2/README.md](scripts/copy_from_upstream/round2/README.md) · [docs/round2_spec_size_comparison.md](docs/round2_spec_size_comparison.md)
 

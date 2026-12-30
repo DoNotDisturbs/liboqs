@@ -13,7 +13,7 @@ Only the authors' implementations are integrated; liboqs adds glue (API adapters
 | MQOM | upstream mqom-v2 | 36 (18 × 3-round/5-round) | `default`, `memopt`, `avx2`, `avx512` |
 | QR-UOV | `src/round2bin/QRUOV-round2-main` | 24 (12 × AES/SHAKE) | `portable64` (default), `ref`, `avx2`, `avx512` |
 | SDitH | `src/round2bin/sdith-package-v2` | 6 | `ref` (default), `avx2` |
-| SNOVA | upstream SNOVA-OQS + patch | 44 (11 × AES/SHAKE × ssk/esk) | `opt` (default), `ref`, `avx2`, `neon` |
+| SNOVA | upstream SNOVA-OQS + patches; `avx2` is the AVX2 code of the NIST Round 2 package | 44 (11 × AES/SHAKE × ssk/esk) | `opt` (default), `ref`, `avx2`, `neon` |
 | SQIsign | `src/round2bin/the-sqisign-nist-v2` (= tag `nist-v2`) | 3 | `ref` (default), `broadwell` |
 | UOV | upstream pqov | 12 (4 × classic/pkc/pkc_skc) | `ref` (default), `avx2`, `gfni`, `ssse3`, `amd64`, `neon` |
 | **Total** | | **141** | |
@@ -38,6 +38,7 @@ These CMake options decide which implementation a build uses (see `CONFIGURE.md`
 - **Integration patches** in `scripts/copy_from_upstream/patches/` hold the META files, the API adapters, the namespacing headers, and the glue that replaces OpenSSL/OS calls with liboqs SHA3, RNG and memory functions:
   - `round2-{faest,qruov,sdith,sqisign}-liboqs.patch`
   - `snova-round2-all-params-ref.patch` (all 44 instances, plus the `ref` implementation)
+  - `snova-round2-nist-avx2.patch` (the AVX2 code of the NIST package, see the notes)
   - `mqom-round2-all-params-avx512.patch`
   - `pqov-round2-extra-impls.patch`
 - **Generator run.** `copy_from_upstream_round2.sh` recreates the local repositories and runs `copy_from_upstream.py`. Git fetches `https://round2bin.local/` from the local repositories, through `GIT_CONFIG_*` variables set only for that run.
@@ -98,6 +99,7 @@ To change an integration:
 - **ARM64 (`neon`).** Tested on an Apple M4 (macOS, `--opt native`) and in an arm64 Ubuntu 24.04 container on the same machine: all 141 instances pass `test_sig`, and on the M4 all 141 match all 100 KAT records (`kat_sig --all` against `kats.json`), including the MAYO, SNOVA and UOV `neon` implementations.
 - **FAEST on non-x86.** The `avx2` implementation is x86-only, so ARM builds use `ref`. There, `faest_oqs_config.h` enables the package's own optional OpenSSL AES backend (`HAVE_OPENSSL` in `aes.c` and `owf.c`) when liboqs uses OpenSSL for AES and does not dlopen it. All 100 KATs match for all 12 instances; x86 builds are unchanged.
 - **FAEST `ref` and AES-NI.** When the compiler targets AES-NI (`__AES__`), the PRG (`aes.c`) and the one-way function (`owf.c`) of the reference code use `faest_oqs_aesni.h`: the AES-NI versions from the authors' Round 3 package. As there, the EM-192 and EM-256 one-way functions stay in software. The Round 2 reference code only has software AES and an OpenSSL backend that creates a cipher context for every PRG call.
-- **QR-UOV and AES-192.** liboqs has no AES-192, so `qruov_oqs_evp.c` brings its own: AES-NI when the compiler targets it, bitsliced C otherwise. AES-128 and AES-256 come from liboqs.
+- **QR-UOV and AES-192.** liboqs has no AES-192, so `qruov_oqs_evp.c` brings its own: AES-NI when the compiler targets it, bitsliced C otherwise. AES-128 and AES-256 come from liboqs, except on x86-64 with AES-NI: there `qruov_oqs_evp.c` handles all three key sizes itself, eight counter blocks at a time. The submitted code expands its public key and seeds through OpenSSL's `EVP_aes_*_ctr`, which works the same way; calling liboqs for short pieces was up to a quarter slower. The output does not change.
+- **SNOVA `avx2` is the submitted code, and its signing is not constant-time.** It is the code in `Alternative_Implementation/avx2` of the NIST Round 2 package (`snova_plasma_avx2*.h`); only include lines and the linkage of one function change. The SNOVA-OQS commit that liboqs pins replaced it with a constant-time version whose signing takes up to 2.5 times as long. The submitted code indexes lookup tables with values derived from the secret key, so its memory access pattern can leak through the cache. It is used here because this branch exists to measure the Round 2 submissions as submitted. Do not use it to protect real keys. `docs/algorithms/sig/snova.yml` therefore makes no constant-time claim for `avx2`. `opt`, `ref` and `neon` still come from SNOVA-OQS.
 - **SDitH `ref` with `OQS_ACCEL_SYMMETRIC`.** The patch copies the package's AES-NI and AVX2 Keccak files from `Optimized_Implementation` into the reference tree, unchanged except for an `#if` around them, and makes the `_ref` block-cipher functions forward to them. Nothing in `src/` changes. Without the option the files compile to nothing.
 - **Untested here.** The AVX-512 implementations (MQOM and QR-UOV `avx512`) only compile on the development machine. They still need a KAT run on hardware that supports them.

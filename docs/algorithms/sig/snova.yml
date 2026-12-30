@@ -55,8 +55,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
   - upstream: primary-upstream
     upstream-id: neon
@@ -108,8 +108,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
   - upstream: primary-upstream
     upstream-id: neon
@@ -161,8 +161,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
   - upstream: primary-upstream
     upstream-id: neon
@@ -214,8 +214,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
   - upstream: primary-upstream
     upstream-id: neon
@@ -267,8 +267,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
   - upstream: primary-upstream
     upstream-id: neon
@@ -452,8 +452,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: false
   - upstream: primary-upstream
     upstream-id: neon
@@ -637,8 +637,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
   - upstream: primary-upstream
     upstream-id: neon
@@ -822,8 +822,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
   - upstream: primary-upstream
     upstream-id: neon
@@ -1007,8 +1007,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
   - upstream: primary-upstream
     upstream-id: neon
@@ -1192,8 +1192,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
   - upstream: primary-upstream
     upstream-id: neon
@@ -1729,8 +1729,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
   - upstream: primary-upstream
     upstream-id: neon
@@ -1914,8 +1914,8 @@ parameter-sets:
     common-crypto:
     - SHA3: liboqs
     - AES: liboqs
-    no-secret-dependent-branching-claimed: true
-    no-secret-dependent-branching-checked-by-valgrind: true
+    no-secret-dependent-branching-claimed: false
+    no-secret-dependent-branching-checked-by-valgrind: false
     large-stack-usage: true
   - upstream: primary-upstream
     upstream-id: neon
