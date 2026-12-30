@@ -9,92 +9,176 @@
 
 #include "qruov_oqs_evp.h"
 
-/* Use the AES-NI instructions for AES-192 when the compiler targets a CPU that has them. */
-#if defined(__AES__) && (defined(__x86_64__) || defined(__i386__))
-#define QRUOV_OQS_AES192_NI
-#endif
+#if defined(QRUOV_OQS_AES_NI)
+/* ---------------------------------------------------------------------------
+ * AES-128/192/256 with the AES-NI instructions, inline: 8 interleaved counter
+ * blocks, as in OpenSSL's AES-NI counter mode, which the QR-UOV package uses.
+ * ------------------------------------------------------------------------- */
+#include <emmintrin.h>
+#include <wmmintrin.h>
 
+/* One key-schedule step (FIPS 197): a ^= a<<32 ^ a<<64 ^ a<<96 ^ t */
+static inline __m128i qruov_oqs_ks_mix(__m128i a, __m128i t) {
+	a = _mm_xor_si128(a, _mm_slli_si128(a, 4));
+	a = _mm_xor_si128(a, _mm_slli_si128(a, 8));
+	return _mm_xor_si128(a, t);
+}
+
+#define KS_STORE(offset, x) _mm_storeu_si128((__m128i *)(w + (offset)), x)
+
+#define AES128_KEYROUND(i, rcon) do { \
+		a = qruov_oqs_ks_mix(a, _mm_shuffle_epi32(_mm_aeskeygenassist_si128(a, rcon), 0xff)); \
+		KS_STORE(16 * (i), a); \
+	} while (0)
+
+/* Six more words; a holds words 0-3, b words 4-5. */
+#define AES192_KEYROUND(i, rcon) do { \
+		a = qruov_oqs_ks_mix(a, _mm_shuffle_epi32(_mm_aeskeygenassist_si128(b, rcon), 0x55)); \
+		b = _mm_xor_si128(b, _mm_slli_si128(b, 4)); \
+		b = _mm_xor_si128(b, _mm_shuffle_epi32(a, 0xff)); \
+		KS_STORE(24 * (i), a); \
+		_mm_storel_epi64((__m128i *)(w + 24 * (i) + 16), b); \
+	} while (0)
+
+#define AES256_KEYROUND_A(i, rcon) do { \
+		a = qruov_oqs_ks_mix(a, _mm_shuffle_epi32(_mm_aeskeygenassist_si128(b, rcon), 0xff)); \
+		KS_STORE(32 * (i), a); \
+	} while (0)
+
+#define AES256_KEYROUND(i, rcon) do { \
+		AES256_KEYROUND_A(i, rcon); \
+		b = qruov_oqs_ks_mix(b, _mm_shuffle_epi32(_mm_aeskeygenassist_si128(a, 0), 0xaa)); \
+		KS_STORE(32 * (i) + 16, b); \
+	} while (0)
+
+static void qruov_oqs_ni_keysched(uint64_t *sk, const uint8_t *key, unsigned int key_len) {
+	unsigned char *w = (unsigned char *)sk;
+	__m128i a = _mm_loadu_si128((const __m128i *)key);
+	__m128i b;
+
+	KS_STORE(0, a);
+	if (key_len == 16) {
+		AES128_KEYROUND(1, 0x01);
+		AES128_KEYROUND(2, 0x02);
+		AES128_KEYROUND(3, 0x04);
+		AES128_KEYROUND(4, 0x08);
+		AES128_KEYROUND(5, 0x10);
+		AES128_KEYROUND(6, 0x20);
+		AES128_KEYROUND(7, 0x40);
+		AES128_KEYROUND(8, 0x80);
+		AES128_KEYROUND(9, 0x1b);
+		AES128_KEYROUND(10, 0x36);
+	} else if (key_len == 24) {
+		b = _mm_loadl_epi64((const __m128i *)(key + 16));
+		_mm_storel_epi64((__m128i *)(w + 16), b);
+		AES192_KEYROUND(1, 0x01);
+		AES192_KEYROUND(2, 0x02);
+		AES192_KEYROUND(3, 0x04);
+		AES192_KEYROUND(4, 0x08);
+		AES192_KEYROUND(5, 0x10);
+		AES192_KEYROUND(6, 0x20);
+		AES192_KEYROUND(7, 0x40);
+		AES192_KEYROUND(8, 0x80); /* ends 8 bytes after the 13th round key */
+	} else {
+		b = _mm_loadu_si128((const __m128i *)(key + 16));
+		KS_STORE(16, b);
+		AES256_KEYROUND(1, 0x01);
+		AES256_KEYROUND(2, 0x02);
+		AES256_KEYROUND(3, 0x04);
+		AES256_KEYROUND(4, 0x08);
+		AES256_KEYROUND(5, 0x10);
+		AES256_KEYROUND(6, 0x20);
+		AES256_KEYROUND_A(7, 0x40);
+	}
+}
+
+static inline uint64_t qruov_oqs_load_be64(const uint8_t *p) {
+	uint64_t x;
+	memcpy(&x, p, sizeof(x));
+	return __builtin_bswap64(x);
+}
+
+static inline void qruov_oqs_store_be64(uint8_t *p, uint64_t x) {
+	x = __builtin_bswap64(x);
+	memcpy(p, &x, sizeof(x));
+}
+
+/* out = in ^ key stream for nblocks whole blocks; advances the 128-bit counter. */
+static void qruov_oqs_ctr_blocks(qruov_oqs_cipher_ctx *ctx, uint8_t *out, const uint8_t *in, size_t nblocks) {
+	const unsigned int nrounds = ctx->key_len / 4 + 6;
+	uint64_t hi = qruov_oqs_load_be64(ctx->ctr);
+	uint64_t lo = qruov_oqs_load_be64(ctx->ctr + 8);
+	__m128i rk[15];
+	__m128i b[8];
+	unsigned int r, i;
+
+	for (r = 0; r <= nrounds; r++) {
+		rk[r] = _mm_loadu_si128((const __m128i *)ctx->sk + r);
+	}
+/* the next counter block, with the first round key added */
+#define NEXT_BLOCK(x) do { \
+		(x) = _mm_xor_si128(_mm_set_epi64x((long long)__builtin_bswap64(lo), (long long)__builtin_bswap64(hi)), rk[0]); \
+		lo++; \
+		hi += (lo == 0); \
+	} while (0)
+#define XOR_OUT(i, x) \
+	_mm_storeu_si128((__m128i *)out + (i), _mm_xor_si128(_mm_loadu_si128((const __m128i *)in + (i)), _mm_aesenclast_si128(x, rk[nrounds])))
+
+	while (nblocks >= 8) {
+		__m128i b0, b1, b2, b3, b4, b5, b6, b7;
+		NEXT_BLOCK(b0);
+		NEXT_BLOCK(b1);
+		NEXT_BLOCK(b2);
+		NEXT_BLOCK(b3);
+		NEXT_BLOCK(b4);
+		NEXT_BLOCK(b5);
+		NEXT_BLOCK(b6);
+		NEXT_BLOCK(b7);
+		for (r = 1; r < nrounds; r++) {
+			const __m128i k = rk[r];
+			b0 = _mm_aesenc_si128(b0, k);
+			b1 = _mm_aesenc_si128(b1, k);
+			b2 = _mm_aesenc_si128(b2, k);
+			b3 = _mm_aesenc_si128(b3, k);
+			b4 = _mm_aesenc_si128(b4, k);
+			b5 = _mm_aesenc_si128(b5, k);
+			b6 = _mm_aesenc_si128(b6, k);
+			b7 = _mm_aesenc_si128(b7, k);
+		}
+		XOR_OUT(0, b0);
+		XOR_OUT(1, b1);
+		XOR_OUT(2, b2);
+		XOR_OUT(3, b3);
+		XOR_OUT(4, b4);
+		XOR_OUT(5, b5);
+		XOR_OUT(6, b6);
+		XOR_OUT(7, b7);
+		out += 128;
+		in += 128;
+		nblocks -= 8;
+	}
+	for (i = 0; i < nblocks; i++) {
+		NEXT_BLOCK(b[i]);
+	}
+	for (r = 1; r < nrounds; r++) {
+		for (i = 0; i < nblocks; i++) {
+			b[i] = _mm_aesenc_si128(b[i], rk[r]);
+		}
+	}
+	for (i = 0; i < nblocks; i++) {
+		XOR_OUT(i, b[i]);
+	}
+#undef NEXT_BLOCK
+#undef XOR_OUT
+	qruov_oqs_store_be64(ctx->ctr, hi);
+	qruov_oqs_store_be64(ctx->ctr + 8, lo);
+	OQS_MEM_cleanse(rk, sizeof(rk));
+}
+#else /* !QRUOV_OQS_AES_NI */
 #if QRUOV_security_strength_category == 3
 /* ---------------------------------------------------------------------------
  * AES-192 (liboqs only provides AES-128 and AES-256)
  * ------------------------------------------------------------------------- */
-#if defined(QRUOV_OQS_AES192_NI)
-/* AES-192 with the AES-NI instructions, in the style of liboqs
- * src/common/aes/aes{128,256}_ni.c (4 interleaved blocks), so that the category 3
- * parameter sets get the same kind of AES as categories 1 and 5. */
-#include <emmintrin.h>
-#include <wmmintrin.h>
-
-/* Six more key-schedule words (FIPS 197, Nk = 6); a holds words 0-3, b words 4-5. */
-#define AES192_KEYROUND(i, rcon) do { \
-		t = _mm_shuffle_epi32(_mm_aeskeygenassist_si128(b, rcon), 0x55); \
-		a = _mm_xor_si128(a, _mm_slli_si128(a, 4)); \
-		a = _mm_xor_si128(a, _mm_slli_si128(a, 8)); \
-		a = _mm_xor_si128(a, t); \
-		b = _mm_xor_si128(b, _mm_slli_si128(b, 4)); \
-		b = _mm_xor_si128(b, _mm_shuffle_epi32(a, 0xff)); \
-		_mm_storeu_si128((__m128i *)(w + 24 * (i)), a); \
-		_mm_storel_epi64((__m128i *)(w + 24 * (i) + 16), b); \
-	} while (0)
-
-/* The 13 round keys (208 bytes, plus 8 bytes of overrun) go to the start of sk_exp. */
-static void qruov_oqs_aes192_keysched(uint64_t sk_exp[8 * 13], const uint8_t key[24]) {
-	unsigned char *w = (unsigned char *)sk_exp;
-	__m128i a = _mm_loadu_si128((const __m128i *)key);
-	__m128i b = _mm_loadl_epi64((const __m128i *)(key + 16));
-	__m128i t;
-
-	_mm_storeu_si128((__m128i *)w, a);
-	_mm_storel_epi64((__m128i *)(w + 16), b);
-	AES192_KEYROUND(1, 0x01);
-	AES192_KEYROUND(2, 0x02);
-	AES192_KEYROUND(3, 0x04);
-	AES192_KEYROUND(4, 0x08);
-	AES192_KEYROUND(5, 0x10);
-	AES192_KEYROUND(6, 0x20);
-	AES192_KEYROUND(7, 0x40);
-	AES192_KEYROUND(8, 0x80);
-}
-
-static void qruov_oqs_aes192_ecb(unsigned char *out, const unsigned char *in, size_t nblocks, const uint64_t sk_exp[8 * 13]) {
-	__m128i rk[13];
-	int i;
-
-	for (i = 0; i < 13; i++) {
-		rk[i] = _mm_loadu_si128((const __m128i *)sk_exp + i);
-	}
-	while (nblocks >= 4) {
-		__m128i b0 = _mm_xor_si128(_mm_loadu_si128((const __m128i *)in + 0), rk[0]);
-		__m128i b1 = _mm_xor_si128(_mm_loadu_si128((const __m128i *)in + 1), rk[0]);
-		__m128i b2 = _mm_xor_si128(_mm_loadu_si128((const __m128i *)in + 2), rk[0]);
-		__m128i b3 = _mm_xor_si128(_mm_loadu_si128((const __m128i *)in + 3), rk[0]);
-		for (i = 1; i < 12; i++) {
-			b0 = _mm_aesenc_si128(b0, rk[i]);
-			b1 = _mm_aesenc_si128(b1, rk[i]);
-			b2 = _mm_aesenc_si128(b2, rk[i]);
-			b3 = _mm_aesenc_si128(b3, rk[i]);
-		}
-		_mm_storeu_si128((__m128i *)out + 0, _mm_aesenclast_si128(b0, rk[12]));
-		_mm_storeu_si128((__m128i *)out + 1, _mm_aesenclast_si128(b1, rk[12]));
-		_mm_storeu_si128((__m128i *)out + 2, _mm_aesenclast_si128(b2, rk[12]));
-		_mm_storeu_si128((__m128i *)out + 3, _mm_aesenclast_si128(b3, rk[12]));
-		nblocks -= 4;
-		in += 64;
-		out += 64;
-	}
-	while (nblocks > 0) {
-		__m128i b0 = _mm_xor_si128(_mm_loadu_si128((const __m128i *)in), rk[0]);
-		for (i = 1; i < 12; i++) {
-			b0 = _mm_aesenc_si128(b0, rk[i]);
-		}
-		_mm_storeu_si128((__m128i *)out, _mm_aesenclast_si128(b0, rk[12]));
-		nblocks--;
-		in += 16;
-		out += 16;
-	}
-	OQS_MEM_cleanse(rk, sizeof(rk));
-}
-#else
 // SPDX-License-Identifier: MIT
 /* AES-192 for the liboqs QR-UOV integration: the generic bitsliced (ct64) AES core of
  * liboqs src/common/aes/aes_c.c (adapted for OQS from PQClean), which liboqs only
@@ -629,12 +713,7 @@ static void qruov_oqs_aes192_keysched(uint64_t sk_exp[8 * 13], const uint8_t key
 static void qruov_oqs_aes192_ecb(unsigned char *out, const unsigned char *in, size_t nblocks, const uint64_t sk_exp[8 * 13]) {
 	aes_ecb(out, in, nblocks, sk_exp, 12);
 }
-#endif /* QRUOV_OQS_AES192_NI */
-#endif
-
-/* ---------------------------------------------------------------------------
- * AES-CTR with OpenSSL EVP streaming semantics
- * ------------------------------------------------------------------------- */
+#endif /* category 3 */
 
 #define QRUOV_OQS_CTR_CHUNK_BLOCKS 64
 
@@ -658,13 +737,43 @@ static void qruov_oqs_ecb(const qruov_oqs_cipher_ctx *ctx, const uint8_t *in, si
 		break;
 #if QRUOV_security_strength_category == 3
 	case 24:
-		qruov_oqs_aes192_ecb(out, in, nblocks, ctx->sk192);
+		qruov_oqs_aes192_ecb(out, in, nblocks, ctx->sk);
 		break;
 #endif
 	default:
 		break;
 	}
 }
+
+/* out = in ^ key stream for nblocks whole blocks; advances the 128-bit counter. */
+static void qruov_oqs_ctr_blocks(qruov_oqs_cipher_ctx *ctx, uint8_t *out, const uint8_t *in, size_t nblocks) {
+	uint8_t ctrs[QRUOV_OQS_CTR_CHUNK_BLOCKS * 16];
+	uint8_t ks[QRUOV_OQS_CTR_CHUNK_BLOCKS * 16];
+
+	while (nblocks > 0) {
+		size_t nb = nblocks;
+		if (nb > QRUOV_OQS_CTR_CHUNK_BLOCKS) {
+			nb = QRUOV_OQS_CTR_CHUNK_BLOCKS;
+		}
+		for (size_t b = 0; b < nb; b++) {
+			memcpy(ctrs + 16 * b, ctx->ctr, 16);
+			qruov_oqs_ctr_inc(ctx->ctr);
+		}
+		qruov_oqs_ecb(ctx, ctrs, nb, ks);
+		for (size_t i = 0; i < 16 * nb; i++) {
+			out[i] = in[i] ^ ks[i];
+		}
+		out += 16 * nb;
+		in += 16 * nb;
+		nblocks -= nb;
+	}
+	OQS_MEM_cleanse(ks, sizeof(ks));
+}
+#endif /* QRUOV_OQS_AES_NI */
+
+/* ---------------------------------------------------------------------------
+ * AES-CTR with OpenSSL EVP streaming semantics
+ * ------------------------------------------------------------------------- */
 
 static void qruov_oqs_free_schedule(qruov_oqs_cipher_ctx *ctx) {
 	if (ctx->schedule != NULL) {
@@ -679,6 +788,9 @@ static void qruov_oqs_free_schedule(qruov_oqs_cipher_ctx *ctx) {
 
 static void qruov_oqs_load_key(qruov_oqs_cipher_ctx *ctx) {
 	qruov_oqs_free_schedule(ctx);
+#if defined(QRUOV_OQS_AES_NI)
+	qruov_oqs_ni_keysched(ctx->sk, ctx->key, ctx->key_len);
+#else
 	switch (ctx->key_len) {
 	case 16:
 		OQS_AES128_ECB_load_schedule(ctx->key, &ctx->schedule);
@@ -688,12 +800,13 @@ static void qruov_oqs_load_key(qruov_oqs_cipher_ctx *ctx) {
 		break;
 #if QRUOV_security_strength_category == 3
 	case 24:
-		qruov_oqs_aes192_keysched(ctx->sk192, ctx->key);
+		qruov_oqs_aes192_keysched(ctx->sk, ctx->key);
 		break;
 #endif
 	default:
 		break;
 	}
+#endif
 }
 
 qruov_oqs_cipher_ctx *QRUOV_OQS_EVP(cipher_ctx_new)(void) {
@@ -741,8 +854,6 @@ int QRUOV_OQS_EVP(encrypt_update)(qruov_oqs_cipher_ctx *ctx, unsigned char *out,
                                   const unsigned char *in, int inl) {
 	size_t len = (size_t)inl;
 	unsigned int n = ctx->num;
-	uint8_t ctrs[QRUOV_OQS_CTR_CHUNK_BLOCKS * 16];
-	uint8_t ks[QRUOV_OQS_CTR_CHUNK_BLOCKS * 16];
 
 	/* left-over key stream of the previous call */
 	while (n != 0 && len != 0) {
@@ -751,27 +862,17 @@ int QRUOV_OQS_EVP(encrypt_update)(qruov_oqs_cipher_ctx *ctx, unsigned char *out,
 		len--;
 	}
 	/* whole blocks */
-	while (len >= 16) {
-		size_t nb = len / 16;
-		if (nb > QRUOV_OQS_CTR_CHUNK_BLOCKS) {
-			nb = QRUOV_OQS_CTR_CHUNK_BLOCKS;
-		}
-		for (size_t b = 0; b < nb; b++) {
-			memcpy(ctrs + 16 * b, ctx->ctr, 16);
-			qruov_oqs_ctr_inc(ctx->ctr);
-		}
-		qruov_oqs_ecb(ctx, ctrs, nb, ks);
-		for (size_t i = 0; i < 16 * nb; i++) {
-			out[i] = in[i] ^ ks[i];
-		}
+	if (len >= 16) {
+		const size_t nb = len / 16;
+		qruov_oqs_ctr_blocks(ctx, out, in, nb);
 		out += 16 * nb;
 		in += 16 * nb;
 		len -= 16 * nb;
 	}
 	/* partial last block: keep the rest of its key stream */
 	if (len != 0) {
-		qruov_oqs_ecb(ctx, ctx->ctr, 1, ctx->ks);
-		qruov_oqs_ctr_inc(ctx->ctr);
+		memset(ctx->ks, 0, sizeof(ctx->ks));
+		qruov_oqs_ctr_blocks(ctx, ctx->ks, ctx->ks, 1);
 		while (len != 0) {
 			*out++ = *in++ ^ ctx->ks[n];
 			n++;
@@ -780,7 +881,6 @@ int QRUOV_OQS_EVP(encrypt_update)(qruov_oqs_cipher_ctx *ctx, unsigned char *out,
 	}
 	ctx->num = n;
 	*outl = inl;
-	OQS_MEM_cleanse(ks, sizeof(ks));
 	return 1;
 }
 

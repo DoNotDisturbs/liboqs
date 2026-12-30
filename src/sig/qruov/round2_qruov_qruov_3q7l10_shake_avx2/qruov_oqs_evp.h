@@ -7,9 +7,10 @@
 //  * AES-128/192/256-CTR (EVP_aes_{128,192,256}_ctr) with OpenSSL's streaming
 //    semantics: 128-bit big-endian counter, unused key-stream bytes of the last
 //    block are kept for the next EVP_EncryptUpdate() call, re-initialising the IV
-//    restarts the stream.  AES-128/256 use liboqs' AES (OQS_AES*_ECB_*), AES-192
-//    (not provided by liboqs) uses AES-NI when the compiler targets it (__AES__), and
-//    otherwise the bitsliced constant-time core that liboqs has for AES-128/256.
+//    restarts the stream.  When the compiler targets AES-NI (__AES__) all three are
+//    inline AES-NI counter mode with 8 interleaved blocks.  Otherwise AES-128/256 use
+//    liboqs' AES (OQS_AES*_ECB_*) and AES-192 (not provided by liboqs) the bitsliced
+//    constant-time core that liboqs has for AES-128/256.
 //  * SHAKE128/256 (EVP_shake128/EVP_shake256) on top of liboqs' incremental SHAKE,
 //    including EVP_DigestSqueeze()-style sequential squeezing, which is what the
 //    package's MGF obtains through OpenSSL internals.
@@ -30,6 +31,14 @@
 #error "QRUOV_OQS_NS must be defined (qruov_oqs_config.h is force-included)"
 #endif
 
+/* Use the AES-NI instructions when the compiler targets a CPU that has them. */
+#if defined(__AES__) && defined(__x86_64__)
+#define QRUOV_OQS_AES_NI
+#define QRUOV_OQS_SK_WORDS (2 * 15) /* up to 15 round keys */
+#else
+#define QRUOV_OQS_SK_WORDS (8 * 13) /* AES-192: 13 bitsliced round keys */
+#endif
+
 typedef struct {
 	unsigned int key_len; /* 16, 24 or 32 */
 } qruov_oqs_cipher;
@@ -40,8 +49,8 @@ typedef struct {
 
 typedef struct {
 	unsigned int key_len;
-	void *schedule;          /* liboqs AES-128/256 key schedule */
-	uint64_t sk192[8 * 13];  /* AES-192 key schedule: 13 AES-NI round keys, or expanded bitsliced */
+	void *schedule;          /* liboqs AES-128/256 key schedule (not used with AES-NI) */
+	uint64_t sk[QRUOV_OQS_SK_WORDS]; /* AES-NI round keys, or AES-192 expanded bitsliced */
 	uint8_t key[32];
 	uint8_t ctr[16];         /* next counter block */
 	uint8_t ks[16];          /* key stream of the current block */
